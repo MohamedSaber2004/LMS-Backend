@@ -1528,6 +1528,11 @@
                   "description": ""
                 },
                 {
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                },
+                {
                   "key": "Level",
                   "value": "0",
                   "description": ""
@@ -1586,6 +1591,11 @@
                     {
                       "key": "Search",
                       "value": "string",
+                      "description": ""
+                    },
+                    {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -1660,6 +1670,11 @@
                       "description": ""
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
                       "key": "Level",
                       "value": "0",
                       "description": ""
@@ -1728,6 +1743,11 @@
                     {
                       "key": "Search",
                       "value": "string",
+                      "description": ""
+                    },
+                    {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -1802,6 +1822,11 @@
                       "description": ""
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
                       "key": "Level",
                       "value": "0",
                       "description": ""
@@ -1870,6 +1895,11 @@
                     {
                       "key": "Search",
                       "value": "string",
+                      "description": ""
+                    },
+                    {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -1947,6 +1977,12 @@
               "mode": "formdata",
               "formdata": [
                 {
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
                   "key": "Title",
                   "value": "string",
                   "type": "text",
@@ -1973,12 +2009,6 @@
                 {
                   "key": "Level",
                   "value": "0",
-                  "type": "text",
-                  "description": "optional"
-                },
-                {
-                  "key": "Type",
-                  "value": "1",
                   "type": "text",
                   "description": "optional"
                 },
@@ -2029,6 +2059,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2055,12 +2091,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2121,6 +2151,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2147,12 +2183,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2213,6 +2243,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2239,12 +2275,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2305,6 +2335,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2331,12 +2367,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2397,6 +2427,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2423,12 +2459,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2489,6 +2519,12 @@
                   "mode": "formdata",
                   "formdata": [
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -2515,12 +2551,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -2917,6 +2947,12 @@
                   "description": "required"
                 },
                 {
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
                   "key": "Title",
                   "value": "string",
                   "type": "text",
@@ -2943,12 +2979,6 @@
                 {
                   "key": "Level",
                   "value": "0",
-                  "type": "text",
-                  "description": "optional"
-                },
-                {
-                  "key": "Type",
-                  "value": "1",
                   "type": "text",
                   "description": "optional"
                 },
@@ -3018,6 +3048,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3044,12 +3080,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3129,6 +3159,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3155,12 +3191,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3240,6 +3270,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3266,12 +3302,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3351,6 +3381,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3377,12 +3413,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3462,6 +3492,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3488,12 +3524,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3573,6 +3603,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
                       "key": "Title",
                       "value": "string",
                       "type": "text",
@@ -3599,12 +3635,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "type": "text",
-                      "description": "optional"
-                    },
-                    {
-                      "key": "Type",
-                      "value": "1",
                       "type": "text",
                       "description": "optional"
                     },
@@ -3948,6 +3978,1285 @@
                   ]
                 },
                 "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "categories"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get every course category, hidden ones included, with the number of courses that\r\nstill belong to each. Ordered by the admin-set order, then by name.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "categories"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "200 Success - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Success",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Create a course category. Names are unique among the categories that still exist and\r\norder decides where the category sits in both the admin list and the learner filters.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "categories"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Update a category's name, order and visibility. Hiding a category keeps its courses\r\nbut drops it from the learner filters and stops it being picked for new courses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"order\": 0,\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "categories",
+                "{{id}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/categories/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "categories",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
                 "body": null
               },
               "status": "Server error",
@@ -19027,6 +20336,327 @@
               "_postman_previewlanguage": "json"
             }
           ]
+        },
+        {
+          "name": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "sessions",
+                "{{id}}",
+                "attendance"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/sessions/{{id}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "sessions",
+                    "{{id}}",
+                    "attendance"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner\r\nwith the derived status and minutes, and the present/late/absent/excused/unrecorded counts.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
         }
       ]
     },
@@ -29327,6 +30957,11 @@
                   "description": ""
                 },
                 {
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                },
+                {
                   "key": "Level",
                   "value": "0",
                   "description": ""
@@ -29379,6 +31014,11 @@
                     {
                       "key": "Search",
                       "value": "string",
+                      "description": ""
+                    },
+                    {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -29447,6 +31087,11 @@
                       "description": ""
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
                       "key": "Level",
                       "value": "0",
                       "description": ""
@@ -29509,6 +31154,11 @@
                     {
                       "key": "Search",
                       "value": "string",
+                      "description": ""
+                    },
+                    {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -29577,6 +31227,11 @@
                       "description": ""
                     },
                     {
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
                       "key": "Level",
                       "value": "0",
                       "description": ""
@@ -29600,6 +31255,193 @@
                   "variable": []
                 },
                 "description": "Get the published course library with pagination, optionally filtered by a keyword\r\nmatched against title and description, or by level. Every card carries the count of\r\npublished lessons; enrollment state is not included here.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "categories"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "categories"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the categories learners can filter the catalogue by, in the order the admin set.\r\nHidden categories are left out and each count is published courses that have at least\r\none published lesson, so it matches what the same filter returns.",
                 "body": null
               },
               "status": "Server error",
@@ -42373,7 +44215,7 @@
           ]
         },
         {
-          "name": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+          "name": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
           "request": {
             "method": "GET",
             "header": [
@@ -42411,6 +44253,11 @@
                   "description": ""
                 },
                 {
+                  "key": "DurationMinutes",
+                  "value": "25",
+                  "description": ""
+                },
+                {
                   "key": "TimeZoneId",
                   "value": "string",
                   "description": ""
@@ -42418,7 +44265,7 @@
               ],
               "variable": []
             },
-            "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+            "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
             "body": null
           },
           "response": [
@@ -42461,6 +44308,11 @@
                       "description": ""
                     },
                     {
+                      "key": "DurationMinutes",
+                      "value": "25",
+                      "description": ""
+                    },
+                    {
                       "key": "TimeZoneId",
                       "value": "string",
                       "description": ""
@@ -42468,7 +44320,7 @@
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "OK",
@@ -42521,6 +44373,11 @@
                       "description": ""
                     },
                     {
+                      "key": "DurationMinutes",
+                      "value": "25",
+                      "description": ""
+                    },
+                    {
                       "key": "TimeZoneId",
                       "value": "string",
                       "description": ""
@@ -42528,7 +44385,7 @@
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Bad Request",
@@ -42581,6 +44438,11 @@
                       "description": ""
                     },
                     {
+                      "key": "DurationMinutes",
+                      "value": "25",
+                      "description": ""
+                    },
+                    {
                       "key": "TimeZoneId",
                       "value": "string",
                       "description": ""
@@ -42588,7 +44450,7 @@
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -42641,6 +44503,11 @@
                       "description": ""
                     },
                     {
+                      "key": "DurationMinutes",
+                      "value": "25",
+                      "description": ""
+                    },
+                    {
                       "key": "TimeZoneId",
                       "value": "string",
                       "description": ""
@@ -42648,7 +44515,7 @@
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Forbidden",
@@ -42701,6 +44568,11 @@
                       "description": ""
                     },
                     {
+                      "key": "DurationMinutes",
+                      "value": "25",
+                      "description": ""
+                    },
+                    {
                       "key": "TimeZoneId",
                       "value": "string",
                       "description": ""
@@ -42708,7 +44580,7 @@
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book. Dates are the instructor's\r\nown local days.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Server error",
@@ -44827,6 +46699,1082 @@
                   ]
                 },
                 "description": "Get the participants list and attendance records for a session taught by the calling instructor.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/group",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "group"
+              ],
+              "query": [
+                {
+                  "key": "InstructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                },
+                {
+                  "key": "Tab",
+                  "value": "0",
+                  "description": ""
+                },
+                {
+                  "key": "PageNumber",
+                  "value": "0",
+                  "description": ""
+                },
+                {
+                  "key": "PageSize",
+                  "value": "0",
+                  "description": ""
+                }
+              ],
+              "variable": []
+            },
+            "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [
+                    {
+                      "key": "InstructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "Tab",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageNumber",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageSize",
+                      "value": "0",
+                      "description": ""
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [
+                    {
+                      "key": "InstructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "Tab",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageNumber",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageSize",
+                      "value": "0",
+                      "description": ""
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+                "body": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [
+                    {
+                      "key": "InstructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "Tab",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageNumber",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageSize",
+                      "value": "0",
+                      "description": ""
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [
+                    {
+                      "key": "InstructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "Tab",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageNumber",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageSize",
+                      "value": "0",
+                      "description": ""
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [
+                    {
+                      "key": "InstructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "Tab",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageNumber",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "PageSize",
+                      "value": "0",
+                      "description": ""
+                    }
+                  ],
+                  "variable": []
+                },
+                "description": "[Student] List group sessions published by instructors. Every row carries the topic title, the\r\ninstructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away\r\nfrom full, plus the caller's own seat state when they already hold one.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/group",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "group"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "200 Success - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Success",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "group",
+                "{{id}}",
+                "join"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "200 Success - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
+                "body": null
+              },
+              "status": "Success",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/group/{{id}}/join",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "group",
+                    "{{id}}",
+                    "join"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "[Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still\r\nin the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.",
                 "body": null
               },
               "status": "Server error",
