@@ -31518,10 +31518,6 @@
     {
       "name": "Admin: Users",
       "description": "Allowed Roles: [Admin] — Platform user accounts, role assignments, password changes, and account activation."
-    },
-    {
-      "name": "Teacher: Sessions",
-      "description": "Allowed Roles: [Instructor] — Teacher session calendar, >24h cancellation, reschedule requests, and attendee rosters."
     }
   ]
 }
