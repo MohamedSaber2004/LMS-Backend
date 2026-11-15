@@ -1,5 +1,6 @@
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
+using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -9,6 +10,7 @@ namespace LMS.Infrastructure.Services.Scheduling
     public class SessionLifecycleService : ISessionLifecycleService
     {
         private const int BatchSize = 500;
+        private const int AttendanceBackfillDays = 7;
 
         private readonly ILmsDbContext _context;
         private readonly SchedulingOptions _options;
@@ -32,10 +34,22 @@ namespace LMS.Infrastructure.Services.Scheduling
                 .Take(BatchSize)
                 .ToListAsync(cancellationToken);
 
+            var backfilled = await _context.Sessions
+                .Where(session => session.Status == SessionStatus.Completed
+                    && session.EndsAtUtc >= now.AddDays(-AttendanceBackfillDays)
+                    && !session.Attendances.Any()
+                    && session.Bookings.Any(booking => booking.Status == BookingStatus.Pending
+                        || booking.Status == BookingStatus.Confirmed))
+                .OrderBy(session => session.EndsAtUtc)
+                .Take(BatchSize)
+                .ToListAsync(cancellationToken);
+
             if (elapsed.Count > 0)
             {
                 await CloseElapsedSessionsAsync(elapsed, cancellationToken);
             }
+
+            await RecordAttendanceAsync(elapsed, backfilled, now, cancellationToken);
 
             await ReleaseSettledEarningsAsync(confirmedCutoff, cancellationToken);
 
@@ -83,6 +97,157 @@ namespace LMS.Infrastructure.Services.Scheduling
             }
         }
 
+        private async Task RecordAttendanceAsync(
+            List<Domain.Entities.Session> justClosed,
+            List<Domain.Entities.Session> backfilled,
+            DateTime nowUtc,
+            CancellationToken cancellationToken)
+        {
+            var targets = justClosed
+                .Concat(backfilled)
+                .Where(session => session.Status == SessionStatus.Completed)
+                .GroupBy(session => session.Id)
+                .Select(group => group.First())
+                .ToList();
+
+            if (targets.Count == 0)
+            {
+                return;
+            }
+
+            var settleable = justClosed
+                .Where(session => session.Status == SessionStatus.Completed)
+                .Select(session => session.Id)
+                .ToHashSet();
+
+            var sessionIds = targets.Select(session => session.Id).ToList();
+
+            var seats = await _context.SessionBookings
+                .Where(booking => sessionIds.Contains(booking.SessionId)
+                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                .Select(booking => new Seat(
+                    booking.SessionId,
+                    booking.LearnerId,
+                    booking.IsPaid,
+                    booking.Learner.UserId))
+                .ToListAsync(cancellationToken);
+
+            var recorded = (await _context.SessionAttendances
+                    .Where(attendance => sessionIds.Contains(attendance.SessionId))
+                    .Select(attendance => new AttendedKey(attendance.SessionId, attendance.LearnerId))
+                    .ToListAsync(cancellationToken))
+                .ToHashSet();
+
+            var joined = await _context.LiveRooms
+                .Where(room => sessionIds.Contains(room.SessionId))
+                .SelectMany(room => room.Participants, (room, participant) => new Join(
+                    room.SessionId,
+                    participant.UserId,
+                    participant.Role,
+                    participant.JoinedAtUtc,
+                    participant.LeftAtUtc))
+                .ToListAsync(cancellationToken);
+
+            var seatsBySession = seats.GroupBy(seat => seat.SessionId)
+                .ToDictionary(group => group.Key, group => group.ToList());
+
+            var joinsBySession = joined.GroupBy(row => row.SessionId)
+                .ToDictionary(group => group.Key, group => group.ToList());
+
+            var refunds = new List<(Domain.Entities.Session Session, List<Seat> Seats)>();
+
+            foreach (var session in targets)
+            {
+                if (!seatsBySession.TryGetValue(session.Id, out var sessionSeats))
+                {
+                    continue;
+                }
+
+                joinsBySession.TryGetValue(session.Id, out var sessionJoins);
+                sessionJoins ??= new List<Join>();
+
+                var hostPresent = sessionJoins.Any(row => row.Role == ParticipantRole.Host);
+                var lateAfter = session.StartsAtUtc.AddMinutes(_options.AttendanceLateGraceMinutes);
+
+                foreach (var seat in sessionSeats)
+                {
+                    if (recorded.Contains(new AttendedKey(session.Id, seat.LearnerId)))
+                    {
+                        continue;
+                    }
+
+                    var seatJoins = sessionJoins
+                        .Where(row => row.UserId == seat.LearnerUserId)
+                        .ToList();
+
+                    if (seatJoins.Count == 0)
+                    {
+                        _context.SessionAttendances.Add(SessionAttendance.Create(session.Id, seat.LearnerId));
+                        continue;
+                    }
+
+                    var joinedAtUtc = seatJoins.Min(row => row.JoinedAtUtc);
+                    var leftAtUtc = seatJoins.Any(row => row.LeftAtUtc is null)
+                        ? (DateTime?)null
+                        : seatJoins.Max(row => row.LeftAtUtc!.Value);
+
+                    var endedAtUtc = leftAtUtc ?? (session.EndsAtUtc < nowUtc ? session.EndsAtUtc : nowUtc);
+                    var minutes = (int)Math.Round((endedAtUtc - joinedAtUtc).TotalMinutes);
+
+                    _context.SessionAttendances.Add(SessionAttendance.Create(
+                        session.Id,
+                        seat.LearnerId,
+                        joinedAtUtc > lateAfter ? AttendanceStatus.Late : AttendanceStatus.Present,
+                        joinedAtUtc,
+                        leftAtUtc,
+                        minutes < 0 ? 0 : minutes));
+                }
+
+                if (!hostPresent && settleable.Contains(session.Id))
+                {
+                    session.MarkNoShow();
+
+                    if (sessionSeats.Any(seat => seat.IsPaid))
+                    {
+                        refunds.Add((session, sessionSeats.Where(seat => seat.IsPaid).ToList()));
+                    }
+                }
+            }
+
+            foreach (var (session, sessionSeats) in refunds)
+            {
+                await RefundHostAbsentSeatsAsync(session, sessionSeats, cancellationToken);
+            }
+        }
+
+        private async Task RefundHostAbsentSeatsAsync(
+            Domain.Entities.Session session,
+            List<Seat> seats,
+            CancellationToken cancellationToken)
+        {
+            var hours = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+            var learnerIds = seats.Select(seat => seat.LearnerId).ToList();
+
+            var packages = await _context.LearnerPackages
+                .Where(package => learnerIds.Contains(package.LearnerId))
+                .ToListAsync(cancellationToken);
+
+            foreach (var learnerId in learnerIds.Distinct())
+            {
+                packages
+                    .Where(package => package.LearnerId == learnerId)
+                    .OrderByDescending(package => package.CreatedAt)
+                    .FirstOrDefault()
+                    ?.RefundHours(hours);
+            }
+
+            var wallet = await _context.TeacherWallets
+                .Include(w => w.Transactions)
+                .FirstOrDefaultAsync(w => w.InstructorId == session.InstructorId, cancellationToken);
+
+            wallet?.ReverseSessionEarnings(session.Id);
+        }
+
         private async Task ReleaseSettledEarningsAsync(DateTime cutoffUtc, CancellationToken cancellationToken)
         {
             var heldEarnings = await _context.TeacherWalletTransactions
@@ -92,6 +257,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                          && t.Status == WalletTransactionStatus.Held
                          && t.SessionId != null
                          && t.Session!.Status != SessionStatus.Cancelled
+                         && t.Session.Status != SessionStatus.NoShow
                          && t.Session.EndsAtUtc <= cutoffUtc)
                 .Take(BatchSize)
                 .ToListAsync(cancellationToken);
@@ -144,5 +310,20 @@ namespace LMS.Infrastructure.Services.Scheduling
             await _context.SaveChangesAsync(cancellationToken);
             return orphanedRooms.Count;
         }
+
+        private sealed record Seat(
+            Guid SessionId,
+            Guid LearnerId,
+            bool IsPaid,
+            Guid LearnerUserId);
+
+        private sealed record Join(
+            Guid SessionId,
+            Guid UserId,
+            ParticipantRole Role,
+            DateTime JoinedAtUtc,
+            DateTime? LeftAtUtc);
+
+        private sealed record AttendedKey(Guid SessionId, Guid LearnerId);
     }
 }

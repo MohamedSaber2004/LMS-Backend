@@ -5,10 +5,13 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.Commands.ApproveReschedule;
 using LMS.Application.Features.Sessions.Commands.CancelSession;
 using LMS.Application.Features.Sessions.Commands.CreateBooking;
+using LMS.Application.Features.Sessions.Commands.JoinGroupSession;
 using LMS.Application.Features.Sessions.Commands.PaySession;
+using LMS.Application.Features.Sessions.Commands.PublishGroupSession;
 using LMS.Application.Features.Sessions.Commands.RequestReschedule;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
+using LMS.Application.Features.Sessions.Queries.GetGroupSessions;
 using LMS.Application.Features.Sessions.Queries.GetMyBookings;
 using LMS.Application.Features.Sessions.Queries.GetMySessions;
 using LMS.Application.Features.Sessions.Queries.GetSessionById;
@@ -81,8 +84,9 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// The dated windows of one instructor that a learner can still book. Dates are the instructor's
-        /// own local days.
+        /// The dated windows of one instructor that a learner can still book, for the requested lesson
+        /// duration. Dates are the instructor's own local days. Every returned window already clears the
+        /// same checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.
         /// </summary>
         /// <param name="query"></param>
         /// <param name="cancellationToken"></param>
@@ -247,6 +251,73 @@ namespace LMS.API.Controllers.V1
             CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetSessionParticipantsQuery { SessionId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] List group sessions published by instructors. Every row carries the topic title, the
+        /// instructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away
+        /// from full, plus the caller's own seat state when they already hold one.
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Sessions.Group)]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<SessionDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetGroupSessions(
+            [FromQuery] GetGroupSessionsQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the
+        /// number of seats. The window does not have to sit inside the teacher's weekly availability, but it
+        /// must be in the future and must clash with none of the teacher's own sessions. Learners take seats
+        /// from it and pay per seat.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPost(ApiRoutes.Sessions.Group)]
+        [RoleAuthorize(UserType.Instructor)]
+        [ProducesResponseType(typeof(ApiResponse<SessionDto>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> PublishGroupSession(
+            [FromBody] PublishGroupSessionCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still
+        /// in the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPost(ApiRoutes.Sessions.JoinGroup)]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<SessionDto>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> JoinGroupSession(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new JoinGroupSessionCommand { SessionId = id }, cancellationToken);
             return FromResult(result);
         }
     }

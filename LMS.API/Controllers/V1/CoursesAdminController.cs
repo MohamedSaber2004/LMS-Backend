@@ -2,6 +2,11 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.CourseCategories.Commands.Admin.AddCourseCategory;
+using LMS.Application.Features.CourseCategories.Commands.Admin.DeleteCourseCategory;
+using LMS.Application.Features.CourseCategories.Commands.Admin.UpdateCourseCategory;
+using LMS.Application.Features.CourseCategories.DTOs;
+using LMS.Application.Features.CourseCategories.Queries.GetCourseCategories;
 using LMS.Application.Features.Courses.Commands.Admin.AddCourse;
 using LMS.Application.Features.Courses.Commands.Admin.AddLesson;
 using LMS.Application.Features.Courses.Commands.Admin.AddQuizQuestion;
@@ -70,6 +75,88 @@ namespace LMS.API.Controllers.V1
             CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetAdminCourseByIdQuery { Id = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get every course category, hidden ones included, with the number of courses that
+        /// still belong to each. Ordered by the admin-set order, then by name.
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Courses.AdminCategories)]
+        [RequirePermission(AdminPermission.CategoriesRead)]
+        [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<CourseCategoryDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetCategories(CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetCourseCategoriesQuery(), cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Create a course category. Names are unique among the categories that still exist and
+        /// order decides where the category sits in both the admin list and the learner filters.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPost(ApiRoutes.Courses.AdminCategories)]
+        [RequirePermission(AdminPermission.CategoriesAdd)]
+        [ProducesResponseType(typeof(ApiResponse<CourseCategoryDto>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> AddCategory(
+            [FromBody] AddCourseCategoryCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Update a category's name, order and visibility. Hiding a category keeps its courses
+        /// but drops it from the learner filters and stops it being picked for new courses.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPut(ApiRoutes.Courses.AdminCategories)]
+        [RequirePermission(AdminPermission.CategoriesUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<CourseCategoryDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> UpdateCategory(
+            [FromBody] UpdateCourseCategoryCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Soft delete a category. A category that still has courses cannot be deleted; the
+        /// message names how many, so move those courses first.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpDelete(ApiRoutes.Courses.AdminCategoryById)]
+        [RequirePermission(AdminPermission.CategoriesDelete)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteCategory(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new DeleteCourseCategoryCommand { Id = id }, cancellationToken);
             return FromResult(result);
         }
 

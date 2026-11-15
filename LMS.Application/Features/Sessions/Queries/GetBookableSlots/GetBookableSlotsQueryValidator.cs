@@ -17,6 +17,10 @@ namespace LMS.Application.Features.Sessions.Queries.GetBookableSlots
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Sessions.InstructorIdRequired].Value);
 
+            RuleFor(query => query.DurationMinutes)
+                .IsInEnum()
+                .WithMessage(localizer[LocalizationKeys.Sessions.DurationInvalid].Value);
+
             RuleFor(query => query)
                 .Must(query => query.From != default && query.To != default)
                 .WithMessage(localizer[LocalizationKeys.Sessions.DateRangeRequired].Value);

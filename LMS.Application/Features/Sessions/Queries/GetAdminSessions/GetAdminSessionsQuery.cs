@@ -88,9 +88,30 @@ namespace LMS.Application.Features.Sessions.Queries.GetAdminSessions
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
+            var sessionIds = sessions.Select(s => s.Id).ToList();
+
+            var hostedSessions = (await _context.LiveRooms
+                    .AsNoTracking()
+                    .Where(r => sessionIds.Contains(r.SessionId))
+                    .SelectMany(r => r.Participants
+                        .Where(p => p.Role == ParticipantRole.Host),
+                        (r, p) => r.SessionId)
+                    .Distinct()
+                    .ToListAsync(cancellationToken))
+                .ToHashSet();
+
+            var attendanceRows = await _context.SessionAttendances
+                .AsNoTracking()
+                .Where(a => sessionIds.Contains(a.SessionId))
+                .Select(a => new { a.SessionId, a.Status })
+                .ToListAsync(cancellationToken);
+
             var items = sessions.Select(s =>
             {
                 var booking = s.Bookings.FirstOrDefault();
+                var settled = s.Status == SessionStatus.Completed || s.Status == SessionStatus.NoShow;
+                var rows = attendanceRows.Where(a => a.SessionId == s.Id).ToList();
+
                 return new AdminSessionListItemDto
                 {
                     SessionId = s.Id,
@@ -104,8 +125,17 @@ namespace LMS.Application.Features.Sessions.Queries.GetAdminSessions
                     EndsAtUtc = s.EndsAtUtc,
                     DurationMinutes = s.DurationMinutes,
                     IsTrial = s.IsTrial,
+                    Type = s.Type,
+                    SeatCapacity = s.SeatCapacity,
+                    SeatsBooked = s.SeatsBooked,
                     Status = s.Status,
                     IsAttendanceConfirmed = s.IsAttendanceConfirmed,
+                    InstructorPresent = settled
+                        ? s.Status != SessionStatus.NoShow && hostedSessions.Contains(s.Id)
+                        : null,
+                    PresentCount = rows.Count(a => a.Status == AttendanceStatus.Present
+                        || a.Status == AttendanceStatus.Late),
+                    AbsentCount = rows.Count(a => a.Status == AttendanceStatus.Absent),
                     HourlyRateSnapshot = s.HourlyRateSnapshot,
                     CommissionRateSnapshot = s.CommissionRateSnapshot,
                     CreatedAtUtc = s.CreatedAt

@@ -50,6 +50,7 @@ namespace LMS.Persistence.Configurations
 
             builder.HasIndex(t => t.WalletId);
             builder.HasIndex(t => t.SessionId);
+            builder.HasIndex(t => t.SessionBookingId);
             builder.HasIndex(t => t.IsDeleted);
 
             builder.HasOne(t => t.Wallet)
@@ -60,6 +61,11 @@ namespace LMS.Persistence.Configurations
             builder.HasOne(t => t.Session)
                 .WithMany()
                 .HasForeignKey(t => t.SessionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(t => t.SessionBooking)
+                .WithMany()
+                .HasForeignKey(t => t.SessionBookingId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasQueryFilter(t => !t.IsDeleted);

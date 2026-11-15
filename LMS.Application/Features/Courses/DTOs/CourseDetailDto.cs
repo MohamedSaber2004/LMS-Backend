@@ -24,11 +24,12 @@ namespace LMS.Application.Features.Courses.DTOs
         public CourseDetailDto() { }
 
         public Guid Id { get; set; }
+        public Guid? CategoryId { get; set; }
+        public string? CategoryName { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string? CoverUrl { get; set; }
         public CourseLevel Level { get; set; }
-        public CourseType Type { get; set; }
         public int Order { get; set; }
         public decimal Price { get; set; }
         public bool IsEnrolled { get; set; }

@@ -1,5 +1,6 @@
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Options;
 using LMS.Application.Features.Availability;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -31,7 +32,7 @@ namespace LMS.Application.Features.Sessions
             DateOnly date,
             TimeSpan startTime,
             int durationMinutes,
-            int breakMinutes,
+            SchedulingOptions scheduling,
             CancellationToken cancellationToken)
         {
             var requestedStart = TruncateToMinutes(startTime);
@@ -93,12 +94,17 @@ namespace LMS.Application.Features.Sessions
                 return bounded with { Status = BookingSlotStatus.TimeOutsideAvailability };
             }
 
-            var blocker = await FindWindowBlockerAsync(
-                context, instructorId, learnerId, startsAtUtc, endsAtUtc, breakMinutes, cancellationToken);
+            var (blocker, breakGapMinutes) = await FindWindowBlockerAsync(
+                context, instructorId, learnerId, startsAtUtc, endsAtUtc, durationMinutes, scheduling, cancellationToken);
 
             if (blocker != BookingBlocker.None)
             {
-                return bounded with { Status = BookingSlotStatus.RequestedTimeBlocked, Blocker = blocker };
+                return bounded with
+                {
+                    Status = BookingSlotStatus.RequestedTimeBlocked,
+                    Blocker = blocker,
+                    BreakGapMinutes = breakGapMinutes
+                };
             }
 
             return bounded with { Status = BookingSlotStatus.Bookable };
@@ -107,40 +113,45 @@ namespace LMS.Application.Features.Sessions
         private static TimeSpan TruncateToMinutes(TimeSpan time)
             => TimeSpan.FromTicks(time.Ticks - time.Ticks % TimeSpan.TicksPerMinute);
 
-        private static async Task<BookingBlocker> FindWindowBlockerAsync(
+        private static async Task<(BookingBlocker Blocker, int BreakGapMinutes)> FindWindowBlockerAsync(
             ILmsDbContext context,
             Guid instructorId,
             Guid learnerId,
             DateTime startsAtUtc,
             DateTime endsAtUtc,
-            int breakMinutes,
+            int durationMinutes,
+            SchedulingOptions scheduling,
             CancellationToken cancellationToken)
         {
-            var padded = TimeSpan.FromMinutes(breakMinutes);
-
             if (await HasInstructorOverlapAsync(context, instructorId, startsAtUtc, endsAtUtc, null, cancellationToken))
             {
-                return BookingBlocker.InstructorConflict;
+                return (BookingBlocker.InstructorConflict, 0);
             }
 
-            if (await HasInstructorOverlapAsync(
-                    context, instructorId, startsAtUtc - padded, endsAtUtc + padded, null, cancellationToken))
+            var instructorBlocker = await FindInstructorBreakBlockerAsync(
+                context, instructorId, startsAtUtc, endsAtUtc, durationMinutes, scheduling, null, cancellationToken);
+
+            if (instructorBlocker is not null)
             {
-                return BookingBlocker.InstructorBreak;
+                return (BookingBlocker.InstructorBreak,
+                    scheduling.BreakMinutesBetween(durationMinutes, instructorBlocker.Value.DurationMinutes));
             }
 
             if (await HasLearnerOverlapAsync(context, learnerId, startsAtUtc, endsAtUtc, null, cancellationToken))
             {
-                return BookingBlocker.LearnerConflict;
+                return (BookingBlocker.LearnerConflict, 0);
             }
 
-            if (await HasLearnerOverlapAsync(
-                    context, learnerId, startsAtUtc - padded, endsAtUtc + padded, null, cancellationToken))
+            var learnerBlocker = await FindLearnerBreakBlockerAsync(
+                context, learnerId, startsAtUtc, endsAtUtc, durationMinutes, scheduling, null, cancellationToken);
+
+            if (learnerBlocker is not null)
             {
-                return BookingBlocker.LearnerBreak;
+                return (BookingBlocker.LearnerBreak,
+                    scheduling.BreakMinutesBetween(durationMinutes, learnerBlocker.Value.DurationMinutes));
             }
 
-            return BookingBlocker.None;
+            return (BookingBlocker.None, 0);
         }
 
         public static async Task<bool> InstructorIsBookableAsync(
@@ -200,6 +211,213 @@ namespace LMS.Application.Features.Sessions
                 cancellationToken);
         }
 
+        public static async Task<IReadOnlyList<BusySessionWindow>> InstructorBusyWindowsAsync(
+            ILmsDbContext context,
+            Guid instructorId,
+            DateTime rangeStartUtc,
+            DateTime rangeEndUtc,
+            CancellationToken cancellationToken)
+        {
+            var now = DateTime.UtcNow;
+
+            var windows = await context.Sessions.AsNoTracking()
+                .Where(session => session.InstructorId == instructorId
+                    && ((session.Status == SessionStatus.Confirmed && session.EndsAtUtc > now)
+                        || (session.Status == SessionStatus.Pending && session.StartsAtUtc > now))
+                    && session.StartsAtUtc < rangeEndUtc
+                    && session.EndsAtUtc > rangeStartUtc)
+                .Select(session => new
+                {
+                    session.Id,
+                    session.StartsAtUtc,
+                    session.EndsAtUtc,
+                    session.DurationMinutes
+                })
+                .ToListAsync(cancellationToken);
+
+            return windows
+                .Select(window => new BusySessionWindow(
+                    window.Id, window.StartsAtUtc, window.EndsAtUtc, window.DurationMinutes))
+                .ToList();
+        }
+
+        public static async Task<IReadOnlyList<BusySessionWindow>> LearnerBusyWindowsAsync(
+            ILmsDbContext context,
+            Guid learnerId,
+            DateTime rangeStartUtc,
+            DateTime rangeEndUtc,
+            CancellationToken cancellationToken)
+        {
+            var now = DateTime.UtcNow;
+
+            var windows = await context.SessionBookings.AsNoTracking()
+                .Where(booking => booking.LearnerId == learnerId
+                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed)
+                    && ((booking.Session.Status == SessionStatus.Confirmed && booking.Session.EndsAtUtc > now)
+                        || (booking.Session.Status == SessionStatus.Pending && booking.Session.StartsAtUtc > now))
+                    && booking.Session.StartsAtUtc < rangeEndUtc
+                    && booking.Session.EndsAtUtc > rangeStartUtc)
+                .Select(booking => new
+                {
+                    booking.SessionId,
+                    booking.Session.StartsAtUtc,
+                    booking.Session.EndsAtUtc,
+                    booking.Session.DurationMinutes
+                })
+                .ToListAsync(cancellationToken);
+
+            return windows
+                .Select(window => new BusySessionWindow(
+                    window.SessionId, window.StartsAtUtc, window.EndsAtUtc, window.DurationMinutes))
+                .ToList();
+        }
+
+        public static int LargestBreakMinutes(SchedulingOptions scheduling)
+            => scheduling.BreakMinutes25 > scheduling.BreakMinutes50
+                ? scheduling.BreakMinutes25
+                : scheduling.BreakMinutes50;
+
+        public static bool BreakIsTooShort(
+            SchedulingOptions scheduling,
+            int requestedDurationMinutes,
+            BusySessionWindow busy,
+            DateTime startsAtUtc,
+            DateTime endsAtUtc)
+        {
+            var gap = scheduling.BreakMinutesBetween(requestedDurationMinutes, busy.DurationMinutes);
+
+            return busy.StartsAtUtc < endsAtUtc.AddMinutes(gap)
+                && busy.EndsAtUtc > startsAtUtc.AddMinutes(-gap);
+        }
+
+        public static async Task<BusySessionWindow?> FindInstructorBreakBlockerAsync(
+            ILmsDbContext context,
+            Guid instructorId,
+            DateTime startsAtUtc,
+            DateTime endsAtUtc,
+            int requestedDurationMinutes,
+            SchedulingOptions scheduling,
+            Guid? excludedSessionId,
+            CancellationToken cancellationToken)
+        {
+            var pad = TimeSpan.FromMinutes(LargestBreakMinutes(scheduling));
+
+            var windows = await InstructorBusyWindowsAsync(
+                context, instructorId, startsAtUtc - pad, endsAtUtc + pad, cancellationToken);
+
+            foreach (var window in windows)
+            {
+                if (window.Id == excludedSessionId)
+                {
+                    continue;
+                }
+
+                if (BreakIsTooShort(scheduling, requestedDurationMinutes, window, startsAtUtc, endsAtUtc))
+                {
+                    return window;
+                }
+            }
+
+            return null;
+        }
+
+        public static async Task<BusySessionWindow?> FindLearnerBreakBlockerAsync(
+            ILmsDbContext context,
+            Guid learnerId,
+            DateTime startsAtUtc,
+            DateTime endsAtUtc,
+            int requestedDurationMinutes,
+            SchedulingOptions scheduling,
+            Guid? excludedSessionId,
+            CancellationToken cancellationToken)
+        {
+            var pad = TimeSpan.FromMinutes(LargestBreakMinutes(scheduling));
+
+            var windows = await LearnerBusyWindowsAsync(
+                context, learnerId, startsAtUtc - pad, endsAtUtc + pad, cancellationToken);
+
+            foreach (var window in windows)
+            {
+                if (window.Id == excludedSessionId)
+                {
+                    continue;
+                }
+
+                if (BreakIsTooShort(scheduling, requestedDurationMinutes, window, startsAtUtc, endsAtUtc))
+                {
+                    return window;
+                }
+            }
+
+            return null;
+        }
+
+        public static DateTime FirstBookableStartUtc(DateTime nowUtc)
+            => new DateTime(
+                nowUtc.Ticks - nowUtc.Ticks % TimeSpan.TicksPerMinute + TimeSpan.TicksPerMinute,
+                DateTimeKind.Utc);
+
+        public static IReadOnlyList<(DateTime StartsAtUtc, DateTime EndsAtUtc)> BookableStartPieces(
+            DateTime windowStartUtc,
+            DateTime windowEndUtc,
+            int durationMinutes,
+            SchedulingOptions scheduling,
+            IReadOnlyCollection<BusySessionWindow> busyWindows,
+            DateTime earliestStartUtc)
+        {
+            var firstStart = windowStartUtc > earliestStartUtc ? windowStartUtc : earliestStartUtc;
+            var lastStart = windowEndUtc.AddMinutes(-durationMinutes);
+
+            var pieces = new List<(DateTime StartsAtUtc, DateTime EndsAtUtc)>();
+
+            if (firstStart > lastStart)
+            {
+                return pieces;
+            }
+
+            pieces.Add((firstStart, lastStart));
+
+            foreach (var busy in busyWindows)
+            {
+                var gap = scheduling.BreakMinutesBetween(durationMinutes, busy.DurationMinutes);
+                var blockedFrom = busy.StartsAtUtc.AddMinutes(-durationMinutes - gap);
+                var blockedTo = busy.EndsAtUtc.AddMinutes(gap);
+
+                var kept = new List<(DateTime StartsAtUtc, DateTime EndsAtUtc)>();
+
+                foreach (var piece in pieces)
+                {
+                    if (blockedTo <= piece.StartsAtUtc || blockedFrom >= piece.EndsAtUtc)
+                    {
+                        kept.Add(piece);
+                        continue;
+                    }
+
+                    if (piece.StartsAtUtc <= blockedFrom)
+                    {
+                        kept.Add((piece.StartsAtUtc, blockedFrom));
+                    }
+
+                    if (blockedTo <= piece.EndsAtUtc)
+                    {
+                        kept.Add((blockedTo, piece.EndsAtUtc));
+                    }
+                }
+
+                pieces = kept;
+            }
+
+            pieces.Sort((left, right) => left.StartsAtUtc.CompareTo(right.StartsAtUtc));
+
+            return pieces;
+        }
+
+        public readonly record struct BusySessionWindow(
+            Guid Id,
+            DateTime StartsAtUtc,
+            DateTime EndsAtUtc,
+            int DurationMinutes);
+
         public static bool HoldsSlot(SessionStatus status, DateTime startsAtUtc, DateTime endsAtUtc, DateTime now)
             => status switch
             {
@@ -233,14 +451,13 @@ namespace LMS.Application.Features.Sessions
             Guid instructorId,
             DateTime startsAtUtc,
             DateTime endsAtUtc,
-            int breakMinutes,
+            int durationMinutes,
+            SchedulingOptions scheduling,
             CancellationToken cancellationToken)
         {
-            var padded = TimeSpan.FromMinutes(breakMinutes);
-
             if (await HasInstructorOverlapAsync(context, instructorId, startsAtUtc, endsAtUtc, sessionId, cancellationToken)
-                || await HasInstructorOverlapAsync(
-                    context, instructorId, startsAtUtc - padded, endsAtUtc + padded, sessionId, cancellationToken))
+                || await FindInstructorBreakBlockerAsync(
+                    context, instructorId, startsAtUtc, endsAtUtc, durationMinutes, scheduling, sessionId, cancellationToken) is not null)
             {
                 return false;
             }
@@ -254,8 +471,8 @@ namespace LMS.Application.Features.Sessions
             foreach (var learnerId in learnerIds)
             {
                 if (await HasLearnerOverlapAsync(context, learnerId, startsAtUtc, endsAtUtc, sessionId, cancellationToken)
-                    || await HasLearnerOverlapAsync(
-                        context, learnerId, startsAtUtc - padded, endsAtUtc + padded, sessionId, cancellationToken))
+                    || await FindLearnerBreakBlockerAsync(
+                        context, learnerId, startsAtUtc, endsAtUtc, durationMinutes, scheduling, sessionId, cancellationToken) is not null)
                 {
                     return false;
                 }

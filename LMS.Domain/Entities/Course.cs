@@ -5,6 +5,10 @@ namespace LMS.Domain.Entities
 {
     public class Course : BaseEntity<Guid>
     {
+        public Guid? CategoryId { get; private set; }
+
+        public virtual CourseCategory? Category { get; private set; }
+
         public string Title { get; private set; } = string.Empty;
 
         public string Description { get; private set; } = string.Empty;
@@ -12,8 +16,6 @@ namespace LMS.Domain.Entities
         public string? CoverUrl { get; private set; }
 
         public CourseLevel Level { get; private set; }
-
-        public CourseType Type { get; private set; }
 
         public decimal Price { get; private set; }
 
@@ -30,42 +32,47 @@ namespace LMS.Domain.Entities
         public virtual ICollection<QuizAttempt> QuizAttempts { get; private set; } = new List<QuizAttempt>();
 
         public static Course Create(
+            Guid? categoryId,
             string title,
             string description,
             string? coverUrl,
             CourseLevel level,
             int order,
-            decimal price,
-            CourseType type = CourseType.Live)
+            decimal price)
         {
             return new Course
             {
+                CategoryId = categoryId,
                 Title = title,
                 Description = description,
                 CoverUrl = coverUrl,
                 Level = level,
                 Order = order,
-                Price = price,
-                Type = type
+                Price = price
             };
         }
 
+        public void AssignCategory(Guid? categoryId)
+        {
+            CategoryId = categoryId;
+        }
+
         public void Update(
+            Guid? categoryId,
             string title,
             string description,
             string? coverUrl,
             CourseLevel level,
             int order,
-            decimal price,
-            CourseType type = CourseType.Live)
+            decimal price)
         {
+            CategoryId = categoryId;
             Title = title;
             Description = description;
             CoverUrl = coverUrl;
             Level = level;
             Order = order;
             Price = price;
-            Type = type;
         }
     }
 }

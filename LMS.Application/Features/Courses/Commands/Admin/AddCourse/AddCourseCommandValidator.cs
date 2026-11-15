@@ -1,4 +1,5 @@
 using FluentValidation;
+using FluentValidation.Validators;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
 using Microsoft.Extensions.Localization;
@@ -11,12 +12,17 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
         private const int DescriptionMaxLength = 20000;
 
         private readonly IImageValidator _imageValidator;
+        private readonly ILmsDbContext _context;
+        private readonly IStringLocalizer<Messages> _localizer;
 
         public AddCourseCommandValidator(
             IImageValidator imageValidator,
+            ILmsDbContext context,
             IStringLocalizer<Messages> localizer)
         {
             _imageValidator = imageValidator;
+            _context = context;
+            _localizer = localizer;
 
             RuleFor(command => command.Title)
                 .NotEmpty()
@@ -57,6 +63,31 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
                     context,
                     _imageValidator,
                     localizer));
+
+            RuleFor(command => command)
+                .CustomAsync(ValidateCategoryAsync);
+        }
+
+        private async Task ValidateCategoryAsync(
+            AddCourseCommand command,
+            CustomContext context,
+            CancellationToken cancellationToken)
+        {
+            var state = await CoursesValidation.CategoryStateAsync(
+                _context, command.CategoryId, cancellationToken);
+
+            if (state == CourseCategoryState.Missing)
+            {
+                context.AddFailure(
+                    nameof(AddCourseCommand.CategoryId),
+                    _localizer[LocalizationKeys.Courses.CategoryMissing].Value);
+            }
+            else if (state == CourseCategoryState.Inactive)
+            {
+                context.AddFailure(
+                    nameof(AddCourseCommand.CategoryId),
+                    _localizer[LocalizationKeys.Courses.CategoryInactive].Value);
+            }
         }
     }
 }

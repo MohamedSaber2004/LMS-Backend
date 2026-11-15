@@ -108,7 +108,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 command.Date,
                 command.StartTime.Value,
                 durationMinutes,
-                _scheduling.MinimumBreakMinutes,
+                _scheduling,
                 cancellationToken);
 
             if (pick.Status != BookingSlotStatus.Bookable)
@@ -178,7 +178,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                     LocalizationKeys.Sessions.RequestedTimeBlocked,
                     requested,
                     date,
-                    _localizer[BlockerKey(pick.Blocker), _scheduling.MinimumBreakMinutes].Value.TrimEnd('.')].Value
+                    _localizer[BlockerKey(pick.Blocker), pick.BreakGapMinutes].Value.TrimEnd('.')].Value
             };
         }
 

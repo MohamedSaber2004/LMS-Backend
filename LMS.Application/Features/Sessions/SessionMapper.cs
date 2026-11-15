@@ -35,6 +35,7 @@ namespace LMS.Application.Features.Sessions
             CancelReason = session.CancelReason,
             MyBookingId = myBooking?.Id,
             MyBookingStatus = myBooking?.Status,
+            MyBookingIsPaid = myBooking?.IsPaid ?? false,
             Live = session.LiveRoom == null ? null : new LiveSessionInfoDto
             {
                 RoomId = session.LiveRoom.Id,

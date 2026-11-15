@@ -54,6 +54,11 @@ namespace LMS.Domain.Enums
         CountriesUpdate = 1303,
         CountriesDelete = 1304,
 
-        FinancesRead = 1401
+        FinancesRead = 1401,
+
+        CategoriesRead = 1501,
+        CategoriesAdd = 1502,
+        CategoriesUpdate = 1503,
+        CategoriesDelete = 1504
     }
 }

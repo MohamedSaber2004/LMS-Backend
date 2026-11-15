@@ -1,8 +1,9 @@
 namespace LMS.Application.Features.Sessions.DTOs
 {
     /// <summary>
-    /// One dated window the learner can actually book: an open availability row with no live session
-    /// inside it yet.
+    /// One dated window the learner can actually book: the part of an open availability row where a
+    /// session of the requested duration starts clear of every live booking and its break buffer.
+    /// Any start time with StartsAtUtc &lt;= start and start + duration &lt;= EndsAtUtc is accepted.
     /// </summary>
     public class BookableSlotDto
     {

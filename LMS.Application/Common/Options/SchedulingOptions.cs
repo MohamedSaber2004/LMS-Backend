@@ -16,6 +16,23 @@ namespace LMS.Application.Common.Options
 
         public int MinimumBreakMinutes { get; set; } = 15;
 
+        public int AttendanceLateGraceMinutes { get; set; } = 5;
+
+        public int BreakMinutes25 { get; set; } = 5;
+
+        public int BreakMinutes50 { get; set; } = 10;
+
+        public int BreakMinutesFor(int durationMinutes)
+            => durationMinutes == 25 ? BreakMinutes25 : BreakMinutes50;
+
+        public int BreakMinutesBetween(int leftDurationMinutes, int rightDurationMinutes)
+        {
+            var left = BreakMinutesFor(leftDurationMinutes);
+            var right = BreakMinutesFor(rightDurationMinutes);
+
+            return left > right ? left : right;
+        }
+
         public int InstructorLockHours { get; set; } = 24;
 
         public int LearnerLockHours { get; set; } = 24;

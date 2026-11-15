@@ -64,16 +64,7 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
                 {
                     booking.Cancel(actorUserId, request.Reason);
                     session.ReleaseSeat();
-
-                    if (!session.IsTrial && session.IsPaid)
-                    {
-                        var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
-                        var package = await _context.LearnerPackages
-                            .Where(lp => lp.LearnerId == booking.LearnerId)
-                            .OrderByDescending(lp => lp.CreatedAt)
-                            .FirstOrDefaultAsync(cancellationToken);
-                        package?.RefundHours(hoursToRefund);
-                    }
+                    await RefundSeatAsync(session, booking, cancellationToken);
                 }
 
                 session.Cancel(actorUserId, request.Reason);
@@ -96,16 +87,7 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
 
                 booking.Cancel(actorUserId, request.Reason);
                 session.ReleaseSeat();
-
-                if (!session.IsTrial && session.IsPaid)
-                {
-                    var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
-                    var package = await _context.LearnerPackages
-                        .Where(lp => lp.LearnerId == learnerId)
-                        .OrderByDescending(lp => lp.CreatedAt)
-                        .FirstOrDefaultAsync(cancellationToken);
-                    package?.RefundHours(hoursToRefund);
-                }
+                await RefundSeatAsync(session, booking, cancellationToken);
 
                 if (!session.Bookings.Any(Held))
                 {
@@ -131,18 +113,43 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
         private static bool Held(SessionBooking booking)
             => booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed;
 
-        private async Task ReverseHeldEarningsAsync(Session session, CancellationToken cancellationToken)
+        private async Task RefundSeatAsync(
+            Session session,
+            SessionBooking booking,
+            CancellationToken cancellationToken)
         {
-            if (!session.IsPaid)
+            if (!booking.IsPaid)
             {
                 return;
             }
 
-            var wallet = await _context.TeacherWallets
+            var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+            var package = await _context.LearnerPackages
+                .Where(lp => lp.LearnerId == booking.LearnerId)
+                .OrderByDescending(lp => lp.CreatedAt)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            package?.RefundHours(hoursToRefund);
+
+            var wallet = await HeldEarningsWalletAsync(session, cancellationToken);
+            wallet?.ReverseSeatEarnings(booking.Id);
+        }
+
+        private async Task ReverseHeldEarningsAsync(
+            Session session,
+            CancellationToken cancellationToken)
+        {
+            var wallet = await HeldEarningsWalletAsync(session, cancellationToken);
+            wallet?.ReverseSessionEarnings(session.Id);
+        }
+
+        private Task<TeacherWallet?> HeldEarningsWalletAsync(
+            Session session,
+            CancellationToken cancellationToken)
+        {
+            return _context.TeacherWallets
                 .Include(w => w.Transactions)
                 .FirstOrDefaultAsync(w => w.InstructorId == session.InstructorId, cancellationToken);
-
-            wallet?.ReverseSessionEarnings(session.Id);
         }
     }
 }

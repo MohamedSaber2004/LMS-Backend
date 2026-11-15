@@ -591,12 +591,30 @@ namespace LMS.API
                 }
             }
 
+            if (args.Contains("--seed-course-categories"))
+            {
+                using var scope = app.Services.CreateScope();
+                try
+                {
+                    var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                    var rows = await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
+
+                    Log.Information("Course categories seeding finished: {Rows} rows written.", rows);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "An error occurred while seeding course categories.");
+                }
+            }
+
             if (args.Contains("--seed-courses"))
             {
                 using var scope = app.Services.CreateScope();
                 try
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                    await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
+
                     var report = await CoursesSeeder.SeedAsync(dbContext, CancellationToken.None);
 
                     Log.Information("Courses seeding finished: {Report}", report);

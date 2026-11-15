@@ -56,12 +56,25 @@ namespace LMS.Application.Features.Sessions.Commands.PaySession
                 throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
             }
 
-            if (session.IsPaid)
+            if (booking.IsPaid)
             {
                 throw new BadRequestException(LocalizationKeys.Sessions.PaymentAlreadyCompleted);
             }
 
-            if (session.Status != SessionStatus.Pending)
+            if (session.IsTrial)
+            {
+                throw new BadRequestException(LocalizationKeys.Sessions.PaymentNotRequiredTrial);
+            }
+
+            if (session.Type == SessionType.Group)
+            {
+                if (session.Status != SessionStatus.Confirmed)
+                {
+                    throw new BadRequestException(
+                        LocalizationKeys.Sessions.GroupSessionNotPayable, session.Status);
+                }
+            }
+            else if (session.Status != SessionStatus.Pending)
             {
                 throw new BadRequestException(
                     LocalizationKeys.Sessions.SessionNotPayable, session.Status);
@@ -85,9 +98,13 @@ namespace LMS.Application.Features.Sessions.Commands.PaySession
 
             package.DeductHours(requiredHours);
 
-            session.Confirm();
-            booking.Confirm();
-            session.MarkPaid(DateTime.UtcNow);
+            booking.MarkPaid(DateTime.UtcNow);
+
+            if (session.Type == SessionType.OneToOne)
+            {
+                session.Confirm();
+                session.MarkPaid(DateTime.UtcNow);
+            }
 
             var grossAmount = session.Price > 0
                 ? session.Price
@@ -111,6 +128,7 @@ namespace LMS.Application.Features.Sessions.Commands.PaySession
 
                 wallet.HoldSessionEarnings(
                     session.Id,
+                    booking.Id,
                     grossAmount,
                     commissionRate,
                     $"Held earnings for session on {session.StartsAtUtc:yyyy-MM-dd HH:mm} UTC");

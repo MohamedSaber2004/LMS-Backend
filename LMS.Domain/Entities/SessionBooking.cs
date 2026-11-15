@@ -13,6 +13,10 @@ namespace LMS.Domain.Entities
 
         public BookingStatus Status { get; private set; }
 
+        public bool IsPaid { get; private set; }
+
+        public DateTime? PaidAtUtc { get; private set; }
+
         public Guid? CancelledByUserId { get; private set; }
         public string? CancelReason { get; private set; }
         public DateTime? CancelledAt { get; private set; }
@@ -30,6 +34,22 @@ namespace LMS.Domain.Entities
         public void Confirm()
         {
             Status = BookingStatus.Confirmed;
+        }
+
+        public void Reopen()
+        {
+            Status = BookingStatus.Pending;
+            CancelledByUserId = null;
+            CancelReason = null;
+            CancelledAt = null;
+            IsPaid = false;
+            PaidAtUtc = null;
+        }
+
+        public void MarkPaid(DateTime paidAtUtc)
+        {
+            IsPaid = true;
+            PaidAtUtc = paidAtUtc;
         }
 
         public void Decline(Guid actorUserId)

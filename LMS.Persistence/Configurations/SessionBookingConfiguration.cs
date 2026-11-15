@@ -16,6 +16,12 @@ namespace LMS.Persistence.Configurations
                 .HasConversion<int>()
                 .IsRequired();
 
+            builder.Property(booking => booking.IsPaid)
+                .IsRequired()
+                .HasDefaultValue(false);
+
+            builder.Property(booking => booking.PaidAtUtc);
+
             builder.Property(booking => booking.CancelReason)
                 .HasMaxLength(1000);
 

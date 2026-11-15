@@ -8,11 +8,12 @@ namespace LMS.Application.Features.Courses
         public static CourseListItemDto ToListItemDto(Course course, int lessonCount) => new()
         {
             Id = course.Id,
+            CategoryId = course.CategoryId,
+            CategoryName = course.Category?.Name,
             Title = course.Title,
             Description = course.Description,
             CoverUrl = course.CoverUrl,
             Level = course.Level,
-            Type = course.Type,
             Order = course.Order,
             Price = course.Price,
             LessonCount = lessonCount,
@@ -23,11 +24,12 @@ namespace LMS.Application.Features.Courses
         public static CourseDetailDto ToDetailDto(Course course, bool isEnrolled) => new()
         {
             Id = course.Id,
+            CategoryId = course.CategoryId,
+            CategoryName = course.Category?.Name,
             Title = course.Title,
             Description = course.Description,
             CoverUrl = course.CoverUrl,
             Level = course.Level,
-            Type = course.Type,
             Order = course.Order,
             Price = course.Price,
             IsEnrolled = isEnrolled,
@@ -57,11 +59,12 @@ namespace LMS.Application.Features.Courses
         public static CourseAdminDetailDto ToAdminDetailDto(Course course) => new()
         {
             Id = course.Id,
+            CategoryId = course.CategoryId,
+            CategoryName = course.Category?.Name,
             Title = course.Title,
             Description = course.Description,
             CoverUrl = course.CoverUrl,
             Level = course.Level,
-            Type = course.Type,
             Order = course.Order,
             Price = course.Price,
             IsActive = course.IsActive,

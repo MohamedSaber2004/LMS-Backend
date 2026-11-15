@@ -11,6 +11,9 @@ namespace LMS.Domain.Entities
         public Guid? SessionId { get; private set; }
         public virtual Session? Session { get; private set; }
 
+        public Guid? SessionBookingId { get; private set; }
+        public virtual SessionBooking? SessionBooking { get; private set; }
+
         public decimal Amount { get; private set; }
         public decimal GrossAmount { get; private set; }
         public decimal CommissionAmount { get; private set; }
@@ -22,6 +25,7 @@ namespace LMS.Domain.Entities
         public static TeacherWalletTransaction Create(
             Guid walletId,
             Guid? sessionId,
+            Guid? sessionBookingId,
             decimal amount,
             decimal grossAmount,
             decimal commissionAmount,
@@ -34,6 +38,7 @@ namespace LMS.Domain.Entities
             {
                 WalletId = walletId,
                 SessionId = sessionId,
+                SessionBookingId = sessionBookingId,
                 Amount = amount,
                 GrossAmount = grossAmount,
                 CommissionAmount = commissionAmount,

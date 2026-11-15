@@ -63,13 +63,13 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
             try
             {
                 course.Update(
+                    request.CategoryId,
                     request.Title.Trim(),
                     request.Description.Trim(),
                     coverSource,
                     request.Level,
                     request.Order,
-                    request.Price,
-                    request.Type);
+                    request.Price);
 
                 course.SetActiveState(request.IsActive, _currentUserService.UserId.ToString());
 
@@ -90,8 +90,14 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
                 await DeleteReplacedCoverAsync(previousCover);
             }
 
+            var response = CoursesMapper.ToListItemDto(
+                course,
+                course.Lessons.Count(item => item.IsActive));
+            response.CategoryName = await CoursesValidation.CategoryNameAsync(
+                _context, course.CategoryId, cancellationToken);
+
             return Result<CourseListItemDto>.Success(
-                CoursesMapper.ToListItemDto(course, course.Lessons.Count(item => item.IsActive)),
+                response,
                 _localizer[LocalizationKeys.Courses.CourseUpdatedSuccess].Value);
         }
 

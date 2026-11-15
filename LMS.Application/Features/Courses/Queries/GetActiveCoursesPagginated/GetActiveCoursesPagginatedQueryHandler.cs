@@ -38,6 +38,12 @@ namespace LMS.Application.Features.Courses.Queries.GetActiveCoursesPagginated
                     || course.Description.Contains(search));
             }
 
+            if (request.CategoryId.HasValue)
+            {
+                var categoryId = request.CategoryId.Value;
+                query = query.Where(course => course.CategoryId == categoryId);
+            }
+
             if (request.Level.HasValue)
             {
                 var level = request.Level.Value;
@@ -68,6 +74,8 @@ namespace LMS.Application.Features.Courses.Queries.GetActiveCoursesPagginated
                 .Select(course => new CourseListItemDto
                 {
                     Id = course.Id,
+                    CategoryId = course.CategoryId,
+                    CategoryName = course.Category != null ? course.Category.Name : null,
                     Title = course.Title,
                     Description = course.Description,
                     CoverUrl = course.CoverUrl,

@@ -12,6 +12,8 @@ namespace LMS.Application.Features.Courses.Queries.GetActiveCoursesPagginated
 
         public string? Search { get; set; }
 
+        public Guid? CategoryId { get; set; }
+
         public CourseLevel? Level { get; set; }
 
         public Guid? InstructorId { get; set; }

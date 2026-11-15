@@ -56,6 +56,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.StartLiveClass
             var session = await _context.Sessions
                 .Include(s => s.Instructor)
                 .Include(s => s.LiveRoom)
+                .Include(s => s.Bookings)
                 .FirstOrDefaultAsync(s => s.Id == request.SessionId, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Sessions.SessionNotFound);
 
@@ -75,10 +76,25 @@ namespace LMS.Application.Features.LiveClasses.Commands.StartLiveClass
 
             if (session.Lesson == null && !session.IsPaid && !session.IsTrial)
             {
-                throw new ValidationException(new List<ValidationFailure>
+                if (session.Type != SessionType.Group)
                 {
-                    new("Payment", _localizer[LocalizationKeys.LiveClasses.SessionNotPaidStudent].Value)
-                });
+                    throw new ValidationException(new List<ValidationFailure>
+                    {
+                        new("Payment", _localizer[LocalizationKeys.LiveClasses.SessionNotPaidStudent].Value)
+                    });
+                }
+
+                var paidSeats = session.Bookings.Count(b => b.IsPaid);
+
+                if (paidSeats == 0)
+                {
+                    throw new ValidationException(new List<ValidationFailure>
+                    {
+                        new("Payment", string.Format(
+                            _localizer[LocalizationKeys.LiveClasses.GroupSessionNoPaidSeats].Value,
+                            session.SeatsBooked))
+                    });
+                }
             }
 
             var now = DateTime.UtcNow;

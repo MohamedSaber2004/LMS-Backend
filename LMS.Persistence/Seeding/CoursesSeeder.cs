@@ -33,7 +33,11 @@ namespace LMS.Persistence.Seeding
                     continue;
                 }
 
+                var categoryId = await CourseCategorySeeder
+                    .ResolveCategoryIdAsync(context, seed.Title, cancellationToken);
+
                 var course = Course.Create(
+                    categoryId,
                     seed.Title,
                     seed.Description,
                     seed.CoverUrl,

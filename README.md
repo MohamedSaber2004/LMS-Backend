@@ -69,10 +69,10 @@
 
 | اسم الـ Enum | الاستخدام | القيم الرقمية ومعانيها |
 | :--- | :--- | :--- |
+| **`AcademicSessionDuration`** | AcademicSessionDuration | **25** = `Session25Min (25 دقيقة = 0.5 ساعة تُخصم من باقة المتعلم)`<br>**50** = `Session50Min (50 دقيقة = 1.0 ساعة تُخصم من باقة المتعلم)` |
 | **`AttendanceStatus`** | AttendanceStatus | **1** = `Present (حاضر)`<br>**2** = `Absent (غائب)`<br>**3** = `Late (متأخر)`<br>**4** = `Excused (معذور)` |
 | **`BookingStatus`** | BookingStatus | **0** = `Pending (قيد الانتظار)`<br>**1** = `Confirmed (مؤكد)`<br>**2** = `Cancelled (ملغي)`<br>**3** = `Declined (مرفوض)` |
 | **`CourseLevel`** | CourseLevel | **0** = `Beginner (مبتدئ)`<br>**1** = `Elementary (أساسي)`<br>**2** = `Intermediate (متوسط)`<br>**3** = `Advanced (متقدم)` |
-| **`CourseType`** | CourseType | **1** = `Live (جلسات مباشرة)`<br>**2** = `Recorded (مسجل)` |
 | **`DayOfWeek`** | DayOfWeek | **0** = `Sunday (الأحد)`<br>**1** = `Monday (الإثنين)`<br>**2** = `Tuesday (الثلاثاء)`<br>**3** = `Wednesday (الأربعاء)`<br>**4** = `Thursday (الخميس)`<br>**5** = `Friday (الجمعة)`<br>**6** = `Saturday (السبت)` |
 | **`InstructorApplicationStatus`** | InstructorApplicationStatus | **0** = `Pending (قيد المراجعة)`<br>**1** = `Approved (مقبول)`<br>**2** = `Rejected (مرفوض)` |
 | **`InstructorCertificateType`** | InstructorCertificateType | **0** = `Certificate (شهادة أكاديمية)`<br>**1** = `ExperienceCertificate (شهادة خبرة)`<br>**2** = `IntroVideo (فيديو تعريفي)` |
@@ -93,32 +93,164 @@
 
 | # | اسم الموديول (Module) | العنوان العربي | عدد المسارات | ملخص الوظيفة |
 | :-: | :--- | :--- | :-: | :--- |
-| 1 | [**Attachments**](#attachments) | المرفقات والوسائط | `4` | واجهات رفع واستبدال وتنزيل الملفات (الصور، الفيديوهات، المقاطع الصوتية، والمستندات). |
-| 2 | [**Authentication**](#authentication) | المصادقة والحسابات | `12` | تسجيل الدخول، إنشاء الحساب، التحقق عبر رمز OTP، استعادة كلمة المرور، تحديث البيانات والملف الشخصي. |
-| 3 | [**Countries**](#countries) | الدول والعملات | `6` | إدارة الدول والرموز الهاتفية ومفاتيح الاتصال وقوائم الدول المتاحة. |
-| 4 | [**Courses**](#courses) | الكورسات (للمتعلمين) | `7` | تصفح الكورسات المتاحة، الدروس، التسجيل في كورس، متابعة التقدم وإجراء الاختبارات. |
-| 5 | [**CoursesAdmin**](#coursesadmin) | إدارة الكورسات (المسؤول) | `14` | لوحة تحكم المسؤول لإضافة وتعديل وحذف الكورسات، الدروس، الجلسات المباشرة، بنك الأسئلة وتعيين المدربين. |
-| 6 | [**HelpCenter**](#helpcenter) | مركز المساعدة | `3` | تصفح مقالات المساعدة والأسئلة الشائعة وتصنيفاتها للمستخدمين. |
-| 7 | [**HelpCenterAdmin**](#helpcenteradmin) | إدارة مركز المساعدة (المسؤول) | `8` | إضافة وتعديل وحذف تصنيفات ومقالات مركز المساعدة وقاعدة المعرفة. |
-| 8 | [**InstructorApplications**](#instructorapplications) | طلبات انضمام المدربين (المسؤول) | `4` | استعراض ومراجعة طلبات الانضمام المقدمة من المعلمين واعتمادها أو رفضها مع كتابة الأسباب. |
-| 9 | [**InstructorAvailabilityAdmin**](#instructoravailabilityadmin) | إدارة أوقات المدربين (المسؤول) | `4` | تحكم المسؤول في جدول وتوفر مواعيد المدربين وساعات العمل الأسبوعية. |
-| 10 | [**InstructorProfile**](#instructorprofile) | الملف التعريفي للمدرب | `2` | عرض وتحديث بيانات المدرب، التخصصات، السيرة الذاتية، اللغات، والبيانات البنكية. |
-| 11 | [**LiveClasses**](#liveclasses) | الفصول الافتراضية المباشرة (LiveKit) | `7` | تكامل الفصول الحية 1:1: توليد توكن الدخول، بدء الجلسة، الانضمام، المغادرة، والإنهاء. |
-| 12 | [**LMS.API**](#lms-api) | فحص النظام (Health Check) | `1` | فحص الاتصال بجذور الـ API والتأكد من سلامة الخادم. |
-| 13 | [**MyAvailability**](#myavailability) | جدول توفر المعلم (My Availability) | `8` | واجهات خاصة بالمعلم لإدارة فتراته الزمنية الأسبوعية، التقويم، ونمط الإجازة (Vacation Mode). |
-| 14 | [**MyInstructorApplication**](#myinstructorapplication) | متابعة طلب الانضمام (للمعلم) | `2` | متابعة حالة طلب التدريس وإعادة التقديم وتعديل المرفقات في حال الرفض. |
-| 15 | [**Onboarding**](#onboarding) | التهيئة وتحديد المستوى (Onboarding) | `4` | أسئلة تحديد المستوى والاهتمامات للمتعلمين الجدد، حفظ الإجابات، واقتراح المدربين الأنسب. |
-| 16 | [**OnboardingAdmin**](#onboardingadmin) | إدارة أسئلة التهيئة (المسؤول) | `7` | إنشاء وتحديث وحذف أسئلة استبيان التهيئة والخيارات المتعددة التابعة لها. |
-| 17 | [**RescheduleRequests**](#reschedulerequests) | طلبات إعادة الجدولة | `2` | الرد على طلبات إعادة جدولة الجلسات من قبل الطرف المعني (قبول أو رفض). |
-| 18 | [**Sessions**](#sessions) | الجلسات والحجوزات (Sessions) | `9` | استعراض وحجز الجلسات الفردية أو الجماعية، تأكيد أو إلغاء الحجز، وطلب إعادة الجدولة. |
-| 19 | [**TeacherAvailability**](#teacheravailability) | إتاحة المعلم السريعة | `1` | تفعيل أو تعطيل وضع الإجازة السريع للمعلم. |
-| 20 | [**TeacherRescheduleRequests**](#teacherreschedulerequests) | طلبات إعادة الجدولة للمعلم | `2` | عرض كافة طلبات إعادة الجدولة الخاصة بحصص المعلم مع إمكانية سحب الطلب. |
-| 21 | [**TeacherSessions**](#teachersessions) | جلسات المعلم | `3` | إدارة المعلم لجلساته التعليمية، الاطلاع على قائمة الطلاب المشاركين، وإلغاء أو جدولة الجلسة. |
-| 22 | [**Users**](#users) | إدارة المستخدمين (المسؤول) | `6` | استعراض المستخدمين، البحث والفلترة المتقدمة، إنشاء حساب مستخدم، وتعديل بياناته أو كلمة مروره. |
+| 1 | [**AdminSessionsAttendance**](#adminsessionsattendance) | كشف حضور الجلسات (المسؤول) | `1` | مراجعة المسؤول لكشف حضور أي جلسة: حضور المعلم من الفصل الحي، حالة كل مقعد، والعدّادات. الحضور تلقائي ولا يوجد تعديل يدوي. |
+| 2 | [**Attachments**](#attachments) | المرفقات والوسائط | `4` | واجهات رفع واستبدال وتنزيل الملفات (الصور، الفيديوهات، المقاطع الصوتية، والمستندات). |
+| 3 | [**Authentication**](#authentication) | المصادقة والحسابات | `12` | تسجيل الدخول، إنشاء الحساب، التحقق عبر رمز OTP، استعادة كلمة المرور، تحديث البيانات والملف الشخصي. |
+| 4 | [**Countries**](#countries) | الدول والعملات | `6` | إدارة الدول والرموز الهاتفية ومفاتيح الاتصال وقوائم الدول المتاحة. |
+| 5 | [**Courses**](#courses) | الكورسات (للمتعلمين) | `8` | تصفح الكورسات المتاحة وتصنيفاتها، الدروس، التسجيل في كورس، متابعة التقدم وإجراء الاختبارات. |
+| 6 | [**CoursesAdmin**](#coursesadmin) | إدارة الكورسات (المسؤول) | `18` | لوحة تحكم المسؤول لإضافة وتعديل وحذف الكورسات وتصنيفاتها، الدروس، الجلسات المباشرة، بنك الأسئلة وتعيين المدربين. |
+| 7 | [**HelpCenter**](#helpcenter) | مركز المساعدة | `3` | تصفح مقالات المساعدة والأسئلة الشائعة وتصنيفاتها للمستخدمين. |
+| 8 | [**HelpCenterAdmin**](#helpcenteradmin) | إدارة مركز المساعدة (المسؤول) | `8` | إضافة وتعديل وحذف تصنيفات ومقالات مركز المساعدة وقاعدة المعرفة. |
+| 9 | [**InstructorApplications**](#instructorapplications) | طلبات انضمام المدربين (المسؤول) | `4` | استعراض ومراجعة طلبات الانضمام المقدمة من المعلمين واعتمادها أو رفضها مع كتابة الأسباب. |
+| 10 | [**InstructorAvailabilityAdmin**](#instructoravailabilityadmin) | إدارة أوقات المدربين (المسؤول) | `4` | تحكم المسؤول في جدول وتوفر مواعيد المدربين وساعات العمل الأسبوعية. |
+| 11 | [**InstructorProfile**](#instructorprofile) | الملف التعريفي للمدرب | `2` | عرض وتحديث بيانات المدرب، التخصصات، السيرة الذاتية، اللغات، والبيانات البنكية. |
+| 12 | [**LiveClasses**](#liveclasses) | الفصول الافتراضية المباشرة (LiveKit) | `7` | تكامل الفصول الحية 1:1: توليد توكن الدخول، بدء الجلسة، الانضمام، المغادرة، والإنهاء. |
+| 13 | [**LMS.API**](#lms-api) | فحص النظام (Health Check) | `1` | فحص الاتصال بجذور الـ API والتأكد من سلامة الخادم. |
+| 14 | [**MyAvailability**](#myavailability) | جدول توفر المعلم (My Availability) | `8` | واجهات خاصة بالمعلم لإدارة فتراته الزمنية الأسبوعية، التقويم، ونمط الإجازة (Vacation Mode). |
+| 15 | [**MyInstructorApplication**](#myinstructorapplication) | متابعة طلب الانضمام (للمعلم) | `2` | متابعة حالة طلب التدريس وإعادة التقديم وتعديل المرفقات في حال الرفض. |
+| 16 | [**Onboarding**](#onboarding) | التهيئة وتحديد المستوى (Onboarding) | `4` | أسئلة تحديد المستوى والاهتمامات للمتعلمين الجدد، حفظ الإجابات، واقتراح المدربين الأنسب. |
+| 17 | [**OnboardingAdmin**](#onboardingadmin) | إدارة أسئلة التهيئة (المسؤول) | `7` | إنشاء وتحديث وحذف أسئلة استبيان التهيئة والخيارات المتعددة التابعة لها. |
+| 18 | [**RescheduleRequests**](#reschedulerequests) | طلبات إعادة الجدولة | `2` | الرد على طلبات إعادة جدولة الجلسات من قبل الطرف المعني (قبول أو رفض). |
+| 19 | [**Sessions**](#sessions) | الجلسات والحجوزات (Sessions) | `13` | استعراض وحجز الجلسات الفردية أو الجماعية، نشر المعلم لجلسة جماعية بمقاعد، حجز المقعد ودفعه لكل مقعد، تأكيد أو إلغاء الحجز، الاطلاع على المشاركين وحضورهم، وطلب إعادة الجدولة. |
+| 20 | [**TeacherAvailability**](#teacheravailability) | إتاحة المعلم السريعة | `1` | تفعيل أو تعطيل وضع الإجازة السريع للمعلم. |
+| 21 | [**TeacherRescheduleRequests**](#teacherreschedulerequests) | طلبات إعادة الجدولة للمعلم | `2` | عرض كافة طلبات إعادة الجدولة الخاصة بحصص المعلم مع إمكانية سحب الطلب. |
+| 22 | [**TeacherSessions**](#teachersessions) | جلسات المعلم | `3` | إدارة المعلم لجلساته التعليمية، الاطلاع على قائمة الطلاب المشاركين، وإلغاء أو جدولة الجلسة. |
+| 23 | [**Users**](#users) | إدارة المستخدمين (المسؤول) | `6` | استعراض المستخدمين، البحث والفلترة المتقدمة، إنشاء حساب مستخدم، وتعديل بياناته أو كلمة مروره. |
 
 ---
 
 ## 🚀 شرح الـ Endpoints بالتفصيل
+
+### <a id="adminsessionsattendance"></a>📁 AdminSessionsAttendance (كشف حضور الجلسات (المسؤول))
+> 💡 **نطاق العمل**: مسار **واحد** للاطلاع على كشف حضور جلسة واحدة (حضور المعلم من الفصل الحي + حالة كل مقعد + العدّادات). **الحضور تلقائي بالكامل**: لا يوجد أي مسار لتسجيله أو تعديله يدويًا، وهذه الشاشة للمراجعة فقط. بقية مسارات `/api/v1/admin/sessions` (القائمة، التفاصيل، الإلغاء القسري) موجودة في الكود ولم تُوثَّق بعد في هذا الملف.
+>
+> 🔑 **الصلاحيات (RBAC)**: `Admin` يمرّ دائمًا. `SubAdmin` يحتاج الكود `801` (`SessionsRead`)؛ ودونه يرجع `403`.
+>
+> ⏱️ **من أين يأتي الحضور؟**: وظيفة مجدولة (Hangfire، كل 10 دقائق) تُغلق الجلسة بعد انتهاء وقتها بـ `Scheduling:JoinTailMinutes`، ثم تشتق لكل مقعد حالة `Present` أو `Late` (تأخر أكثر من `Scheduling:AttendanceLateGraceMinutes` = 5 دقائق افتراضيًا) أو `Absent` من سجل الانضمام والمغادرة في LiveKit. الكتابة مرة واحدة لكل مقعد: الجلسة التي أُغلقت لا يُعاد اشتقاق حضورها.
+>
+> ⚠️ **لا مخرج للخطأ**: إذا انضم طالب فعليًا ولم يسجّل الفصل الحي انضمامه، يبقى سجله `Absent` نهائيًا — المراجعة للاطلاع فقط ولا تقبل تعديلًا.
+>
+> 🧾 **الحالة `Excused (4)` لن تظهر**: لم يعد أي كود يكتبها بعد إلغاء المسار اليدوي، فتوقّع `1`/`2`/`3` أو `null` فقط ويبقى `excusedCount = 0`.
+>
+> 🚫 **غياب المعلم**: إذا أُغلقت الجلسة ولم يكن للمعلم مشارِك بدور `Host` في غرفتها، تتحول الجلسة إلى `NoShow (4)` وتُردّ ساعات الباقة لكل مقعد **مدفوع** ويُعكس حجز أرباح المعلم. لهذا السبب حقول الحضور هنا لا تُقرأ منفصلة عن `status`.
+>
+> 🔁 **أول تشغيل بعد النشر**: نفس الوظيفة تعمل backfill للجلسات التي اكتملت خلال **آخر 7 أيام** وليس لها أي سجل حضور — تُولّد الصفوف فقط، ولا تغيّر حالة الجلسة ولا تردّ ساعات (عواقب المال تُطبَّق على الجلسات التي تُغلق في نفس التشغيلة فقط). لذلك قد ترى `absentCount` على جلسة قديمة دون `status = 4`.
+
+#### 🔹 1. `GET` `/api/v1/admin/sessions/{id}/attendance`
+
+- **الوصف الوظيفي**: كشف حضور جلسة واحدة: هل حضر المعلم نفسه (من الفصل الحي) ومتى، وصف واحد لكل طالب له مقعد في الجلسة بحالته المشتقة تلقائيًا من الفصل الحي، وعدّادات الحضور/التأخير/الغياب/العذر/غير المسجّل.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) + كود صلاحية `801`.
+
+**متغيرات المسار (Path Parameters):**
+| المتغير | النوع | إلزامي | الوصف |
+| :--- | :--- | :-: | :--- |
+| `id` | string (`uuid`) | نعم | معرّف الجلسة. |
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`SessionAttendanceSheetDtoApiResponse`](#sessionattendancesheetdtoapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `404` | Not Found | [`StringApiResponse`](#stringapiresponse) |
+
+**مخطط كائن البيانات المرجع في الاستجابة (`data` Payload Schema):**
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `sessionId` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `type` | `SessionType`<br>*(Enum: `0`: OneToOne (فردية 1-1) | `1`: Group (جماعية))* | 🔴 **إلزامي (Required)** | - |
+| `status` | `SessionStatus`<br>*(Enum: `0`: Pending | `1`: Confirmed | `2`: Completed | `3`: Cancelled | `4`: NoShow)* | 🔴 **إلزامي (Required)** | `4` = المعلم غائب، والساعات رُددت للمقاعد المدفوعة. |
+| `startsAtUtc` | string (`date-time`) | 🔴 **إلزامي (Required)** | - |
+| `endsAtUtc` | string (`date-time`) | 🔴 **إلزامي (Required)** | - |
+| `durationMinutes` | integer (`int32`) | 🔴 **إلزامي (Required)** | `25` أو `50`. |
+| `seatCapacity` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
+| `seatsBooked` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
+| `instructorId` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `instructorFullName` | string | 🔴 **إلزامي (Required)** | - |
+| `instructorEmail` | string | 🔴 **إلزامي (Required)** | - |
+| `instructorAttendance` | [`HostAttendanceDto`](#hostattendancedto) | 🔴 **إلزامي (Required)** | حضور المعلم — مشتق من الفصل الحي، للقراءة فقط. |
+| `instructorAttendance.wasPresent` | boolean | 🔴 **إلزامي (Required)** | `true` إذا ظهر مشارِك بدور `Host` في غرفة هذه الجلسة. |
+| `instructorAttendance.joinedAtUtc` | string (`date-time`) *(nullable)* | ⚪ اختياري (Optional) | - |
+| `instructorAttendance.leftAtUtc` | string (`date-time`) *(nullable)* | ⚪ اختياري (Optional) | `null` = لم يسجَّل مغادرته. |
+| `instructorAttendance.durationMinutes` | integer (`int32`) *(nullable)* | ⚪ اختياري (Optional) | من انضمامه حتى مغادرته أو حتى نهاية الجلسة. |
+| `presentCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | طلاب بحالة `Present` فقط. |
+| `lateCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
+| `absentCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | يشمل من لم ينضموا إطلاقًا. |
+| `excusedCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
+| `unrecordedCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | مقاعد لم يُكتب سجل حضورها بعد (جلسة لم تُغلق). |
+| `rows` | [`SessionParticipantDto`](#sessionparticipantdto) array | 🔴 **إلزامي (Required)** | صف لكل مقعد في الجلسة (حتى المقعد الملغي). نفس مخطط `GET /api/v1/sessions/{id}/participants`، والحالة فيه مشتقة من الفصل الحي وحده. |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "sessionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "type": 1,
+    "status": 2,
+    "startsAtUtc": "2026-11-20T16:30:00Z",
+    "endsAtUtc": "2026-11-20T17:20:00Z",
+    "durationMinutes": 50,
+    "seatCapacity": 10,
+    "seatsBooked": 5,
+    "instructorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "instructorFullName": "نص توضيحي",
+    "instructorEmail": "نص توضيحي",
+    "instructorAttendance": {
+      "wasPresent": true,
+      "joinedAtUtc": "2026-11-20T16:28:00Z",
+      "leftAtUtc": null,
+      "durationMinutes": 52
+    },
+    "presentCount": 2,
+    "lateCount": 1,
+    "absentCount": 1,
+    "excusedCount": 1,
+    "unrecordedCount": 0,
+    "rows": [
+      {
+        "bookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "fullName": "نص توضيحي",
+        "profilePictureUrl": "نص توضيحي",
+        "bookingStatus": 1,
+        "bookedAt": "2026-11-18T12:00:00Z",
+        "attendanceStatus": 3,
+        "joinedAtUtc": "2026-11-20T16:37:00Z",
+        "leftAtUtc": "2026-11-20T17:20:00Z",
+        "durationMinutes": 43,
+        "attendanceNotes": null
+      }
+    ]
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+**حقول جديدة على `GET /api/v1/admin/sessions` (`AdminSessionListItemDto`)** — المسار نفسه غير موثّق بعد، وهذه الحقول أُضيفت مع الجلسات الجماعية وتحتاجها شاشة الجلسات في لوحة المسؤول:
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `type` | `SessionType`<br>*(Enum: `0`: OneToOne (فردية 1-1) | `1`: Group (جماعية))* | 🔴 **إلزامي (Required)** | - |
+| `seatCapacity` | integer (`int32`) | 🔴 **إلزامي (Required)** | الفردي = `1`. |
+| `seatsBooked` | integer (`int32`) | 🔴 **إلزامي (Required)** | المقعد الملغي/المرفوض لا يُحتسب. |
+| `instructorPresent` | boolean *(nullable)* | ⚪ اختياري (Optional) | `null` ما دامت الجلسة لم تُغلق (ليست `Completed`/`NoShow`). `false` = أُغلقت ولم يحضر المعلم. |
+| `presentCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | `Present` + `Late`. |
+| `absentCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | `Absent` فقط. |
+
+---
 
 ### <a id="attachments"></a>📁 Attachments (المرفقات والوسائط)
 > 💡 **نطاق العمل**: واجهات رفع واستبدال وتنزيل الملفات (الصور، الفيديوهات، المقاطع الصوتية، والمستندات).
@@ -1319,11 +1451,11 @@
 ---
 
 ### <a id="courses"></a>📁 Courses (الكورسات (للمتعلمين))
-> 💡 **نطاق العمل**: تصفح الكورسات المتاحة، الدروس، التسجيل في كورس، متابعة التقدم وإجراء الاختبارات.
+> 💡 **نطاق العمل**: تصفح الكورسات المتاحة وتصنيفاتها، الدروس، التسجيل في كورس، متابعة التقدم وإجراء الاختبارات.
 
 #### 🔹 1. `GET` `/api/v1/courses/pagginated`
 
-- **الوصف الوظيفي**: تصفح قائمة الكورسات بنظام الصفحات مع إمكانية الفلترة بالنوع والمستوى والبحث.
+- **الوصف الوظيفي**: تصفح قائمة الكورسات بنظام الصفحات مع إمكانية الفلترة بالتصنيف والمستوى والبحث.
 - **صلاحية الوصول (Authorization)**: 🔓 **مفتوح للعامة** (Public Endpoint)
 
 **معاملات البحث والتصفية (Query Parameters):**
@@ -1332,6 +1464,7 @@
 | `Search` | string | لا | - |
 | `Level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | لا | - |
 | `InstructorId` | string (`uuid`) | لا | - |
+| `CategoryId` | string (`uuid`) | لا | يصفي على تصنيف الكورس الواحد |
 | `PageNumber` | integer (`int32`) | لا | - |
 | `PageSize` | integer (`int32`) | لا | - |
 
@@ -1370,11 +1503,12 @@
     "items": [
       {
         "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryName": "نص توضيحي",
         "title": "نص توضيحي",
         "description": "نص توضيحي",
         "coverUrl": "نص توضيحي",
         "level": 0,
-        "type": 1,
         "order": 1,
         "lessonCount": 1,
         "instructors": [
@@ -1426,11 +1560,12 @@
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
 | `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `categoryId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
+| `categoryName` | string *(nullable)* | ⚪ اختياري (Optional) | nullable، اسم التصنيف أو `null` لو الكورس بدون تصنيف |
 | `title` | string | 🔴 **إلزامي (Required)** | - |
 | `description` | string | 🔴 **إلزامي (Required)** | - |
 | `coverUrl` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `isEnrolled` | boolean | 🔴 **إلزامي (Required)** | - |
 | `instructors` | Array<[`InstructorRefDto`](#instructorrefdto)> | 🔴 **إلزامي (Required)** | - |
@@ -1444,11 +1579,12 @@
   "errors": {},
   "data": {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryName": "نص توضيحي",
     "title": "نص توضيحي",
     "description": "نص توضيحي",
     "coverUrl": "نص توضيحي",
     "level": 0,
-    "type": 1,
     "order": 1,
     "isEnrolled": true,
     "instructors": [
@@ -1629,11 +1765,12 @@
     "items": [
       {
         "courseId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryName": "نص توضيحي",
         "title": "نص توضيحي",
         "description": "نص توضيحي",
         "coverUrl": "نص توضيحي",
         "level": 0,
-        "type": 1,
         "lessonCount": 1,
         "instructors": [
           "..."
@@ -1690,11 +1827,12 @@
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
 | `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `categoryId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
+| `categoryName` | string *(nullable)* | ⚪ اختياري (Optional) | nullable، اسم التصنيف أو `null` لو الكورس بدون تصنيف |
 | `title` | string | 🔴 **إلزامي (Required)** | - |
 | `description` | string | 🔴 **إلزامي (Required)** | - |
 | `coverUrl` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `isEnrolled` | boolean | 🔴 **إلزامي (Required)** | - |
 | `instructors` | Array<[`InstructorRefDto`](#instructorrefdto)> | 🔴 **إلزامي (Required)** | - |
@@ -1708,11 +1846,12 @@
   "errors": {},
   "data": {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryName": "نص توضيحي",
     "title": "نص توضيحي",
     "description": "نص توضيحي",
     "coverUrl": "نص توضيحي",
     "level": 0,
-    "type": 1,
     "order": 1,
     "isEnrolled": true,
     "instructors": [
@@ -1874,8 +2013,57 @@
 
 ---
 
+#### 🔹 8. `GET` `/api/v1/courses/categories`
+
+- **الوصف الوظيفي**: استعراض تصنيفات الكورسات الظاهرة للمتعلمين مع عدد الكورسات المنشورة في كل تصنيف، وهي نفس القيم التي يستخدمها فلتر `CategoryId` في `/api/v1/courses/pagginated`.
+- **صلاحية الوصول (Authorization)**: 🔓 **مفتوح للعامة** (Public Endpoint)
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`CourseCategoryDtoIReadOnlyCollectionApiResponse`](#coursecategorydtoireadonlycollectionapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `500` | Server error | object |
+
+**مخطط كائن البيانات المرجع في الاستجابة (`data` Payload Schema):**
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `name` | string | 🔴 **إلزامي (Required)** | - |
+| `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | ترتيب التصنيف كما حدده المسؤول |
+| `isActive` | boolean | 🔴 **إلزامي (Required)** | `true` دائماً في هذا المسار؛ التصنيفات المخفية لا تظهر هنا |
+| `courseCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | عدد الكورسات المنشورة التي لها درس منشور واحد على الأقل |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": [
+    {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "name": "نص توضيحي",
+      "order": 1,
+      "isActive": true,
+      "courseCount": 1
+    }
+  ],
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
 ### <a id="coursesadmin"></a>📁 CoursesAdmin (إدارة الكورسات (المسؤول))
-> 💡 **نطاق العمل**: لوحة تحكم المسؤول لإضافة وتعديل وحذف الكورسات، الدروس، الجلسات المباشرة، بنك الأسئلة وتعيين المدربين.
+> 💡 **نطاق العمل**: لوحة تحكم المسؤول لإضافة وتعديل وحذف الكورسات، الدروس، الجلسات المباشرة، بنك الأسئلة وتعيين المدربين، بالإضافة إلى إدارة تصنيفات الكورسات.
 
 #### 🔹 1. `GET` `/api/v1/courses/admin/courses`
 
@@ -1889,6 +2077,7 @@
 | `Level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | لا | - |
 | `IsActive` | boolean | لا | - |
 | `InstructorId` | string (`uuid`) | لا | - |
+| `CategoryId` | string (`uuid`) | لا | يصفي على تصنيف الكورس الواحد |
 | `PageNumber` | integer (`int32`) | لا | - |
 | `PageSize` | integer (`int32`) | لا | - |
 
@@ -1928,11 +2117,12 @@
     "items": [
       {
         "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "categoryName": "نص توضيحي",
         "title": "نص توضيحي",
         "description": "نص توضيحي",
         "coverUrl": "نص توضيحي",
         "level": 0,
-        "type": 1,
         "order": 1,
         "lessonCount": 1,
         "instructors": [
@@ -1957,7 +2147,7 @@
 
 #### 🔹 2. `POST` `/api/v1/courses/admin/courses`
 
-- **الوصف الوظيفي**: إنشاء كورس تعليمي جديد وتحديد مستواه ونوعه وتفاصيله.
+- **الوصف الوظيفي**: إنشاء كورس تعليمي جديد وتحديد مستواه وتصنيفه وتفاصيله.
 - **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`)
 
 **الهيدرز المطلوبة (Header Parameters):**
@@ -1970,23 +2160,23 @@
 
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
+| `CategoryId` | string (`uuid`) | ⚪ اختياري (Optional) | تصنيف واحد للكورس، مأخوذ من `GET /api/v1/courses/admin/categories` |
 | `Title` | string | 🔴 **إلزامي (Required)** | - |
 | `Description` | string | 🔴 **إلزامي (Required)** | - |
 | `CoverFile` | string (`binary`) | ⚪ اختياري (Optional) | - |
 | `CoverUrl` | string | ⚪ اختياري (Optional) | - |
 | `Level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `Type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `Order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 
 **مثال جسم الطلب (Request Payload Example):**
 ```json
 {
+  "CategoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "Title": "نص توضيحي",
   "Description": "نص توضيحي",
   "CoverFile": "<ملف ثنائي Binary File>",
   "CoverUrl": "نص توضيحي",
   "Level": 0,
-  "Type": 1,
   "Order": 1
 }
 ```
@@ -2043,11 +2233,12 @@
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
 | `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `categoryId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
+| `categoryName` | string *(nullable)* | ⚪ اختياري (Optional) | nullable، اسم التصنيف أو `null` لو الكورس بدون تصنيف |
 | `title` | string | 🔴 **إلزامي (Required)** | - |
 | `description` | string | 🔴 **إلزامي (Required)** | - |
 | `coverUrl` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `isActive` | boolean | 🔴 **إلزامي (Required)** | - |
 | `instructors` | Array<[`InstructorRefDto`](#instructorrefdto)> | 🔴 **إلزامي (Required)** | - |
@@ -2061,11 +2252,12 @@
   "errors": {},
   "data": {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryName": "نص توضيحي",
     "title": "نص توضيحي",
     "description": "نص توضيحي",
     "coverUrl": "نص توضيحي",
     "level": 0,
-    "type": 1,
     "order": 1,
     "isActive": true,
     "instructors": [
@@ -2123,12 +2315,12 @@
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
 | `Id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `CategoryId` | string (`uuid`) | ⚪ اختياري (Optional) | أرسله فارغاً أو بدون مفتاح لإلغاء تصنيف الكورس |
 | `Title` | string | 🔴 **إلزامي (Required)** | - |
 | `Description` | string | 🔴 **إلزامي (Required)** | - |
 | `CoverFile` | string (`binary`) | ⚪ اختياري (Optional) | - |
 | `CoverUrl` | string | ⚪ اختياري (Optional) | - |
 | `Level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `Type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `Order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `IsActive` | boolean | 🔴 **إلزامي (Required)** | - |
 
@@ -2136,12 +2328,12 @@
 ```json
 {
   "Id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "CategoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "Title": "نص توضيحي",
   "Description": "نص توضيحي",
   "CoverFile": "<ملف ثنائي Binary File>",
   "CoverUrl": "نص توضيحي",
   "Level": 0,
-  "Type": 1,
   "Order": 1,
   "IsActive": true
 }
@@ -2162,11 +2354,12 @@
 | الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
 | :--- | :--- | :--- | :--- |
 | `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `categoryId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
+| `categoryName` | string *(nullable)* | ⚪ اختياري (Optional) | nullable، اسم التصنيف أو `null` لو الكورس بدون تصنيف |
 | `title` | string | 🔴 **إلزامي (Required)** | - |
 | `description` | string | 🔴 **إلزامي (Required)** | - |
 | `coverUrl` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `level` | `CourseLevel`<br>*(Enum: `0`: Beginner (مبتدئ) | `1`: Elementary (أساسي) | `2`: Intermediate (متوسط) | `3`: Advanced (متقدم))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseLevel` |
-| `type` | `CourseType`<br>*(Enum: `1`: Live (جلسات مباشرة) | `2`: Recorded (مسجل))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `CourseType` |
 | `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `lessonCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
 | `instructors` | Array<[`InstructorRefDto`](#instructorrefdto)> | 🔴 **إلزامي (Required)** | - |
@@ -2180,11 +2373,12 @@
   "errors": {},
   "data": {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "categoryName": "نص توضيحي",
     "title": "نص توضيحي",
     "description": "نص توضيحي",
     "coverUrl": "نص توضيحي",
     "level": 0,
-    "type": 1,
     "order": 1,
     "lessonCount": 1,
     "instructors": [
@@ -2864,6 +3058,208 @@
     "hasNextPage": true
   },
   "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 15. `GET` `/api/v1/courses/admin/categories`
+
+- **الوصف الوظيفي**: استعراض كل تصنيفات الكورسات من لوحة المسؤول، المخفية منها أيضاً، مع عدد الكورسات المرتبطة بكل تصنيف مهما كانت حالتها.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) + صلاحية `CategoriesRead` (`1501`)
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`CourseCategoryDtoIReadOnlyCollectionApiResponse`](#coursecategorydtoireadonlycollectionapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `500` | Server error | object |
+
+**مخطط كائن البيانات المرجع في الاستجابة (`data` Payload Schema):**
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `name` | string | 🔴 **إلزامي (Required)** | - |
+| `order` | integer (`int32`) | 🔴 **إلزامي (Required)** | - |
+| `isActive` | boolean | 🔴 **إلزامي (Required)** | `false` تعني أن التصنيف لا يظهر للمتعلمين ولا يُختار لكورس جديد |
+| `courseCount` | integer (`int32`) | 🔴 **إلزامي (Required)** | عدد الكورسات المرتبطة بالتصنيف، المنشور وغير المنشور |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": [
+    {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "name": "نص توضيحي",
+      "order": 1,
+      "isActive": true,
+      "courseCount": 1
+    }
+  ],
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 16. `POST` `/api/v1/courses/admin/categories`
+
+- **الوصف الوظيفي**: إنشاء تصنيف كورسات جديد. الاسم فريد بين التصنيفات غير المحذوفة، والـ `order` يحدد مكانه في قائمة المسؤول وفي فلاتر المتعلم.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) + صلاحية `CategoriesAdd` (`1502`)
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**جسم الطلب (Request Body):**
+- **نوع المحتوى (Content-Type)**: `application/json`
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `Name` | string | 🔴 **إلزامي (Required)** | حتى 150 حرفاً، والمسافات الزائدة تُحذف قبل الحفظ |
+| `Order` | integer (`int32`) | 🔴 **إلزامي (Required)** | رقم لا سالب |
+
+**مثال جسم الطلب (Request Payload Example):**
+```json
+{
+  "Name": "نص توضيحي",
+  "Order": 1
+}
+```
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `201` | Created | [`CourseCategoryDtoApiResponse`](#coursecategorydtoapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `500` | Server error | object |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "name": "نص توضيحي",
+    "order": 1,
+    "isActive": true,
+    "courseCount": 0
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 17. `PUT` `/api/v1/courses/admin/categories`
+
+- **الوصف الوظيفي**: تعديل اسم التصنيف وترتيبه وحالته. إخفاء التصنيف يبقي كورساته كما هي لكنه يحذفه من فلاتر المتعلم ويمنع اختياره لكورسات جديدة.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) + صلاحية `CategoriesUpdate` (`1503`)
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**جسم الطلب (Request Body):**
+- **نوع المحتوى (Content-Type)**: `application/json`
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `Id` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `Name` | string | 🔴 **إلزامي (Required)** | حتى 150 حرفاً، وفريد بين التصنيفات غير المحذوفة |
+| `Order` | integer (`int32`) | 🔴 **إلزامي (Required)** | رقم لا سالب |
+| `IsActive` | boolean | 🔴 **إلزامي (Required)** | قيمته الافتراضية `true` لو مُلئة بدون إرسال |
+
+**مثال جسم الطلب (Request Payload Example):**
+```json
+{
+  "Id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "Name": "نص توضيحي",
+  "Order": 1,
+  "IsActive": true
+}
+```
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`CourseCategoryDtoApiResponse`](#coursecategorydtoapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `404` | Not Found | [`StringApiResponse`](#stringapiresponse) |
+| `500` | Server error | object |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "name": "نص توضيحي",
+    "order": 1,
+    "isActive": true,
+    "courseCount": 1
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 18. `DELETE` `/api/v1/courses/admin/categories/{id}`
+
+- **الوصف الوظيفي**: حذف تصنيف حذف منطقي (Soft Delete). التصنيف الذي ما زال مرتبطاً بكورسات لا يُحذف، والرسالة تُظهر عدد هذه الكورسات حتى ينقلها المسؤول أولاً.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) + صلاحية `CategoriesDelete` (`1504`)
+
+**متغيرات المسار (Path Parameters):**
+| المتغير | النوع | إلزامي | الوصف |
+| :--- | :--- | :-: | :--- |
+| `id` | string (`uuid`) | نعم | - |
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`StringApiResponse`](#stringapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `404` | Not Found | [`StringApiResponse`](#stringapiresponse) |
+| `500` | Server error | object |
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "message": "نص توضيحي",
+  "data": null,
   "statusCode": 1
 }
 ```
@@ -5950,6 +6346,7 @@ that covers the requested window. |
 | `cancelReason` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `BookingStatus` |
+| `myBookingIsPaid` | boolean | 🔴 **إلزامي (Required)** | حالة دفع **مقعدك أنت** (وليس الجلسة كاملة). `false` عندما لا يملك المتعلم مقعدًا مدفوعًا بعد، وهي البوابة الحقيقية للدخول على الفصل الحي في الجلسات الجماعية. |
 | `live` | [`LiveSessionInfoDto`](#livesessioninfodto) | ⚪ اختياري (Optional) | - |
 
 **مثال استجابة الخادم الكاملة (Response Example):**
@@ -5974,6 +6371,7 @@ that covers the requested window. |
     "cancelReason": "نص توضيحي",
     "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "myBookingStatus": 0,
+    "myBookingIsPaid": true,
     "live": {
       "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "status": "نص توضيحي",
@@ -6052,7 +6450,9 @@ that covers the requested window. |
 ---
 
 ### <a id="sessions"></a>📁 Sessions (الجلسات والحجوزات (Sessions))
-> 💡 **نطاق العمل**: استعراض وحجز الجلسات الفردية أو الجماعية، تأكيد أو إلغاء الحجز، وطلب إعادة الجدولة.
+> 💡 **نطاق العمل**: استعراض وحجز الجلسات الفردية (1-1) أو الجماعية (1-مجموعة)، نشر المعلم لجلسة جماعية بمقاعد محدودة، حجز المتعلم لمقعد ودفعه **لكل مقعد على حدة**، تأكيد أو إلغاء الحجز، مراجعة حضور المشاركين (تُشتق تلقائيًا من الفصل الحي ولا تعدَّل يدويًا)، وطلب إعادة الجدولة.
+>
+> 📌 **قاعدة المال الجديدة (منذ إضافة الجلسات الجماعية)**: حالة الدفع لم تعد على الجلسة بل على **كل مقعد**. لذلك حقول `SessionDto` أصبحت `isPaid` الخاصة بالجلسة للفردية فقط، بينما مقعدك أنت تُقرأ من `myBookingIsPaid`. الدخول للفصل الحي يشترط `myBookingIsPaid = true` (أو جلسة تجريبية أو درس مسجّل).
 
 #### 🔹 1. `GET` `/api/v1/sessions`
 
@@ -6116,6 +6516,7 @@ that covers the requested window. |
         "cancelReason": "نص توضيحي",
         "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
         "myBookingStatus": 0,
+        "myBookingIsPaid": true,
         "live": {
           "roomId": "...",
           "status": "...",
@@ -6251,6 +6652,7 @@ that covers the requested window. |
         "cancelReason": "نص توضيحي",
         "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
         "myBookingStatus": 0,
+        "myBookingIsPaid": true,
         "live": {
           "roomId": "...",
           "status": "...",
@@ -6378,6 +6780,7 @@ that covers the requested window. |
       "cancelReason": "نص توضيحي",
       "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "myBookingStatus": 0,
+      "myBookingIsPaid": true,
       "live": {
         "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
         "status": "نص توضيحي",
@@ -6462,6 +6865,7 @@ that covers the requested window. |
 | `cancelReason` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `BookingStatus` |
+| `myBookingIsPaid` | boolean | 🔴 **إلزامي (Required)** | حالة دفع **مقعدك أنت** (وليس الجلسة كاملة). `false` عندما لا يملك المتعلم مقعدًا مدفوعًا بعد، وهي البوابة الحقيقية للدخول على الفصل الحي في الجلسات الجماعية. |
 | `live` | [`LiveSessionInfoDto`](#livesessioninfodto) | ⚪ اختياري (Optional) | - |
 
 **مثال استجابة الخادم الكاملة (Response Example):**
@@ -6486,6 +6890,7 @@ that covers the requested window. |
     "cancelReason": "نص توضيحي",
     "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "myBookingStatus": 0,
+    "myBookingIsPaid": true,
     "live": {
       "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "status": "نص توضيحي",
@@ -6546,6 +6951,7 @@ that covers the requested window. |
 | `cancelReason` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `BookingStatus` |
+| `myBookingIsPaid` | boolean | 🔴 **إلزامي (Required)** | حالة دفع **مقعدك أنت** (وليس الجلسة كاملة). `false` عندما لا يملك المتعلم مقعدًا مدفوعًا بعد، وهي البوابة الحقيقية للدخول على الفصل الحي في الجلسات الجماعية. |
 | `live` | [`LiveSessionInfoDto`](#livesessioninfodto) | ⚪ اختياري (Optional) | - |
 
 **مثال استجابة الخادم الكاملة (Response Example):**
@@ -6570,6 +6976,7 @@ that covers the requested window. |
     "cancelReason": "نص توضيحي",
     "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "myBookingStatus": 0,
+    "myBookingIsPaid": true,
     "live": {
       "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "status": "نص توضيحي",
@@ -6646,6 +7053,7 @@ that covers the requested window. |
 | `cancelReason` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `BookingStatus` |
+| `myBookingIsPaid` | boolean | 🔴 **إلزامي (Required)** | حالة دفع **مقعدك أنت** (وليس الجلسة كاملة). `false` عندما لا يملك المتعلم مقعدًا مدفوعًا بعد، وهي البوابة الحقيقية للدخول على الفصل الحي في الجلسات الجماعية. |
 | `live` | [`LiveSessionInfoDto`](#livesessioninfodto) | ⚪ اختياري (Optional) | - |
 
 **مثال استجابة الخادم الكاملة (Response Example):**
@@ -6670,6 +7078,7 @@ that covers the requested window. |
     "cancelReason": "نص توضيحي",
     "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "myBookingStatus": 0,
+    "myBookingIsPaid": true,
     "live": {
       "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "status": "نص توضيحي",
@@ -6736,6 +7145,319 @@ that covers the requested window. |
   "success": true,
   "message": "نص توضيحي",
   "data": null,
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 10. `GET` `/api/v1/sessions/group`
+
+- **الوصف الوظيفي**: استعراض **الجلسات الجماعية** (`type = 1`) التي نشرها المعلمون، بنظام صفحات. كل صف يحمل موضوع الجلسة والمعلم والموعد وعدد المقاعد المتاحة `seatCapacity` مقابل المحجوزة `seatsBooked`، بالإضافة إلى حالة مقعد المتعلم المتصفّح إن كان قد حجز بالفعل.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) — **للمتعلمين فقط** (`UserType.Learner`).
+
+**معاملات البحث والتصفية (Query Parameters):**
+| المعامل | النوع | إلزامي | الوصف |
+| :--- | :--- | :-: | :--- |
+| `InstructorId` | string (`uuid`) | لا | تضييق القائمة على جلسات معلم واحد. بدونها تُعرض جلسات كل المعلمين. |
+| `Tab` | `SessionTab`<br>*(Enum: `0`: Upcoming (القادمة) | `1`: Completed (المكتملة) | `2`: Cancelled (الملغية))* | لا | `0` ترجع التواريخ تصاعديًا، و`1`/`2` تنازليًا. الافتراضي `0`. |
+| `PageNumber` | integer (`int32`) | لا | الافتراضي `1`. |
+| `PageSize` | integer (`int32`) | لا | الافتراضي `20`. |
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`SessionDtoPagginatedResultApiResponse`](#sessiondtopagginatedresultapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+
+**ملاحظات للعقد (Contract Notes):**
+- الجلسات الفردية مستثناة ثابتًا من هذه القائمة (`Type == Group`)؛ قائمة المتعلم العامة `GET /api/v1/sessions` ما زالت تشمل النوعين.
+- `myBookingId` و`myBookingStatus` و`myBookingIsPaid` خاصة بالمتعلم الذي يطلب، وتكون `null`/`null`/`false` عندما لا يملك مقعدًا.
+- المقاعد المحسوبة في `seatsBooked` هي المقاعد الملغاة/المرفوضة خارجها؛ أي مقعد بحالة `Cancelled` أو `Declined` لا يستهلك مقعدًا.
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "items": [
+      {
+        "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "instructorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "instructorFullName": "نص توضيحي",
+        "title": "نص توضيحي",
+        "type": 1,
+        "startsAtUtc": "2026-11-20T16:30:00Z",
+        "endsAtUtc": "2026-11-20T17:20:00Z",
+        "status": 1,
+        "price": 10.5,
+        "durationMinutes": 50,
+        "isTrial": false,
+        "isPaid": false,
+        "paidAtUtc": null,
+        "isAttendanceConfirmed": false,
+        "seatCapacity": 10,
+        "seatsBooked": 4,
+        "cancelledAt": null,
+        "cancelReason": null,
+        "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "myBookingStatus": 1,
+        "myBookingIsPaid": false,
+        "live": {
+          "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "status": "نص توضيحي",
+          "canJoinNow": true,
+          "joinOpensAtUtc": "2026-11-20T16:15:00Z",
+          "startedAtUtc": null,
+          "endedAtUtc": null
+        }
+      }
+    ],
+    "pageNumber": 1,
+    "pageSize": 20,
+    "totalPages": 1,
+    "totalCount": 1,
+    "hasPreviousPage": false,
+    "hasNextPage": false
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 11. `POST` `/api/v1/sessions/group`
+
+- **الوصف الوظيفي**: **نشر** معلم لجلسة جماعية: عنوان الموضوع + يوم ووقت البداية بالتوقيت **المحلي للمعلم** + مدة + عدد المقاعد. الجلسة تصدر بحالة `Confirmed` مباشرة ويُنشأ لها غرفة LiveKit جاهزة، والمتعلمون يحجزون مقاعدًا منها ثم يدفعون لكل مقعد.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) — **للمعلمين فقط** (`UserType.Instructor`).
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**جسم الطلب (Request Body):**
+- **نوع المحتوى (Content-Type)**: `application/json`
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `title` | string | 🔴 **إلزامي (Required)** | موضوع الجلسة، حتى 200 حرف. |
+| `date` | string (`date`) | 🔴 **إلزامي (Required)** | اليوم **بالتوقيت المحلي للمعلم** (منطقة البلد المسجّل في ملفه)، وليس UTC. |
+| `startTime` | string (`date-span`) | 🔴 **إلزامي (Required)** | `HH:mm:ss` **محلي للمعلم**. لا يمكن أن يكون في الماضي. |
+| `durationMinutes` | `AcademicSessionDuration`<br>*(Enum: `25`: Session25Min | `50`: Session50Min)* | ⚪ اختياري (Optional) | الافتراضي `50`. يحدد خصم الساعات من باقة كل متعلم. |
+| `seatCapacity` | integer (`int32`) | ⚪ اختياري (Optional) | الافتراضي `10`، ومسموح من `2` إلى `50`. |
+
+**مثال جسم الطلب (Request Payload Example):**
+```json
+{
+  "title": "Review of chapter 4",
+  "date": "2026-11-20",
+  "startTime": "19:30:00",
+  "durationMinutes": 50,
+  "seatCapacity": 10
+}
+```
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `201` | Created | [`SessionDtoApiResponse`](#sessiondtoapiresponse) |
+| `400` | Validation failed | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+
+**ملاحظات للعقد (Contract Notes):**
+- **لا** يُشترط أن تقع الجلسة داخل نوافذ توفر المعلم الأسبوعية (على خلاف الحجز الفردي)، لكن **يُشترط**: أن تكون في المستقبل، وألا تتداخل مع أي جلسة أخرى للمعلم، وألا تخالف الحد الأدنى للاستراحة بين جلساته. رسالة الخطأ عند مخالفة الاستراحة تذكر عدد الدقائق المطلوبة.
+- `price` العائد = سعر الساعة الحالي للمعلم وقت النشر، ويُخزَّن معه `commissionRateSnapshot`؛ هذا الأساس لحساب مقعد كل متعلم.
+- الرد `message` من `GroupPublishedSuccess` ويحتوي وقت البداية UTC وعدد المقاعد.
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "instructorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "instructorFullName": "نص توضيحي",
+    "title": "Review of chapter 4",
+    "type": 1,
+    "startsAtUtc": "2026-11-20T16:30:00Z",
+    "endsAtUtc": "2026-11-20T17:20:00Z",
+    "status": 1,
+    "price": 10.5,
+    "durationMinutes": 50,
+    "isTrial": false,
+    "isPaid": false,
+    "paidAtUtc": null,
+    "isAttendanceConfirmed": false,
+    "seatCapacity": 10,
+    "seatsBooked": 0,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "myBookingId": null,
+    "myBookingStatus": null,
+    "myBookingIsPaid": false,
+    "live": null
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 12. `POST` `/api/v1/sessions/group/{id}/join`
+
+- **الوصف الوظيفي**: حجز المتعلم **مقعدًا** في جلسة جماعية منشورة. المقعد يُنشأ بحالة `Confirmed` لكنه **غير مدفوع**: الدفع يفتح باب الفصل الحي ولا يحدث إلا من `POST /api/v1/sessions/{id}/pay`.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) — **للمتعلمين فقط** (`UserType.Learner`).
+
+**متغيرات المسار (Path Parameters):**
+| المتغير | النوع | إلزامي | الوصف |
+| :--- | :--- | :-: | :--- |
+| `id` | string (`uuid`) | نعم | معرّف الجلسة الجماعية. |
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**جسم الطلب (Request Body):** لا يوجد جسم طلب.
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `201` | Created | [`SessionDtoApiResponse`](#sessiondtoapiresponse) |
+| `400` | Bad Request | [`StringApiResponse`](#stringapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `404` | Not Found | [`StringApiResponse`](#stringapiresponse) |
+
+**ملاحظات للعقد (Contract Notes):**
+- الرفض `400` يكون برسالة واحدة من هذه الرسائل، وكلها تشرح السبب صراحةً:
+  - الجلسة ليست جماعية (`GroupSeatsClosedByType`) أو حالتها ليست `Confirmed` (`GroupSeatsClosedByStatus`) أو موعدها بدأ فعلًا (`GroupSeatsClosedByTime` مع وقت البداية UTC).
+  - المتعلم يملك مقعدًا بالفعل (`GroupSeatAlreadyHeld`) أو المقاعد اكتملت (`GroupSeatsFull` مع العدد).
+  - المعلم غير قابل للحجز (`InstructorNotBookable`)، أو المتعلم مشغول بتداخل زمني (`LearnerBusy`)، أو الاستراحة بين جلستين أقل من المسموح (`LearnerBreakTooShort`).
+  - رصيد باقة المتعلم أقل من ساعات الجلسة (`InsufficientPackageHours`). **لا توجد إعفاء تجريبي في الجلسات الجماعية**: كل مقعد مدفوع بساعاته.
+- إذا كان المتعلم قد **ألغى** مقعدًا سابقًا في نفس الجلسة، تُعاد استخدام نفس الورقة (Reopen) ولا تُدرج ورقة جديدة؛ القيد الفريد `(SessionId, LearnerId)` لا يحتمل تكرارًا.
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "instructorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "instructorFullName": "نص توضيحي",
+    "title": "Review of chapter 4",
+    "type": 1,
+    "startsAtUtc": "2026-11-20T16:30:00Z",
+    "endsAtUtc": "2026-11-20T17:20:00Z",
+    "status": 1,
+    "price": 10.5,
+    "durationMinutes": 50,
+    "isTrial": false,
+    "isPaid": false,
+    "paidAtUtc": null,
+    "isAttendanceConfirmed": false,
+    "seatCapacity": 10,
+    "seatsBooked": 5,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "myBookingStatus": 1,
+    "myBookingIsPaid": false,
+    "live": null
+  },
+  "message": "نص توضيحي",
+  "statusCode": 1
+}
+```
+
+---
+
+#### 🔹 13. `GET` `/api/v1/sessions/{id}/participants`
+
+- **الوصف الوظيفي**: شاشة **مراجعة المعلم**: قائمة المشاركين في جلسة يدرّسها مع حالة حضور كل طالب كما اشتُقّت تلقائيًا من الفصل الحي. لا يوجد أي مسار لتسجيل الحضور أو تعديله يدويًا — للمعلم أو للمسؤول.
+- **صلاحية الوصول (Authorization)**: 🔒 **يتطلب تسجيل دخول** (`Bearer JWT Token`) — **للمعلمين فقط** (`UserType.Instructor`)، وعلى ملكية الجلسة نفسها (وإلا `403`).
+
+**متغيرات المسار (Path Parameters):**
+| المتغير | النوع | إلزامي | الوصف |
+| :--- | :--- | :-: | :--- |
+| `id` | string (`uuid`) | نعم | معرّف الجلسة. |
+
+**الهيدرز المطلوبة (Header Parameters):**
+| الهيدر | النوع | إلزامي | الوصف والخيارات |
+| :--- | :--- | :-: | :--- |
+| `Accept-Language` | Enum (En) | لا | Response language En. |
+
+**الاستجابات المتوقعة (Responses):**
+| الرمز (Status Code) | الحالة | نوع البيانات العائدة (Schema) |
+| :-: | :--- | :--- |
+| `200` | OK | [`SessionParticipantDtoIReadOnlyCollectionApiResponse`](#sessionparticipantdtoireadonlycollectionapiresponse) |
+| `401` | Unauthorized | [`StringApiResponse`](#stringapiresponse) |
+| `403` | Forbidden | [`StringApiResponse`](#stringapiresponse) |
+| `404` | Not Found | [`StringApiResponse`](#stringapiresponse) |
+
+**مخطط كائن البيانات المرجع في الاستجابة (`data` Payload Schema):**
+
+`data` مصفوفة من الكائن التالي (بدون ترقيم صفحات):
+
+| الحقل (Field) | النوع (Type) | الحالة (Requirement) | الوصف / ملاحظات |
+| :--- | :--- | :--- | :--- |
+| `bookingId` | string (`uuid`) | 🔴 **إلزامي (Required)** | مقعد الطالب في هذه الجلسة. |
+| `learnerId` | string (`uuid`) | 🔴 **إلزامي (Required)** | - |
+| `userId` | string (`uuid`) | 🔴 **إلزامي (Required)** | حساب المتعلم المستخدم في الدخول والفصل الحي. |
+| `fullName` | string | 🔴 **إلزامي (Required)** | - |
+| `profilePictureUrl` | string *(nullable)* | ⚪ اختياري (Optional) | - |
+| `bookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | 🔴 **إلزامي (Required)** | المقاعد الملغاة والمرفوضة **مدرجة** أيضًا. |
+| `bookedAt` | string (`date-time`) | 🔴 **إلزامي (Required)** | - |
+| `attendanceStatus` | `AttendanceStatus`<br>*(Enum: `1`: Present (حاضر) | `2`: Absent (غائب) | `3`: Late (متأخر) | `4`: Excused (معذور))* | ⚪ اختياري (Optional) | `null` = الجلسة لم تُغلق بعد. و`4` لم يعد أي كود يكتبه. |
+| `joinedAtUtc` | string (`date-time`) *(nullable)* | ⚪ اختياري (Optional) | أول انضمام فعلي من الفصل الحي. |
+| `leftAtUtc` | string (`date-time`) *(nullable)* | ⚪ اختياري (Optional) | `null` = لم يسجَّل مغادرته. |
+| `durationMinutes` | integer (`int32`) *(nullable)* | ⚪ اختياري (Optional) | من الانضمام حتى المغادرة (أو حتى نهاية الجلسة). |
+| `attendanceNotes` | string *(nullable)* | ⚪ اختياري (Optional) | لا تُكتب من أي مسار حاليًا. |
+
+**ملاحظات للعقد (Contract Notes):**
+- حضور **المعلم نفسه** ليس ضمن هذه الصفوف؛ يراجعه المسؤول على `GET /api/v1/admin/sessions/{id}/attendance` (موديول AdminSessionsAttendance).
+- ⚠️ المسار `/api/v1/teacher/sessions/{id}/participants` المذكور في موديول **TeacherSessions** في هذا الملف **لم يعد موجودًا في الكود** (لا يوجد `TeacherSessionsController`)؛ مراجعة المعلم تتم من هذا المسار.
+
+**مثال استجابة الخادم الكاملة (Response Example):**
+```json
+{
+  "success": true,
+  "isSuccess": true,
+  "errors": {},
+  "data": [
+    {
+      "bookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "fullName": "نص توضيحي",
+      "profilePictureUrl": "نص توضيحي",
+      "bookingStatus": 1,
+      "bookedAt": "2026-11-18T12:00:00Z",
+      "attendanceStatus": 3,
+      "joinedAtUtc": "2026-11-20T16:37:00Z",
+      "leftAtUtc": null,
+      "durationMinutes": 43,
+      "attendanceNotes": null
+    }
+  ],
+  "message": "نص توضيحي",
   "statusCode": 1
 }
 ```
@@ -7010,6 +7732,7 @@ that covers the requested window. |
 | `cancelReason` | string *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingId` | string (`uuid`) *(nullable)* | ⚪ اختياري (Optional) | nullable |
 | `myBookingStatus` | `BookingStatus`<br>*(Enum: `0`: Pending (قيد الانتظار) | `1`: Confirmed (مؤكد) | `2`: Cancelled (ملغي) | `3`: Declined (مرفوض))* | ⚪ اختياري (Optional) | قيمة عددية من تعداد `BookingStatus` |
+| `myBookingIsPaid` | boolean | 🔴 **إلزامي (Required)** | حالة دفع **مقعدك أنت** (وليس الجلسة كاملة). `false` عندما لا يملك المتعلم مقعدًا مدفوعًا بعد، وهي البوابة الحقيقية للدخول على الفصل الحي في الجلسات الجماعية. |
 | `live` | [`LiveSessionInfoDto`](#livesessioninfodto) | ⚪ اختياري (Optional) | - |
 
 **مثال استجابة الخادم الكاملة (Response Example):**
@@ -7034,6 +7757,7 @@ that covers the requested window. |
     "cancelReason": "نص توضيحي",
     "myBookingId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "myBookingStatus": 0,
+    "myBookingIsPaid": true,
     "live": {
       "roomId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "status": "نص توضيحي",

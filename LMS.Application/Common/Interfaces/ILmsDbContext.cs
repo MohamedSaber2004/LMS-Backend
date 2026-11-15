@@ -26,6 +26,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<HelpCategory> HelpCategories { get; }
         DbSet<HelpArticle> HelpArticles { get; }
         DbSet<Course> Courses { get; }
+        DbSet<CourseCategory> CourseCategories { get; }
         DbSet<Lesson> Lessons { get; }
         DbSet<QuizQuestion> QuizQuestions { get; }
         DbSet<QuizOption> QuizOptions { get; }

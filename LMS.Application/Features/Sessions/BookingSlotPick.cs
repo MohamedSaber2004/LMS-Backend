@@ -18,6 +18,8 @@ namespace LMS.Application.Features.Sessions
 
         public BookingBlocker Blocker { get; init; } = BookingBlocker.None;
 
+        public int BreakGapMinutes { get; init; }
+
         public int WindowCount { get; init; }
 
         public DateTime StartsAtUtc { get; init; }

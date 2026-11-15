@@ -5,6 +5,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.Commands.AdminCancelSession;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Features.Sessions.Queries.GetAdminSessions;
+using LMS.Application.Features.Sessions.Queries.GetSessionAttendanceSheet;
 using LMS.Application.Features.Sessions.Queries.GetSessionById;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -62,6 +63,24 @@ namespace LMS.API.Controllers.V1
         {
             command.SessionId = id;
             var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Attendance sheet of one session: whether the teacher joined the live class, one row per seated learner
+        /// with the derived status and minutes, and the present/late/absent/excused/unrecorded counts.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.Sessions.Attendance)]
+        [RequirePermission(AdminPermission.SessionsRead)]
+        [ProducesResponseType(typeof(ApiResponse<SessionAttendanceSheetDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetAttendance(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new GetSessionAttendanceSheetQuery { SessionId = id }, cancellationToken);
             return FromResult(result);
         }
     }

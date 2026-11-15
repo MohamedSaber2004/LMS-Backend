@@ -90,7 +90,8 @@ namespace LMS.Application.Features.Sessions.Commands.ApproveReschedule
                     session.InstructorId,
                     reschedule.FromUtc,
                     reschedule.ToUtc,
-                    _scheduling.MinimumBreakMinutes,
+                    (int)(reschedule.ToUtc - reschedule.FromUtc).TotalMinutes,
+                    _scheduling,
                     cancellationToken))
             {
                 context.AddFailure(

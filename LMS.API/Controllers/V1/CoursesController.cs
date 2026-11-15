@@ -2,6 +2,8 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.CourseCategories.DTOs;
+using LMS.Application.Features.CourseCategories.Queries.GetActiveCourseCategories;
 using LMS.Application.Features.Courses.Commands.EnrollCourse;
 using LMS.Application.Features.Courses.Commands.SubmitQuiz;
 using LMS.Application.Features.Courses.Commands.UpdateLessonProgress;
@@ -42,6 +44,22 @@ namespace LMS.API.Controllers.V1
             CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get the categories learners can filter the catalogue by, in the order the admin set.
+        /// Hidden categories are left out and each count is published courses that have at least
+        /// one published lesson, so it matches what the same filter returns.
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Courses.Categories)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<CourseCategoryDto>>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCategories(CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetActiveCourseCategoriesQuery(), cancellationToken);
             return FromResult(result);
         }
 

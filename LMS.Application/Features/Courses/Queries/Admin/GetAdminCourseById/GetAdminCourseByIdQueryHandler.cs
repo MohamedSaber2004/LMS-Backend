@@ -35,6 +35,7 @@ namespace LMS.Application.Features.Courses.Queries.Admin.GetAdminCourseById
                 .Include(item => item.Lessons)
                     .ThenInclude(lesson => lesson.Session)
                         .ThenInclude(session => session!.LiveRoom)
+                .Include(item => item.Category)
                 .IncludeAssignedInstructors()
                 .FirstOrDefaultAsync(item => item.Id == request.Id, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Courses.CourseNotFound);

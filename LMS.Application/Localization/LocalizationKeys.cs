@@ -291,10 +291,24 @@ namespace LMS.Application.Localization
             public const string CannotConfirmCancelled = "Sessions.CannotConfirmCancelled";
             public const string AttendanceConfirmedSuccess = "Sessions.AttendanceConfirmedSuccess";
             public const string SessionNotPayable = "Sessions.SessionNotPayable";
+            public const string GroupSessionNotPayable = "Sessions.GroupSessionNotPayable";
+            public const string PaymentNotRequiredTrial = "Sessions.PaymentNotRequiredTrial";
             public const string PaymentWindowPassed = "Sessions.PaymentWindowPassed";
             public const string PaymentAlreadyCompleted = "Sessions.PaymentAlreadyCompleted";
             public const string PaymentSuccess = "Sessions.PaymentSuccess";
             public const string FreeTrialLessonTitle = "Sessions.FreeTrialLessonTitle";
+            public const string GroupTitleRequired = "Sessions.GroupTitleRequired";
+            public const string GroupTitleTooLong = "Sessions.GroupTitleTooLong";
+            public const string GroupSeatCapacityInvalid = "Sessions.GroupSeatCapacityInvalid";
+            public const string GroupPublishedSuccess = "Sessions.GroupPublishedSuccess";
+            public const string GroupSessionsRetrieved = "Sessions.GroupSessionsRetrieved";
+            public const string GroupSeatReservedSuccess = "Sessions.GroupSeatReservedSuccess";
+            public const string GroupSeatAlreadyHeld = "Sessions.GroupSeatAlreadyHeld";
+            public const string GroupSeatsFull = "Sessions.GroupSeatsFull";
+            public const string GroupSeatsClosedByType = "Sessions.GroupSeatsClosedByType";
+            public const string GroupSeatsClosedByStatus = "Sessions.GroupSeatsClosedByStatus";
+            public const string GroupSeatsClosedByTime = "Sessions.GroupSeatsClosedByTime";
+            public const string AttendanceSheetRetrieved = "Sessions.AttendanceSheetRetrieved";
         }
 
         public static class HelpCenter
@@ -392,6 +406,23 @@ namespace LMS.Application.Localization
             public const string LessonEndsAtRequired = "Courses.LessonEndsAtRequired";
             public const string LessonTimeRangeInvalid = "Courses.LessonTimeRangeInvalid";
             public const string LessonSessionWindowInPast = "Courses.LessonSessionWindowInPast";
+            public const string CategoryMissing = "Courses.CategoryMissing";
+            public const string CategoryInactive = "Courses.CategoryInactive";
+        }
+
+        public static class CourseCategories
+        {
+            public const string CategoryIdRequired = "CourseCategories.CategoryIdRequired";
+            public const string CategoryNotFound = "CourseCategories.CategoryNotFound";
+            public const string NameRequired = "CourseCategories.NameRequired";
+            public const string NameTooLong = "CourseCategories.NameTooLong";
+            public const string NameAlreadyExists = "CourseCategories.NameAlreadyExists";
+            public const string CategoryInUse = "CourseCategories.CategoryInUse";
+            public const string OrderMustBeNonNegative = "CourseCategories.OrderMustBeNonNegative";
+            public const string CategoryCreatedSuccess = "CourseCategories.CategoryCreatedSuccess";
+            public const string CategoryUpdatedSuccess = "CourseCategories.CategoryUpdatedSuccess";
+            public const string CategoryDeletedSuccess = "CourseCategories.CategoryDeletedSuccess";
+            public const string CategoriesRetrieved = "CourseCategories.CategoriesRetrieved";
         }
 
         public static class Countries
@@ -468,6 +499,7 @@ namespace LMS.Application.Localization
             public const string SessionDetailsRetrieved = "LiveClasses.SessionDetailsRetrieved";
             public const string SessionNotPaidStudent = "LiveClasses.SessionNotPaidStudent";
             public const string SessionNotPaidJoin = "LiveClasses.SessionNotPaidJoin";
+            public const string GroupSessionNoPaidSeats = "LiveClasses.GroupSessionNoPaidSeats";
         }
 
         public static class Packages

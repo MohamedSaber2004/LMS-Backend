@@ -44,22 +44,28 @@ namespace LMS.Application.Features.Sessions.Commands.AdminCancelSession
 
             session.Cancel(null, request.Reason ?? "Cancelled by platform administrator.");
 
-            if (!session.IsTrial && session.IsPaid)
-            {
-                var booking = session.Bookings.FirstOrDefault();
-                if (booking != null)
-                {
-                    var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
-                    var package = await _context.LearnerPackages
-                        .Where(lp => lp.LearnerId == booking.LearnerId)
-                        .OrderByDescending(lp => lp.CreatedAt)
-                        .FirstOrDefaultAsync(cancellationToken);
+            var paidBookings = session.Bookings
+                .Where(b => b.IsPaid && b.Status != BookingStatus.Cancelled)
+                .ToList();
 
-                    if (package != null)
-                    {
-                        package.RefundHours(hoursToRefund);
-                    }
-                }
+            foreach (var booking in paidBookings)
+            {
+                var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+                var package = await _context.LearnerPackages
+                    .Where(lp => lp.LearnerId == booking.LearnerId)
+                    .OrderByDescending(lp => lp.CreatedAt)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                package?.RefundHours(hoursToRefund);
+            }
+
+            if (paidBookings.Count > 0)
+            {
+                var wallet = await _context.TeacherWallets
+                    .Include(w => w.Transactions)
+                    .FirstOrDefaultAsync(w => w.InstructorId == session.InstructorId, cancellationToken);
+
+                wallet?.ReverseSessionEarnings(session.Id);
             }
 
             await _context.SaveChangesAsync(cancellationToken);

@@ -1,4 +1,5 @@
 using FluentValidation;
+using FluentValidation.Validators;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
 using Microsoft.Extensions.Localization;
@@ -11,12 +12,17 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
         private const int DescriptionMaxLength = 20000;
 
         private readonly IImageValidator _imageValidator;
+        private readonly ILmsDbContext _context;
+        private readonly IStringLocalizer<Messages> _localizer;
 
         public UpdateCourseCommandValidator(
             IImageValidator imageValidator,
+            ILmsDbContext context,
             IStringLocalizer<Messages> localizer)
         {
             _imageValidator = imageValidator;
+            _context = context;
+            _localizer = localizer;
 
             RuleFor(command => command.Id)
                 .NotEmpty()
@@ -61,6 +67,31 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
                     context,
                     _imageValidator,
                     localizer));
+
+            RuleFor(command => command)
+                .CustomAsync(ValidateCategoryAsync);
+        }
+
+        private async Task ValidateCategoryAsync(
+            UpdateCourseCommand command,
+            CustomContext context,
+            CancellationToken cancellationToken)
+        {
+            var state = await CoursesValidation.CategoryStateAsync(
+                _context, command.CategoryId, cancellationToken);
+
+            if (state == CourseCategoryState.Missing)
+            {
+                context.AddFailure(
+                    nameof(UpdateCourseCommand.CategoryId),
+                    _localizer[LocalizationKeys.Courses.CategoryMissing].Value);
+            }
+            else if (state == CourseCategoryState.Inactive)
+            {
+                context.AddFailure(
+                    nameof(UpdateCourseCommand.CategoryId),
+                    _localizer[LocalizationKeys.Courses.CategoryInactive].Value);
+            }
         }
     }
 }

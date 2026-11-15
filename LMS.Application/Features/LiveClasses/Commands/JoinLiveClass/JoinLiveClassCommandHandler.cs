@@ -68,11 +68,13 @@ namespace LMS.Application.Features.LiveClasses.Commands.JoinLiveClass
 
             var currentUserId = _currentUserService.UserId;
             bool isHost = session.Instructor.UserId == currentUserId;
-            bool isLearner = session.Bookings.Any(b =>
+            var myBooking = session.Bookings.FirstOrDefault(b =>
                 b.Learner.UserId == currentUserId &&
                 b.Status != BookingStatus.Cancelled &&
-                b.Status != BookingStatus.Declined)
-                || (session.Lesson != null && session.Lesson.Course.Enrollments.Any(e => e.Learner.UserId == currentUserId));
+                b.Status != BookingStatus.Declined);
+
+            bool isLearner = myBooking != null ||
+                (session.Lesson != null && session.Lesson.Course.Enrollments.Any(e => e.Learner.UserId == currentUserId));
 
             if (!isHost && !isLearner)
             {
@@ -87,7 +89,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.JoinLiveClass
                 });
             }
 
-            if (session.Lesson == null && !session.IsPaid && !session.IsTrial)
+            if (!isHost && session.Lesson == null && !session.IsTrial && myBooking?.IsPaid != true)
             {
                 throw new ValidationException(new List<ValidationFailure>
                 {

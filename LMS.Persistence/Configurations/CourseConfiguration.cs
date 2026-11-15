@@ -12,6 +12,14 @@ namespace LMS.Persistence.Configurations
 
             builder.HasKey(course => course.Id);
 
+            builder.Property(course => course.CategoryId)
+                .IsRequired(false);
+
+            builder.HasOne(course => course.Category)
+                .WithMany(category => category.Courses)
+                .HasForeignKey(course => course.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.Property(course => course.Title)
                 .HasMaxLength(200)
                 .IsRequired();
@@ -23,10 +31,6 @@ namespace LMS.Persistence.Configurations
                 .HasMaxLength(500);
 
             builder.Property(course => course.Level)
-                .HasConversion<int>()
-                .IsRequired();
-
-            builder.Property(course => course.Type)
                 .HasConversion<int>()
                 .IsRequired();
 
@@ -43,8 +47,8 @@ namespace LMS.Persistence.Configurations
             builder.Property(course => course.Version)
                 .IsRowVersion();
 
+            builder.HasIndex(course => course.CategoryId);
             builder.HasIndex(course => course.Level);
-            builder.HasIndex(course => course.Type);
             builder.HasIndex(course => course.Order);
             builder.HasIndex(course => course.IsDeleted);
 

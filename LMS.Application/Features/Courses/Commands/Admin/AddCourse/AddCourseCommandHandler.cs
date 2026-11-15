@@ -46,13 +46,13 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
             }
 
             var course = Course.Create(
+                request.CategoryId,
                 request.Title.Trim(),
                 request.Description.Trim(),
                 uploadedCover ?? Normalize(request.CoverUrl),
                 request.Level,
                 request.Order,
-                request.Price,
-                request.Type);
+                request.Price);
 
             try
             {
@@ -69,8 +69,12 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
                 throw;
             }
 
+            var response = CoursesMapper.ToListItemDto(course, 0);
+            response.CategoryName = await CoursesValidation.CategoryNameAsync(
+                _context, course.CategoryId, cancellationToken);
+
             return Result<CourseListItemDto>.Success(
-                CoursesMapper.ToListItemDto(course, 0),
+                response,
                 _localizer[LocalizationKeys.Courses.CourseCreatedSuccess].Value,
                 StatusCodes.Status201Created);
         }

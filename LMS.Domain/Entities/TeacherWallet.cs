@@ -27,6 +27,7 @@ namespace LMS.Domain.Entities
 
         public TeacherWalletTransaction HoldSessionEarnings(
             Guid sessionId,
+            Guid sessionBookingId,
             decimal grossAmount,
             decimal commissionRate,
             string? description = null)
@@ -39,6 +40,7 @@ namespace LMS.Domain.Entities
             var transaction = TeacherWalletTransaction.Create(
                 Id,
                 sessionId,
+                sessionBookingId,
                 netEarnings,
                 grossAmount,
                 commissionAmount,
@@ -53,30 +55,31 @@ namespace LMS.Domain.Entities
 
         public void ReleaseSessionEarnings(Guid sessionId)
         {
-            var held = HeldSessionEarning(sessionId);
-
-            if (held is null)
+            foreach (var held in HeldEarnings(earning => earning.SessionId == sessionId))
             {
-                return;
+                held.MarkReleased();
+                PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
+                AvailableBalance += held.Amount;
+                TotalEarned += held.Amount;
             }
-
-            held.MarkReleased();
-            PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
-            AvailableBalance += held.Amount;
-            TotalEarned += held.Amount;
         }
 
         public void ReverseSessionEarnings(Guid sessionId)
         {
-            var held = HeldSessionEarning(sessionId);
-
-            if (held is null)
+            foreach (var held in HeldEarnings(earning => earning.SessionId == sessionId))
             {
-                return;
+                held.MarkReversed();
+                PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
             }
+        }
 
-            held.MarkReversed();
-            PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
+        public void ReverseSeatEarnings(Guid sessionBookingId)
+        {
+            foreach (var held in HeldEarnings(earning => earning.SessionBookingId == sessionBookingId))
+            {
+                held.MarkReversed();
+                PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
+            }
         }
 
         public TeacherWalletTransaction WithdrawEarnings(decimal amount, string? note = null)
@@ -96,6 +99,7 @@ namespace LMS.Domain.Entities
             var transaction = TeacherWalletTransaction.Create(
                 Id,
                 null,
+                null,
                 -amount,
                 amount,
                 0,
@@ -108,9 +112,10 @@ namespace LMS.Domain.Entities
             return transaction;
         }
 
-        private TeacherWalletTransaction? HeldSessionEarning(Guid sessionId)
-            => Transactions.FirstOrDefault(transaction => transaction.SessionId == sessionId
-                && transaction.Type == WalletTransactionType.SessionEarning
-                && transaction.Status == WalletTransactionStatus.Held);
+        private IReadOnlyList<TeacherWalletTransaction> HeldEarnings(Func<TeacherWalletTransaction, bool> match)
+            => Transactions.Where(transaction => transaction.Type == WalletTransactionType.SessionEarning
+                    && transaction.Status == WalletTransactionStatus.Held
+                    && match(transaction))
+                .ToList();
     }
 }

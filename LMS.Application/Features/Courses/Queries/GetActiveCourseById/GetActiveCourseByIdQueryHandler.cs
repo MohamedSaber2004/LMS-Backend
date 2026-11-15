@@ -37,6 +37,7 @@ namespace LMS.Application.Features.Courses.Queries.GetActiveCourseById
                 .Include(item => item.Lessons)
                     .ThenInclude(lesson => lesson.Session)
                         .ThenInclude(session => session!.LiveRoom)
+                .Include(item => item.Category)
                 .IncludeAssignedInstructors()
                 .Where(item => item.IsActive)
                 .FirstOrDefaultAsync(item => item.Id == request.Id, cancellationToken)

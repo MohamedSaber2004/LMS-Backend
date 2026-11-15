@@ -61,7 +61,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 request.Date,
                 request.StartTime!.Value,
                 durationMinutes,
-                _scheduling.MinimumBreakMinutes,
+                _scheduling,
                 cancellationToken);
 
             if (pick.Status != BookingSlotStatus.Bookable)

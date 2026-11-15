@@ -8,6 +8,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
 {
     public class AddCourseCommand : IRequest<Result<CourseListItemDto>>
     {
+        public Guid? CategoryId { get; set; }
+
         public string Title { get; set; } = string.Empty;
 
         public string Description { get; set; } = string.Empty;
@@ -17,8 +19,6 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
         public string? CoverUrl { get; set; }
 
         public CourseLevel Level { get; set; }
-
-        public CourseType Type { get; set; } = CourseType.Recorded;
 
         public int Order { get; set; }
 

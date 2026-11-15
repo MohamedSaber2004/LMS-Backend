@@ -87,6 +87,8 @@ namespace LMS.API.Routes.V1
             public const string Reschedule = "{id:guid}/reschedule";
             public const string Participants = "{id:guid}/participants";
             public const string Pay = "{id:guid}/pay";
+            public const string Group = "group";
+            public const string JoinGroup = "group/{id:guid}/join";
         }
 
         public static class RescheduleRequests
@@ -143,6 +145,7 @@ namespace LMS.API.Routes.V1
                 public const string GetAll = "";
                 public const string GetById = "{id:guid}";
                 public const string Cancel = "{id:guid}/cancel";
+                public const string Attendance = "{id:guid}/attendance";
             }
 
             public static class Packages
@@ -238,6 +241,7 @@ namespace LMS.API.Routes.V1
             public const string Base = BaseRoutes.Base + "/courses";
 
             public const string Pagginated = "pagginated";
+            public const string Categories = "categories";
             public const string CourseById = "{id:guid}";
             public const string Enroll = "{id:guid}/enroll";
             public const string MyCourses = "my";
@@ -246,6 +250,8 @@ namespace LMS.API.Routes.V1
             public const string LessonQuiz = "lessons/{id:guid}/quiz";
 
             public const string AdminCourses = "admin/courses";
+            public const string AdminCategories = "admin/categories";
+            public const string AdminCategoryById = "admin/categories/{id:guid}";
             public const string AdminCourseById = "admin/courses/{id:guid}";
             public const string AdminLessons = "admin/lessons";
             public const string AdminLessonById = "admin/lessons/{id:guid}";
