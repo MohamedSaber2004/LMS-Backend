@@ -181,14 +181,6 @@ namespace LMS.API.Routes.V1
                 public const string GetAll = "";
             }
 
-            public static class Sessions
-            {
-                public const string Base = Teacher.Base + "/sessions";
-                public const string Cancel = "{id:guid}/cancel";
-                public const string RescheduleRequests = "{id:guid}/reschedule-requests";
-                public const string Participants = "{id:guid}/participants";
-            }
-
             public static class RescheduleRequests
             {
                 public const string Base = Teacher.Base + "/reschedule-requests";
