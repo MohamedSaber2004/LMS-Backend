@@ -85,8 +85,9 @@ namespace LMS.API.Controllers.V1
 
         /// <summary>
         /// The dated windows of one instructor that a learner can still book, for the requested lesson
-        /// duration. Dates are the instructor's own local days. Every returned window already clears the
-        /// same checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.
+        /// duration. Every window is the plain stored UTC instant — no client time zone is applied — and
+        /// Date is the instructor's own local day. Each window already clears the same checks the booking
+        /// makes: instructor and learner clashes, the break buffer and elapsed time.
         /// </summary>
         /// <param name="query"></param>
         /// <param name="cancellationToken"></param>
@@ -105,8 +106,8 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested
-        /// window sits inside that instructor's open availability for that day and clashes with nothing, snapshots
+        /// [Student] Book one instructor's window by sending the exact start instant. The backend checks that
+        /// instant sits inside that instructor's open availability and clashes with nothing, snapshots
         /// its times onto the session, and books the seat straight away — the instructor is never asked to accept.
         /// The backend also decides the billing: while the student has never taken a lesson this booking is the free
         /// trial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already
@@ -277,10 +278,9 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the
-        /// number of seats. The window does not have to sit inside the teacher's weekly availability, but it
-        /// must be in the future and must clash with none of the teacher's own sessions. Learners take seats
-        /// from it and pay per seat.
+        /// [Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The
+        /// window does not have to sit inside the teacher's weekly availability, but it must be in the future
+        /// and must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.
         /// </summary>
         /// <param name="command"></param>
         /// <param name="cancellationToken"></param>

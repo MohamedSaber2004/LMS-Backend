@@ -40,17 +40,9 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
                 .MaximumLength(200)
                 .WithMessage(localizer[LocalizationKeys.Sessions.GroupTitleTooLong].Value);
 
-            RuleFor(command => command.Date)
-                .NotEmpty()
-                .WithMessage(localizer[LocalizationKeys.Sessions.DateRequired].Value);
-
-            RuleFor(command => command.StartTime)
-                .Cascade(CascadeMode.StopOnFirstFailure)
+            RuleFor(command => command.StartsAtUtc)
                 .NotNull()
-                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value)
-                .GreaterThanOrEqualTo(TimeSpan.Zero)
-                .LessThan(TimeSpan.FromHours(24))
-                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeInvalid].Value);
+                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value);
 
             RuleFor(command => command.DurationMinutes)
                 .IsInEnum()
@@ -73,48 +65,21 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
                     _context, _currentUser.UserId, cancellationToken)
                 ?? throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
 
-            if (command.Date == default || command.StartTime is null || string.IsNullOrWhiteSpace(command.Title))
+            if (command.StartsAtUtc is null || string.IsNullOrWhiteSpace(command.Title))
             {
                 return;
             }
 
-            var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                _context, instructorId, cancellationToken);
-
-            if (zone is null)
-            {
-                context.AddFailure(
-                    nameof(PublishGroupSessionCommand.Date),
-                    _localizer[LocalizationKeys.Availability.TimezoneUnresolved].Value);
-                return;
-            }
-
-            if (command.Date < TimezoneHelper.LocalToday(zone))
-            {
-                context.AddFailure(
-                    nameof(PublishGroupSessionCommand.Date),
-                    _localizer[LocalizationKeys.Availability.DateInPast].Value);
-                return;
-            }
-
+            var startsAtUtc = command.StartsAtUtc.Value;
             var durationMinutes = SessionsValidation.ResolveDurationMinutes(command.DurationMinutes);
-            var requested = command.StartTime.Value.ToString(@"hh\:mm", CultureInfo.InvariantCulture);
-            var date = command.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-
-            if (!TimezoneHelper.TryToUtc(command.Date, command.StartTime.Value, zone, out var startsAtUtc))
-            {
-                context.AddFailure(
-                    nameof(PublishGroupSessionCommand.StartTime),
-                    _localizer[LocalizationKeys.Sessions.StartTimeNotInTimeZone, requested, date].Value);
-                return;
-            }
-
+            var requested = startsAtUtc.ToString("HH:mm", CultureInfo.InvariantCulture);
+            var date = startsAtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);
 
             if (startsAtUtc <= DateTime.UtcNow)
             {
                 context.AddFailure(
-                    nameof(PublishGroupSessionCommand.StartTime),
+                    nameof(PublishGroupSessionCommand.StartsAtUtc),
                     _localizer[LocalizationKeys.Sessions.StartTimeElapsed, requested, date].Value);
                 return;
             }
@@ -123,7 +88,7 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
                     _context, instructorId, startsAtUtc, endsAtUtc, null, cancellationToken))
             {
                 context.AddFailure(
-                    nameof(PublishGroupSessionCommand.StartTime),
+                    nameof(PublishGroupSessionCommand.StartsAtUtc),
                     _localizer[LocalizationKeys.Sessions.InstructorBusy].Value);
                 return;
             }
@@ -141,7 +106,7 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
             if (blocker is not null)
             {
                 context.AddFailure(
-                    nameof(PublishGroupSessionCommand.StartTime),
+                    nameof(PublishGroupSessionCommand.StartsAtUtc),
                     _localizer[
                         LocalizationKeys.Sessions.InstructorBreakTooShort,
                         _scheduling.BreakMinutesBetween(durationMinutes, blocker.Value.DurationMinutes)].Value);

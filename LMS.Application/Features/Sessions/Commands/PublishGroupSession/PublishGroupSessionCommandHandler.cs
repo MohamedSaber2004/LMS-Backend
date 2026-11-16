@@ -3,7 +3,6 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
-using LMS.Application.Features.Availability;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
@@ -45,20 +44,8 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
                 .FirstOrDefaultAsync(item => item.Id == instructorId, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Availability.InstructorNotFound);
 
-            var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                    _context, instructorId, cancellationToken)
-                ?? throw new BadRequestException(LocalizationKeys.Availability.TimezoneUnresolved);
-
             var durationMinutes = SessionsValidation.ResolveDurationMinutes(request.DurationMinutes);
-
-            if (!TimezoneHelper.TryToUtc(request.Date, request.StartTime!.Value, zone, out var startsAtUtc))
-            {
-                throw new BadRequestException(
-                    LocalizationKeys.Sessions.StartTimeNotInTimeZone,
-                    request.StartTime.Value.ToString(@"hh\:mm"),
-                    request.Date.ToString("yyyy-MM-dd"));
-            }
-
+            var startsAtUtc = request.StartsAtUtc!.Value;
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);
 
             var session = Session.Create(

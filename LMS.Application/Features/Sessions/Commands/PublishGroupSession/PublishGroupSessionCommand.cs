@@ -9,9 +9,7 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
     {
         public string Title { get; set; } = null!;
 
-        public DateOnly Date { get; set; }
-
-        public TimeSpan? StartTime { get; set; }
+        public DateTime? StartsAtUtc { get; set; }
 
         public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session50Min;
 

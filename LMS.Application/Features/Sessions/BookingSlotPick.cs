@@ -5,8 +5,6 @@ namespace LMS.Application.Features.Sessions
         Bookable = 0,
         InstructorNotBookable = 1,
         NoWindowsOnDate = 2,
-        TimezoneUnresolved = 3,
-        StartTimeNotInTimeZone = 4,
         StartTimeElapsed = 5,
         TimeOutsideAvailability = 6,
         RequestedTimeBlocked = 7

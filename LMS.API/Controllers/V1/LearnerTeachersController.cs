@@ -48,7 +48,8 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// View teacher availability schedule and slots, automatically converted to the student's local timezone.
+        /// View the teacher's bookable windows. Every value is the plain stored instant; the client renders
+        /// it in the viewer's own zone.
         /// </summary>
         [HttpGet(ApiRoutes.Learner.Teachers.Schedule)]
         [AllowAnonymous]
@@ -58,15 +59,13 @@ namespace LMS.API.Controllers.V1
             [FromRoute] Guid id,
             [FromQuery] DateOnly from,
             [FromQuery] DateOnly to,
-            [FromQuery] string? timeZoneId,
             CancellationToken cancellationToken)
         {
             var query = new GetBookableSlotsQuery
             {
                 InstructorId = id,
                 From = from,
-                To = to,
-                TimeZoneId = timeZoneId
+                To = to
             };
             var result = await Mediator.Send(query, cancellationToken);
             return FromResult(result);

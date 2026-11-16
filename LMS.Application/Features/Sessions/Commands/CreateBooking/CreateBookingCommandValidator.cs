@@ -36,17 +36,9 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Sessions.InstructorIdRequired].Value);
 
-            RuleFor(command => command.Date)
-                .NotEmpty()
-                .WithMessage(localizer[LocalizationKeys.Sessions.DateRequired].Value);
-
-            RuleFor(command => command.StartTime)
-                .Cascade(CascadeMode.StopOnFirstFailure)
+            RuleFor(command => command.StartsAtUtc)
                 .NotNull()
-                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value)
-                .GreaterThanOrEqualTo(TimeSpan.Zero)
-                .LessThan(TimeSpan.FromHours(24))
-                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeInvalid].Value);
+                .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value);
 
             RuleFor(command => command.DurationMinutes)
                 .IsInEnum()
@@ -66,7 +58,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 ?? throw new ForbiddenException(
                     LocalizationKeys.ExceptionMessages.LearnerProfileMissing, _currentUser.UserId);
 
-            if (command.Date == default || command.StartTime is null)
+            if (command.StartsAtUtc is null)
             {
                 return;
             }
@@ -79,34 +71,16 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 return;
             }
 
-            var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                _context, command.InstructorId, cancellationToken);
-
-            if (zone is null)
-            {
-                context.AddFailure(
-                    nameof(CreateBookingCommand.InstructorId),
-                    _localizer[LocalizationKeys.Availability.TimezoneUnresolved].Value);
-                return;
-            }
-
-            if (command.Date < TimezoneHelper.LocalToday(zone))
-            {
-                context.AddFailure(
-                    nameof(CreateBookingCommand.Date),
-                    _localizer[LocalizationKeys.Availability.DateInPast].Value);
-                return;
-            }
-
-            var date = command.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            var startsAtUtc = command.StartsAtUtc.Value;
+            var requested = startsAtUtc.ToString("HH:mm", CultureInfo.InvariantCulture);
+            var date = startsAtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             var durationMinutes = SessionsValidation.ResolveDurationMinutes(command.DurationMinutes);
 
             var pick = await SessionsValidation.ResolveRequestedWindowAsync(
                 _context,
                 command.InstructorId,
                 learnerId,
-                command.Date,
-                command.StartTime.Value,
+                startsAtUtc,
                 durationMinutes,
                 _scheduling,
                 cancellationToken);
@@ -114,8 +88,8 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
             if (pick.Status != BookingSlotStatus.Bookable)
             {
                 context.AddFailure(
-                    nameof(CreateBookingCommand.StartTime),
-                    UnavailableReason(pick, zone, date, command.StartTime.Value, durationMinutes));
+                    nameof(CreateBookingCommand.StartsAtUtc),
+                    UnavailableReason(pick, requested, date, durationMinutes));
                 return;
             }
 
@@ -141,13 +115,10 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
         private string UnavailableReason(
             BookingSlotPick pick,
-            TimeZoneInfo zone,
+            string requested,
             string date,
-            TimeSpan requestedStartTime,
             int durationMinutes)
         {
-            var requested = requestedStartTime.ToString(@"hh\:mm", CultureInfo.InvariantCulture);
-
             return pick.Status switch
             {
                 BookingSlotStatus.InstructorNotBookable
@@ -155,12 +126,6 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
                 BookingSlotStatus.NoWindowsOnDate
                     => _localizer[LocalizationKeys.Sessions.NoAvailabilityOnDate, date].Value,
-
-                BookingSlotStatus.TimezoneUnresolved
-                    => _localizer[LocalizationKeys.Availability.TimezoneUnresolved].Value,
-
-                BookingSlotStatus.StartTimeNotInTimeZone
-                    => _localizer[LocalizationKeys.Sessions.StartTimeNotInTimeZone, requested, date].Value,
 
                 BookingSlotStatus.StartTimeElapsed
                     => _localizer[LocalizationKeys.Sessions.StartTimeElapsed, requested, date].Value,
@@ -170,8 +135,8 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                         LocalizationKeys.Sessions.TimeOutsideAvailability,
                         requested,
                         date,
-                        LocalTime(pick.FirstWindowStartsAtUtc, zone),
-                        LocalTime(pick.LastWindowEndsAtUtc, zone),
+                        UtcTime(pick.FirstWindowStartsAtUtc),
+                        UtcTime(pick.LastWindowEndsAtUtc),
                         durationMinutes].Value,
 
                 _ => _localizer[
@@ -182,10 +147,8 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
             };
         }
 
-        private static string LocalTime(DateTime utcInstant, TimeZoneInfo zone)
-            => TimeZoneInfo.ConvertTimeFromUtc(
-                    DateTime.SpecifyKind(utcInstant, DateTimeKind.Utc), zone)
-                .ToString("HH:mm", CultureInfo.InvariantCulture);
+        private static string UtcTime(DateTime instantUtc)
+            => instantUtc.ToString("HH:mm", CultureInfo.InvariantCulture);
 
         private static string BlockerKey(BookingBlocker blocker) => blocker switch
         {

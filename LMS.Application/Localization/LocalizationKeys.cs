@@ -240,10 +240,7 @@ namespace LMS.Application.Localization
             public const string PageSizeInvalid = "Sessions.PageSizeInvalid";
             public const string SessionIdRequired = "Sessions.SessionIdRequired";
             public const string InstructorIdRequired = "Sessions.InstructorIdRequired";
-            public const string DateRequired = "Sessions.DateRequired";
             public const string StartTimeRequired = "Sessions.StartTimeRequired";
-            public const string StartTimeInvalid = "Sessions.StartTimeInvalid";
-            public const string StartTimeNotInTimeZone = "Sessions.StartTimeNotInTimeZone";
             public const string StartTimeElapsed = "Sessions.StartTimeElapsed";
             public const string TimeOutsideAvailability = "Sessions.TimeOutsideAvailability";
             public const string RequestedTimeBlocked = "Sessions.RequestedTimeBlocked";

@@ -16,7 +16,5 @@ namespace LMS.Application.Features.Sessions.Queries.GetBookableSlots
         public DateOnly To { get; set; }
 
         public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session50Min;
-
-        public string? TimeZoneId { get; set; }
     }
 }

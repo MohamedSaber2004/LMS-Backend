@@ -101,26 +101,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetBookableSlots
                 }
             }
 
-            TimeZoneInfo? clientZone = null;
-            if (!string.IsNullOrWhiteSpace(request.TimeZoneId))
-            {
-                TimezoneHelper.TryResolve(request.TimeZoneId, out clientZone);
-            }
-
-            var resultSlots = slots.Select(slot =>
-            {
-                if (clientZone != null)
-                {
-                    slot.TimeZoneId = clientZone.Id;
-                    slot.LocalStartsAt = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(slot.StartsAtUtc, DateTimeKind.Utc), clientZone);
-                    slot.LocalEndsAt = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(slot.EndsAtUtc, DateTimeKind.Utc), clientZone);
-                    slot.LocalDate = DateOnly.FromDateTime(slot.LocalStartsAt.Value);
-                }
-                return slot;
-            }).ToList();
-
             return Result<IReadOnlyCollection<BookableSlotDto>>.Success(
-                resultSlots,
+                slots,
                 _localizer[LocalizationKeys.Sessions.SlotsRetrieved].Value);
         }
     }

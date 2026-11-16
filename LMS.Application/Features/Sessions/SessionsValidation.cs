@@ -1,7 +1,6 @@
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
-using LMS.Application.Features.Availability;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -29,38 +28,27 @@ namespace LMS.Application.Features.Sessions
             ILmsDbContext context,
             Guid instructorId,
             Guid learnerId,
-            DateOnly date,
-            TimeSpan startTime,
+            DateTime requestedStartUtc,
             int durationMinutes,
             SchedulingOptions scheduling,
             CancellationToken cancellationToken)
         {
-            var requestedStart = TruncateToMinutes(startTime);
+            var startsAtUtc = TruncateToMinutes(requestedStartUtc);
 
             if (!await InstructorIsBookableAsync(context, instructorId, cancellationToken))
             {
                 return new BookingSlotPick { Status = BookingSlotStatus.InstructorNotBookable };
             }
 
-            var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                context, instructorId, cancellationToken);
-
-            if (zone is null)
-            {
-                return new BookingSlotPick { Status = BookingSlotStatus.TimezoneUnresolved };
-            }
-
-            if (!TimezoneHelper.TryToUtc(date, requestedStart, zone, out var startsAtUtc))
-            {
-                return new BookingSlotPick { Status = BookingSlotStatus.StartTimeNotInTimeZone };
-            }
-
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);
+            var dayStartsUtc = startsAtUtc.Date;
+            var dayEndsUtc = dayStartsUtc.AddDays(1);
 
             var openWindows = await context.AvailabilityInstances.AsNoTracking()
                 .Where(instance => instance.InstructorId == instructorId
-                    && instance.Date == date
-                    && instance.IsOpen)
+                    && instance.IsOpen
+                    && instance.StartsAtUtc < dayEndsUtc
+                    && instance.EndsAtUtc > dayStartsUtc)
                 .OrderBy(instance => instance.StartsAtUtc)
                 .Select(instance => new { instance.StartsAtUtc, instance.EndsAtUtc })
                 .ToListAsync(cancellationToken);
@@ -110,8 +98,11 @@ namespace LMS.Application.Features.Sessions
             return bounded with { Status = BookingSlotStatus.Bookable };
         }
 
-        private static TimeSpan TruncateToMinutes(TimeSpan time)
-            => TimeSpan.FromTicks(time.Ticks - time.Ticks % TimeSpan.TicksPerMinute);
+        private static DateTime TruncateToMinutes(DateTime instantUtc)
+        {
+            var utc = DateTimeHelper.EnsureUtc(instantUtc);
+            return new DateTime(utc.Ticks - utc.Ticks % TimeSpan.TicksPerMinute, DateTimeKind.Utc);
+        }
 
         private static async Task<(BookingBlocker Blocker, int BreakGapMinutes)> FindWindowBlockerAsync(
             ILmsDbContext context,

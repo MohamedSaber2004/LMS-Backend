@@ -58,8 +58,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 _context,
                 request.InstructorId,
                 learnerId,
-                request.Date,
-                request.StartTime!.Value,
+                request.StartsAtUtc!.Value,
                 durationMinutes,
                 _scheduling,
                 cancellationToken);
