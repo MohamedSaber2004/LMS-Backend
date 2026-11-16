@@ -3673,7 +3673,7 @@
           ]
         },
         {
-          "name": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+          "name": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
           "request": {
             "method": "DELETE",
             "header": [
@@ -3705,7 +3705,7 @@
                 }
               ]
             },
-            "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+            "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
             "body": null
           },
           "response": [
@@ -3742,7 +3742,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "OK",
@@ -3789,7 +3789,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Bad Request",
@@ -3836,7 +3836,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -3883,7 +3883,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Forbidden",
@@ -3930,7 +3930,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Not Found",
@@ -3977,7 +3977,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a course. A course that still holds lessons cannot be deleted; delete the\r\nlessons first.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Server error",
@@ -6636,7 +6636,7 @@
           ]
         },
         {
-          "name": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+          "name": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
           "request": {
             "method": "DELETE",
             "header": [
@@ -6668,7 +6668,7 @@
                 }
               ]
             },
-            "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+            "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
             "body": null
           },
           "response": [
@@ -6705,7 +6705,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "OK",
@@ -6752,7 +6752,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "Bad Request",
@@ -6799,7 +6799,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -6846,7 +6846,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "Forbidden",
@@ -6893,7 +6893,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "Not Found",
@@ -6940,7 +6940,7 @@
                     }
                   ]
                 },
-                "description": "Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;\r\ndelete the questions first.",
+                "description": "Permanently delete a lesson. Its quiz questions, options, learner progress and quiz\r\nattempts are deleted with it, along with the uploaded video and study book. This cannot\r\nbe undone.",
                 "body": null
               },
               "status": "Server error",
