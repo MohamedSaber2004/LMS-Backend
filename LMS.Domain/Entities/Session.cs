@@ -19,7 +19,8 @@ namespace LMS.Domain.Entities
         public SessionStatus Status { get; private set; }
 
         public decimal Price { get; private set; }
-        public int DurationMinutes { get; private set; } = 50;
+        public int DurationMinutes { get; private set; } = 60;
+        public int Credits => (int)Math.Ceiling(DurationMinutes / 30m);
         public bool IsTrial { get; private set; }
         public bool IsPaid { get; private set; }
         public DateTime? PaidAtUtc { get; private set; }
@@ -49,7 +50,7 @@ namespace LMS.Domain.Entities
             decimal price,
             string? title = null,
             int seatCapacity = 1,
-            int durationMinutes = 50,
+            int durationMinutes = 60,
             bool isTrial = false,
             decimal hourlyRateSnapshot = 0m,
             decimal commissionRateSnapshot = 0m,

@@ -1,3 +1,5 @@
+using LMS.Domain.Enums;
+
 namespace LMS.Application.Features.Packages.DTOs
 {
     public class LearnerPackageDto
@@ -6,6 +8,7 @@ namespace LMS.Application.Features.Packages.DTOs
         public Guid? InstructorId { get; set; }
         public string? InstructorFullName { get; set; }
         public string PackageName { get; set; } = string.Empty;
+        public SessionType Type { get; set; }
         public decimal TotalHours { get; set; }
         public decimal RemainingHours { get; set; }
         public int RemainingFullSessions => (int)Math.Floor(RemainingHours / 1.0m);

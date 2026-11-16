@@ -31,7 +31,7 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageTiers
         {
             var tiers = await _context.PackageTiers
                 .AsNoTracking()
-                .OrderBy(t => t.DisplayOrder)
+                .OrderBy(t => t.TotalHours)
                 .ToListAsync(cancellationToken);
 
             var items = tiers.Select(PackageTierMapper.ToDto).ToList();

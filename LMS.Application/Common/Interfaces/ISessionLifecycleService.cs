@@ -4,5 +4,6 @@ namespace LMS.Application.Common.Interfaces
     {
         Task<int> ExpireElapsedSessionsAsync(CancellationToken cancellationToken = default);
         Task<int> CleanupOrphanedLiveRoomsAsync(CancellationToken cancellationToken = default);
+        Task<int> LiftExpiredBansAsync(CancellationToken cancellationToken = default);
     }
 }

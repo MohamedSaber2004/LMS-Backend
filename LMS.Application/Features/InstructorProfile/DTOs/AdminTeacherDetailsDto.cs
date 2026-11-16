@@ -26,6 +26,9 @@ namespace LMS.Application.Features.InstructorProfile.DTOs
         public int CompletedSessionsCount { get; set; }
         public bool VacationMode { get; set; }
         public bool IsActive { get; set; }
+        public DateTime? BannedAt { get; set; }
+        public string? BanReason { get; set; }
+        public DateTime? BannedUntil { get; set; }
         public DateTime JoinedAtUtc { get; set; }
         public InstructorApplicationStatus? ApplicationStatus { get; set; }
         public DateTime? ApplicationReviewedAtUtc { get; set; }

@@ -1,5 +1,6 @@
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
+using LMS.Application.Common.Services;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +51,10 @@ namespace LMS.Infrastructure.Services.Scheduling
             }
 
             await RecordAttendanceAsync(elapsed, backfilled, now, cancellationToken);
+
+            await CloseUnderfilledGroupSessionsAsync(now, cancellationToken);
+
+            await CloseHostAbsentSessionsAsync(now, cancellationToken);
 
             await ReleaseSettledEarningsAsync(confirmedCutoff, cancellationToken);
 
@@ -225,11 +230,11 @@ namespace LMS.Infrastructure.Services.Scheduling
             List<Seat> seats,
             CancellationToken cancellationToken)
         {
-            var hours = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+            var sessionsToRefund = session.Credits;
             var learnerIds = seats.Select(seat => seat.LearnerId).ToList();
 
             var packages = await _context.LearnerPackages
-                .Where(package => learnerIds.Contains(package.LearnerId))
+                .Where(package => learnerIds.Contains(package.LearnerId) && package.Type == session.Type)
                 .ToListAsync(cancellationToken);
 
             foreach (var learnerId in learnerIds.Distinct())
@@ -238,7 +243,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                     .Where(package => package.LearnerId == learnerId)
                     .OrderByDescending(package => package.CreatedAt)
                     .FirstOrDefault()
-                    ?.RefundHours(hours);
+                    ?.RefundSessions(sessionsToRefund);
             }
 
             var wallet = await _context.TeacherWallets
@@ -248,8 +253,156 @@ namespace LMS.Infrastructure.Services.Scheduling
             wallet?.ReverseSessionEarnings(session.Id);
         }
 
-        private async Task ReleaseSettledEarningsAsync(DateTime cutoffUtc, CancellationToken cancellationToken)
+        private async Task CloseUnderfilledGroupSessionsAsync(
+            DateTime nowUtc,
+            CancellationToken cancellationToken)
         {
+            var joinClosesAt = nowUtc.AddHours(_options.GroupJoinCutoffHours);
+
+            var candidates = await _context.Sessions
+                .Where(session => session.Type == SessionType.Group
+                    && session.Status == SessionStatus.Confirmed
+                    && session.StartsAtUtc > nowUtc
+                    && session.StartsAtUtc <= joinClosesAt)
+                .Take(BatchSize)
+                .ToListAsync(cancellationToken);
+
+            if (candidates.Count == 0)
+            {
+                return;
+            }
+
+            var candidateIds = candidates.Select(session => session.Id).ToList();
+
+            var paidSeats = await _context.SessionBookings
+                .Where(booking => candidateIds.Contains(booking.SessionId)
+                    && booking.IsPaid
+                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                .Select(booking => new Seat(
+                    booking.SessionId,
+                    booking.LearnerId,
+                    booking.IsPaid,
+                    booking.Learner.UserId))
+                .ToListAsync(cancellationToken);
+
+            var heldBookings = await _context.SessionBookings
+                .Where(booking => candidateIds.Contains(booking.SessionId)
+                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                .ToListAsync(cancellationToken);
+
+            foreach (var session in candidates)
+            {
+                var seats = paidSeats
+                    .Where(seat => seat.SessionId == session.Id)
+                    .ToList();
+
+                if (seats.Count >= _options.GroupSessionMinParticipants)
+                {
+                    continue;
+                }
+
+                var reason =
+                    $"Group session cancelled automatically: {seats.Count} paid seat(s) by the join cutoff, " +
+                    $"minimum is {_options.GroupSessionMinParticipants}.";
+
+                foreach (var booking in heldBookings.Where(booking => booking.SessionId == session.Id))
+                {
+                    booking.Cancel(null, reason);
+                    session.ReleaseSeat();
+                }
+
+                session.Cancel(null, reason);
+
+                if (seats.Count > 0)
+                {
+                    await RefundHostAbsentSeatsAsync(session, seats, cancellationToken);
+                }
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
+        private async Task CloseHostAbsentSessionsAsync(
+            DateTime nowUtc,
+            CancellationToken cancellationToken)
+        {
+            var graceCutoff = nowUtc.AddMinutes(-_options.HostNoShowGraceMinutes);
+            var lookbackFloor = nowUtc.AddDays(-AttendanceBackfillDays);
+
+            var candidates = await _context.Sessions
+                .Where(session => session.Status == SessionStatus.Confirmed
+                    && session.StartsAtUtc <= graceCutoff
+                    && session.StartsAtUtc >= lookbackFloor)
+                .Take(BatchSize)
+                .ToListAsync(cancellationToken);
+
+            if (candidates.Count == 0)
+            {
+                return;
+            }
+
+            var candidateIds = candidates.Select(session => session.Id).ToList();
+
+            var hostedSessions = await _context.LiveRooms
+                .Where(room => candidateIds.Contains(room.SessionId)
+                    && room.Participants.Any(participant => participant.Role == ParticipantRole.Host))
+                .Select(room => room.SessionId)
+                .ToListAsync(cancellationToken);
+
+            var absentSessions = candidates
+                .Where(session => !hostedSessions.Contains(session.Id))
+                .ToList();
+
+            if (absentSessions.Count == 0)
+            {
+                return;
+            }
+
+            var absentIds = absentSessions.Select(session => session.Id).ToList();
+
+            var banPolicy = await InstructorBanPolicyResolver.ResolveAsync(_context, cancellationToken);
+
+            var paidSeats = await _context.SessionBookings
+                .Where(booking => absentIds.Contains(booking.SessionId)
+                    && booking.IsPaid
+                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                .Select(booking => new Seat(
+                    booking.SessionId,
+                    booking.LearnerId,
+                    booking.IsPaid,
+                    booking.Learner.UserId))
+                .ToListAsync(cancellationToken);
+
+            foreach (var session in absentSessions)
+            {
+                session.MarkNoShow();
+
+                var instructor = await _context.Instructors
+                    .Include(item => item.User)
+                    .FirstOrDefaultAsync(item => item.Id == session.InstructorId, cancellationToken);
+
+                if (instructor is not null && instructor.BannedAt is null && banPolicy.AutoBanEnabled)
+                {
+                    instructor.Ban(
+                        $"No-show: did not join session {session.Id} within {_options.HostNoShowGraceMinutes} minutes of the start",
+                        nowUtc.AddHours(banPolicy.DurationHours));
+                    instructor.User.IsActive = false;
+                }
+
+                var seats = paidSeats
+                    .Where(seat => seat.SessionId == session.Id)
+                    .ToList();
+
+                if (seats.Count > 0)
+                {
+                    await RefundHostAbsentSeatsAsync(session, seats, cancellationToken);
+                }
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
+        private async Task ReleaseSettledEarningsAsync(DateTime cutoffUtc, CancellationToken cancellationToken)        {
             var heldEarnings = await _context.TeacherWalletTransactions
                 .Include(t => t.Wallet)
                     .ThenInclude(w => w.Transactions)
@@ -309,6 +462,37 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             await _context.SaveChangesAsync(cancellationToken);
             return orphanedRooms.Count;
+        }
+
+        public async Task<int> LiftExpiredBansAsync(CancellationToken cancellationToken = default)
+        {
+            var now = DateTime.UtcNow;
+
+            var expired = await _context.Instructors
+                .Include(instructor => instructor.User)
+                .Where(instructor => instructor.BannedAt != null
+                    && instructor.BannedUntil != null
+                    && instructor.BannedUntil <= now)
+                .Take(BatchSize)
+                .ToListAsync(cancellationToken);
+
+            if (expired.Count == 0)
+            {
+                return 0;
+            }
+
+            foreach (var instructor in expired)
+            {
+                instructor.Unban();
+
+                if (!instructor.User.IsActive)
+                {
+                    instructor.User.IsActive = true;
+                }
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+            return expired.Count;
         }
 
         private sealed record Seat(

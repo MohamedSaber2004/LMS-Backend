@@ -59,6 +59,11 @@ namespace LMS.Domain.Enums
         CategoriesRead = 1501,
         CategoriesAdd = 1502,
         CategoriesUpdate = 1503,
-        CategoriesDelete = 1504
+        CategoriesDelete = 1504,
+
+        SubscriptionsRead = 1601,
+        SubscriptionsAdd = 1602,
+        SubscriptionsUpdate = 1603,
+        SubscriptionsDelete = 1604
     }
 }

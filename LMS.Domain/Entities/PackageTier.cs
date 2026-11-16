@@ -1,4 +1,5 @@
 using LMS.Domain.Common;
+using LMS.Domain.Enums;
 
 namespace LMS.Domain.Entities
 {
@@ -8,10 +9,10 @@ namespace LMS.Domain.Entities
         public decimal TotalHours { get; private set; }
         public int TotalFullSessions { get; private set; }
         public int TotalHalfSessions { get; private set; }
+        public SessionType Type { get; private set; }
         public decimal PricePerHour { get; private set; }
         public decimal TotalPrice { get; private set; }
         public string Description { get; private set; } = null!;
-        public int DisplayOrder { get; private set; }
 
         public static PackageTier Create(
             string name,
@@ -19,7 +20,7 @@ namespace LMS.Domain.Entities
             int totalFullSessions,
             int totalHalfSessions,
             string description,
-            int displayOrder,
+            SessionType type,
             decimal pricePerHour = 0m,
             decimal? totalPrice = null)
         {
@@ -32,8 +33,8 @@ namespace LMS.Domain.Entities
                 TotalHours = totalHours,
                 TotalFullSessions = fullSessions,
                 TotalHalfSessions = halfSessions,
+                Type = type,
                 Description = description,
-                DisplayOrder = displayOrder,
                 PricePerHour = pricePerHour,
                 TotalPrice = totalPrice ?? Math.Round(totalHours * pricePerHour, 2)
             };
@@ -45,7 +46,7 @@ namespace LMS.Domain.Entities
             int totalFullSessions,
             int totalHalfSessions,
             string description,
-            int displayOrder,
+            SessionType type,
             decimal pricePerHour = 0m,
             decimal? totalPrice = null)
         {
@@ -56,8 +57,8 @@ namespace LMS.Domain.Entities
             TotalHours = totalHours;
             TotalFullSessions = fullSessions;
             TotalHalfSessions = halfSessions;
+            Type = type;
             Description = description;
-            DisplayOrder = displayOrder;
             PricePerHour = pricePerHour;
             TotalPrice = totalPrice ?? Math.Round(totalHours * pricePerHour, 2);
         }

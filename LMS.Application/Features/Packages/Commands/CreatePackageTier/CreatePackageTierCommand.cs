@@ -4,6 +4,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -14,13 +15,13 @@ namespace LMS.Application.Features.Packages.Commands.CreatePackageTier
     public class CreatePackageTierCommand : IRequest<Result<PackageTierDto>>
     {
         public string Name { get; set; } = string.Empty;
+        public SessionType Type { get; set; } = SessionType.OneToOne;
         public decimal TotalHours { get; set; }
         public int TotalFullSessions { get; set; }
         public int TotalHalfSessions { get; set; }
         public decimal PricePerHour { get; set; }
         public decimal? TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
-        public int DisplayOrder { get; set; }
     }
 
     public class CreatePackageTierCommandValidator : AbstractValidator<CreatePackageTierCommand>
@@ -62,10 +63,6 @@ namespace LMS.Application.Features.Packages.Commands.CreatePackageTier
                 .MaximumLength(DescriptionMaxLength)
                 .WithMessage(localizer[LocalizationKeys.Packages.TierDescriptionTooLong, DescriptionMaxLength].Value);
 
-            RuleFor(x => x.DisplayOrder)
-                .GreaterThanOrEqualTo(0)
-                .WithMessage(localizer[LocalizationKeys.Packages.TierDisplayOrderInvalid].Value);
-
             RuleFor(x => x)
                 .CustomAsync(async (command, validationContext, cancellationToken) =>
                 {
@@ -76,7 +73,7 @@ namespace LMS.Application.Features.Packages.Commands.CreatePackageTier
 
                     var hours = command.TotalHours;
                     var isDuplicate = await _context.PackageTiers
-                        .AnyAsync(t => t.TotalHours == hours, cancellationToken);
+                        .AnyAsync(t => t.Type == command.Type && t.TotalHours == hours, cancellationToken);
 
                     if (!isDuplicate)
                     {
@@ -109,24 +106,13 @@ namespace LMS.Application.Features.Packages.Commands.CreatePackageTier
             CreatePackageTierCommand request,
             CancellationToken cancellationToken)
         {
-            var displayOrder = request.DisplayOrder;
-            if (displayOrder == 0)
-            {
-                var maxOrder = await _context.PackageTiers
-                    .AsNoTracking()
-                    .Select(t => (int?)t.DisplayOrder)
-                    .MaxAsync(cancellationToken);
-
-                displayOrder = (maxOrder ?? 0) + 1;
-            }
-
             var tier = PackageTier.Create(
                 request.Name.Trim(),
                 request.TotalHours,
                 request.TotalFullSessions,
                 request.TotalHalfSessions,
                 request.Description.Trim(),
-                displayOrder,
+                request.Type,
                 request.PricePerHour,
                 request.TotalPrice);
 

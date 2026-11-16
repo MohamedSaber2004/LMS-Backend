@@ -68,35 +68,41 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 throw new NotFoundException(LocalizationKeys.Sessions.SlotNotFound);
             }
 
-            var isTrial = await SessionsValidation.HasFreeTrialAsync(
-                _context, learnerId, cancellationToken);
+            var isTrial = request.Type == SessionType.OneToOne
+                && await SessionsValidation.HasFreeTrialAsync(_context, learnerId, cancellationToken);
             decimal sessionPrice = 0m;
+            LearnerPackage? package = null;
 
             if (!isTrial)
             {
-                var requiredHours = durationMinutes == 25 ? 0.5m : 1.0m;
-                var hasActivePackage = await _context.LearnerPackages
-                    .AnyAsync(lp => lp.LearnerId == learnerId
-                        && lp.IsActive
-                        && lp.RemainingHours >= requiredHours,
-                        cancellationToken);
+                var requiredSessions = SessionsValidation.ResolveSessionCredits(durationMinutes);
+                var requiredHours = SessionsValidation.ResolveSessionHours(durationMinutes);
 
-                if (!hasActivePackage)
-                {
-                    throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
-                }
+                package = await _context.LearnerPackages
+                    .Where(lp => lp.LearnerId == learnerId
+                        && lp.IsActive
+                        && lp.Type == request.Type
+                        && lp.RemainingSessions >= requiredSessions)
+                    .OrderBy(lp => lp.CreatedAt)
+                    .FirstOrDefaultAsync(cancellationToken)
+                    ?? throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
 
                 sessionPrice = Math.Round(instructor.HourlyRate * requiredHours, 2);
+                package.DeductSessions(requiredSessions);
             }
+
+            var seatCapacity = request.Type == SessionType.Group
+                ? _scheduling.GroupSessionSeatCapacity
+                : 1;
 
             var session = Session.Create(
                 request.InstructorId,
-                SessionType.OneToOne,
+                request.Type,
                 pick.StartsAtUtc,
                 pick.EndsAtUtc,
                 sessionPrice,
                 title: isTrial ? _localizer[LocalizationKeys.Sessions.FreeTrialLessonTitle].Value : null,
-                seatCapacity: 1,
+                seatCapacity: seatCapacity,
                 durationMinutes: durationMinutes,
                 isTrial: isTrial,
                 hourlyRateSnapshot: instructor.HourlyRate,
@@ -106,9 +112,25 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
             booking.Confirm();
 
+            var now = DateTime.UtcNow;
+
             if (isTrial)
             {
                 session.Confirm();
+            }
+            else
+            {
+                booking.MarkPaid(now);
+                session.Confirm();
+                session.MarkPaid(now);
+
+                await SessionEarnings.HoldAsync(
+                    _context,
+                    session,
+                    booking.Id,
+                    sessionPrice,
+                    instructor.CommissionRate,
+                    cancellationToken);
             }
 
             session.ReserveSeat();
@@ -126,11 +148,18 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
             await _context.SessionBookings.AddAsync(booking, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
+            var message = isTrial
+                ? _localizer[LocalizationKeys.Sessions.BookingTrialReadySuccess].Value
+                : request.Type == SessionType.Group
+                    ? _localizer[
+                        LocalizationKeys.Sessions.GroupSlotCreatedSuccess,
+                        session.StartsAtUtc.ToString("yyyy-MM-dd HH:mm"),
+                        _scheduling.GroupJoinCutoffHours].Value
+                    : _localizer[LocalizationKeys.Sessions.BookingCreatedSuccess].Value;
+
             return Result<SessionDto>.Success(
                 SessionMapper.ToDto(session, instructor.User?.FullName ?? string.Empty, booking),
-                _localizer[isTrial
-                    ? LocalizationKeys.Sessions.BookingTrialReadySuccess
-                    : LocalizationKeys.Sessions.BookingCreatedSuccess].Value,
+                message,
                 StatusCodes.Status201Created);
         }
     }

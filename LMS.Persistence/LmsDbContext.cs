@@ -51,6 +51,13 @@ namespace LMS.Persistence
         public DbSet<TeacherWallet> TeacherWallets { get; set; }
         public DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; set; }
         public DbSet<SessionReview> SessionReviews { get; set; }
+        public DbSet<AiAgent> AiAgents { get; set; }
+        public DbSet<AiAgentConversation> AiAgentConversations { get; set; }
+        public DbSet<AiAgentMessage> AiAgentMessages { get; set; }
+        public DbSet<TrialPeriod> TrialPeriods { get; set; }
+        public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
+        public DbSet<LearnerSubscription> LearnerSubscriptions { get; set; }
+        public DbSet<InstructorBanPolicy> InstructorBanPolicies { get; set; }
 
         public LmsDbContext(
             ICurrentUserService currentUserService,

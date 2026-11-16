@@ -1,4 +1,5 @@
 using LMS.Domain.Common;
+using LMS.Domain.Enums;
 
 namespace LMS.Domain.Entities
 {
@@ -11,67 +12,60 @@ namespace LMS.Domain.Entities
         public virtual Instructor? Instructor { get; private set; }
 
         public string PackageName { get; private set; } = null!;
+        public SessionType Type { get; private set; }
         public decimal TotalHours { get; private set; }
         public decimal RemainingHours { get; private set; }
+        public int TotalSessions { get; private set; }
+        public int RemainingSessions { get; private set; }
         public decimal HourlyRateSnapshot { get; private set; }
         public decimal TotalPrice { get; private set; }
+
+        private const int MinutesPerSession = 30;
 
         public static LearnerPackage Create(
             Guid learnerId,
             string packageName,
-            decimal totalHours,
+            int totalSessions,
+            SessionType type,
             decimal hourlyRateSnapshot = 0m,
             Guid? instructorId = null,
             decimal? totalPrice = null)
         {
+            var totalHours = ToHours(totalSessions);
+
             return new LearnerPackage
             {
                 LearnerId = learnerId,
                 InstructorId = instructorId,
                 PackageName = packageName,
+                Type = type,
                 TotalHours = totalHours,
                 RemainingHours = totalHours,
+                TotalSessions = totalSessions,
+                RemainingSessions = totalSessions,
                 HourlyRateSnapshot = hourlyRateSnapshot,
                 TotalPrice = totalPrice ?? Math.Round(totalHours * hourlyRateSnapshot, 2)
             };
         }
 
-        public static LearnerPackage Create(
-            Guid learnerId,
-            Guid? instructorId,
-            string packageName,
-            decimal totalHours,
-            decimal hourlyRateSnapshot)
+        public void DeductSessions(int sessions)
         {
-            return Create(learnerId, packageName, totalHours, hourlyRateSnapshot, instructorId);
-        }
+            RemainingSessions = Math.Max(0, RemainingSessions - sessions);
+            RemainingHours = ToHours(RemainingSessions);
 
-        public void DeductHours(decimal hours)
-        {
-            RemainingHours = Math.Max(0, RemainingHours - hours);
-            if (RemainingHours <= 0)
+            if (RemainingSessions == 0)
             {
                 Deactive();
             }
         }
 
-        public void RefundHours(decimal hours)
+        public void RefundSessions(int sessions)
         {
-            RemainingHours += hours;
+            RemainingSessions += sessions;
+            RemainingHours = ToHours(RemainingSessions);
             Active();
         }
 
-        public void AdjustHours(decimal newRemainingHours)
-        {
-            RemainingHours = Math.Max(0, newRemainingHours);
-            if (RemainingHours > 0)
-            {
-                Active();
-            }
-            else
-            {
-                Deactive();
-            }
-        }
+        private static decimal ToHours(int sessions) => sessions * MinutesPerSession / 60m;
     }
 }

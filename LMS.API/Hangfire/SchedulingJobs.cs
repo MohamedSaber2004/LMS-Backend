@@ -31,6 +31,13 @@ namespace LMS.API.Hangfire
             {
                 _logger.LogInformation("Session lifecycle closed {Closed} elapsed session(s).", closed);
             }
+
+            var lifted = await _sessionLifecycle.LiftExpiredBansAsync(CancellationToken.None);
+
+            if (lifted > 0)
+            {
+                _logger.LogInformation("Ban lifecycle lifted {Lifted} expired instructor ban(s).", lifted);
+            }
         }
 
         public async Task CleanupOrphanedLiveRoomsAsync()

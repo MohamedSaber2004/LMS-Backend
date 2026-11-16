@@ -1,4 +1,5 @@
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,6 +16,10 @@ namespace LMS.Persistence.Configurations
             builder.Property(t => t.Name)
                 .HasMaxLength(150)
                 .IsRequired();
+
+            builder.Property(t => t.Type)
+                .IsRequired()
+                .HasDefaultValue(SessionType.OneToOne);
 
             builder.Property(t => t.TotalHours)
                 .HasPrecision(6, 2)
@@ -40,17 +45,13 @@ namespace LMS.Persistence.Configurations
                 .HasMaxLength(500)
                 .IsRequired();
 
-            builder.Property(t => t.DisplayOrder)
-                .IsRequired();
-
             builder.Property(t => t.CreatedBy)
                 .IsRequired();
 
             builder.Property(t => t.Version)
                 .IsRowVersion();
 
-            builder.HasIndex(t => t.DisplayOrder);
-            builder.HasIndex(t => t.TotalHours);
+            builder.HasIndex(t => new { t.Type, t.TotalHours });
             builder.HasIndex(t => t.IsDeleted);
 
             builder.HasQueryFilter(t => !t.IsDeleted);

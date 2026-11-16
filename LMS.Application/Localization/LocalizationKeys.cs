@@ -283,28 +283,20 @@ namespace LMS.Application.Localization
             public const string RescheduleApprovedSuccess = "Sessions.RescheduleApprovedSuccess";
             public const string RescheduleDeclinedSuccess = "Sessions.RescheduleDeclinedSuccess";
             public const string DurationInvalid = "Sessions.DurationInvalid";
+            public const string SessionTypeInvalid = "Sessions.SessionTypeInvalid";
             public const string InsufficientPackageHours = "Sessions.InsufficientPackageHours";
             public const string AttendanceAlreadyConfirmed = "Sessions.AttendanceAlreadyConfirmed";
             public const string CannotConfirmCancelled = "Sessions.CannotConfirmCancelled";
             public const string AttendanceConfirmedSuccess = "Sessions.AttendanceConfirmedSuccess";
-            public const string SessionNotPayable = "Sessions.SessionNotPayable";
-            public const string GroupSessionNotPayable = "Sessions.GroupSessionNotPayable";
-            public const string PaymentNotRequiredTrial = "Sessions.PaymentNotRequiredTrial";
-            public const string PaymentWindowPassed = "Sessions.PaymentWindowPassed";
-            public const string PaymentAlreadyCompleted = "Sessions.PaymentAlreadyCompleted";
-            public const string PaymentSuccess = "Sessions.PaymentSuccess";
             public const string FreeTrialLessonTitle = "Sessions.FreeTrialLessonTitle";
-            public const string GroupTitleRequired = "Sessions.GroupTitleRequired";
-            public const string GroupTitleTooLong = "Sessions.GroupTitleTooLong";
-            public const string GroupSeatCapacityInvalid = "Sessions.GroupSeatCapacityInvalid";
-            public const string GroupPublishedSuccess = "Sessions.GroupPublishedSuccess";
             public const string GroupSessionsRetrieved = "Sessions.GroupSessionsRetrieved";
             public const string GroupSeatReservedSuccess = "Sessions.GroupSeatReservedSuccess";
+            public const string GroupSlotCreatedSuccess = "Sessions.GroupSlotCreatedSuccess";
+            public const string GroupSlotCutoffPassed = "Sessions.GroupSlotCutoffPassed";
             public const string GroupSeatAlreadyHeld = "Sessions.GroupSeatAlreadyHeld";
             public const string GroupSeatsFull = "Sessions.GroupSeatsFull";
             public const string GroupSeatsClosedByType = "Sessions.GroupSeatsClosedByType";
             public const string GroupSeatsClosedByStatus = "Sessions.GroupSeatsClosedByStatus";
-            public const string GroupSeatsClosedByTime = "Sessions.GroupSeatsClosedByTime";
             public const string AttendanceSheetRetrieved = "Sessions.AttendanceSheetRetrieved";
         }
 
@@ -415,6 +407,22 @@ namespace LMS.Application.Localization
             public const string CategoriesRetrieved = "CourseCategories.CategoriesRetrieved";
         }
 
+        public static class TrialPeriods
+        {
+            public const string IdRequired = "TrialPeriods.IdRequired";
+            public const string NotFound = "TrialPeriods.NotFound";
+            public const string NameRequired = "TrialPeriods.NameRequired";
+            public const string NameTooLong = "TrialPeriods.NameTooLong";
+            public const string StartRequired = "TrialPeriods.StartRequired";
+            public const string EndsAfterStart = "TrialPeriods.EndsAfterStart";
+            public const string SessionsPerLearnerInvalid = "TrialPeriods.SessionsPerLearnerInvalid";
+            public const string OverlappingPeriod = "TrialPeriods.OverlappingPeriod";
+            public const string CreatedSuccess = "TrialPeriods.CreatedSuccess";
+            public const string UpdatedSuccess = "TrialPeriods.UpdatedSuccess";
+            public const string DeletedSuccess = "TrialPeriods.DeletedSuccess";
+            public const string Retrieved = "TrialPeriods.Retrieved";
+        }
+
         public static class Countries
         {            public const string CountryEnNameRequired = "Countries.CountryEnNameRequired";
             public const string CountryEnNameTooLong = "Countries.CountryEnNameTooLong";
@@ -517,7 +525,6 @@ namespace LMS.Application.Localization
             public const string TierSessionsInvalid = "Packages.TierSessionsInvalid";
             public const string TierDescriptionRequired = "Packages.TierDescriptionRequired";
             public const string TierDescriptionTooLong = "Packages.TierDescriptionTooLong";
-            public const string TierDisplayOrderInvalid = "Packages.TierDisplayOrderInvalid";
             public const string TierIdRequired = "Packages.TierIdRequired";
         }
 
@@ -529,6 +536,39 @@ namespace LMS.Application.Localization
             public const string WithdrawalAmountMustBePositive = "Wallets.WithdrawalAmountMustBePositive";
             public const string WithdrawalAmountExceedsBalance = "Wallets.WithdrawalAmountExceedsBalance";
             public const string WithdrawalSuccess = "Wallets.WithdrawalSuccess";
+        }
+
+        public static class Subscriptions        {
+            public const string PlanIdRequired = "Subscriptions.PlanIdRequired";
+            public const string PlanNotFound = "Subscriptions.PlanNotFound";
+            public const string PlanUnavailable = "Subscriptions.PlanUnavailable";
+            public const string PlanNameRequired = "Subscriptions.PlanNameRequired";
+            public const string PlanNameTooLong = "Subscriptions.PlanNameTooLong";
+            public const string PlanDescriptionRequired = "Subscriptions.PlanDescriptionRequired";
+            public const string PlanDescriptionTooLong = "Subscriptions.PlanDescriptionTooLong";
+            public const string PlanPriceInvalid = "Subscriptions.PlanPriceInvalid";
+            public const string PlanDurationInvalid = "Subscriptions.PlanDurationInvalid";
+            public const string PlanDeviceLimitInvalid = "Subscriptions.PlanDeviceLimitInvalid";
+            public const string PlanCategoryRequired = "Subscriptions.PlanCategoryRequired";
+            public const string PlanCategoryNotFound = "Subscriptions.PlanCategoryNotFound";
+            public const string DuplicatePlanForCategory = "Subscriptions.DuplicatePlanForCategory";
+            public const string PlanInUse = "Subscriptions.PlanInUse";
+            public const string PlanCreatedSuccess = "Subscriptions.PlanCreatedSuccess";
+            public const string PlanUpdatedSuccess = "Subscriptions.PlanUpdatedSuccess";
+            public const string PlanDeletedSuccess = "Subscriptions.PlanDeletedSuccess";
+            public const string PlansRetrieved = "Subscriptions.PlansRetrieved";
+            public const string PlanRetrieved = "Subscriptions.PlanRetrieved";
+            public const string SubscriptionNotFound = "Subscriptions.SubscriptionNotFound";
+            public const string SubscriptionRequired = "Subscriptions.SubscriptionRequired";
+            public const string SubscriptionActivatedSuccess = "Subscriptions.SubscriptionActivatedSuccess";
+            public const string MySubscriptionsRetrieved = "Subscriptions.MySubscriptionsRetrieved";
+        }
+
+        public static class InstructorBanPolicy
+        {
+            public const string Retrieved = "InstructorBanPolicy.Retrieved";
+            public const string Updated = "InstructorBanPolicy.Updated";
+            public const string DurationOutOfRange = "InstructorBanPolicy.DurationOutOfRange";
         }
 
         public static class AdminManagement

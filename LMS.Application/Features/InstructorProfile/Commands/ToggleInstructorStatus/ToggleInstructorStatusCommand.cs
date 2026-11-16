@@ -39,6 +39,11 @@ namespace LMS.Application.Features.InstructorProfile.Commands.ToggleInstructorSt
             user.IsActive = !user.IsActive;
             user.UpdatedAt = DateTime.UtcNow;
 
+            if (user.IsActive)
+            {
+                instructor.Unban();
+            }
+
             await _context.SaveChangesAsync(cancellationToken);
 
             return Result<bool>.Success(

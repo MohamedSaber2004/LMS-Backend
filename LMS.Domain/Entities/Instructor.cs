@@ -23,6 +23,24 @@ namespace LMS.Domain.Entities
 
         public bool VacationMode { get; private set; }
 
+        public DateTime? BannedAt { get; private set; }
+        public string? BanReason { get; private set; }
+        public DateTime? BannedUntil { get; private set; }
+
+        public void Ban(string reason, DateTime bannedUntilUtc)
+        {
+            BannedAt = AppNow;
+            BanReason = reason;
+            BannedUntil = bannedUntilUtc;
+        }
+
+        public void Unban()
+        {
+            BannedAt = null;
+            BanReason = null;
+            BannedUntil = null;
+        }
+
         public virtual InstructorApplication? Application { get; private set; }
         public virtual TeacherWallet? Wallet { get; private set; }
 

@@ -64,7 +64,7 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                 })
                 .ToListAsync(cancellationToken);
 
-            var hasFreeTrial = await SessionsValidation.HasFreeTrialAsync(
+            var remainingFreeTrials = await SessionsValidation.RemainingFreeTrialsAsync(
                 _context, learnerId, cancellationToken);
 
             var activePackages = packages.Where(p => p.IsActive && p.RemainingHours > 0).ToList();
@@ -77,7 +77,8 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                 TotalSessions = totalSessions,
                 RemainingSessions = remainingSessions,
                 ActivePlanName = activePlanName,
-                HasFreeTrialAvailable = hasFreeTrial,
+                HasFreeTrialAvailable = remainingFreeTrials > 0,
+                RemainingFreeTrials = remainingFreeTrials,
                 Packages = packages
             };
 

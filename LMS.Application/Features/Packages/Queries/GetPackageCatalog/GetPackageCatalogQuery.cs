@@ -32,7 +32,7 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
         {
             var tiers = await _context.PackageTiers
                 .AsNoTracking()
-                .OrderBy(t => t.DisplayOrder)
+                .OrderBy(t => t.TotalHours)
                 .ToListAsync(cancellationToken);
 
             if (tiers.Count == 0)
@@ -45,6 +45,7 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
                 {
                     Id = t.Id,
                     Name = t.Name,
+                    Type = t.Type,
                     TotalHours = t.TotalHours,
                     TotalFullSessions = t.TotalFullSessions,
                     TotalHalfSessions = t.TotalHalfSessions,

@@ -10,18 +10,58 @@ namespace LMS.Application.Features.Sessions
     internal static class SessionsValidation
     {
         public static int ResolveDurationMinutes(AcademicSessionDuration duration)
-            => (int)duration is 25 or 50 ? (int)duration : 50;
+            => (int)duration is 30 or 60 ? (int)duration : 60;
+
+        public static decimal ResolveSessionHours(int durationMinutes)
+            => durationMinutes / 60m;
+
+        public static int ResolveSessionCredits(int durationMinutes)
+            => (int)Math.Ceiling(durationMinutes / 30m);
 
         public static async Task<bool> HasFreeTrialAsync(
             ILmsDbContext context,
             Guid learnerId,
             CancellationToken cancellationToken)
         {
-            return !await context.Sessions.AnyAsync(
-                session => session.Bookings.Any(booking => booking.LearnerId == learnerId)
-                    && session.IsTrial
-                    && session.Status != SessionStatus.Cancelled,
+            return await RemainingFreeTrialsAsync(context, learnerId, cancellationToken) > 0;
+        }
+
+        public static async Task<int> RemainingFreeTrialsAsync(
+            ILmsDbContext context,
+            Guid learnerId,
+            CancellationToken cancellationToken)
+        {
+            var now = DateTime.UtcNow;
+            var period = await ResolveCurrentTrialPeriodAsync(context, now, cancellationToken);
+
+            if (period is null)
+            {
+                return 0;
+            }
+
+            var used = await context.SessionBookings.CountAsync(
+                booking => booking.LearnerId == learnerId
+                    && booking.Session.IsTrial
+                    && booking.Session.Status != SessionStatus.Cancelled
+                    && booking.CreatedAt >= period.StartsAtUtc
+                    && booking.CreatedAt < period.EndsAtUtc,
                 cancellationToken);
+
+            return Math.Max(0, period.SessionsPerLearner - used);
+        }
+
+        public static Task<TrialPeriod?> ResolveCurrentTrialPeriodAsync(
+            ILmsDbContext context,
+            DateTime nowUtc,
+            CancellationToken cancellationToken)
+        {
+            return context.TrialPeriods
+                .AsNoTracking()
+                .Where(period => period.IsActive
+                    && period.StartsAtUtc <= nowUtc
+                    && period.EndsAtUtc > nowUtc)
+                .OrderByDescending(period => period.StartsAtUtc)
+                .FirstOrDefaultAsync(cancellationToken);
         }
 
         public static async Task<BookingSlotPick> ResolveRequestedWindowAsync(
@@ -264,9 +304,9 @@ namespace LMS.Application.Features.Sessions
         }
 
         public static int LargestBreakMinutes(SchedulingOptions scheduling)
-            => scheduling.BreakMinutes25 > scheduling.BreakMinutes50
-                ? scheduling.BreakMinutes25
-                : scheduling.BreakMinutes50;
+            => scheduling.BreakMinutes30 > scheduling.BreakMinutes60
+                ? scheduling.BreakMinutes30
+                : scheduling.BreakMinutes60;
 
         public static bool BreakIsTooShort(
             SchedulingOptions scheduling,

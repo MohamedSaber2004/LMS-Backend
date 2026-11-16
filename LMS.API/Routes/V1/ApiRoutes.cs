@@ -86,7 +86,6 @@ namespace LMS.API.Routes.V1
             public const string ConfirmAttendance = "{id:guid}/confirm-attendance";
             public const string Reschedule = "{id:guid}/reschedule";
             public const string Participants = "{id:guid}/participants";
-            public const string Pay = "{id:guid}/pay";
             public const string Group = "group";
             public const string JoinGroup = "group/{id:guid}/join";
         }
@@ -124,6 +123,14 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Learner.Base + "/sessions";
                 public const string Rate = "{id:guid}/rate";
+            }
+
+            public static class Subscriptions
+            {
+                public const string Base = Learner.Base + "/subscriptions";
+                public const string Plans = "plans";
+                public const string Subscribe = "subscribe";
+                public const string My = "my";
             }
         }
 
@@ -169,6 +176,29 @@ namespace LMS.API.Routes.V1
                 public const string Base = Admin.Base;
                 public const string Catalog = "permissions";
                 public const string ForUser = "users/{id:guid}/permissions";
+            }
+
+            public static class TrialPeriods
+            {
+                public const string Base = Admin.Base + "/trial-periods";
+                public const string GetAll = "";
+                public const string Add = "";
+                public const string UpdateById = "{id:guid}";
+                public const string DeleteById = "{id:guid}";
+            }
+
+            public static class SubscriptionPlans
+            {
+                public const string Base = Admin.Base + "/subscription-plans";
+                public const string GetAll = "";
+                public const string Add = "";
+                public const string UpdateById = "{id:guid}";
+                public const string DeleteById = "{id:guid}";
+            }
+
+            public static class Settings
+            {
+                public const string InstructorBan = Admin.Base + "/settings/instructor-ban";
             }
         }
 

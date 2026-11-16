@@ -8,13 +8,13 @@ namespace LMS.Application.Features.Packages.DTOs
         {
             Id = tier.Id,
             Name = tier.Name,
+            Type = tier.Type,
             TotalHours = tier.TotalHours,
             TotalFullSessions = tier.TotalFullSessions,
             TotalHalfSessions = tier.TotalHalfSessions,
             PricePerHour = tier.PricePerHour,
             TotalPrice = tier.TotalPrice,
-            Description = tier.Description,
-            DisplayOrder = tier.DisplayOrder
+            Description = tier.Description
         };
     }
 }

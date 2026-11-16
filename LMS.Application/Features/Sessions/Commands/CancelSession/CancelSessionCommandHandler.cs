@@ -5,6 +5,7 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
+using LMS.Application.Common.Services;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
@@ -60,6 +61,16 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
 
             if (actor == SessionActor.Teacher)
             {
+                var banPolicy = await InstructorBanPolicyResolver.ResolveAsync(_context, cancellationToken);
+
+                if (banPolicy.AutoBanEnabled)
+                {
+                    session.Instructor.Ban(
+                        $"Instructor cancelled session {session.Id}",
+                        DateTime.UtcNow.AddHours(banPolicy.DurationHours));
+                    session.Instructor.User.IsActive = false;
+                }
+
                 foreach (var booking in HeldBookings(session))
                 {
                     booking.Cancel(actorUserId, request.Reason);
@@ -123,13 +134,13 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
                 return;
             }
 
-            var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+            var sessionsToRefund = session.Credits;
             var package = await _context.LearnerPackages
-                .Where(lp => lp.LearnerId == booking.LearnerId)
+                .Where(lp => lp.LearnerId == booking.LearnerId && lp.Type == session.Type)
                 .OrderByDescending(lp => lp.CreatedAt)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            package?.RefundHours(hoursToRefund);
+            package?.RefundSessions(sessionsToRefund);
 
             var wallet = await HeldEarningsWalletAsync(session, cancellationToken);
             wallet?.ReverseSeatEarnings(booking.Id);

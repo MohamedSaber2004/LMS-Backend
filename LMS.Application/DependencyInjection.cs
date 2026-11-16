@@ -41,7 +41,6 @@ using LMS.Application.Features.Sessions.Commands.CancelSession;
 using LMS.Application.Features.Sessions.Commands.CreateBooking;
 using LMS.Application.Features.Sessions.Commands.DeclineReschedule;
 using LMS.Application.Features.Sessions.Commands.JoinGroupSession;
-using LMS.Application.Features.Sessions.Commands.PublishGroupSession;
 using LMS.Application.Features.Sessions.Commands.RequestReschedule;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
 using LMS.Application.Features.Sessions.Queries.GetGroupSessions;
@@ -60,6 +59,9 @@ using LMS.Application.Features.HelpCenter.Queries.GetHelpArticlesPagginated;
 using LMS.Application.Features.CourseCategories.Commands.Admin.AddCourseCategory;
 using LMS.Application.Features.CourseCategories.Commands.Admin.DeleteCourseCategory;
 using LMS.Application.Features.CourseCategories.Commands.Admin.UpdateCourseCategory;
+using LMS.Application.Features.TrialPeriods.Commands.Admin.AddTrialPeriod;
+using LMS.Application.Features.TrialPeriods.Commands.Admin.DeleteTrialPeriod;
+using LMS.Application.Features.TrialPeriods.Commands.Admin.UpdateTrialPeriod;
 using LMS.Application.Features.Courses.Commands.Admin.AddCourse;
 using LMS.Application.Features.Courses.Commands.Admin.UpdateCourse;
 using LMS.Application.Features.Courses.Commands.Admin.DeleteCourse;
@@ -167,7 +169,6 @@ namespace LMS.Application
             services.AddTransient<IValidator<GetSessionByIdQuery>, GetSessionByIdQueryValidator>();
             services.AddTransient<IValidator<GetBookableSlotsQuery>, GetBookableSlotsQueryValidator>();
             services.AddTransient<IValidator<CreateBookingCommand>, CreateBookingCommandValidator>();
-            services.AddTransient<IValidator<PublishGroupSessionCommand>, PublishGroupSessionCommandValidator>();
             services.AddTransient<IValidator<JoinGroupSessionCommand>, JoinGroupSessionCommandValidator>();
             services.AddTransient<IValidator<GetGroupSessionsQuery>, GetGroupSessionsQueryValidator>();
             services.AddTransient<IValidator<CancelSessionCommand>, CancelSessionCommandValidator>();
@@ -177,6 +178,9 @@ namespace LMS.Application
             services.AddTransient<IValidator<AddCourseCategoryCommand>, AddCourseCategoryCommandValidator>();
             services.AddTransient<IValidator<UpdateCourseCategoryCommand>, UpdateCourseCategoryCommandValidator>();
             services.AddTransient<IValidator<DeleteCourseCategoryCommand>, DeleteCourseCategoryCommandValidator>();
+            services.AddTransient<IValidator<AddTrialPeriodCommand>, AddTrialPeriodCommandValidator>();
+            services.AddTransient<IValidator<UpdateTrialPeriodCommand>, UpdateTrialPeriodCommandValidator>();
+            services.AddTransient<IValidator<DeleteTrialPeriodCommand>, DeleteTrialPeriodCommandValidator>();
             services.AddTransient<IValidator<AddHelpCategoryCommand>, AddHelpCategoryCommandValidator>();
             services.AddTransient<IValidator<UpdateHelpCategoryCommand>, UpdateHelpCategoryCommandValidator>();
             services.AddTransient<IValidator<DeleteHelpCategoryCommand>, DeleteHelpCategoryCommandValidator>();
@@ -232,6 +236,13 @@ namespace LMS.Application
             services.AddTransient<IValidator<LMS.Application.Features.Packages.Commands.CreatePackageTier.CreatePackageTierCommand>, LMS.Application.Features.Packages.Commands.CreatePackageTier.CreatePackageTierCommandValidator>();
             services.AddTransient<IValidator<LMS.Application.Features.Packages.Commands.UpdatePackageTier.UpdatePackageTierCommand>, LMS.Application.Features.Packages.Commands.UpdatePackageTier.UpdatePackageTierCommandValidator>();
             services.AddTransient<IValidator<LMS.Application.Features.Packages.Commands.DeletePackageTier.DeletePackageTierCommand>, LMS.Application.Features.Packages.Commands.DeletePackageTier.DeletePackageTierCommandValidator>();
+
+            services.AddTransient<IValidator<LMS.Application.Features.Subscriptions.Commands.Admin.AddSubscriptionPlan.AddSubscriptionPlanCommand>, LMS.Application.Features.Subscriptions.Commands.Admin.AddSubscriptionPlan.AddSubscriptionPlanCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Subscriptions.Commands.Admin.UpdateSubscriptionPlan.UpdateSubscriptionPlanCommand>, LMS.Application.Features.Subscriptions.Commands.Admin.UpdateSubscriptionPlan.UpdateSubscriptionPlanCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Subscriptions.Commands.Admin.DeleteSubscriptionPlan.DeleteSubscriptionPlanCommand>, LMS.Application.Features.Subscriptions.Commands.Admin.DeleteSubscriptionPlan.DeleteSubscriptionPlanCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan.SubscribeToPlanCommand>, LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan.SubscribeToPlanCommandValidator>();
+
+            services.AddTransient<IValidator<LMS.Application.Features.InstructorBanPolicy.Commands.UpdateInstructorBanPolicy.UpdateInstructorBanPolicyCommand>, LMS.Application.Features.InstructorBanPolicy.Commands.UpdateInstructorBanPolicy.UpdateInstructorBanPolicyCommandValidator>();
 
             services.AddScoped<IUserAccountDeletionService, UserAccountDeletionService>();
 

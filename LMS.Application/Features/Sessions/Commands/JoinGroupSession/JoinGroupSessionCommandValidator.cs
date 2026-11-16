@@ -82,13 +82,13 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 return;
             }
 
-            if (session.StartsAtUtc <= DateTime.UtcNow)
+            if (session.StartsAtUtc - DateTime.UtcNow <= TimeSpan.FromHours(_scheduling.GroupJoinCutoffHours))
             {
                 context.AddFailure(
                     nameof(JoinGroupSessionCommand.SessionId),
                     _localizer[
-                        LocalizationKeys.Sessions.GroupSeatsClosedByTime,
-                        session.StartsAtUtc.ToString("yyyy-MM-dd HH:mm")].Value);
+                        LocalizationKeys.Sessions.GroupSlotCutoffPassed,
+                        _scheduling.GroupJoinCutoffHours].Value);
                 return;
             }
 
@@ -150,11 +150,12 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 return;
             }
 
-            var requiredHours = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+            var requiredSessions = session.Credits;
 
             if (!await _context.LearnerPackages.AnyAsync(package => package.LearnerId == learnerId
                     && package.IsActive
-                    && package.RemainingHours >= requiredHours,
+                    && package.Type == SessionType.Group
+                    && package.RemainingSessions >= requiredSessions,
                     cancellationToken))
             {
                 context.AddFailure(

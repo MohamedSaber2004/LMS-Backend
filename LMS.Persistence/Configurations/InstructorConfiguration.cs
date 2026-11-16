@@ -58,6 +58,12 @@ namespace LMS.Persistence.Configurations
                 .IsRequired()
                 .HasDefaultValue(false);
 
+            builder.Property(instructor => instructor.BanReason)
+                .HasMaxLength(500);
+
+            builder.HasIndex(instructor => instructor.BannedAt);
+            builder.HasIndex(instructor => instructor.BannedUntil);
+
             builder.Property(instructor => instructor.CreatedBy)
                 .IsRequired();
 

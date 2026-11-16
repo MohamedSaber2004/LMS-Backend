@@ -49,6 +49,16 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
 
             var booking = session.Bookings.FirstOrDefault(item => item.LearnerId == learnerId);
 
+            if (booking is not null && booking.HoldsSeat() && (booking.IsPaid || session.IsTrial))
+            {
+                return Result<SessionDto>.Success(
+                    SessionMapper.ToDto(
+                        session,
+                        session.Instructor?.User?.FullName ?? string.Empty,
+                        booking),
+                    _localizer[LocalizationKeys.Sessions.GroupSeatReservedSuccess].Value);
+            }
+
             if (booking is null)
             {
                 booking = SessionBooking.Create(session.Id, learnerId);
@@ -60,6 +70,36 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
             }
 
             booking.Confirm();
+
+            var requiredSessions = session.Credits;
+            var grossAmount = session.Price > 0
+                ? session.Price
+                : Math.Round(session.HourlyRateSnapshot * SessionsValidation.ResolveSessionHours(session.DurationMinutes), 2);
+
+            var package = await _context.LearnerPackages
+                .Where(lp => lp.LearnerId == learnerId
+                    && lp.IsActive
+                    && lp.Type == SessionType.Group
+                    && lp.RemainingSessions >= requiredSessions)
+                .OrderBy(lp => lp.CreatedAt)
+                .FirstOrDefaultAsync(cancellationToken)
+                ?? throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
+
+            package.DeductSessions(requiredSessions);
+
+            var now = DateTime.UtcNow;
+            booking.MarkPaid(now);
+
+            await SessionEarnings.HoldAsync(
+                _context,
+                session,
+                booking.Id,
+                grossAmount,
+                session.CommissionRateSnapshot > 0
+                    ? session.CommissionRateSnapshot
+                    : session.Instructor.CommissionRate,
+                cancellationToken);
+
             session.ReserveSeat();
             await _context.SaveChangesAsync(cancellationToken);
 

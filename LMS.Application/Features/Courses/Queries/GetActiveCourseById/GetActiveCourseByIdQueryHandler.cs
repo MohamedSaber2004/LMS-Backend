@@ -4,6 +4,7 @@ using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Courses.DTOs;
+using LMS.Application.Features.Subscriptions;
 using LMS.Application.Localization;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -48,8 +49,16 @@ namespace LMS.Application.Features.Courses.Queries.GetActiveCourseById
                 && await CoursesValidation.LearnerIsEnrolledAsync(
                     _context, course.Id, learnerId.Value, cancellationToken);
 
+            var hasAccess = isEnrolled;
+
+            if (!hasAccess && learnerId is not null && course.CategoryId.HasValue)
+            {
+                hasAccess = await SubscriptionsValidation.HasActiveSubscriptionAsync(
+                    _context, learnerId.Value, course.CategoryId.Value, DateTime.UtcNow, cancellationToken);
+            }
+
             return Result<CourseDetailDto>.Success(
-                CoursesMapper.ToDetailDto(course, isEnrolled),
+                CoursesMapper.ToDetailDto(course, hasAccess),
                 _localizer[LocalizationKeys.Courses.CourseRetrieved].Value);
         }
     }

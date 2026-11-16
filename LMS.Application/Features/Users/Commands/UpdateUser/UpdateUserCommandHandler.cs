@@ -86,6 +86,13 @@ namespace LMS.Application.Features.Users.Commands.UpdateUser
             if (request.IsActive.HasValue)
             {
                 user.IsActive = request.IsActive.Value;
+
+                if (user.IsActive)
+                {
+                    var bannedInstructor = await _context.Instructors
+                        .FirstOrDefaultAsync(item => item.UserId == user.Id, cancellationToken);
+                    bannedInstructor?.Unban();
+                }
             }
 
             var updateResult = await _userManager.UpdateAsync(user);

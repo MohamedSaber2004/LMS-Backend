@@ -9,8 +9,10 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
     {
         public Guid InstructorId { get; set; }
 
+        public SessionType Type { get; set; } = SessionType.OneToOne;
+
         public DateTime? StartsAtUtc { get; set; }
 
-        public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session50Min;
+        public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session60Min;
     }
 }

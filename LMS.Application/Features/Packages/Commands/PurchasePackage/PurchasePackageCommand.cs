@@ -8,6 +8,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -21,7 +22,7 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
 
     public class PurchasePackageCommandValidator : AbstractValidator<PurchasePackageCommand>
     {
-        private const decimal ShortestLessonHours = 0.5m;
+        private const int ShortestLessonSessions = 1;
 
         private readonly ILmsDbContext _context;
         private readonly ICurrentUserService _currentUser;
@@ -61,12 +62,24 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 ?? throw new ForbiddenException(
                     LocalizationKeys.ExceptionMessages.LearnerProfileMissing, _currentUser.UserId);
 
+            var tierType = await _context.PackageTiers
+                .AsNoTracking()
+                .Where(t => t.Id == command.TierId)
+                .Select(t => (SessionType?)t.Type)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (tierType is null)
+            {
+                return;
+            }
+
             var planWithCredit = await _context.LearnerPackages
                 .Where(lp => lp.LearnerId == learnerId
                     && lp.IsActive
-                    && lp.RemainingHours >= ShortestLessonHours)
+                    && lp.Type == tierType.Value
+                    && lp.RemainingSessions >= ShortestLessonSessions)
                 .OrderBy(lp => lp.CreatedAt)
-                .Select(lp => new { lp.PackageName, lp.RemainingHours })
+                .Select(lp => new { lp.PackageName, lp.RemainingSessions })
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (planWithCredit is not null)
@@ -75,7 +88,7 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                     nameof(PurchasePackageCommand.TierId),
                     _localizer[
                         LocalizationKeys.Packages.ActivePlanCreditRemaining,
-                        planWithCredit.RemainingHours,
+                        planWithCredit.RemainingSessions / 2m,
                         planWithCredit.PackageName].Value);
             }
         }
@@ -114,7 +127,8 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
             var package = LearnerPackage.Create(
                 learnerId,
                 tier.Name,
-                tier.TotalHours,
+                tier.TotalHalfSessions,
+                tier.Type,
                 tier.PricePerHour,
                 instructorId: null,
                 totalPrice: tier.TotalPrice);
@@ -128,6 +142,7 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 InstructorId = null,
                 InstructorFullName = _localizer[LocalizationKeys.Packages.AllInstructors].Value,
                 PackageName = package.PackageName,
+                Type = package.Type,
                 TotalHours = package.TotalHours,
                 RemainingHours = package.RemainingHours,
                 HourlyRateSnapshot = package.HourlyRateSnapshot,
@@ -142,4 +157,3 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
         }
     }
 }
-

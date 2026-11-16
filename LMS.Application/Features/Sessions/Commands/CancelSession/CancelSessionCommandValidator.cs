@@ -67,18 +67,18 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
             var actor = await SessionGuards.ResolveActorAsync(
                 _context, _currentUser, session, cancellationToken);
 
-            var lockHours = actor == SessionActor.Teacher
-                ? _scheduling.InstructorLockHours
-                : _scheduling.LearnerLockHours;
+            if (actor == SessionActor.Teacher)
+            {
+                return;
+            }
+
+            var lockHours = _scheduling.LearnerLockHours;
 
             if (!SessionsValidation.IsOutsideLock(session.StartsAtUtc, lockHours))
             {
                 context.AddFailure(
                     nameof(CancelSessionCommand.Id),
-                    _localizer[actor == SessionActor.Teacher
-                        ? LocalizationKeys.Sessions.InstructorLockPassed
-                        : LocalizationKeys.Sessions.LearnerLockPassed,
-                        lockHours].Value);
+                    _localizer[LocalizationKeys.Sessions.LearnerLockPassed, lockHours].Value);
             }
         }
     }

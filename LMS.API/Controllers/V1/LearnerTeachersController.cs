@@ -14,8 +14,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace LMS.API.Controllers.V1
 {
     /// <summary>
-    /// [Allowed Roles: Learner / Public Guest]
-    /// Student &amp; Landing Page API for searching teachers, viewing teacher public profiles, and exploring availability schedules with timezone sync.
+    /// [Allowed Roles: Learner]
+    /// Student API for searching teachers, viewing teacher public profiles, and exploring availability schedules with timezone sync.
     /// </summary>
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Learner.Teachers.Base)]
@@ -23,11 +23,14 @@ namespace LMS.API.Controllers.V1
     public class LearnerTeachersController : BaseController
     {
         /// <summary>
-        /// Search and filter teachers for landing page and mobile app (by language, native speaker status, rating ranking Top 5/10, price range, etc.).
+        /// [Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).
+        /// Guests cannot search the teacher catalog until they register as a student.
         /// </summary>
         [HttpGet(ApiRoutes.Learner.Teachers.GetAll)]
-        [AllowAnonymous]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
         [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorCardDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetAll([FromQuery] GetInstructorsForLearnerQuery query, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);

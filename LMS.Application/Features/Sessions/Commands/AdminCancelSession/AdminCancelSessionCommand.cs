@@ -50,13 +50,13 @@ namespace LMS.Application.Features.Sessions.Commands.AdminCancelSession
 
             foreach (var booking in paidBookings)
             {
-                var hoursToRefund = session.DurationMinutes == 25 ? 0.5m : 1.0m;
+                var sessionsToRefund = session.Credits;
                 var package = await _context.LearnerPackages
-                    .Where(lp => lp.LearnerId == booking.LearnerId)
+                    .Where(lp => lp.LearnerId == booking.LearnerId && lp.Type == session.Type)
                     .OrderByDescending(lp => lp.CreatedAt)
                     .FirstOrDefaultAsync(cancellationToken);
 
-                package?.RefundHours(hoursToRefund);
+                package?.RefundSessions(sessionsToRefund);
             }
 
             if (paidBookings.Count > 0)

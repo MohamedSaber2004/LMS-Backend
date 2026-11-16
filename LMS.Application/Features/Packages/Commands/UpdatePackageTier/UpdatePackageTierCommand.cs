@@ -6,6 +6,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -17,13 +18,13 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
         [JsonIgnore]
         public Guid TierId { get; set; }
         public string Name { get; set; } = string.Empty;
+        public SessionType? Type { get; set; }
         public decimal TotalHours { get; set; }
         public int TotalFullSessions { get; set; }
         public int TotalHalfSessions { get; set; }
         public decimal PricePerHour { get; set; }
         public decimal? TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
-        public int DisplayOrder { get; set; }
     }
 
     public class UpdatePackageTierCommandValidator : AbstractValidator<UpdatePackageTierCommand>
@@ -65,10 +66,6 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
                 .MaximumLength(DescriptionMaxLength)
                 .WithMessage(localizer[LocalizationKeys.Packages.TierDescriptionTooLong, DescriptionMaxLength].Value);
 
-            RuleFor(x => x.DisplayOrder)
-                .GreaterThanOrEqualTo(0)
-                .WithMessage(localizer[LocalizationKeys.Packages.TierDisplayOrderInvalid].Value);
-
             RuleFor(x => x)
                 .CustomAsync(async (command, validationContext, cancellationToken) =>
                 {
@@ -77,9 +74,20 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
                         return;
                     }
 
+                    var effectiveType = command.Type ?? await _context.PackageTiers
+                        .AsNoTracking()
+                        .Where(t => t.Id == command.TierId)
+                        .Select(t => (SessionType?)t.Type)
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    if (effectiveType is null)
+                    {
+                        return;
+                    }
+
                     var hours = command.TotalHours;
                     var isDuplicate = await _context.PackageTiers
-                        .AnyAsync(t => t.Id != command.TierId && t.TotalHours == hours, cancellationToken);
+                        .AnyAsync(t => t.Id != command.TierId && t.Type == effectiveType.Value && t.TotalHours == hours, cancellationToken);
 
                     if (!isDuplicate)
                     {
@@ -116,17 +124,13 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
                 .FirstOrDefaultAsync(t => t.Id == request.TierId, cancellationToken)
                 ?? throw new NotFoundException(nameof(PackageTier), request.TierId);
 
-            var displayOrder = request.DisplayOrder == 0
-                ? tier.DisplayOrder
-                : request.DisplayOrder;
-
             tier.Update(
                 request.Name.Trim(),
                 request.TotalHours,
                 request.TotalFullSessions,
                 request.TotalHalfSessions,
                 request.Description.Trim(),
-                displayOrder,
+                request.Type ?? tier.Type,
                 request.PricePerHour,
                 request.TotalPrice);
 

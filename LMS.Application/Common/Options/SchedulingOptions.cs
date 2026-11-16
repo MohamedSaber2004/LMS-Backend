@@ -16,14 +16,20 @@ namespace LMS.Application.Common.Options
 
         public int MinimumBreakMinutes { get; set; } = 15;
 
-        public int AttendanceLateGraceMinutes { get; set; } = 5;
+        public int AttendanceLateGraceMinutes { get; set; } = 15;
 
-        public int BreakMinutes25 { get; set; } = 5;
+        public int HostNoShowGraceMinutes { get; set; } = 15;
 
-        public int BreakMinutes50 { get; set; } = 10;
+        public int BreakMinutes30 { get; set; } = 5;
 
-        public int BreakMinutesFor(int durationMinutes)
-            => durationMinutes == 25 ? BreakMinutes25 : BreakMinutes50;
+        public int BreakMinutes60 { get; set; } = 10;
+
+        public int BreakMinutesFor(int durationMinutes) => durationMinutes switch
+        {
+            30 => BreakMinutes30,
+            60 => BreakMinutes60,
+            _ => BreakMinutes60
+        };
 
         public int BreakMinutesBetween(int leftDurationMinutes, int rightDurationMinutes)
         {
@@ -36,5 +42,11 @@ namespace LMS.Application.Common.Options
         public int InstructorLockHours { get; set; } = 24;
 
         public int LearnerLockHours { get; set; } = 24;
+
+        public int GroupJoinCutoffHours { get; set; } = 24;
+
+        public int GroupSessionMinParticipants { get; set; } = 2;
+
+        public int GroupSessionSeatCapacity { get; set; } = 5;
     }
 }

@@ -8,6 +8,7 @@ using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
 using LMS.Application.Features.Availability;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
@@ -39,6 +40,10 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
             RuleFor(command => command.StartsAtUtc)
                 .NotNull()
                 .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value);
+
+            RuleFor(command => command.Type)
+                .IsInEnum()
+                .WithMessage(localizer[LocalizationKeys.Sessions.SessionTypeInvalid].Value);
 
             RuleFor(command => command.DurationMinutes)
                 .IsInEnum()
@@ -93,16 +98,28 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 return;
             }
 
-            if (await SessionsValidation.HasFreeTrialAsync(_context, learnerId, cancellationToken))
+            if (command.Type == SessionType.Group
+                && startsAtUtc - DateTime.UtcNow <= TimeSpan.FromHours(_scheduling.GroupJoinCutoffHours))
+            {
+                context.AddFailure(
+                    nameof(CreateBookingCommand.StartsAtUtc),
+                    _localizer[LocalizationKeys.Sessions.GroupSlotCutoffPassed, _scheduling.GroupJoinCutoffHours].Value);
+                return;
+            }
+
+            if (command.Type == SessionType.OneToOne
+                && await SessionsValidation.HasFreeTrialAsync(_context, learnerId, cancellationToken))
             {
                 return;
             }
 
-            var requiredHours = durationMinutes == 25 ? 0.5m : 1.0m;
+            var requiredSessions = SessionsValidation.ResolveSessionCredits(durationMinutes);
+            var requiredPackageType = command.Type;
             var hasBalance = await _context.LearnerPackages
                 .AnyAsync(lp => lp.LearnerId == learnerId
                     && lp.IsActive
-                    && lp.RemainingHours >= requiredHours,
+                    && lp.Type == requiredPackageType
+                    && lp.RemainingSessions >= requiredSessions,
                     cancellationToken);
 
             if (!hasBalance)

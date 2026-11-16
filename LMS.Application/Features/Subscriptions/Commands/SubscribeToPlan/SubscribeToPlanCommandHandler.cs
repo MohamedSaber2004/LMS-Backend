@@ -1,0 +1,85 @@
+using LMS.API.Services;
+using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Helpers;
+using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Models;
+using LMS.Application.Features.Subscriptions.DTOs;
+using LMS.Application.Localization;
+using LMS.Domain.Entities;
+using LMS.Domain.Enums;
+using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+
+namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
+{
+    public class SubscribeToPlanCommandHandler
+        : IRequestHandler<SubscribeToPlanCommand, Result<LearnerSubscriptionDto>>
+    {
+        private readonly ILmsDbContext _context;
+        private readonly ICurrentUserService _currentUserService;
+        private readonly IStringLocalizer<Messages> _localizer;
+
+        public SubscribeToPlanCommandHandler(
+            ILmsDbContext context,
+            ICurrentUserService currentUserService,
+            IStringLocalizer<Messages> localizer)
+        {
+            _context = context;
+            _currentUserService = currentUserService;
+            _localizer = localizer;
+        }
+
+        public async Task<Result<LearnerSubscriptionDto>> Handle(
+            SubscribeToPlanCommand request,
+            CancellationToken cancellationToken)
+        {
+            var learnerId = await ActorOwnership.ResolveLearnerIdAsync(
+                    _context, _currentUserService.UserId, cancellationToken)
+                ?? throw new ForbiddenException(
+                    LocalizationKeys.ExceptionMessages.LearnerProfileMissing, _currentUserService.UserId);
+
+            var plan = await _context.SubscriptionPlans
+                .AsNoTracking()
+                .Include(item => item.Category)
+                .FirstOrDefaultAsync(item => item.Id == request.PlanId && item.IsActive, cancellationToken)
+                ?? throw new NotFoundException(LocalizationKeys.Subscriptions.PlanUnavailable);
+
+            var now = DateTime.UtcNow;
+
+            var subscription = await _context.LearnerSubscriptions
+                .Where(item => item.LearnerId == learnerId
+                    && item.PlanId == plan.Id
+                    && item.Status == SubscriptionStatus.Active
+                    && item.EndsAtUtc > now)
+                .OrderByDescending(item => item.EndsAtUtc)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var statusCode = StatusCodes.Status201Created;
+
+            if (subscription is not null)
+            {
+                subscription.Extend(subscription.EndsAtUtc.AddDays(plan.DurationDays));
+                statusCode = StatusCodes.Status200OK;
+            }
+            else
+            {
+                subscription = LearnerSubscription.Create(
+                    learnerId,
+                    plan.Id,
+                    now,
+                    now.AddDays(plan.DurationDays));
+
+                await _context.LearnerSubscriptions.AddAsync(subscription, cancellationToken);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return Result<LearnerSubscriptionDto>.Success(
+                LearnerSubscriptionMapper.Map(subscription, plan, plan.Category?.Name, now),
+                _localizer[LocalizationKeys.Subscriptions.SubscriptionActivatedSuccess].Value,
+                statusCode);
+        }
+    }
+}

@@ -62,6 +62,7 @@ namespace LMS.Application.Features.Packages.Queries.GetMyPackages
                     InstructorId = lp.InstructorId,
                     InstructorFullName = lp.Instructor != null && lp.Instructor.User != null ? lp.Instructor.User.FullName : defaultInstructorName,
                     PackageName = lp.PackageName,
+                    Type = lp.Type,
                     TotalHours = lp.TotalHours,
                     RemainingHours = lp.RemainingHours,
                     HourlyRateSnapshot = lp.HourlyRateSnapshot,

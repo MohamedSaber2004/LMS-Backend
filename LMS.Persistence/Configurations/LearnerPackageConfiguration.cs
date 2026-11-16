@@ -1,4 +1,5 @@
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,6 +16,10 @@ namespace LMS.Persistence.Configurations
             builder.Property(lp => lp.PackageName)
                 .HasMaxLength(150)
                 .IsRequired();
+
+            builder.Property(lp => lp.Type)
+                .IsRequired()
+                .HasDefaultValue(SessionType.OneToOne);
 
             builder.Property(lp => lp.TotalHours)
                 .HasPrecision(6, 2)

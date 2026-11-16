@@ -10,10 +10,6 @@ namespace LMS.Application.Features.Sessions.Queries.GetGroupSessions
     {
         public GetGroupSessionsQueryValidator(IStringLocalizer<Messages> localizer)
         {
-            RuleFor(query => query.Tab)
-                .IsInEnum()
-                .WithMessage(localizer[LocalizationKeys.Sessions.TabInvalid].Value);
-
             RuleFor(query => query.PageNumber)
                 .GreaterThan(0)
                 .WithMessage(localizer[LocalizationKeys.Sessions.PageNumberInvalid].Value);

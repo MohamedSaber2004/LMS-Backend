@@ -6,8 +6,6 @@ using LMS.Application.Features.Sessions.Commands.ApproveReschedule;
 using LMS.Application.Features.Sessions.Commands.CancelSession;
 using LMS.Application.Features.Sessions.Commands.CreateBooking;
 using LMS.Application.Features.Sessions.Commands.JoinGroupSession;
-using LMS.Application.Features.Sessions.Commands.PaySession;
-using LMS.Application.Features.Sessions.Commands.PublishGroupSession;
 using LMS.Application.Features.Sessions.Commands.RequestReschedule;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
@@ -106,13 +104,16 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Student] Book one instructor's window by sending the exact start instant. The backend checks that
-        /// instant sits inside that instructor's open availability and clashes with nothing, snapshots
-        /// its times onto the session, and books the seat straight away — the instructor is never asked to accept.
-        /// The backend also decides the billing: while the student has never taken a lesson this booking is the free
-        /// trial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already
-        /// be in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking
-        /// releases its slot the moment its start time passes.
+        /// [Student] Book one instructor's window by sending the exact start instant and the session type. The
+        /// backend checks that the instant sits inside that instructor's open availability and clashes with
+        /// nothing, snapshots its times onto the session, and books the seat straight away — the instructor is
+        /// never asked to accept. With <c>type = 0</c> (one-to-one) the seat takes a one-to-one package: the free
+        /// trial applies while the student has never taken a lesson, otherwise the lesson's session credits
+        /// (1 for 30m, 2 for 60m) are taken immediately. With <c>type = 1</c> (group) the student opens a group
+        /// slot at that time, becomes its first paid seat, and other students with group packages can join it
+        /// until <c>Scheduling:GroupJoinCutoffHours</c> before the start; the slot must be created at least that
+        /// far ahead, and is cancelled with full refunds if it does not reach
+        /// <c>Scheduling:GroupSessionMinParticipants</c> paid seats by then.
         /// </summary>
         /// <param name="command"></param>
         /// <param name="cancellationToken"></param>
@@ -150,27 +151,6 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Student] Pay an unpaid booking: deducts the lesson hours from the active plan wallet, confirms the
-        /// session, and holds the instructor's net share plus the platform commission in the teacher wallet until
-        /// the session ends. Paying is what unlocks the live room for both sides.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpPost(ApiRoutes.Sessions.Pay)]
-        [RoleAuthorize(UserType.Learner)]
-        [ProducesResponseType(typeof(ApiResponse<SessionDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Pay([FromRoute] Guid id, CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(new PaySessionCommand { SessionId = id }, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
         /// Cancel the session as its instructor, or give up the seat as a learner. Each side has its own
         /// lock before the start.
         /// </summary>
@@ -196,7 +176,7 @@ namespace LMS.API.Controllers.V1
 
         /// <summary>
         /// Confirm attendance by the learner for a session that has happened. Money is no longer moved here:
-        /// it was held at payment and is released to the teacher when the session ends.
+        /// it was held when the seat was booked and is released to the teacher when the session ends.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>
@@ -256,9 +236,10 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Student] List group sessions published by instructors. Every row carries the topic title, the
-        /// instructor, the window, SeatCapacity and SeatsBooked, so the remaining seats are SeatsBooked away
-        /// from full, plus the caller's own seat state when they already hold one.
+        /// [Student] List the group slots that are still open for joining — every one was opened by another
+        /// student inside the instructor's availability and closes
+        /// <c>Scheduling:GroupJoinCutoffHours</c> before its start. Every row carries the instructor, the
+        /// window, SeatCapacity and SeatsBooked, plus the caller's own seat state when they already hold one.
         /// </summary>
         /// <param name="query"></param>
         /// <param name="cancellationToken"></param>
@@ -278,30 +259,10 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The
-        /// window does not have to sit inside the teacher's weekly availability, but it must be in the future
-        /// and must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.
-        /// </summary>
-        /// <param name="command"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpPost(ApiRoutes.Sessions.Group)]
-        [RoleAuthorize(UserType.Instructor)]
-        [ProducesResponseType(typeof(ApiResponse<SessionDto>), StatusCodes.Status201Created)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> PublishGroupSession(
-            [FromBody] PublishGroupSessionCommand command,
-            CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(command, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
-        /// [Student] Take a seat in a published group session. The seat is unpaid, so the lesson hours are still
-        /// in the plan wallet until the pay endpoint is called; paying is what unlocks the live class for that seat.
+        /// [Student] Take a seat in an open group session. The seat costs the session's credits (1 for 30m,
+        /// 2 for 60m), taken from the student's group package at the moment of joining, which is also what
+        /// unlocks the live class for that seat. Seats close <c>Scheduling:GroupJoinCutoffHours</c> before the
+        /// start so the session either reaches the minimum number of paid seats or is cancelled with refunds.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>
