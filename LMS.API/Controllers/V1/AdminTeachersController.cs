@@ -4,6 +4,7 @@ using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.InstructorProfile.Commands.ToggleInstructorStatus;
 using LMS.Application.Features.InstructorProfile.DTOs;
+using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById;
 using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeachers;
 using LMS.Application.Features.Wallet.DTOs;
 using LMS.Application.Features.Wallet.Queries.GetAdminTeacherWallet;
@@ -32,6 +33,19 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetAll([FromQuery] GetAdminTeachersQuery query, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// View one teacher's full admin record: profile, credentials, pricing, review flags and application outcome.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.Teachers.GetById)]
+        [RequirePermission(AdminPermission.TeachersRead)]
+        [ProducesResponseType(typeof(ApiResponse<AdminTeacherDetailsDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetById([FromRoute] Guid id, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetAdminTeacherByIdQuery { InstructorId = id }, cancellationToken);
             return FromResult(result);
         }
 
