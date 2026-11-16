@@ -37680,7 +37680,7 @@
           ]
         },
         {
-          "name": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+          "name": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
           "request": {
             "method": "GET",
             "header": [
@@ -37713,11 +37713,6 @@
                   "key": "to",
                   "value": "2026-01-01",
                   "description": ""
-                },
-                {
-                  "key": "timeZoneId",
-                  "value": "string",
-                  "description": ""
                 }
               ],
               "variable": [
@@ -37728,7 +37723,7 @@
                 }
               ]
             },
-            "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+            "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
             "body": null
           },
           "response": [
@@ -37766,11 +37761,6 @@
                       "key": "to",
                       "value": "2026-01-01",
                       "description": ""
-                    },
-                    {
-                      "key": "timeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": [
@@ -37781,7 +37771,7 @@
                     }
                   ]
                 },
-                "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+                "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
                 "body": null
               },
               "status": "OK",
@@ -37829,11 +37819,6 @@
                       "key": "to",
                       "value": "2026-01-01",
                       "description": ""
-                    },
-                    {
-                      "key": "timeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": [
@@ -37844,7 +37829,7 @@
                     }
                   ]
                 },
-                "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+                "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
                 "body": null
               },
               "status": "Not Found",
@@ -37892,11 +37877,6 @@
                       "key": "to",
                       "value": "2026-01-01",
                       "description": ""
-                    },
-                    {
-                      "key": "timeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": [
@@ -37907,7 +37887,7 @@
                     }
                   ]
                 },
-                "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+                "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
                 "body": null
               },
               "status": "Validation failed",
@@ -37955,11 +37935,6 @@
                       "key": "to",
                       "value": "2026-01-01",
                       "description": ""
-                    },
-                    {
-                      "key": "timeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": [
@@ -37970,7 +37945,7 @@
                     }
                   ]
                 },
-                "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+                "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -38018,11 +37993,6 @@
                       "key": "to",
                       "value": "2026-01-01",
                       "description": ""
-                    },
-                    {
-                      "key": "timeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": [
@@ -38033,7 +38003,7 @@
                     }
                   ]
                 },
-                "description": "View teacher availability schedule and slots, automatically converted to the student's local timezone.",
+                "description": "View the teacher's bookable windows. Every value is the plain stored instant; the client renders\r\nit in the viewer's own zone.",
                 "body": null
               },
               "status": "Server error",
@@ -43383,7 +43353,7 @@
           ]
         },
         {
-          "name": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+          "name": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
           "request": {
             "method": "POST",
             "header": [
@@ -43411,10 +43381,10 @@
               "query": [],
               "variable": []
             },
-            "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+            "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -43452,10 +43422,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43503,10 +43473,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43554,10 +43524,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43605,10 +43575,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43656,10 +43626,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43707,10 +43677,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43758,10 +43728,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Student] Book one instructor's chosen start time on a chosen date. The backend checks the requested\r\nwindow sits inside that instructor's open availability for that day and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
+                "description": "[Student] Book one instructor's window by sending the exact start instant. The backend checks that\r\ninstant sits inside that instructor's open availability and clashes with nothing, snapshots\r\nits times onto the session, and books the seat straight away — the instructor is never asked to accept.\r\nThe backend also decides the billing: while the student has never taken a lesson this booking is the free\r\ntrial and is ready to join immediately; otherwise the lesson hours (1.0 for 50m, 0.5 for 25m) must already\r\nbe in the student's active plan wallet and the booking stays unpaid until they pay, and an unpaid booking\r\nreleases its slot the moment its start time passes.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44105,7 +44075,7 @@
           ]
         },
         {
-          "name": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+          "name": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
           "request": {
             "method": "GET",
             "header": [
@@ -44146,16 +44116,11 @@
                   "key": "DurationMinutes",
                   "value": "25",
                   "description": ""
-                },
-                {
-                  "key": "TimeZoneId",
-                  "value": "string",
-                  "description": ""
                 }
               ],
               "variable": []
             },
-            "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+            "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
             "body": null
           },
           "response": [
@@ -44201,16 +44166,11 @@
                       "key": "DurationMinutes",
                       "value": "25",
                       "description": ""
-                    },
-                    {
-                      "key": "TimeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "OK",
@@ -44266,16 +44226,11 @@
                       "key": "DurationMinutes",
                       "value": "25",
                       "description": ""
-                    },
-                    {
-                      "key": "TimeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Bad Request",
@@ -44331,16 +44286,11 @@
                       "key": "DurationMinutes",
                       "value": "25",
                       "description": ""
-                    },
-                    {
-                      "key": "TimeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -44396,16 +44346,11 @@
                       "key": "DurationMinutes",
                       "value": "25",
                       "description": ""
-                    },
-                    {
-                      "key": "TimeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Forbidden",
@@ -44461,16 +44406,11 @@
                       "key": "DurationMinutes",
                       "value": "25",
                       "description": ""
-                    },
-                    {
-                      "key": "TimeZoneId",
-                      "value": "string",
-                      "description": ""
                     }
                   ],
                   "variable": []
                 },
-                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Dates are the instructor's own local days. Every returned window already clears the\r\nsame checks the booking makes: instructor and learner clashes, the break buffer and elapsed time.",
+                "description": "The dated windows of one instructor that a learner can still book, for the requested lesson\r\nduration. Every window is the plain stored UTC instant — no client time zone is applied — and\r\nDate is the instructor's own local day. Each window already clears the same checks the booking\r\nmakes: instructor and learner clashes, the break buffer and elapsed time.",
                 "body": null
               },
               "status": "Server error",
@@ -46957,7 +46897,7 @@
           ]
         },
         {
-          "name": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+          "name": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
           "request": {
             "method": "POST",
             "header": [
@@ -46986,10 +46926,10 @@
               "query": [],
               "variable": []
             },
-            "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+            "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+              "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -47028,10 +46968,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -47080,10 +47020,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -47132,10 +47072,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -47184,10 +47124,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -47236,10 +47176,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -47288,10 +47228,10 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "[Teacher] Publish a group session: a topic, a start time on the teacher's own local day and the\r\nnumber of seats. The window does not have to sit inside the teacher's weekly availability, but it\r\nmust be in the future and must clash with none of the teacher's own sessions. Learners take seats\r\nfrom it and pay per seat.",
+                "description": "[Teacher] Publish a group session: a topic, the exact start instant and the number of seats. The\r\nwindow does not have to sit inside the teacher's weekly availability, but it must be in the future\r\nand must clash with none of the teacher's own sessions. Learners take seats from it and pay per seat.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"string\",\n  \"date\": \"2026-01-01\",\n  \"startTime\": \"string\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
+                  "raw": "{\n  \"title\": \"string\",\n  \"startsAtUtc\": \"2026-01-01T00:00:00Z\",\n  \"durationMinutes\": 25,\n  \"seatCapacity\": 0\n}",
                   "options": {
                     "raw": {
                       "language": "json"
