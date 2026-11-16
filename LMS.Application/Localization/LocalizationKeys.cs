@@ -401,11 +401,6 @@ namespace LMS.Application.Localization
             public const string AnswerOptionInvalid = "Courses.AnswerOptionInvalid";
             public const string DuplicateAnswerNotAllowed = "Courses.DuplicateAnswerNotAllowed";
             public const string QuizSubmittedSuccess = "Courses.QuizSubmittedSuccess";
-            public const string LessonSessionScheduledSuccess = "Courses.LessonSessionScheduledSuccess";
-            public const string LessonStartsAtRequired = "Courses.LessonStartsAtRequired";
-            public const string LessonEndsAtRequired = "Courses.LessonEndsAtRequired";
-            public const string LessonTimeRangeInvalid = "Courses.LessonTimeRangeInvalid";
-            public const string LessonSessionWindowInPast = "Courses.LessonSessionWindowInPast";
             public const string CategoryMissing = "Courses.CategoryMissing";
             public const string CategoryInactive = "Courses.CategoryInactive";
         }

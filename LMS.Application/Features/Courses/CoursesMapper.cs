@@ -48,12 +48,7 @@ namespace LMS.Application.Features.Courses
             Order = lesson.Order,
             IsFreeDemo = lesson.IsFreeDemo || lesson.Order == 1,
             HasStudyBook = !string.IsNullOrWhiteSpace(lesson.StudyBookUrl),
-            HasVideo = !string.IsNullOrWhiteSpace(lesson.VideoUrl),
-            SessionId = lesson.Session?.Id,
-            SessionStartsAtUtc = lesson.Session?.StartsAtUtc,
-            SessionEndsAtUtc = lesson.Session?.EndsAtUtc,
-            LiveRoomStatus = lesson.Session?.LiveRoom?.Status,
-            CanJoinLiveRoom = lesson.Session?.LiveRoom?.Status == LMS.Domain.Enums.LiveRoomStatus.Live
+            HasVideo = !string.IsNullOrWhiteSpace(lesson.VideoUrl)
         };
 
         public static CourseAdminDetailDto ToAdminDetailDto(Course course) => new()
@@ -95,10 +90,6 @@ namespace LMS.Application.Features.Courses
             Order = lesson.Order,
             IsFreeDemo = lesson.IsFreeDemo || lesson.Order == 1,
             IsActive = lesson.IsActive,
-            SessionId = lesson.Session?.Id,
-            SessionStartsAtUtc = lesson.Session?.StartsAtUtc,
-            SessionEndsAtUtc = lesson.Session?.EndsAtUtc,
-            LiveRoomStatus = lesson.Session?.LiveRoom?.Status,
             QuizQuestions = lesson.QuizQuestions
                 .OrderBy(question => question.Order)
                 .Select(ToAdminQuestionDto)

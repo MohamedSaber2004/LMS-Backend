@@ -33,6 +33,7 @@ namespace LMS.API.Controllers.V1
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Courses.Base)]
     [Tags("Admin: Courses")]
+    [RoleAuthorize(UserType.Admin, UserType.SubAdmin)]
     public class CoursesAdminController : BaseController
     {
         /// <summary>
@@ -305,30 +306,6 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> DeleteLesson([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new DeleteLessonCommand { Id = id }, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
-        /// Schedule or update a live session for a lesson in a live course. Automatically reserves seats for all enrolled learners.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="command"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpPost(ApiRoutes.Courses.AdminLessonSession)]
-        [RequirePermission(AdminPermission.CoursesUpdate)]
-        [ProducesResponseType(typeof(ApiResponse<LessonAdminDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ScheduleLessonSession(
-            [FromRoute] Guid id,
-            [FromBody] LMS.Application.Features.Courses.Commands.Admin.ScheduleLessonSession.ScheduleLessonSessionCommand command,
-            CancellationToken cancellationToken)
-        {
-            command.LessonId = id;
-            var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
 

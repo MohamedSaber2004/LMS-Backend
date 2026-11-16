@@ -98,7 +98,6 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 sessionPrice,
                 title: isTrial ? _localizer[LocalizationKeys.Sessions.FreeTrialLessonTitle].Value : null,
                 seatCapacity: 1,
-                lessonId: null,
                 durationMinutes: durationMinutes,
                 isTrial: isTrial,
                 hourlyRateSnapshot: instructor.HourlyRate,

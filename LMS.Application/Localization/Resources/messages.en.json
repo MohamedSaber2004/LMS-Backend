@@ -379,11 +379,6 @@
     "AnswerOptionInvalid": "One or more options do not belong to their question.",
     "DuplicateAnswerNotAllowed": "Each question can be answered only once.",
     "QuizSubmittedSuccess": "Quiz submitted successfully.",
-    "LessonSessionScheduledSuccess": "Live session for lesson scheduled successfully.",
-    "LessonStartsAtRequired": "Start time is required.",
-    "LessonEndsAtRequired": "End time is required.",
-    "LessonTimeRangeInvalid": "End time must be after start time.",
-    "LessonSessionWindowInPast": "The lesson session window must be in the future. You sent start {0} UTC and end {1} UTC.",
     "CategoryMissing": "The course category you selected does not exist.",
     "CategoryInactive": "The course category you selected is hidden. Unhide it or pick another category."
   },

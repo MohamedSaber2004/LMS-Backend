@@ -74,7 +74,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.StartLiveClass
                 });
             }
 
-            if (session.Lesson == null && !session.IsPaid && !session.IsTrial)
+            if (!session.IsPaid && !session.IsTrial)
             {
                 if (session.Type != SessionType.Group)
                 {

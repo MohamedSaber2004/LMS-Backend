@@ -12,11 +12,6 @@ namespace LMS.Application.Features.Courses.DTOs
         public bool IsFreeDemo { get; set; }
         public bool HasStudyBook { get; set; }
         public bool HasVideo { get; set; }
-        public Guid? SessionId { get; set; }
-        public DateTime? SessionStartsAtUtc { get; set; }
-        public DateTime? SessionEndsAtUtc { get; set; }
-        public LiveRoomStatus? LiveRoomStatus { get; set; }
-        public bool CanJoinLiveRoom { get; set; }
     }
 
     public class CourseDetailDto

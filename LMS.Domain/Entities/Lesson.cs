@@ -17,8 +17,6 @@ namespace LMS.Domain.Entities
 
         public bool IsFreeDemo { get; private set; }
 
-        public virtual Session? Session { get; private set; }
-
         public virtual ICollection<QuizQuestion> QuizQuestions { get; private set; } = new List<QuizQuestion>();
 
         public static Lesson Create(

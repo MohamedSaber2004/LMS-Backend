@@ -37,8 +37,6 @@ namespace LMS.Application.Features.Courses.Commands.EnrollCourse
             var course = await _context.Courses
                 .AsNoTracking()
                 .Include(item => item.Lessons)
-                    .ThenInclude(lesson => lesson.Session)
-                        .ThenInclude(session => session!.LiveRoom)
                 .Include(item => item.Category)
                 .IncludeAssignedInstructors()
                 .FirstOrDefaultAsync(

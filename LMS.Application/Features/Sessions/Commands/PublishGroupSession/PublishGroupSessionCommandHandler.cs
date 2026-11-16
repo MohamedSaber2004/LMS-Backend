@@ -69,7 +69,6 @@ namespace LMS.Application.Features.Sessions.Commands.PublishGroupSession
                 0m,
                 request.Title.Trim(),
                 request.SeatCapacity,
-                lessonId: null,
                 durationMinutes: durationMinutes,
                 isTrial: false,
                 hourlyRateSnapshot: instructor.HourlyRate,

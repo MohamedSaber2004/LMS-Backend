@@ -34,10 +34,6 @@ namespace LMS.Application.Features.Courses.DTOs
         public int Order { get; set; }
         public bool IsFreeDemo { get; set; }
         public bool IsActive { get; set; }
-        public Guid? SessionId { get; set; }
-        public DateTime? SessionStartsAtUtc { get; set; }
-        public DateTime? SessionEndsAtUtc { get; set; }
-        public LiveRoomStatus? LiveRoomStatus { get; set; }
         public IReadOnlyCollection<QuizQuestionAdminDto> QuizQuestions { get; set; } = Array.Empty<QuizQuestionAdminDto>();
     }
 

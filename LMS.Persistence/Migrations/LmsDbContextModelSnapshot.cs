@@ -2138,9 +2138,6 @@ namespace LMS.Persistence.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
 
-                    b.Property<Guid?>("LessonId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime?>("PaidAtUtc")
                         .HasColumnType("datetime2");
 
@@ -2183,10 +2180,6 @@ namespace LMS.Persistence.Migrations
                     b.HasIndex("InstructorId");
 
                     b.HasIndex("IsDeleted");
-
-                    b.HasIndex("LessonId")
-                        .IsUnique()
-                        .HasFilter("[LessonId] IS NOT NULL");
 
                     b.HasIndex("Status");
 
@@ -3125,14 +3118,7 @@ namespace LMS.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("LMS.Domain.Entities.Lesson", "Lesson")
-                        .WithOne("Session")
-                        .HasForeignKey("LMS.Domain.Entities.Session", "LessonId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.Navigation("Instructor");
-
-                    b.Navigation("Lesson");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.SessionAttendance", b =>
@@ -3362,8 +3348,6 @@ namespace LMS.Persistence.Migrations
             modelBuilder.Entity("LMS.Domain.Entities.Lesson", b =>
                 {
                     b.Navigation("QuizQuestions");
-
-                    b.Navigation("Session");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.LiveRoom", b =>

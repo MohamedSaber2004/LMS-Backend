@@ -8,9 +8,6 @@ namespace LMS.Domain.Entities
         public Guid InstructorId { get; private set; }
         public virtual Instructor Instructor { get; private set; } = null!;
 
-        public Guid? LessonId { get; private set; }
-        public virtual Lesson? Lesson { get; private set; }
-
         public string? Title { get; private set; }
 
         public SessionType Type { get; private set; }
@@ -52,7 +49,6 @@ namespace LMS.Domain.Entities
             decimal price,
             string? title = null,
             int seatCapacity = 1,
-            Guid? lessonId = null,
             int durationMinutes = 50,
             bool isTrial = false,
             decimal hourlyRateSnapshot = 0m,
@@ -62,7 +58,6 @@ namespace LMS.Domain.Entities
             return new Session
             {
                 InstructorId = instructorId,
-                LessonId = lessonId,
                 Type = type,
                 StartsAtUtc = startsAtUtc,
                 EndsAtUtc = endsAtUtc,
@@ -91,16 +86,6 @@ namespace LMS.Domain.Entities
             IsAttendanceConfirmed = true;
             AttendanceConfirmedAtUtc = confirmedAtUtc;
             Status = SessionStatus.Completed;
-        }
-
-        public void AssignLesson(Guid lessonId)
-        {
-            LessonId = lessonId;
-        }
-
-        public void DetachLesson()
-        {
-            LessonId = null;
         }
 
         public void Confirm()
