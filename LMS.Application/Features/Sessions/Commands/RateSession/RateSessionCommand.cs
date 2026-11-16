@@ -75,7 +75,7 @@ namespace LMS.Application.Features.Sessions.Commands.RateSession
                 throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
             }
 
-            if (session.Status != SessionStatus.Completed && !session.IsAttendanceConfirmed)
+            if (session.Status != SessionStatus.Completed)
             {
                 throw new BadRequestException(LocalizationKeys.Reviews.CannotReviewIncomplete);
             }

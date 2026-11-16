@@ -54,12 +54,6 @@ namespace LMS.Persistence.Configurations
                 .HasPrecision(5, 2)
                 .HasDefaultValue(0m);
 
-            builder.Property(session => session.IsAttendanceConfirmed)
-                .IsRequired()
-                .HasDefaultValue(false);
-
-            builder.Property(session => session.AttendanceConfirmedAtUtc);
-
             builder.Property(session => session.CancelReason)
                 .HasMaxLength(1000);
 

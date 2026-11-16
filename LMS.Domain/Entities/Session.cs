@@ -26,8 +26,6 @@ namespace LMS.Domain.Entities
         public DateTime? PaidAtUtc { get; private set; }
         public decimal HourlyRateSnapshot { get; private set; }
         public decimal CommissionRateSnapshot { get; private set; }
-        public bool IsAttendanceConfirmed { get; private set; }
-        public DateTime? AttendanceConfirmedAtUtc { get; private set; }
 
         public int SeatCapacity { get; private set; }
 
@@ -80,13 +78,6 @@ namespace LMS.Domain.Entities
         {
             IsPaid = true;
             PaidAtUtc = paidAtUtc;
-        }
-
-        public void ConfirmAttendance(DateTime confirmedAtUtc)
-        {
-            IsAttendanceConfirmed = true;
-            AttendanceConfirmedAtUtc = confirmedAtUtc;
-            Status = SessionStatus.Completed;
         }
 
         public void Confirm()

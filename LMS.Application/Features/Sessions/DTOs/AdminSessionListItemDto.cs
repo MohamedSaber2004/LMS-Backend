@@ -19,7 +19,6 @@ namespace LMS.Application.Features.Sessions.DTOs
         public int SeatCapacity { get; set; }
         public int SeatsBooked { get; set; }
         public SessionStatus Status { get; set; }
-        public bool IsAttendanceConfirmed { get; set; }
         public bool? InstructorPresent { get; set; }
         public int PresentCount { get; set; }
         public int AbsentCount { get; set; }

@@ -175,27 +175,6 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Confirm attendance by the learner for a session that has happened. Money is no longer moved here:
-        /// it was held when the seat was booked and is released to the teacher when the session ends.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpPost(ApiRoutes.Sessions.ConfirmAttendance)]
-        [ProducesResponseType(typeof(ApiResponse<SessionDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ConfirmAttendance(
-            [FromRoute] Guid id,
-            CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(new LMS.Application.Features.Sessions.Commands.ConfirmAttendance.ConfirmAttendanceCommand { SessionId = id }, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
         /// Propose a new window for a session. Nothing moves until the other side answers.
         /// </summary>
         /// <param name="id"></param>

@@ -171,7 +171,12 @@ namespace LMS.Infrastructure.Services.Scheduling
                 joinsBySession.TryGetValue(session.Id, out var sessionJoins);
                 sessionJoins ??= new List<Join>();
 
-                var hostPresent = sessionJoins.Any(row => row.Role == ParticipantRole.Host);
+                var firstHostJoinedAtUtc = sessionJoins
+                    .Where(row => row.Role == ParticipantRole.Host)
+                    .Select(row => (DateTime?)row.JoinedAtUtc)
+                    .Min();
+                var hostOnTime = firstHostJoinedAtUtc is not null
+                    && firstHostJoinedAtUtc <= session.StartsAtUtc.AddMinutes(_options.HostNoShowGraceMinutes);
                 var lateAfter = session.StartsAtUtc.AddMinutes(_options.AttendanceLateGraceMinutes);
 
                 foreach (var seat in sessionSeats)
@@ -208,7 +213,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                         minutes < 0 ? 0 : minutes));
                 }
 
-                if (!hostPresent && settleable.Contains(session.Id))
+                if (!hostOnTime && settleable.Contains(session.Id))
                 {
                     session.MarkNoShow();
 
@@ -343,14 +348,21 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             var candidateIds = candidates.Select(session => session.Id).ToList();
 
-            var hostedSessions = await _context.LiveRooms
-                .Where(room => candidateIds.Contains(room.SessionId)
-                    && room.Participants.Any(participant => participant.Role == ParticipantRole.Host))
-                .Select(room => room.SessionId)
+            var hostFirstJoins = await _context.LiveRooms
+                .Where(room => candidateIds.Contains(room.SessionId))
+                .SelectMany(room => room.Participants
+                        .Where(participant => participant.Role == ParticipantRole.Host),
+                    (room, participant) => new HostJoin(room.SessionId, participant.JoinedAtUtc))
                 .ToListAsync(cancellationToken);
 
+            var firstHostJoinBySession = hostFirstJoins
+                .GroupBy(join => join.SessionId)
+                .ToDictionary(group => group.Key, group => group.Min(join => join.JoinedAtUtc));
+
             var absentSessions = candidates
-                .Where(session => !hostedSessions.Contains(session.Id))
+                .Where(session => session.Status == SessionStatus.Confirmed)
+                .Where(session => !firstHostJoinBySession.TryGetValue(session.Id, out var joinedAtUtc)
+                    || joinedAtUtc > session.StartsAtUtc.AddMinutes(_options.HostNoShowGraceMinutes))
                 .ToList();
 
             if (absentSessions.Count == 0)
@@ -507,6 +519,8 @@ namespace LMS.Infrastructure.Services.Scheduling
             ParticipantRole Role,
             DateTime JoinedAtUtc,
             DateTime? LeftAtUtc);
+
+        private sealed record HostJoin(Guid SessionId, DateTime JoinedAtUtc);
 
         private sealed record AttendedKey(Guid SessionId, Guid LearnerId);
     }

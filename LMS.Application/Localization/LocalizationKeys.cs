@@ -285,9 +285,6 @@ namespace LMS.Application.Localization
             public const string DurationInvalid = "Sessions.DurationInvalid";
             public const string SessionTypeInvalid = "Sessions.SessionTypeInvalid";
             public const string InsufficientPackageHours = "Sessions.InsufficientPackageHours";
-            public const string AttendanceAlreadyConfirmed = "Sessions.AttendanceAlreadyConfirmed";
-            public const string CannotConfirmCancelled = "Sessions.CannotConfirmCancelled";
-            public const string AttendanceConfirmedSuccess = "Sessions.AttendanceConfirmedSuccess";
             public const string FreeTrialLessonTitle = "Sessions.FreeTrialLessonTitle";
             public const string GroupSessionsRetrieved = "Sessions.GroupSessionsRetrieved";
             public const string GroupSeatReservedSuccess = "Sessions.GroupSeatReservedSuccess";

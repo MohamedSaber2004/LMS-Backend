@@ -28,7 +28,6 @@ namespace LMS.Application.Features.Sessions
             IsTrial = session.IsTrial,
             IsPaid = session.IsPaid,
             PaidAtUtc = session.PaidAtUtc,
-            IsAttendanceConfirmed = session.IsAttendanceConfirmed,
             SeatCapacity = session.SeatCapacity,
             SeatsBooked = session.SeatsBooked,
             CancelledAt = session.CancelledAt,

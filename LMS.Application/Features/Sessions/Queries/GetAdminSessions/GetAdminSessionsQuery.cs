@@ -129,7 +129,6 @@ namespace LMS.Application.Features.Sessions.Queries.GetAdminSessions
                     SeatCapacity = s.SeatCapacity,
                     SeatsBooked = s.SeatsBooked,
                     Status = s.Status,
-                    IsAttendanceConfirmed = s.IsAttendanceConfirmed,
                     InstructorPresent = settled
                         ? s.Status != SessionStatus.NoShow && hostedSessions.Contains(s.Id)
                         : null,

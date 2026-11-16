@@ -83,7 +83,6 @@ namespace LMS.API.Routes.V1
             public const string BookableSlots = "bookable-slots";
             public const string GetById = "{id:guid}";
             public const string Cancel = "{id:guid}/cancel";
-            public const string ConfirmAttendance = "{id:guid}/confirm-attendance";
             public const string Reschedule = "{id:guid}/reschedule";
             public const string Participants = "{id:guid}/participants";
             public const string Group = "group";
