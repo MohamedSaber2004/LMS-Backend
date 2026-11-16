@@ -214,8 +214,9 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Soft delete a course. A course that still holds lessons cannot be deleted; delete the
-        /// lessons first.
+        /// Permanently delete a course. Its lessons, their quiz questions and options, learner
+        /// progress and quiz attempts, enrollments and instructor assignments are deleted with it,
+        /// along with the uploaded cover, videos and study books. This cannot be undone.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>
@@ -290,8 +291,9 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Soft delete a lesson. A lesson that still holds quiz questions cannot be deleted;
-        /// delete the questions first.
+        /// Permanently delete a lesson. Its quiz questions, options, learner progress and quiz
+        /// attempts are deleted with it, along with the uploaded video and study book. This cannot
+        /// be undone.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>

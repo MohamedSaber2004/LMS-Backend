@@ -354,7 +354,6 @@ namespace LMS.Application.Localization
             public const string DescriptionRequired = "Courses.DescriptionRequired";
             public const string DescriptionTooLong = "Courses.DescriptionTooLong";
             public const string LevelInvalid = "Courses.LevelInvalid";
-            public const string CourseHasLessons = "Courses.CourseHasLessons";
             public const string CourseCreatedSuccess = "Courses.CourseCreatedSuccess";
             public const string CourseUpdatedSuccess = "Courses.CourseUpdatedSuccess";
             public const string CourseDeletedSuccess = "Courses.CourseDeletedSuccess";
@@ -373,7 +372,6 @@ namespace LMS.Application.Localization
             public const string InvalidVideoFile = "Courses.InvalidVideoFile";
             public const string InvalidStudyBookFile = "Courses.InvalidStudyBookFile";
             public const string InvalidCoverFile = "Courses.InvalidCoverFile";
-            public const string LessonHasQuizQuestions = "Courses.LessonHasQuizQuestions";
             public const string LessonLocked = "Courses.LessonLocked";
             public const string LessonCreatedSuccess = "Courses.LessonCreatedSuccess";
             public const string LessonUpdatedSuccess = "Courses.LessonUpdatedSuccess";
