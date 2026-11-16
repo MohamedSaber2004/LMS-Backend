@@ -22480,145 +22480,6 @@
         ]
       }
     },
-    "/api/v1/sessions/{id}/confirm-attendance": {
-      "post": {
-        "tags": [
-          "Sessions"
-        ],
-        "summary": "Confirm attendance by the learner for a session that has happened. Money is no longer moved here:\r\nit was held when the seat was booked and is released to the teacher when the session ends.",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "description": "Response language En.",
-            "schema": {
-              "enum": [
-                "En"
-              ],
-              "type": "string",
-              "default": "En"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SessionDtoApiResponse"
-                },
-                "examples": {
-                  "application/json": {
-                    "summary": "Example",
-                    "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                },
-                "examples": {
-                  "application/json": {
-                    "summary": "Example",
-                    "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                },
-                "examples": {
-                  "application/json": {
-                    "summary": "Example",
-                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string",
-                      "nullable": true
-                    },
-                    "data": {
-                      "nullable": true
-                    },
-                    "statusCode": {
-                      "type": "integer",
-                      "format": "int32"
-                    }
-                  }
-                },
-                "examples": {
-                  "application/json": {
-                    "summary": "Example",
-                    "value": "{ \"success\": false, \"message\": \"An unexpected error occurred.\", \"data\": null, \"statusCode\": 500 }"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
-      }
-    },
     "/api/v1/sessions/{id}/reschedule": {
       "post": {
         "tags": [
@@ -25502,7 +25363,6 @@
           "isTrial",
           "seatCapacity",
           "seatsBooked",
-          "isAttendanceConfirmed",
           "presentCount",
           "absentCount",
           "hourlyRateSnapshot",
@@ -25564,9 +25424,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/SessionStatus"
-          },
-          "isAttendanceConfirmed": {
-            "type": "boolean"
           },
           "instructorPresent": {
             "type": "boolean",
@@ -31494,7 +31351,6 @@
           "durationMinutes",
           "isTrial",
           "isPaid",
-          "isAttendanceConfirmed",
           "seatCapacity",
           "seatsBooked",
           "myBookingIsPaid"
@@ -31548,9 +31404,6 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
-          },
-          "isAttendanceConfirmed": {
-            "type": "boolean"
           },
           "seatCapacity": {
             "type": "integer",
