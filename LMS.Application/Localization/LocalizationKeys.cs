@@ -604,6 +604,23 @@ namespace LMS.Application.Localization
             public const string PricingUpdatedSuccess = "Pricing.PricingUpdatedSuccess";
         }
 
+        public static class Policies
+        {
+            public const string NotFound = "Policies.NotFound";
+            public const string Retrieved = "Policies.Retrieved";
+            public const string UpdatedSuccess = "Policies.UpdatedSuccess";
+            public const string TermsName = "Policies.TermsName";
+            public const string PrivacyName = "Policies.PrivacyName";
+            public const string TitleRequired = "Policies.TitleRequired";
+            public const string TitleTooLong = "Policies.TitleTooLong";
+            public const string SectionsRequired = "Policies.SectionsRequired";
+            public const string TooManySections = "Policies.TooManySections";
+            public const string SectionTitleRequired = "Policies.SectionTitleRequired";
+            public const string SectionTitleTooLong = "Policies.SectionTitleTooLong";
+            public const string SectionBodyRequired = "Policies.SectionBodyRequired";
+            public const string SectionBodyTooLong = "Policies.SectionBodyTooLong";
+        }
+
         public static class Permissions
         {
             public const string FeaturePrefix = "Permissions.Features";

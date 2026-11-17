@@ -258,6 +258,16 @@ namespace LMS.API.Routes.V1
             public const string AdminArticleById = "admin/articles/{id:guid}";
         }
 
+        public static class Policies
+        {
+            public const string Base = BaseRoutes.Base + "/policies";
+
+            public const string Terms = "terms";
+            public const string Privacy = "privacy";
+            public const string AdminTerms = "admin/terms";
+            public const string AdminPrivacy = "admin/privacy";
+        }
+
         public static class Courses
         {
             public const string Base = BaseRoutes.Base + "/courses";

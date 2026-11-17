@@ -549,6 +549,24 @@ namespace LMS.API
                 }
             }
 
+            if (args.Contains("--seed-policies"))
+            {
+                using var scope = app.Services.CreateScope();
+                try
+                {
+                    var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                    var rows = await PolicySeeder.SeedAsync(dbContext, CancellationToken.None);
+
+                    Log.Information(
+                        "Policy seeding finished: {Rows} policy row(s) written.",
+                        rows);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "An error occurred while seeding policies.");
+                }
+            }
+
             if (args.Contains("--seed-package-tiers"))
             {
                 using var scope = app.Services.CreateScope();

@@ -581,7 +581,8 @@
       "InstructorAvailability": "Teacher availability",
       "Countries": "Countries",
       "Finances": "Financial overview",
-      "Subscriptions": "Subscription plans"
+      "Subscriptions": "Subscription plans",
+      "Policies": "Terms and conditions"
     },
     "Actions": {
       "Read": "View",
@@ -589,5 +590,20 @@
       "Update": "Update",
       "Delete": "Delete"
     }
+  },
+  "Policies": {
+    "NotFound": "The {0} is not available yet.",
+    "Retrieved": "Policy retrieved successfully.",
+    "UpdatedSuccess": "Policy updated successfully.",
+    "TermsName": "terms and conditions",
+    "PrivacyName": "privacy policy",
+    "TitleRequired": "Policy title is required.",
+    "TitleTooLong": "Policy title cannot exceed {0} characters.",
+    "SectionsRequired": "A policy must have at least one section.",
+    "TooManySections": "A policy cannot have more than {0} sections.",
+    "SectionTitleRequired": "Section title is required.",
+    "SectionTitleTooLong": "Section title cannot exceed {0} characters.",
+    "SectionBodyRequired": "Section body is required.",
+    "SectionBodyTooLong": "Section body cannot exceed {0} characters."
   }
 }

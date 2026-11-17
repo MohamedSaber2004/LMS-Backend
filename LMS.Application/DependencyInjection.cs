@@ -54,6 +54,7 @@ using LMS.Application.Features.HelpCenter.Commands.Admin.DeleteHelpCategory;
 using LMS.Application.Features.HelpCenter.Commands.Admin.UpdateHelpArticle;
 using LMS.Application.Features.HelpCenter.Commands.Admin.UpdateHelpCategory;
 using LMS.Application.Features.HelpCenter.Queries.GetActiveHelpArticleById;
+using LMS.Application.Features.Policies.Commands.Admin.UpdatePolicy;
 using LMS.Application.Features.HelpCenter.Queries.GetActiveHelpArticlesPagginated;
 using LMS.Application.Features.HelpCenter.Queries.GetHelpArticlesPagginated;
 using LMS.Application.Features.CourseCategories.Commands.Admin.AddCourseCategory;
@@ -190,6 +191,7 @@ namespace LMS.Application
             services.AddTransient<IValidator<GetHelpArticlesPagginatedQuery>, GetHelpArticlesPagginatedQueryValidator>();
             services.AddTransient<IValidator<GetActiveHelpArticlesPagginatedQuery>, GetActiveHelpArticlesPagginatedQueryValidator>();
             services.AddTransient<IValidator<GetActiveHelpArticleByIdQuery>, GetActiveHelpArticleByIdQueryValidator>();
+            services.AddTransient<IValidator<UpdatePolicyCommand>, UpdatePolicyCommandValidator>();
             services.AddTransient<IValidator<AddCountryCommand>, AddCountryCommandValidator>();
             services.AddTransient<IValidator<UpdateCountryCommand>, UpdateCountryCommandValidator>();
             services.AddTransient<IValidator<DeleteCountryCommand>, DeleteCountryCommandValidator>();

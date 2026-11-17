@@ -64,6 +64,8 @@ namespace LMS.Domain.Enums
         SubscriptionsRead = 1601,
         SubscriptionsAdd = 1602,
         SubscriptionsUpdate = 1603,
-        SubscriptionsDelete = 1604
+        SubscriptionsDelete = 1604,
+
+        PoliciesUpdate = 1703
     }
 }
