@@ -103,6 +103,7 @@ namespace LMS.Application.Localization
             public const string FullNameTooLong = "Authentication.FullNameTooLong";
             public const string ProfilePictureUrlTooLong = "Authentication.ProfilePictureUrlTooLong";
             public const string InvalidLanguage = "Authentication.InvalidLanguage";
+            public const string LanguageUpdatedSuccess = "Authentication.LanguageUpdatedSuccess";
             public const string CountryNotFound = "Authentication.CountryNotFound";
             public const string ProfileUpdatedSuccess = "Authentication.ProfileUpdatedSuccess";
             public const string ProfileRetrievedSuccess = "Authentication.ProfileRetrievedSuccess";

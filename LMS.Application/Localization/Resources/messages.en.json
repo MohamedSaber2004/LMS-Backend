@@ -93,6 +93,7 @@
     "FullNameTooLong": "Full name cannot exceed {0} characters.",
     "ProfilePictureUrlTooLong": "Profile picture URL cannot exceed {0} characters.",
     "InvalidLanguage": "The selected language is invalid.",
+    "LanguageUpdatedSuccess": "Language updated successfully.",
     "CountryNotFound": "The selected country was not found.",
     "ProfileUpdatedSuccess": "Your profile has been updated successfully.",
     "ProfileRetrievedSuccess": "Profile retrieved successfully.",

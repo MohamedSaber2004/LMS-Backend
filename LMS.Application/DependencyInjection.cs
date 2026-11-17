@@ -19,6 +19,7 @@ using LMS.Application.Features.Authentication.Commands.RejectInstructorApplicati
 using LMS.Application.Features.Authentication.Commands.ResendOtp;
 using LMS.Application.Features.Authentication.Commands.ResetPassword;
 using LMS.Application.Features.Authentication.Commands.UpdateUserInformation;
+using LMS.Application.Features.Authentication.Commands.UpdateUserLanguage;
 using LMS.Application.Features.Authentication.Commands.VerifyOtp;
 using LMS.Application.Features.Authentication.Commands.ApproveInstructorApplication;
 using LMS.Application.Features.Authentication.Queries.GetInstructorApplications;
@@ -150,6 +151,7 @@ namespace LMS.Application
             services.AddTransient<IValidator<RefreshTokenCommand>, RefreshTokenCommandValidator>();
             services.AddTransient<IValidator<ResetPasswordCommand>, ResetPasswordCommandValidator>();
             services.AddTransient<IValidator<UpdateUserInformationCommand>, UpdateUserInformationCommandValidator>();
+            services.AddTransient<IValidator<UpdateUserLanguageCommand>, UpdateUserLanguageCommandValidator>();
             services.AddTransient<IValidator<VerifyOtpCommand>, VerifyOtpCommandValidator>();
             services.AddTransient<IValidator<GetUserProfileQuery>, GetUserProfileQueryValidator>();
             services.AddTransient<IValidator<AddOnboardingQuestionCommand>, AddOnboardingQuestionCommandValidator>();

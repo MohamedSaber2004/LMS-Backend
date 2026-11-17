@@ -27,6 +27,7 @@ namespace LMS.API.Routes.V1
             public const string Logout = "logout";
             public const string DeleteAccount = "delete-account";
             public const string UpdateUserInformation = "update-user-information";
+            public const string UpdateLanguage = "language";
             public const string GetUserProfile = "profile";
         }
 

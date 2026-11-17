@@ -11,6 +11,7 @@ using LMS.Application.Features.Authentication.Commands.Register;
 using LMS.Application.Features.Authentication.Commands.ResendOtp;
 using LMS.Application.Features.Authentication.Commands.ResetPassword;
 using LMS.Application.Features.Authentication.Commands.UpdateUserInformation;
+using LMS.Application.Features.Authentication.Commands.UpdateUserLanguage;
 using LMS.Application.Features.Authentication.Commands.VerifyOtp;
 using LMS.Application.Features.Authentication.DTOs;
 using LMS.Application.Features.Authentication.Queries.GetUserProfile;
@@ -231,6 +232,24 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetUserProfile(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetUserProfileQuery(), cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Update the authenticated user's preferred language.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [Authorize]
+        [HttpPut]
+        [Route(ApiRoutes.Authentication.UpdateLanguage)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> UpdateLanguage([FromBody] UpdateUserLanguageCommand command, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
     }
