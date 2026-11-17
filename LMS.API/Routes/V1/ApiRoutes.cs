@@ -264,8 +264,10 @@ namespace LMS.API.Routes.V1
 
             public const string Terms = "terms";
             public const string Privacy = "privacy";
+            public const string Refund = "refund";
             public const string AdminTerms = "admin/terms";
             public const string AdminPrivacy = "admin/privacy";
+            public const string AdminRefund = "admin/refund";
         }
 
         public static class Courses

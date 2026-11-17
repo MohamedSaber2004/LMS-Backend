@@ -64,5 +64,28 @@ namespace LMS.API.Controllers.V1
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
+
+        /// <summary>
+        /// Replace the whole refund policy document: the title and the ordered sections.
+        /// Sections are returned in the order sent, and the update timestamp feeds the app's
+        /// "last updated" label. Creates the document if none has been saved yet.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPut(ApiRoutes.Policies.AdminRefund)]
+        [RequirePermission(AdminPermission.PoliciesUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> UpdateRefund(
+            [FromBody] UpdatePolicyCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.Type = PolicyType.Refund;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
     }
 }

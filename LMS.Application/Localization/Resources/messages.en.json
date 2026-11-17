@@ -582,7 +582,7 @@
       "Countries": "Countries",
       "Finances": "Financial overview",
       "Subscriptions": "Subscription plans",
-      "Policies": "Terms and conditions"
+      "Policies": "Policies"
     },
     "Actions": {
       "Read": "View",
@@ -597,6 +597,7 @@
     "UpdatedSuccess": "Policy updated successfully.",
     "TermsName": "terms and conditions",
     "PrivacyName": "privacy policy",
+    "RefundName": "refund policy",
     "TitleRequired": "Policy title is required.",
     "TitleTooLong": "Policy title cannot exceed {0} characters.",
     "SectionsRequired": "A policy must have at least one section.",

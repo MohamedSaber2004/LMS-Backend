@@ -8,6 +8,7 @@ namespace LMS.Application.Features.Policies
         public static string DisplayNameKey(PolicyType type) => type switch
         {
             PolicyType.Privacy => LocalizationKeys.Policies.PrivacyName,
+            PolicyType.Refund => LocalizationKeys.Policies.RefundName,
             _ => LocalizationKeys.Policies.TermsName
         };
     }

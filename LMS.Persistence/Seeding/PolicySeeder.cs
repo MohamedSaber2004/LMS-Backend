@@ -68,6 +68,21 @@ namespace LMS.Persistence.Seeding
                 ("Your choices",
                     "You can review and update your profile at any time, and you can ask us to export or delete your personal "
                     + "data. Some records may be kept where the law requires it.")
+            }),
+            (PolicyType.Refund, "Refund policy", new[]
+            {
+                ("When a refund applies",
+                    "Sessions you cancel or reschedule at least 12 hours before the start time are eligible for a refund. "
+                    + "Inside the 12-hour window the booking is locked and no refund is issued."),
+                ("How refunds are issued",
+                    "Approved refunds are returned to your SOPHIA wallet credit, not to your card or bank account. Wallet "
+                    + "credit is applied to your next bookings and is issued once per cancelled session."),
+                ("Late cancellations and no-shows",
+                    "Cancellations made inside the notice window and learners who do not attend a confirmed session are not "
+                    + "refunded, because the teacher's time has already been reserved."),
+                ("Teacher cancellations and platform issues",
+                    "If a teacher cancels a session, or the session cannot be delivered because of a problem on SOPHIA, the "
+                    + "full amount is returned to your wallet without you having to request it.")
             })
         };
     }

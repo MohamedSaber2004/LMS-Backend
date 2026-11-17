@@ -55,5 +55,24 @@ namespace LMS.API.Controllers.V1
 
             return FromResult(result);
         }
+
+        /// <summary>
+        /// Get the published refund policy with every section in the order the admin wrote them.
+        /// No sign-in is required. Answers 404 while no content has been saved yet.
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Policies.Refund)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetRefund(CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new GetPolicyQuery { Type = PolicyType.Refund },
+                cancellationToken);
+
+            return FromResult(result);
+        }
     }
 }

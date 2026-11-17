@@ -611,6 +611,7 @@ namespace LMS.Application.Localization
             public const string UpdatedSuccess = "Policies.UpdatedSuccess";
             public const string TermsName = "Policies.TermsName";
             public const string PrivacyName = "Policies.PrivacyName";
+            public const string RefundName = "Policies.RefundName";
             public const string TitleRequired = "Policies.TitleRequired";
             public const string TitleTooLong = "Policies.TitleTooLong";
             public const string SectionsRequired = "Policies.SectionsRequired";
