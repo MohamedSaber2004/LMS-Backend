@@ -26,6 +26,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
 
         public decimal Price { get; set; }
 
+        public bool IsFreeTrialEnabled { get; set; } = true;
+
         public bool IsActive { get; set; } = true;
     }
 }

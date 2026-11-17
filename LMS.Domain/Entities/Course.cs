@@ -21,6 +21,8 @@ namespace LMS.Domain.Entities
 
         public int Order { get; private set; }
 
+        public bool IsFreeTrialEnabled { get; private set; } = true;
+
         public virtual ICollection<Lesson> Lessons { get; private set; } = new List<Lesson>();
 
         public virtual ICollection<CourseInstructor> CourseInstructors { get; private set; } = new List<CourseInstructor>();
@@ -38,7 +40,8 @@ namespace LMS.Domain.Entities
             string? coverUrl,
             CourseLevel level,
             int order,
-            decimal price)
+            decimal price,
+            bool isFreeTrialEnabled)
         {
             return new Course
             {
@@ -48,7 +51,8 @@ namespace LMS.Domain.Entities
                 CoverUrl = coverUrl,
                 Level = level,
                 Order = order,
-                Price = price
+                Price = price,
+                IsFreeTrialEnabled = isFreeTrialEnabled
             };
         }
 
@@ -64,7 +68,8 @@ namespace LMS.Domain.Entities
             string? coverUrl,
             CourseLevel level,
             int order,
-            decimal price)
+            decimal price,
+            bool isFreeTrialEnabled)
         {
             CategoryId = categoryId;
             Title = title;
@@ -73,6 +78,7 @@ namespace LMS.Domain.Entities
             Level = level;
             Order = order;
             Price = price;
+            IsFreeTrialEnabled = isFreeTrialEnabled;
         }
     }
 }

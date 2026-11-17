@@ -73,8 +73,7 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddLesson
                     request.Title.Trim(),
                     uploadedVideo ?? request.VideoUrl!.Trim(),
                     uploadedStudyBook ?? Normalize(request.StudyBookUrl),
-                    request.Order,
-                    request.IsFreeDemo);
+                    request.Order);
 
                 await _context.Lessons.AddAsync(lesson, cancellationToken);
                 await _context.SaveChangesAsync(cancellationToken);

@@ -20,7 +20,5 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddLesson
         public string? StudyBookUrl { get; set; }
 
         public int Order { get; set; }
-
-        public bool IsFreeDemo { get; set; }
     }
 }

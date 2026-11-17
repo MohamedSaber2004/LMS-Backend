@@ -77,7 +77,6 @@ namespace LMS.Application.Features.Courses.Queries.GetLessonContent
                 CourseTitle = lesson.Course.Title,
                 Title = lesson.Title,
                 Order = lesson.Order,
-                IsFreeDemo = lesson.IsFreeDemo,
                 VideoUrl = lesson.VideoUrl ?? string.Empty,
                 StudyBookUrl = lesson.StudyBookUrl,
                 Progress = progress,

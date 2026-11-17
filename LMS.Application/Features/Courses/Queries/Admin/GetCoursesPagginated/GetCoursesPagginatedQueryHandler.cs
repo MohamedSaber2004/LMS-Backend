@@ -86,6 +86,7 @@ namespace LMS.Application.Features.Courses.Queries.Admin.GetCoursesPagginated
                     Level = course.Level,
                     Order = course.Order,
                     Price = course.Price,
+                    IsFreeTrialEnabled = course.IsFreeTrialEnabled,
                     IsActive = course.IsActive,
                     LessonCount = course.Lessons.Count(lesson => lesson.IsActive),
                     Instructors = course.CourseInstructors

@@ -89,8 +89,7 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateLesson
                     request.Title.Trim(),
                     videoSource,
                     studyBookSource,
-                    request.Order,
-                    request.IsFreeDemo);
+                    request.Order);
 
                 lesson.SetActiveState(request.IsActive, _currentUserService.UserId.ToString());
 

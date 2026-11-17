@@ -27,14 +27,7 @@ namespace LMS.Application.Features.Courses
             Guid? learnerId,
             CancellationToken cancellationToken)
         {
-            if (lesson.IsFreeDemo || lesson.Order == 1)
-            {
-                return;
-            }
-
-            var isFirstLesson = !await context.Lessons
-                .AnyAsync(l => l.CourseId == lesson.CourseId && l.Order < lesson.Order, cancellationToken);
-            if (isFirstLesson)
+            if (await IsFreeTrialLessonAsync(context, lesson, cancellationToken))
             {
                 return;
             }
@@ -63,6 +56,36 @@ namespace LMS.Application.Features.Courses
             {
                 throw new ForbiddenException(LocalizationKeys.Courses.LessonLocked);
             }
+        }
+
+        private static async Task<bool> IsFreeTrialLessonAsync(
+            ILmsDbContext context,
+            Lesson lesson,
+            CancellationToken cancellationToken)
+        {
+            var isFreeTrialEnabled = lesson.Course?.IsFreeTrialEnabled
+                ?? await context.Courses
+                    .AsNoTracking()
+                    .Where(course => course.Id == lesson.CourseId)
+                    .Select(course => (bool?)course.IsFreeTrialEnabled)
+                    .FirstOrDefaultAsync(cancellationToken)
+                ?? false;
+
+            if (!isFreeTrialEnabled)
+            {
+                return false;
+            }
+
+            var firstPublishedLessonId = await context.Lessons
+                .AsNoTracking()
+                .Where(item => item.CourseId == lesson.CourseId && item.IsActive)
+                .OrderBy(item => item.Order)
+                .ThenBy(item => item.CreatedAt)
+                .ThenBy(item => item.Id)
+                .Select(item => (Guid?)item.Id)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            return firstPublishedLessonId == lesson.Id;
         }
     }
 }

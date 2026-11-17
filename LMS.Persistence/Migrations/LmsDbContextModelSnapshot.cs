@@ -525,6 +525,9 @@ namespace LMS.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsFreeTrialEnabled")
+                        .HasColumnType("bit");
+
                     b.Property<int>("Level")
                         .HasColumnType("int");
 
@@ -1463,9 +1466,6 @@ namespace LMS.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsFreeDemo")
                         .HasColumnType("bit");
 
                     b.Property<int>("Order")

@@ -41,6 +41,9 @@ namespace LMS.Persistence.Configurations
             builder.Property(course => course.Order)
                 .IsRequired();
 
+            builder.Property(course => course.IsFreeTrialEnabled)
+                .IsRequired();
+
             builder.Property(course => course.CreatedBy)
                 .IsRequired();
 

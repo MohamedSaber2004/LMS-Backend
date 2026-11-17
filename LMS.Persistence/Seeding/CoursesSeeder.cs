@@ -43,7 +43,8 @@ namespace LMS.Persistence.Seeding
                     seed.CoverUrl,
                     seed.Level,
                     seed.Order,
-                    seed.Price);
+                    seed.Price,
+                    true);
                 await context.Courses.AddAsync(course, cancellationToken);
                 contentRows += await context.SaveChangesAsync(cancellationToken);
 
@@ -54,8 +55,7 @@ namespace LMS.Persistence.Seeding
                         lessonSeed.Title,
                         lessonSeed.VideoUrl,
                         lessonSeed.StudyBookUrl,
-                        lessonSeed.Order,
-                        lessonSeed.IsFreeDemo);
+                        lessonSeed.Order);
 
                     foreach (var questionSeed in lessonSeed.Questions)
                     {
@@ -251,7 +251,6 @@ namespace LMS.Persistence.Seeding
                         SintelTrailer,
                         SamplePdf,
                         1,
-                        true,
                         new[]
                         {
                             new QuestionSeed("Which greeting do you use when you meet someone in the afternoon?", 1, new[]
@@ -281,7 +280,6 @@ namespace LMS.Persistence.Seeding
                         BunnyMovie,
                         null,
                         2,
-                        false,
                         new[]
                         {
                             new QuestionSeed("What does \"thelatha\" mean?", 1, new[]
@@ -304,14 +302,12 @@ namespace LMS.Persistence.Seeding
                         Movie300,
                         null,
                         3,
-                        false,
                         Array.Empty<QuestionSeed>()),
                     new LessonSeed(
                         "Asking for Directions",
                         FlowerClip,
                         null,
                         4,
-                        false,
                         Array.Empty<QuestionSeed>())
                 }),
 
@@ -332,7 +328,6 @@ namespace LMS.Persistence.Seeding
                         BunnyShortClip,
                         null,
                         1,
-                        true,
                         new[]
                         {
                             new QuestionSeed("How many letters are in the Arabic alphabet?", 1, new[]
@@ -355,7 +350,6 @@ namespace LMS.Persistence.Seeding
                         SintelTrailer,
                         SamplePdf,
                         2,
-                        false,
                         new[]
                         {
                             new QuestionSeed("The root k-t-b produces words about…", 1, new[]
@@ -371,7 +365,6 @@ namespace LMS.Persistence.Seeding
                         BunnyMovie,
                         null,
                         3,
-                        false,
                         Array.Empty<QuestionSeed>())
                 }),
 
@@ -392,7 +385,6 @@ namespace LMS.Persistence.Seeding
                         FlowerClip,
                         null,
                         1,
-                        true,
                         new[]
                         {
                             new QuestionSeed("The usual opening greeting in a formal Arabic meeting is…", 1, new[]
@@ -415,7 +407,6 @@ namespace LMS.Persistence.Seeding
                         Movie300,
                         SamplePdf,
                         2,
-                        false,
                         new[]
                         {
                             new QuestionSeed("A follow-up email in Arabic should close with…", 1, new[]
@@ -431,7 +422,6 @@ namespace LMS.Persistence.Seeding
                         SintelTrailer,
                         null,
                         3,
-                        false,
                         Array.Empty<QuestionSeed>())
                 }),
 
@@ -452,14 +442,12 @@ namespace LMS.Persistence.Seeding
                         BunnyMovie,
                         null,
                         1,
-                        true,
                         Array.Empty<QuestionSeed>()),
                     new LessonSeed(
                         "Eid Greetings and Replies",
                         BunnyShortClip,
                         null,
                         2,
-                        false,
                         Array.Empty<QuestionSeed>())
                 })
         };
@@ -479,7 +467,6 @@ namespace LMS.Persistence.Seeding
             string VideoUrl,
             string? StudyBookUrl,
             int Order,
-            bool IsFreeDemo,
             IReadOnlyList<QuestionSeed> Questions);
 
         private sealed record QuestionSeed(

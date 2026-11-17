@@ -21,8 +21,6 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateLesson
 
         public int Order { get; set; }
 
-        public bool IsFreeDemo { get; set; }
-
         public bool IsActive { get; set; } = true;
     }
 }

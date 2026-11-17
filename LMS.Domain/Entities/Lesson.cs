@@ -15,8 +15,6 @@ namespace LMS.Domain.Entities
 
         public int Order { get; private set; }
 
-        public bool IsFreeDemo { get; private set; }
-
         public virtual ICollection<QuizQuestion> QuizQuestions { get; private set; } = new List<QuizQuestion>();
 
         public static Lesson Create(
@@ -24,8 +22,7 @@ namespace LMS.Domain.Entities
             string title,
             string? videoUrl,
             string? studyBookUrl,
-            int order,
-            bool isFreeDemo)
+            int order)
         {
             return new Lesson
             {
@@ -33,8 +30,7 @@ namespace LMS.Domain.Entities
                 Title = title,
                 VideoUrl = videoUrl,
                 StudyBookUrl = studyBookUrl,
-                Order = order,
-                IsFreeDemo = isFreeDemo
+                Order = order
             };
         }
 
@@ -42,14 +38,12 @@ namespace LMS.Domain.Entities
             string title,
             string? videoUrl,
             string? studyBookUrl,
-            int order,
-            bool isFreeDemo)
+            int order)
         {
             Title = title;
             VideoUrl = videoUrl;
             StudyBookUrl = studyBookUrl;
             Order = order;
-            IsFreeDemo = isFreeDemo;
         }
 
         public void SetRecordedVideo(string videoUrl)

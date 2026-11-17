@@ -55,7 +55,6 @@ namespace LMS.Application.Features.Courses.DTOs
         public string CourseTitle { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public int Order { get; set; }
-        public bool IsFreeDemo { get; set; }
         public string VideoUrl { get; set; } = string.Empty;
         public string? StudyBookUrl { get; set; }
         public LessonProgressDto? Progress { get; set; }

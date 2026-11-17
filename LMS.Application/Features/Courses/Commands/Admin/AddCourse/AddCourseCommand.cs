@@ -23,5 +23,7 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourse
         public int Order { get; set; }
 
         public decimal Price { get; set; }
+
+        public bool IsFreeTrialEnabled { get; set; } = true;
     }
 }

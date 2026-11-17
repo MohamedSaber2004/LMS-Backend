@@ -16,6 +16,7 @@ namespace LMS.Application.Features.Courses
             Level = course.Level,
             Order = course.Order,
             Price = course.Price,
+            IsFreeTrialEnabled = course.IsFreeTrialEnabled,
             LessonCount = lessonCount,
             Instructors = ToInstructorRefs(course),
             IsActive = course.IsActive
@@ -32,6 +33,7 @@ namespace LMS.Application.Features.Courses
             Level = course.Level,
             Order = course.Order,
             Price = course.Price,
+            IsFreeTrialEnabled = course.IsFreeTrialEnabled,
             IsEnrolled = isEnrolled,
             Instructors = ToInstructorRefs(course),
             Lessons = course.Lessons
@@ -46,7 +48,6 @@ namespace LMS.Application.Features.Courses
             Id = lesson.Id,
             Title = lesson.Title,
             Order = lesson.Order,
-            IsFreeDemo = lesson.IsFreeDemo || lesson.Order == 1,
             HasStudyBook = !string.IsNullOrWhiteSpace(lesson.StudyBookUrl),
             HasVideo = !string.IsNullOrWhiteSpace(lesson.VideoUrl)
         };
@@ -62,6 +63,7 @@ namespace LMS.Application.Features.Courses
             Level = course.Level,
             Order = course.Order,
             Price = course.Price,
+            IsFreeTrialEnabled = course.IsFreeTrialEnabled,
             IsActive = course.IsActive,
             Instructors = ToInstructorRefs(course),
             Lessons = course.Lessons
@@ -88,7 +90,6 @@ namespace LMS.Application.Features.Courses
             VideoUrl = lesson.VideoUrl ?? string.Empty,
             StudyBookUrl = lesson.StudyBookUrl,
             Order = lesson.Order,
-            IsFreeDemo = lesson.IsFreeDemo || lesson.Order == 1,
             IsActive = lesson.IsActive,
             QuizQuestions = lesson.QuizQuestions
                 .OrderBy(question => question.Order)

@@ -25,9 +25,6 @@ namespace LMS.Persistence.Configurations
             builder.Property(lesson => lesson.Order)
                 .IsRequired();
 
-            builder.Property(lesson => lesson.IsFreeDemo)
-                .IsRequired();
-
             builder.Property(lesson => lesson.CreatedBy)
                 .IsRequired();
 
