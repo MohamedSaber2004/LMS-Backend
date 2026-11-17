@@ -19280,6 +19280,632 @@
       ]
     },
     {
+      "name": "Admin: Policies",
+      "description": "",
+      "item": [
+        {
+          "name": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "admin",
+                "terms"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "admin",
+                "privacy"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/admin/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "admin",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Admin: Sessions",
       "description": "",
       "item": [
@@ -46422,6 +47048,464 @@
                     }
                   }
                 }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policies (Public)",
+      "description": "",
+      "item": [
+        {
+          "name": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/terms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "terms"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/privacy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "privacy"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "body": null
               },
               "status": "Server error",
               "code": 500,
