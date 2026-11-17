@@ -27,11 +27,12 @@ namespace LMS.Application.Common.Interfaces
         DbSet<HelpArticle> HelpArticles { get; }
         DbSet<Course> Courses { get; }
         DbSet<CourseCategory> CourseCategories { get; }
+        DbSet<CourseExpert> CourseExperts { get; }
+        DbSet<CourseExpertCertificate> CourseExpertCertificates { get; }
         DbSet<Lesson> Lessons { get; }
         DbSet<QuizQuestion> QuizQuestions { get; }
         DbSet<QuizOption> QuizOptions { get; }
         DbSet<CourseEnrollment> CourseEnrollments { get; }
-        DbSet<CourseInstructor> CourseInstructors { get; }
         DbSet<LessonProgress> LessonProgress { get; }
         DbSet<QuizAttempt> QuizAttempts { get; }
         DbSet<QuizAttemptAnswer> QuizAttemptAnswers { get; }

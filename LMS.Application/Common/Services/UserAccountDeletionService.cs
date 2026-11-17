@@ -159,10 +159,6 @@ namespace LMS.Application.Common.Services
             {
                 var instructorId = instructor.Id;
 
-                await _context.CourseInstructors.IgnoreQueryFilters()
-                    .Where(ci => ci.InstructorId == instructorId)
-                    .ExecuteDeleteAsync(cancellationToken);
-
                 var sessionIds = await _context.Sessions.IgnoreQueryFilters()
                     .Where(s => s.InstructorId == instructorId)
                     .Select(s => s.Id)

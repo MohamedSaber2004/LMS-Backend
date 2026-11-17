@@ -35,11 +35,12 @@ namespace LMS.Persistence
         public DbSet<HelpArticle> HelpArticles { get; set; }
         public DbSet<Course> Courses { get; set; }
         public DbSet<CourseCategory> CourseCategories { get; set; }
+        public DbSet<CourseExpert> CourseExperts { get; set; }
+        public DbSet<CourseExpertCertificate> CourseExpertCertificates { get; set; }
         public DbSet<Lesson> Lessons { get; set; }
         public DbSet<QuizQuestion> QuizQuestions { get; set; }
         public DbSet<QuizOption> QuizOptions { get; set; }
         public DbSet<CourseEnrollment> CourseEnrollments { get; set; }
-        public DbSet<CourseInstructor> CourseInstructors { get; set; }
         public DbSet<LessonProgress> LessonProgress { get; set; }
         public DbSet<QuizAttempt> QuizAttempts { get; set; }
         public DbSet<QuizAttemptAnswer> QuizAttemptAnswers { get; set; }

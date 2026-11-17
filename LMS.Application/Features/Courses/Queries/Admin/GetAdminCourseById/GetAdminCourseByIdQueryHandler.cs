@@ -33,7 +33,7 @@ namespace LMS.Application.Features.Courses.Queries.Admin.GetAdminCourseById
                     .ThenInclude(lesson => lesson.QuizQuestions)
                         .ThenInclude(question => question.Options)
                 .Include(item => item.Category)
-                .IncludeAssignedInstructors()
+                .Include(item => item.Experts)
                 .FirstOrDefaultAsync(item => item.Id == request.Id, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Courses.CourseNotFound);
 

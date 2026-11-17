@@ -18,7 +18,6 @@ namespace LMS.Application.Features.Courses
             Price = course.Price,
             IsFreeTrialEnabled = course.IsFreeTrialEnabled,
             LessonCount = lessonCount,
-            Instructors = ToInstructorRefs(course),
             IsActive = course.IsActive
         };
 
@@ -34,8 +33,11 @@ namespace LMS.Application.Features.Courses
             Order = course.Order,
             Price = course.Price,
             IsFreeTrialEnabled = course.IsFreeTrialEnabled,
+            Experts = course.Experts
+                .OrderBy(expert => expert.CreatedAt)
+                .Select(ToExpertDto)
+                .ToArray(),
             IsEnrolled = isEnrolled,
-            Instructors = ToInstructorRefs(course),
             Lessons = course.Lessons
                 .Where(lesson => lesson.IsActive)
                 .OrderBy(lesson => lesson.Order)
@@ -52,6 +54,19 @@ namespace LMS.Application.Features.Courses
             HasVideo = !string.IsNullOrWhiteSpace(lesson.VideoUrl)
         };
 
+        public static CourseExpertDto ToExpertDto(CourseExpert expert) => new()
+        {
+            Id = expert.Id,
+            Name = expert.Name,
+            YearsOfExperience = expert.YearsOfExperience,
+            Education = expert.Education,
+            Certificates = expert.Certificates
+                .OrderBy(certificate => certificate.FileName)
+                .Select(certificate => certificate.FileName)
+                .ToArray(),
+            Contact = expert.Contact
+        };
+
         public static CourseAdminDetailDto ToAdminDetailDto(Course course) => new()
         {
             Id = course.Id,
@@ -64,24 +79,16 @@ namespace LMS.Application.Features.Courses
             Order = course.Order,
             Price = course.Price,
             IsFreeTrialEnabled = course.IsFreeTrialEnabled,
+            Experts = course.Experts
+                .OrderBy(expert => expert.CreatedAt)
+                .Select(ToExpertDto)
+                .ToArray(),
             IsActive = course.IsActive,
-            Instructors = ToInstructorRefs(course),
             Lessons = course.Lessons
                 .OrderBy(lesson => lesson.Order)
                 .Select(ToAdminLessonDto)
                 .ToArray()
         };
-
-        private static InstructorRefDto[] ToInstructorRefs(Course course) => course.CourseInstructors
-            .OrderBy(courseInstructor => courseInstructor.CreatedAt)
-            .Select(courseInstructor => new InstructorRefDto
-            {
-                Id = courseInstructor.InstructorId,
-                UserId = courseInstructor.Instructor.UserId,
-                FullName = courseInstructor.Instructor.User.FullName,
-                Specialization = courseInstructor.Instructor.Specialization
-            })
-            .ToArray();
 
         public static LessonAdminDto ToAdminLessonDto(Lesson lesson) => new()
         {

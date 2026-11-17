@@ -740,11 +740,16 @@ namespace LMS.Persistence.Migrations
                     b.ToTable("CourseEnrollments", (string)null);
                 });
 
-            modelBuilder.Entity("LMS.Domain.Entities.CourseInstructor", b =>
+            modelBuilder.Entity("LMS.Domain.Entities.CourseExpert", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Contact")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<Guid>("CourseId")
                         .HasColumnType("uniqueidentifier");
@@ -762,8 +767,70 @@ namespace LMS.Persistence.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("InstructorId")
+                    b.Property<string>("Education")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int?>("YearsOfExperience")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("IsDeleted");
+
+                    b.ToTable("CourseExperts", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.CourseExpertCertificate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CourseExpertId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -784,15 +851,11 @@ namespace LMS.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("InstructorId");
+                    b.HasIndex("CourseExpertId");
 
                     b.HasIndex("IsDeleted");
 
-                    b.HasIndex("CourseId", "InstructorId")
-                        .IsUnique()
-                        .HasFilter("[IsDeleted] = 0");
-
-                    b.ToTable("CourseInstructors", (string)null);
+                    b.ToTable("CourseExpertCertificates", (string)null);
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.HelpArticle", b =>
@@ -3442,23 +3505,26 @@ namespace LMS.Persistence.Migrations
                     b.Navigation("Learner");
                 });
 
-            modelBuilder.Entity("LMS.Domain.Entities.CourseInstructor", b =>
+            modelBuilder.Entity("LMS.Domain.Entities.CourseExpert", b =>
                 {
                     b.HasOne("LMS.Domain.Entities.Course", "Course")
-                        .WithMany("CourseInstructors")
+                        .WithMany("Experts")
                         .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("LMS.Domain.Entities.Instructor", "Instructor")
-                        .WithMany("CourseInstructors")
-                        .HasForeignKey("InstructorId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.CourseExpertCertificate", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.CourseExpert", "Expert")
+                        .WithMany("Certificates")
+                        .HasForeignKey("CourseExpertId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Course");
-
-                    b.Navigation("Instructor");
+                    b.Navigation("Expert");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.HelpArticle", b =>
@@ -4008,9 +4074,9 @@ namespace LMS.Persistence.Migrations
 
             modelBuilder.Entity("LMS.Domain.Entities.Course", b =>
                 {
-                    b.Navigation("CourseInstructors");
-
                     b.Navigation("Enrollments");
+
+                    b.Navigation("Experts");
 
                     b.Navigation("FinalQuizQuestions");
 
@@ -4022,6 +4088,11 @@ namespace LMS.Persistence.Migrations
             modelBuilder.Entity("LMS.Domain.Entities.CourseCategory", b =>
                 {
                     b.Navigation("Courses");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.CourseExpert", b =>
+                {
+                    b.Navigation("Certificates");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.HelpCategory", b =>
@@ -4038,8 +4109,6 @@ namespace LMS.Persistence.Migrations
                     b.Navigation("AvailabilitySlots");
 
                     b.Navigation("Certificates");
-
-                    b.Navigation("CourseInstructors");
 
                     b.Navigation("LearnerPackages");
 

@@ -10,16 +10,17 @@ using LMS.Application.Features.CourseCategories.Queries.GetCourseCategories;
 using LMS.Application.Features.Courses.Commands.Admin.AddCourse;
 using LMS.Application.Features.Courses.Commands.Admin.AddLesson;
 using LMS.Application.Features.Courses.Commands.Admin.AddQuizQuestion;
-using LMS.Application.Features.Courses.Commands.Admin.AssignCourseInstructors;
 using LMS.Application.Features.Courses.Commands.Admin.DeleteCourse;
 using LMS.Application.Features.Courses.Commands.Admin.DeleteLesson;
 using LMS.Application.Features.Courses.Commands.Admin.DeleteQuizQuestion;
+using LMS.Application.Features.Courses.Commands.Admin.AddCourseExpert;
+using LMS.Application.Features.Courses.Commands.Admin.UpdateCourseExpert;
+using LMS.Application.Features.Courses.Commands.Admin.DeleteCourseExpert;
 using LMS.Application.Features.Courses.Commands.Admin.UpdateCourse;
 using LMS.Application.Features.Courses.Commands.Admin.UpdateLesson;
 using LMS.Application.Features.Courses.Commands.Admin.UpdateQuizQuestion;
 using LMS.Application.Features.Courses.DTOs;
 using LMS.Application.Features.Courses.Queries.Admin.GetAdminCourseById;
-using LMS.Application.Features.Courses.Queries.Admin.GetAssignableInstructors;
 using LMS.Application.Features.Courses.Queries.Admin.GetCoursesPagginated;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -28,7 +29,7 @@ namespace LMS.API.Controllers.V1
 {
     /// <summary>
     /// [Allowed Roles: Admin · SubAdmin (per granted permission code)]
-    /// Admin management of courses, published/unpublished lessons, quiz questions, and teacher assignments.
+    /// Admin management of courses, published/unpublished lessons and quiz questions.
     /// </summary>
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Courses.Base)]
@@ -214,9 +215,88 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
+        /// Add an expert to a course. Send the profile as form fields and the certificate files as
+        /// certificateFiles; every file is stored on the server and only its stored name is kept.
+        /// Experts are the people behind the recorded material, not platform instructors.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPost(ApiRoutes.Courses.AdminCourseExperts)]
+        [RequirePermission(AdminPermission.CoursesAdd)]
+        [Consumes("multipart/form-data")]
+        [DisableRequestSizeLimit]
+        [RequestFormLimits(MultipartBodyLengthLimit = 4294967295L)]
+        [ProducesResponseType(typeof(ApiResponse<CourseExpertDto>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> AddCourseExpert(
+            [FromRoute] Guid id,
+            [FromForm] AddCourseExpertCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.CourseId = id;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Update a course expert's profile. Send the current certificate file names you want to
+        /// remove as removedCertificates and any new files as certificateFiles; every new file is
+        /// stored on the server and only its stored name is kept. Certificates you leave out of
+        /// both lists stay untouched.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="command"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpPut(ApiRoutes.Courses.AdminCourseExpertById)]
+        [RequirePermission(AdminPermission.CoursesUpdate)]
+        [Consumes("multipart/form-data")]
+        [DisableRequestSizeLimit]
+        [RequestFormLimits(MultipartBodyLengthLimit = 4294967295L)]
+        [ProducesResponseType(typeof(ApiResponse<CourseExpertDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> UpdateCourseExpert(
+            [FromRoute] Guid id,
+            [FromForm] UpdateCourseExpertCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.ExpertId = id;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Permanently delete a course expert together with the certificate files stored for it.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpDelete(ApiRoutes.Courses.AdminCourseExpertById)]
+        [RequirePermission(AdminPermission.CoursesDelete)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteCourseExpert(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new DeleteCourseExpertCommand { ExpertId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
         /// Permanently delete a course. Its lessons, their quiz questions and options, learner
-        /// progress and quiz attempts, enrollments and instructor assignments are deleted with it,
-        /// along with the uploaded cover, videos and study books. This cannot be undone.
+        /// progress and quiz attempts, and enrollments are deleted with it, along with the
+        /// uploaded cover, videos and study books. This cannot be undone.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>
@@ -373,52 +453,6 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> DeleteQuizQuestion([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new DeleteQuizQuestionCommand { Id = id }, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
-        /// Replace the instructors assigned to a course. Sending an empty list removes every
-        /// assignment; only approved, active instructors are accepted.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="command"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpPut(ApiRoutes.Courses.AdminCourseInstructors)]
-        [RequirePermission(AdminPermission.CoursesUpdate)]
-        [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<InstructorRefDto>>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AssignCourseInstructors(
-            [FromRoute] Guid id,
-            [FromBody] AssignCourseInstructorsCommand command,
-            CancellationToken cancellationToken)
-        {
-            command.Id = id;
-            var result = await Mediator.Send(command, cancellationToken);
-            return FromResult(result);
-        }
-
-        /// <summary>
-        /// List the instructors that can be assigned to a course, paginated and optionally
-        /// filtered by a keyword matched against name and specialization.
-        /// </summary>
-        /// <param name="query"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        [HttpGet(ApiRoutes.Courses.AdminAssignableInstructors)]
-        [RequirePermission(AdminPermission.CoursesRead)]
-        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorRefDto>>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> GetAssignableInstructors(
-            [FromQuery] GetAssignableInstructorsQuery query,
-            CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(query, cancellationToken);
             return FromResult(result);
         }
     }

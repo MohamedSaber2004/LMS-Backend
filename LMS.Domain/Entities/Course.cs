@@ -23,9 +23,9 @@ namespace LMS.Domain.Entities
 
         public bool IsFreeTrialEnabled { get; private set; } = true;
 
-        public virtual ICollection<Lesson> Lessons { get; private set; } = new List<Lesson>();
+        public virtual ICollection<CourseExpert> Experts { get; private set; } = new List<CourseExpert>();
 
-        public virtual ICollection<CourseInstructor> CourseInstructors { get; private set; } = new List<CourseInstructor>();
+        public virtual ICollection<Lesson> Lessons { get; private set; } = new List<Lesson>();
 
         public virtual ICollection<CourseEnrollment> Enrollments { get; private set; } = new List<CourseEnrollment>();
 

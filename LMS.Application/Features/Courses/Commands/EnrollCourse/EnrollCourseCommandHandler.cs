@@ -39,7 +39,6 @@ namespace LMS.Application.Features.Courses.Commands.EnrollCourse
                 .AsNoTracking()
                 .Include(item => item.Lessons)
                 .Include(item => item.Category)
-                .IncludeAssignedInstructors()
                 .FirstOrDefaultAsync(
                     item => item.Id == request.CourseId && item.IsActive,
                     cancellationToken)

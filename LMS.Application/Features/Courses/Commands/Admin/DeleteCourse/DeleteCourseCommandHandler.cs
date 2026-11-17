@@ -48,7 +48,7 @@ namespace LMS.Application.Features.Courses.Commands.Admin.DeleteCourse
                 .ToListAsync(cancellationToken);
 
             // Lessons, their quiz questions, options, progress, attempts, answers, enrollments and
-            // instructor links all cascade in the database; these two point at the course with a NO
+            // experts all cascade in the database; these two point at the course with a NO
             // ACTION foreign key, so they have to go first.
             await _context.QuizAttempts
                 .IgnoreQueryFilters()

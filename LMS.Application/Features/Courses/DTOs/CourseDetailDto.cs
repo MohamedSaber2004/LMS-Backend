@@ -27,8 +27,8 @@ namespace LMS.Application.Features.Courses.DTOs
         public int Order { get; set; }
         public decimal Price { get; set; }
         public bool IsFreeTrialEnabled { get; set; }
+        public IReadOnlyCollection<CourseExpertDto> Experts { get; set; } = Array.Empty<CourseExpertDto>();
         public bool IsEnrolled { get; set; }
-        public IReadOnlyCollection<InstructorRefDto> Instructors { get; set; } = Array.Empty<InstructorRefDto>();
         public IReadOnlyCollection<LessonListItemDto> Lessons { get; set; } = Array.Empty<LessonListItemDto>();
     }
 }
