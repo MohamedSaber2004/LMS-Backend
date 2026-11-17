@@ -2,6 +2,7 @@ using LMS.Application.Common.Interfaces;
 using LMS.Application.Features.Authentication.DTOs;
 using LMS.Application.Common.Helpers;
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace LMS.Application.Features.Authentication
@@ -24,10 +25,36 @@ namespace LMS.Application.Features.Authentication
             var timezoneId = await CountryTimezoneResolver.ResolveAsync(
                 context, user.CountryId, user.PhoneNumber, cancellationToken);
 
-            var instructorId = await context.Instructors
-                .Where(instructor => instructor.UserId == user.Id)
-                .Select(instructor => (Guid?)instructor.Id)
-                .FirstOrDefaultAsync(cancellationToken);
+            var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
+            Guid? instructorId = null;
+            InstructorApplicationStatus? applicationStatus = null;
+            var isApproved = false;
+
+            if (isInstructor)
+            {
+                var instructorData = await context.Instructors
+                    .Where(instructor => instructor.UserId == user.Id)
+                    .Select(instructor => new
+                    {
+                        instructor.Id,
+                        Status = instructor.Application != null ? (InstructorApplicationStatus?)instructor.Application.Status : null
+                    })
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (instructorData != null)
+                {
+                    instructorId = instructorData.Id;
+                    applicationStatus = instructorData.Status;
+                    isApproved = instructorData.Status == InstructorApplicationStatus.Approved;
+                }
+            }
+            else
+            {
+                isApproved = true;
+            }
+
+            var isEmailVerified = user.EmailConfirmed;
+            var canAccessDashboard = isEmailVerified && isApproved;
 
             return new UserProfileDto(
                 user.Id,
@@ -41,7 +68,11 @@ namespace LMS.Application.Features.Authentication
                 user.CreatedAt)
             {
                 TimezoneId = timezoneId,
-                InstructorId = instructorId
+                InstructorId = instructorId,
+                IsEmailVerified = isEmailVerified,
+                IsApproved = isApproved,
+                CanAccessDashboard = canAccessDashboard,
+                ApplicationStatus = applicationStatus
             };
         }
     }

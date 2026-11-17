@@ -49,17 +49,13 @@ namespace LMS.Application.Features.Authentication.Commands.VerifyOtp
 
             var wasEmailUnverified = !user.EmailConfirmed;
             user.EmailConfirmed = true;
+            user.IsActive = true;
 
             var hasPendingInstructorApplication = wasEmailUnverified
                 && await _context.InstructorApplications.AnyAsync(
                     application => application.Instructor.UserId == user.Id
                         && application.Status == InstructorApplicationStatus.Pending,
                     cancellationToken);
-
-            if (wasEmailUnverified && !hasPendingInstructorApplication)
-            {
-                user.IsActive = true;
-            }
 
             var updateResult = await _userManager.UpdateAsync(user);
             if (!updateResult.Succeeded)

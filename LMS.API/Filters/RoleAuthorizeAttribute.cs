@@ -85,6 +85,34 @@ namespace LMS.API.Filters
                 {
                     StatusCode = StatusCodes.Status403Forbidden
                 };
+                return;
+            }
+
+            var requiresInstructor = _roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
+            if (requiresInstructor)
+            {
+                var isAdmin = user.IsInRole(nameof(UserType.Admin)) || user.IsInRole(nameof(UserType.SubAdmin));
+                if (!isAdmin)
+                {
+                    var isInstructorApproved = user.FindFirst("IsInstructorApproved")?.Value == "true";
+                    var isLearnerAllowed = _roles.Any(r => string.Equals(r, nameof(UserType.Learner), StringComparison.OrdinalIgnoreCase))
+                        && user.IsInRole(nameof(UserType.Learner));
+
+                    if (!isInstructorApproved && !isLearnerAllowed)
+                    {
+                        var localizer = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<Messages>>();
+                        var response = ApiResponse<object?>.Error(
+                            new Dictionary<string, string[]>(),
+                            localizer[LocalizationKeys.Authentication.InstructorRegistrationPending].Value,
+                            StatusCodes.Status403Forbidden);
+
+                        context.Result = new ObjectResult(response)
+                        {
+                            StatusCode = StatusCodes.Status403Forbidden
+                        };
+                        return;
+                    }
+                }
             }
         }
     }

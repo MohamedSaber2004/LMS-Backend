@@ -40,5 +40,9 @@ namespace LMS.Application.Features.Authentication.DTOs
         public string? ReviewNotes { get; set; }
         public int CertificatesCount { get; set; }
         public bool HasIntroVideo { get; set; }
+
+        public bool IsEmailVerified => EmailConfirmed;
+        public bool IsApproved => Status == InstructorApplicationStatus.Approved;
+        public bool CanAccessDashboard => EmailConfirmed && Status == InstructorApplicationStatus.Approved;
     }
 }

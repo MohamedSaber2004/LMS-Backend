@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using JwtSettings = LMS.Application.Common.Options.JwtSettings;
 
 namespace LMS.Application.Features.Authentication.Commands.Register
 {
@@ -26,6 +27,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         private readonly IVideoValidator _videoValidator;
         private readonly IEmailService _emailService;
         private readonly IUserAccountDeletionService _accountDeletionService;
+        private readonly IJwtTokenService _jwtTokenService;
+        private readonly JwtSettings _jwtSettings;
         private readonly EmailSettings _emailSettings;
         private readonly IStringLocalizer<Messages> _localizer;
 
@@ -36,6 +39,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             IVideoValidator videoValidator,
             IEmailService emailService,
             IUserAccountDeletionService accountDeletionService,
+            IJwtTokenService jwtTokenService,
+            IOptions<JwtSettings> jwtOptions,
             IOptions<EmailSettings> emailOptions,
             IStringLocalizer<Messages> localizer)
         {
@@ -45,6 +50,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             _videoValidator = videoValidator;
             _emailService = emailService;
             _accountDeletionService = accountDeletionService;
+            _jwtTokenService = jwtTokenService;
+            _jwtSettings = jwtOptions?.Value ?? new JwtSettings();
             _emailSettings = emailOptions?.Value ?? new EmailSettings();
             _localizer = localizer;
         }
@@ -76,7 +83,7 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 PhoneNumber = PhoneNumberValidationHelper.Normalize(request.PhoneNumber),
                 CountryId = request.CountryId,
                 EmailConfirmed = false,
-                IsActive = !isInstructor
+                IsActive = true
             };
             user.SetFullName(request.FullName.Trim());
             user.SetLanguage(Language.En);
@@ -176,13 +183,31 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 throw;
             }
 
+            var roles = new List<string> { nameof(UserType.Instructor) };
+            var accessToken = await _jwtTokenService.GenerateAccessToken(user, roles, cancellationToken);
+            var refreshToken = _jwtTokenService.GenerateRefreshToken(user);
+
+            var refreshDays = _jwtSettings.RefreshTokenExpiryDays > 0 ? _jwtSettings.RefreshTokenExpiryDays : 30;
+            var refreshTokenExpiry = DateTime.UtcNow.AddDays(refreshDays);
+
+            var userRefreshToken = UserRefreshToken.Create(user.Id, refreshToken, refreshTokenExpiry);
+            await _context.UserRefreshTokens.AddAsync(userRefreshToken, cancellationToken);
+            await _context.SaveChangesAsync(cancellationToken);
+
             var instructorResponse = new RegisterResponseDto(
                 user.Id,
                 user.Email!,
                 user.FullName,
                 UserType.Instructor,
                 requiresApproval: true,
-                application.Id);
+                instructorApplicationId: application.Id,
+                accessToken: accessToken,
+                refreshToken: refreshToken,
+                refreshTokenExpiration: refreshTokenExpiry,
+                isEmailVerified: false,
+                isApproved: false,
+                canAccessDashboard: false,
+                applicationStatus: InstructorApplicationStatus.Pending);
 
             return Result<RegisterResponseDto>.Success(
                 instructorResponse,

@@ -39,5 +39,10 @@ namespace LMS.Application.Features.Authentication.DTOs
         public IList<string> Roles { get; set; } = new List<string>();
         public Guid? InstructorId { get; set; }
         public DateTime CreatedAt { get; set; }
+
+        public bool IsEmailVerified { get; set; }
+        public bool IsApproved { get; set; }
+        public bool CanAccessDashboard { get; set; }
+        public InstructorApplicationStatus? ApplicationStatus { get; set; }
     }
 }

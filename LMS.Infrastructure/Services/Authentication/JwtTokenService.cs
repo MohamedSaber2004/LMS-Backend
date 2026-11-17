@@ -1,4 +1,4 @@
-﻿using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
 using LMS.Application.Common.Security;
 using LMS.Domain.Entities;
@@ -62,6 +62,23 @@ namespace LMS.Infrastructure.Services.Authentication
             {
                 claims.Add(new Claim("role", role));
             }
+
+            var isInstructorRole = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
+            var isInstructorApproved = false;
+
+            if (isInstructorRole)
+            {
+                var isApproved = await _context.InstructorApplications
+                    .AsNoTracking()
+                    .AnyAsync(a => a.Instructor.UserId == user.Id
+                                   && a.Status == InstructorApplicationStatus.Approved,
+                              cancellationToken);
+
+                isInstructorApproved = isApproved && user.EmailConfirmed;
+            }
+
+            claims.Add(new Claim("IsInstructorApproved", isInstructorApproved ? "true" : "false"));
+            claims.Add(new Claim("IsEmailVerified", user.EmailConfirmed ? "true" : "false"));
 
             var isSuperAdmin = roles.Any(role => string.Equals(role, nameof(UserType.Admin), StringComparison.OrdinalIgnoreCase));
 

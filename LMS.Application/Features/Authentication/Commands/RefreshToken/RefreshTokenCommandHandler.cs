@@ -5,6 +5,7 @@ using LMS.Application.Common.Options;
 using LMS.Application.Features.Authentication.DTOs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -57,6 +58,29 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
             await _context.UserRefreshTokens.AddAsync(newRefreshToken, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
+            var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
+            InstructorApplicationStatus? appStatus = null;
+            var isApproved = false;
+            var isEmailVerified = user.EmailConfirmed;
+
+            if (isInstructor)
+            {
+                var application = await _context.InstructorApplications
+                    .AsNoTracking()
+                    .Where(a => a.Instructor.UserId == user.Id)
+                    .Select(a => new { a.Status })
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                appStatus = application?.Status;
+                isApproved = application?.Status == InstructorApplicationStatus.Approved;
+            }
+            else
+            {
+                isApproved = true;
+            }
+
+            var canAccessDashboard = isEmailVerified && isApproved;
+
             var response = new AuthResponseDto(
                 user.Id,
                 user.Email ?? string.Empty,
@@ -64,7 +88,11 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
                 roles,
                 accessToken,
                 refreshToken,
-                refreshTokenExpiry);
+                refreshTokenExpiry,
+                isEmailVerified,
+                isApproved,
+                canAccessDashboard,
+                appStatus);
 
             return Result<AuthResponseDto>.Success(
                 response,
