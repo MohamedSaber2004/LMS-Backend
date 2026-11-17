@@ -1853,11 +1853,6 @@
                   "description": ""
                 },
                 {
-                  "key": "InstructorId",
-                  "value": "00000000-0000-0000-0000-000000000000",
-                  "description": ""
-                },
-                {
                   "key": "PageNumber",
                   "value": "0",
                   "description": ""
@@ -1916,11 +1911,6 @@
                     {
                       "key": "IsActive",
                       "value": "false",
-                      "description": ""
-                    },
-                    {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -1995,11 +1985,6 @@
                       "description": ""
                     },
                     {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    },
-                    {
                       "key": "PageNumber",
                       "value": "0",
                       "description": ""
@@ -2068,11 +2053,6 @@
                     {
                       "key": "IsActive",
                       "value": "false",
-                      "description": ""
-                    },
-                    {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -2147,11 +2127,6 @@
                       "description": ""
                     },
                     {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    },
-                    {
                       "key": "PageNumber",
                       "value": "0",
                       "description": ""
@@ -2220,11 +2195,6 @@
                     {
                       "key": "IsActive",
                       "value": "false",
-                      "description": ""
-                    },
-                    {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -4067,7 +4037,7 @@
           ]
         },
         {
-          "name": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+          "name": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
           "request": {
             "method": "DELETE",
             "header": [
@@ -4099,7 +4069,7 @@
                 }
               ]
             },
-            "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+            "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
             "body": null
           },
           "response": [
@@ -4136,7 +4106,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "OK",
@@ -4183,7 +4153,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Bad Request",
@@ -4230,7 +4200,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -4277,7 +4247,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Forbidden",
@@ -4324,7 +4294,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Not Found",
@@ -4371,7 +4341,7 @@
                     }
                   ]
                 },
-                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, enrollments and instructor assignments are deleted with it,\r\nalong with the uploaded cover, videos and study books. This cannot be undone.",
+                "description": "Permanently delete a course. Its lessons, their quiz questions and options, learner\r\nprogress and quiz attempts, and enrollments are deleted with it, along with the\r\nuploaded cover, videos and study books. This cannot be undone.",
                 "body": null
               },
               "status": "Server error",
@@ -5651,6 +5621,1592 @@
                   ]
                 },
                 "description": "Soft delete a category. A category that still has courses cannot be deleted; the\r\nmessage names how many, so move those courses first.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "courses",
+                "{{id}}",
+                "experts"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "CourseId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "type": "text",
+                  "description": "required"
+                },
+                {
+                  "key": "Name",
+                  "value": "string",
+                  "type": "text",
+                  "description": "required"
+                },
+                {
+                  "key": "YearsOfExperience",
+                  "value": "0",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "Education",
+                  "value": "string",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "Contact",
+                  "value": "string",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "CertificateFiles",
+                  "type": "file",
+                  "src": [],
+                  "description": "optional"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "200 Success - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Success",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/experts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "{{id}}",
+                    "experts"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Add an expert to a course. Send the profile as form fields and the certificate files as\r\ncertificateFiles; every file is stored on the server and only its stored name is kept.\r\nExperts are the people behind the recorded material, not platform instructors.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "CourseId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "courses",
+                "experts",
+                "{{id}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "ExpertId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "type": "text",
+                  "description": "required"
+                },
+                {
+                  "key": "Name",
+                  "value": "string",
+                  "type": "text",
+                  "description": "required"
+                },
+                {
+                  "key": "YearsOfExperience",
+                  "value": "0",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "Education",
+                  "value": "string",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "Contact",
+                  "value": "string",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "RemovedCertificates",
+                  "value": "string",
+                  "type": "text",
+                  "description": "optional"
+                },
+                {
+                  "key": "CertificateFiles",
+                  "type": "file",
+                  "src": [],
+                  "description": "optional"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update a course expert's profile. Send the current certificate file names you want to\r\nremove as removedCertificates and any new files as certificateFiles; every new file is\r\nstored on the server and only its stored name is kept. Certificates you leave out of\r\nboth lists stay untouched.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "ExpertId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Name",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Contact",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "RemovedCertificates",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "CertificateFiles",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Permanently delete a course expert together with the certificate files stored for it.",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "admin",
+                "courses",
+                "experts",
+                "{{id}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Permanently delete a course expert together with the certificate files stored for it.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
+                "body": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/experts/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "courses",
+                    "admin",
+                    "courses",
+                    "experts",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Permanently delete a course expert together with the certificate files stored for it.",
                 "body": null
               },
               "status": "Server error",
@@ -8347,753 +9903,6 @@
                   ]
                 },
                 "description": "Soft delete a quiz question together with its options.",
-                "body": null
-              },
-              "status": "Server error",
-              "code": 500,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
-              "_postman_previewlanguage": "json"
-            }
-          ]
-        },
-        {
-          "name": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept-Language",
-                "value": "En",
-                "description": "Response language En."
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "description": ""
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "courses",
-                "admin",
-                "courses",
-                "{{id}}",
-                "instructors"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "00000000-0000-0000-0000-000000000000",
-                  "description": ""
-                }
-              ]
-            },
-            "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": [
-            {
-              "name": "200 OK - application/json",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "400 Bad Request - application/json",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "401 Unauthorized - application/json",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "403 Forbidden",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Not Found",
-              "code": 404,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "500 Server error - application/json",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/courses/{{id}}/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "courses",
-                    "{{id}}",
-                    "instructors"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    }
-                  ]
-                },
-                "description": "Replace the instructors assigned to a course. Sending an empty list removes every\r\nassignment; only approved, active instructors are accepted.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"instructorIds\": [\n    \"00000000-0000-0000-0000-000000000000\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Server error",
-              "code": 500,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
-              "_postman_previewlanguage": "json"
-            }
-          ]
-        },
-        {
-          "name": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept-Language",
-                "value": "En",
-                "description": "Response language En."
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "courses",
-                "admin",
-                "instructors"
-              ],
-              "query": [
-                {
-                  "key": "Search",
-                  "value": "string",
-                  "description": ""
-                },
-                {
-                  "key": "PageNumber",
-                  "value": "0",
-                  "description": ""
-                },
-                {
-                  "key": "PageSize",
-                  "value": "0",
-                  "description": ""
-                }
-              ],
-              "variable": []
-            },
-            "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-            "body": null
-          },
-          "response": [
-            {
-              "name": "200 OK - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "instructors"
-                  ],
-                  "query": [
-                    {
-                      "key": "Search",
-                      "value": "string",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageNumber",
-                      "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageSize",
-                      "value": "0",
-                      "description": ""
-                    }
-                  ],
-                  "variable": []
-                },
-                "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-                "body": null
-              },
-              "status": "OK",
-              "code": 200,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "400 Bad Request - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "instructors"
-                  ],
-                  "query": [
-                    {
-                      "key": "Search",
-                      "value": "string",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageNumber",
-                      "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageSize",
-                      "value": "0",
-                      "description": ""
-                    }
-                  ],
-                  "variable": []
-                },
-                "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-                "body": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "401 Unauthorized - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "instructors"
-                  ],
-                  "query": [
-                    {
-                      "key": "Search",
-                      "value": "string",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageNumber",
-                      "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageSize",
-                      "value": "0",
-                      "description": ""
-                    }
-                  ],
-                  "variable": []
-                },
-                "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-                "body": null
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "403 Forbidden",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "instructors"
-                  ],
-                  "query": [
-                    {
-                      "key": "Search",
-                      "value": "string",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageNumber",
-                      "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageSize",
-                      "value": "0",
-                      "description": ""
-                    }
-                  ],
-                  "variable": []
-                },
-                "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
-                "body": null
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "500 Server error - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/courses/admin/instructors",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "courses",
-                    "admin",
-                    "instructors"
-                  ],
-                  "query": [
-                    {
-                      "key": "Search",
-                      "value": "string",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageNumber",
-                      "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "PageSize",
-                      "value": "0",
-                      "description": ""
-                    }
-                  ],
-                  "variable": []
-                },
-                "description": "List the instructors that can be assigned to a course, paginated and optionally\r\nfiltered by a keyword matched against name and specialization.",
                 "body": null
               },
               "status": "Server error",
@@ -35752,11 +36561,6 @@
                   "description": ""
                 },
                 {
-                  "key": "InstructorId",
-                  "value": "00000000-0000-0000-0000-000000000000",
-                  "description": ""
-                },
-                {
                   "key": "PageNumber",
                   "value": "0",
                   "description": ""
@@ -35809,11 +36613,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -35882,11 +36681,6 @@
                       "description": ""
                     },
                     {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    },
-                    {
                       "key": "PageNumber",
                       "value": "0",
                       "description": ""
@@ -35952,11 +36746,6 @@
                       "description": ""
                     },
                     {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
-                      "description": ""
-                    },
-                    {
                       "key": "PageNumber",
                       "value": "0",
                       "description": ""
@@ -36019,11 +36808,6 @@
                     {
                       "key": "Level",
                       "value": "0",
-                      "description": ""
-                    },
-                    {
-                      "key": "InstructorId",
-                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
