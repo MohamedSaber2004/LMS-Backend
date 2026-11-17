@@ -623,6 +623,16 @@ namespace LMS.Application.Localization
             public const string SectionBodyTooLong = "Policies.SectionBodyTooLong";
         }
 
+        public static class AppVersions
+        {
+            public const string Retrieved = "AppVersions.Retrieved";
+            public const string UpdatedSuccess = "AppVersions.UpdatedSuccess";
+            public const string LatestVersionRequired = "AppVersions.LatestVersionRequired";
+            public const string MinimumVersionRequired = "AppVersions.MinimumVersionRequired";
+            public const string InvalidVersion = "AppVersions.InvalidVersion";
+            public const string MinimumVersionTooHigh = "AppVersions.MinimumVersionTooHigh";
+        }
+
         public static class Permissions
         {
             public const string FeaturePrefix = "Permissions.Features";

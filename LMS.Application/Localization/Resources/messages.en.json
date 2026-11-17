@@ -583,7 +583,8 @@
       "Countries": "Countries",
       "Finances": "Financial overview",
       "Subscriptions": "Subscription plans",
-      "Policies": "Policies"
+      "Policies": "Policies",
+      "AppVersions": "App versions"
     },
     "Actions": {
       "Read": "View",
@@ -607,5 +608,13 @@
     "SectionTitleTooLong": "Section title cannot exceed {0} characters.",
     "SectionBodyRequired": "Section body is required.",
     "SectionBodyTooLong": "Section body cannot exceed {0} characters."
+  },
+  "AppVersions": {
+    "Retrieved": "App versions retrieved successfully.",
+    "UpdatedSuccess": "App versions updated successfully.",
+    "LatestVersionRequired": "Latest version is required.",
+    "MinimumVersionRequired": "Minimum supported version is required.",
+    "InvalidVersion": "Version must be a valid version number such as 1.0.8.",
+    "MinimumVersionTooHigh": "Minimum supported version cannot be higher than the latest version."
   }
 }

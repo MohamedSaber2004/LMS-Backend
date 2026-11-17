@@ -66,6 +66,8 @@ namespace LMS.Domain.Enums
         SubscriptionsUpdate = 1603,
         SubscriptionsDelete = 1604,
 
-        PoliciesUpdate = 1703
+        PoliciesUpdate = 1703,
+
+        AppVersionsUpdate = 1803
     }
 }

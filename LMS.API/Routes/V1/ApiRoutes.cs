@@ -271,6 +271,13 @@ namespace LMS.API.Routes.V1
             public const string AdminRefund = "admin/refund";
         }
 
+        public static class AppVersions
+        {
+            public const string Base = BaseRoutes.Base + "/app-versions";
+
+            public const string Admin = "admin";
+        }
+
         public static class Courses
         {
             public const string Base = BaseRoutes.Base + "/courses";

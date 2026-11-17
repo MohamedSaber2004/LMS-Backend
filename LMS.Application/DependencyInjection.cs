@@ -8,6 +8,7 @@ using LMS.Application.Features.Attachment.Commands.DownloadAttachment;
 using LMS.Application.Features.Attachment.Commands.UpdateAttachment;
 using LMS.Application.Features.Attachment.Commands.UploadAttachment;
 using LMS.Application.Features.Attachment.Commands.UploadMultipleAttachments;
+using LMS.Application.Features.AppVersions.Commands.Admin.UpdateAppVersions;
 using LMS.Application.Features.Authentication.Commands.ChangetPassword;
 using LMS.Application.Features.Authentication.Commands.DeleteAccount;
 using LMS.Application.Features.Authentication.Commands.ForgetPassword;
@@ -194,6 +195,7 @@ namespace LMS.Application
             services.AddTransient<IValidator<GetActiveHelpArticlesPagginatedQuery>, GetActiveHelpArticlesPagginatedQueryValidator>();
             services.AddTransient<IValidator<GetActiveHelpArticleByIdQuery>, GetActiveHelpArticleByIdQueryValidator>();
             services.AddTransient<IValidator<UpdatePolicyCommand>, UpdatePolicyCommandValidator>();
+            services.AddTransient<IValidator<UpdateAppVersionsCommand>, UpdateAppVersionsCommandValidator>();
             services.AddTransient<IValidator<AddCountryCommand>, AddCountryCommandValidator>();
             services.AddTransient<IValidator<UpdateCountryCommand>, UpdateCountryCommandValidator>();
             services.AddTransient<IValidator<DeleteCountryCommand>, DeleteCountryCommandValidator>();
