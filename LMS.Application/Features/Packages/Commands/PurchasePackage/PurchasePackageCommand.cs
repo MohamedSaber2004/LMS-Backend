@@ -127,7 +127,7 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
             var package = LearnerPackage.Create(
                 learnerId,
                 tier.Name,
-                tier.TotalHalfSessions,
+                tier.TotalHours,
                 tier.Type,
                 tier.PricePerHour,
                 instructorId: null,

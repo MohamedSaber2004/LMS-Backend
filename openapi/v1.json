@@ -29319,8 +29319,6 @@
         "required": [
           "name",
           "totalHours",
-          "totalFullSessions",
-          "totalHalfSessions",
           "pricePerHour",
           "description"
         ],
@@ -29335,14 +29333,6 @@
           "totalHours": {
             "type": "number",
             "format": "double"
-          },
-          "totalFullSessions": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "totalHalfSessions": {
-            "type": "integer",
-            "format": "int32"
           },
           "pricePerHour": {
             "type": "number",
@@ -35192,8 +35182,6 @@
         "required": [
           "name",
           "totalHours",
-          "totalFullSessions",
-          "totalHalfSessions",
           "pricePerHour",
           "description"
         ],
@@ -35208,14 +35196,6 @@
           "totalHours": {
             "type": "number",
             "format": "double"
-          },
-          "totalFullSessions": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "totalHalfSessions": {
-            "type": "integer",
-            "format": "int32"
           },
           "pricePerHour": {
             "type": "number",

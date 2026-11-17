@@ -18399,7 +18399,7 @@
             "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+              "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -18442,7 +18442,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18495,7 +18495,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18548,7 +18548,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18601,7 +18601,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18649,7 +18649,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18702,7 +18702,7 @@
                 "description": "[Admin] Add a new subscription plan tier to the platform catalog (e.g. 6 sessions, 12 sessions).",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18764,7 +18764,7 @@
             "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+              "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -18814,7 +18814,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18874,7 +18874,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18934,7 +18934,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -18994,7 +18994,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -19054,7 +19054,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -19109,7 +19109,7 @@
                 "description": "[Admin] Update an existing subscription plan tier. Existing student subscriptions keep the name and sessions quota they were enrolled with.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"totalFullSessions\": 0,\n  \"totalHalfSessions\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"type\": 0,\n  \"totalHours\": 0,\n  \"pricePerHour\": 0,\n  \"totalPrice\": 0,\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"

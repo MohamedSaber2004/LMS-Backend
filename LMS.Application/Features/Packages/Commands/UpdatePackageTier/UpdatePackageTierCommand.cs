@@ -20,8 +20,6 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
         public string Name { get; set; } = string.Empty;
         public SessionType? Type { get; set; }
         public decimal TotalHours { get; set; }
-        public int TotalFullSessions { get; set; }
-        public int TotalHalfSessions { get; set; }
         public decimal PricePerHour { get; set; }
         public decimal? TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
@@ -51,14 +49,6 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
             RuleFor(x => x.TotalHours)
                 .GreaterThan(0)
                 .WithMessage(localizer[LocalizationKeys.Packages.TierHoursMustBePositive].Value);
-
-            RuleFor(x => x.TotalFullSessions)
-                .GreaterThanOrEqualTo(0)
-                .WithMessage(localizer[LocalizationKeys.Packages.TierSessionsInvalid].Value);
-
-            RuleFor(x => x.TotalHalfSessions)
-                .GreaterThanOrEqualTo(0)
-                .WithMessage(localizer[LocalizationKeys.Packages.TierSessionsInvalid].Value);
 
             RuleFor(x => x.Description)
                 .NotEmpty()
@@ -127,8 +117,6 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
             tier.Update(
                 request.Name.Trim(),
                 request.TotalHours,
-                request.TotalFullSessions,
-                request.TotalHalfSessions,
                 request.Description.Trim(),
                 request.Type ?? tier.Type,
                 request.PricePerHour,

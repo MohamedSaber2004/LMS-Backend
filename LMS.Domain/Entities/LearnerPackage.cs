@@ -25,6 +25,32 @@ namespace LMS.Domain.Entities
         public static LearnerPackage Create(
             Guid learnerId,
             string packageName,
+            decimal totalHours,
+            SessionType type,
+            decimal hourlyRateSnapshot = 0m,
+            Guid? instructorId = null,
+            decimal? totalPrice = null)
+        {
+            var totalSessions = (int)Math.Round(totalHours * 60m / MinutesPerSession);
+
+            return new LearnerPackage
+            {
+                LearnerId = learnerId,
+                InstructorId = instructorId,
+                PackageName = packageName,
+                Type = type,
+                TotalHours = totalHours,
+                RemainingHours = totalHours,
+                TotalSessions = totalSessions,
+                RemainingSessions = totalSessions,
+                HourlyRateSnapshot = hourlyRateSnapshot,
+                TotalPrice = totalPrice ?? Math.Round(totalHours * hourlyRateSnapshot, 2)
+            };
+        }
+
+        public static LearnerPackage Create(
+            Guid learnerId,
+            string packageName,
             int totalSessions,
             SessionType type,
             decimal hourlyRateSnapshot = 0m,

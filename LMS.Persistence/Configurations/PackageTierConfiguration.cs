@@ -25,11 +25,8 @@ namespace LMS.Persistence.Configurations
                 .HasPrecision(6, 2)
                 .IsRequired();
 
-            builder.Property(t => t.TotalFullSessions)
-                .IsRequired();
-
-            builder.Property(t => t.TotalHalfSessions)
-                .IsRequired();
+            builder.Ignore(t => t.TotalFullSessions);
+            builder.Ignore(t => t.TotalHalfSessions);
 
             builder.Property(t => t.PricePerHour)
                 .HasPrecision(10, 2)

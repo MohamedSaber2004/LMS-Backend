@@ -2128,12 +2128,6 @@ namespace LMS.Persistence.Migrations
                         .HasColumnType("decimal(10,2)")
                         .HasDefaultValue(0m);
 
-                    b.Property<int>("TotalFullSessions")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TotalHalfSessions")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("TotalHours")
                         .HasPrecision(6, 2)
                         .HasColumnType("decimal(6,2)");
