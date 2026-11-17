@@ -132,6 +132,12 @@ namespace LMS.API.Routes.V1
                 public const string Subscribe = "subscribe";
                 public const string My = "my";
             }
+
+            public static class Wishlist
+            {
+                public const string Base = Learner.Base + "/wishlist";
+                public const string ByInstructor = "{instructorId:guid}";
+            }
         }
 
         public static class Admin
@@ -210,6 +216,11 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Teacher.Base + "/students";
                 public const string GetAll = "";
+            }
+
+            public static class Wishlist
+            {
+                public const string Base = Teacher.Base + "/wishlist";
             }
 
             public static class RescheduleRequests

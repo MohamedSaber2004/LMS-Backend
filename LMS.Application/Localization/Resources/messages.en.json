@@ -616,5 +616,13 @@
     "MinimumVersionRequired": "Minimum supported version is required.",
     "InvalidVersion": "Version must be a valid version number such as 1.0.8.",
     "MinimumVersionTooHigh": "Minimum supported version cannot be higher than the latest version."
+  },
+  "Wishlist": {
+    "Retrieved": "Wishlist retrieved successfully.",
+    "AddedSuccess": "Instructor added to your wishlist.",
+    "RemovedSuccess": "Instructor removed from your wishlist.",
+    "InstructorNotFound": "The selected instructor was not found.",
+    "AlreadyExists": "This instructor is already in your wishlist.",
+    "NotInWishlist": "This instructor is not in your wishlist."
   }
 }

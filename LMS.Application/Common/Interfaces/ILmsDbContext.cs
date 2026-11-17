@@ -52,6 +52,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<InstructorBanPolicy> InstructorBanPolicies { get; }
         DbSet<Policy> Policies { get; }
         DbSet<AppVersionSetting> AppVersionSettings { get; }
+        DbSet<WishlistItem> WishlistItems { get; }
         DbSet<IdentityRole<Guid>> Roles { get; }
         DbSet<IdentityUserRole<Guid>> UserRoles { get; }
 

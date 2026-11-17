@@ -60,6 +60,7 @@ namespace LMS.Persistence
         public DbSet<InstructorBanPolicy> InstructorBanPolicies { get; set; }
         public DbSet<Policy> Policies { get; set; }
         public DbSet<AppVersionSetting> AppVersionSettings { get; set; }
+        public DbSet<WishlistItem> WishlistItems { get; set; }
 
         public LmsDbContext(
             ICurrentUserService currentUserService,

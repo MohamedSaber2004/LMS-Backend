@@ -633,6 +633,16 @@ namespace LMS.Application.Localization
             public const string MinimumVersionTooHigh = "AppVersions.MinimumVersionTooHigh";
         }
 
+        public static class Wishlist
+        {
+            public const string Retrieved = "Wishlist.Retrieved";
+            public const string AddedSuccess = "Wishlist.AddedSuccess";
+            public const string RemovedSuccess = "Wishlist.RemovedSuccess";
+            public const string InstructorNotFound = "Wishlist.InstructorNotFound";
+            public const string AlreadyExists = "Wishlist.AlreadyExists";
+            public const string NotInWishlist = "Wishlist.NotInWishlist";
+        }
+
         public static class Permissions
         {
             public const string FeaturePrefix = "Permissions.Features";
