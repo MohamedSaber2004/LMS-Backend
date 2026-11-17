@@ -2023,6 +2023,12 @@
                   "value": "0",
                   "type": "text",
                   "description": "required"
+                },
+                {
+                  "key": "IsFreeTrialEnabled",
+                  "value": "false",
+                  "type": "text",
+                  "description": "required"
                 }
               ]
             }
@@ -2103,6 +2109,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -2197,6 +2209,12 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
                     }
                   ]
                 }
@@ -2287,6 +2305,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -2381,6 +2405,12 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
                     }
                   ]
                 }
@@ -2473,6 +2503,12 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
                     }
                   ]
                 }
@@ -2563,6 +2599,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -2995,6 +3037,12 @@
                   "description": "required"
                 },
                 {
+                  "key": "IsFreeTrialEnabled",
+                  "value": "false",
+                  "type": "text",
+                  "description": "required"
+                },
+                {
                   "key": "IsActive",
                   "value": "false",
                   "type": "text",
@@ -3092,6 +3140,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },
@@ -3207,6 +3261,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -3314,6 +3374,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },
@@ -3429,6 +3495,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -3540,6 +3612,12 @@
                       "description": "required"
                     },
                     {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -3647,6 +3725,12 @@
                     {
                       "key": "Price",
                       "value": "0",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "IsFreeTrialEnabled",
+                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },
@@ -5343,12 +5427,6 @@
                   "value": "0",
                   "type": "text",
                   "description": "required"
-                },
-                {
-                  "key": "IsFreeDemo",
-                  "value": "false",
-                  "type": "text",
-                  "description": "required"
                 }
               ]
             }
@@ -5423,12 +5501,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -5517,12 +5589,6 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
                     }
                   ]
                 }
@@ -5607,12 +5673,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -5701,12 +5761,6 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
                     }
                   ]
                 }
@@ -5793,12 +5847,6 @@
                       "value": "0",
                       "type": "text",
                       "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
                     }
                   ]
                 }
@@ -5883,12 +5931,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     }
@@ -5988,12 +6030,6 @@
                   "description": "required"
                 },
                 {
-                  "key": "IsFreeDemo",
-                  "value": "false",
-                  "type": "text",
-                  "description": "required"
-                },
-                {
                   "key": "IsActive",
                   "value": "false",
                   "type": "text",
@@ -6079,12 +6115,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },
@@ -6188,12 +6218,6 @@
                       "description": "required"
                     },
                     {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -6289,12 +6313,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },
@@ -6398,12 +6416,6 @@
                       "description": "required"
                     },
                     {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -6503,12 +6515,6 @@
                       "description": "required"
                     },
                     {
-                      "key": "IsFreeDemo",
-                      "value": "false",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
                       "key": "IsActive",
                       "value": "false",
                       "type": "text",
@@ -6604,12 +6610,6 @@
                     {
                       "key": "Order",
                       "value": "0",
-                      "type": "text",
-                      "description": "required"
-                    },
-                    {
-                      "key": "IsFreeDemo",
-                      "value": "false",
                       "type": "text",
                       "description": "required"
                     },

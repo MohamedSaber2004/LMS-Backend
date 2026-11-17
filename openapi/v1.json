@@ -841,7 +841,8 @@
                   "Title",
                   "Description",
                   "Order",
-                  "Price"
+                  "Price",
+                  "IsFreeTrialEnabled"
                 ],
                 "type": "object",
                 "properties": {
@@ -872,6 +873,9 @@
                   "Price": {
                     "type": "number",
                     "format": "double"
+                  },
+                  "IsFreeTrialEnabled": {
+                    "type": "boolean"
                   }
                 }
               },
@@ -898,6 +902,9 @@
                   "style": "form"
                 },
                 "Price": {
+                  "style": "form"
+                },
+                "IsFreeTrialEnabled": {
                   "style": "form"
                 }
               }
@@ -1206,6 +1213,7 @@
                   "Description",
                   "Order",
                   "Price",
+                  "IsFreeTrialEnabled",
                   "IsActive"
                 ],
                 "type": "object",
@@ -1242,6 +1250,9 @@
                     "type": "number",
                     "format": "double"
                   },
+                  "IsFreeTrialEnabled": {
+                    "type": "boolean"
+                  },
                   "IsActive": {
                     "type": "boolean"
                   }
@@ -1273,6 +1284,9 @@
                   "style": "form"
                 },
                 "Price": {
+                  "style": "form"
+                },
+                "IsFreeTrialEnabled": {
                   "style": "form"
                 },
                 "IsActive": {
@@ -2139,8 +2153,7 @@
                 "required": [
                   "CourseId",
                   "Title",
-                  "Order",
-                  "IsFreeDemo"
+                  "Order"
                 ],
                 "type": "object",
                 "properties": {
@@ -2168,9 +2181,6 @@
                   "Order": {
                     "type": "integer",
                     "format": "int32"
-                  },
-                  "IsFreeDemo": {
-                    "type": "boolean"
                   }
                 }
               },
@@ -2194,9 +2204,6 @@
                   "style": "form"
                 },
                 "Order": {
-                  "style": "form"
-                },
-                "IsFreeDemo": {
                   "style": "form"
                 }
               }
@@ -2366,7 +2373,6 @@
                   "Id",
                   "Title",
                   "Order",
-                  "IsFreeDemo",
                   "IsActive"
                 ],
                 "type": "object",
@@ -2396,9 +2402,6 @@
                     "type": "integer",
                     "format": "int32"
                   },
-                  "IsFreeDemo": {
-                    "type": "boolean"
-                  },
                   "IsActive": {
                     "type": "boolean"
                   }
@@ -2424,9 +2427,6 @@
                   "style": "form"
                 },
                 "Order": {
-                  "style": "form"
-                },
-                "IsFreeDemo": {
                   "style": "form"
                 },
                 "IsActive": {
@@ -26593,6 +26593,7 @@
           "description",
           "order",
           "price",
+          "isFreeTrialEnabled",
           "isActive",
           "instructors",
           "lessons"
@@ -26632,6 +26633,9 @@
           "price": {
             "type": "number",
             "format": "double"
+          },
+          "isFreeTrialEnabled": {
+            "type": "boolean"
           },
           "isActive": {
             "type": "boolean"
@@ -26807,6 +26811,7 @@
           "description",
           "order",
           "price",
+          "isFreeTrialEnabled",
           "isEnrolled",
           "instructors",
           "lessons"
@@ -26846,6 +26851,9 @@
           "price": {
             "type": "number",
             "format": "double"
+          },
+          "isFreeTrialEnabled": {
+            "type": "boolean"
           },
           "isEnrolled": {
             "type": "boolean"
@@ -26920,6 +26928,7 @@
           "description",
           "order",
           "price",
+          "isFreeTrialEnabled",
           "lessonCount",
           "instructors",
           "isActive"
@@ -26959,6 +26968,9 @@
           "price": {
             "type": "number",
             "format": "double"
+          },
+          "isFreeTrialEnabled": {
+            "type": "boolean"
           },
           "lessonCount": {
             "type": "integer",
@@ -28826,7 +28838,6 @@
           "title",
           "videoUrl",
           "order",
-          "isFreeDemo",
           "isActive",
           "quizQuestions"
         ],
@@ -28849,9 +28860,6 @@
           "order": {
             "type": "integer",
             "format": "int32"
-          },
-          "isFreeDemo": {
-            "type": "boolean"
           },
           "isActive": {
             "type": "boolean"
@@ -28910,7 +28918,6 @@
           "courseTitle",
           "title",
           "order",
-          "isFreeDemo",
           "videoUrl",
           "quizQuestions"
         ],
@@ -28933,9 +28940,6 @@
           "order": {
             "type": "integer",
             "format": "int32"
-          },
-          "isFreeDemo": {
-            "type": "boolean"
           },
           "videoUrl": {
             "type": "string"
@@ -29002,7 +29006,6 @@
           "id",
           "title",
           "order",
-          "isFreeDemo",
           "hasStudyBook",
           "hasVideo"
         ],
@@ -29018,9 +29021,6 @@
           "order": {
             "type": "integer",
             "format": "int32"
-          },
-          "isFreeDemo": {
-            "type": "boolean"
           },
           "hasStudyBook": {
             "type": "boolean"
