@@ -28073,7 +28073,10 @@
           "roles",
           "accessToken",
           "refreshToken",
-          "refreshTokenExpiration"
+          "refreshTokenExpiration",
+          "isEmailVerified",
+          "isApproved",
+          "canAccessDashboard"
         ],
         "type": "object",
         "properties": {
@@ -28102,6 +28105,18 @@
           "refreshTokenExpiration": {
             "type": "string",
             "format": "date-time"
+          },
+          "isEmailVerified": {
+            "type": "boolean"
+          },
+          "isApproved": {
+            "type": "boolean"
+          },
+          "canAccessDashboard": {
+            "type": "boolean"
+          },
+          "applicationStatus": {
+            "$ref": "#/components/schemas/InstructorApplicationStatus"
           }
         },
         "additionalProperties": false
@@ -31720,6 +31735,18 @@
           },
           "hasIntroVideo": {
             "type": "boolean"
+          },
+          "isEmailVerified": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "isApproved": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "canAccessDashboard": {
+            "type": "boolean",
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -32990,7 +33017,10 @@
           "userId",
           "email",
           "fullName",
-          "requiresApproval"
+          "requiresApproval",
+          "isEmailVerified",
+          "isApproved",
+          "canAccessDashboard"
         ],
         "type": "object",
         "properties": {
@@ -33014,6 +33044,31 @@
             "type": "string",
             "format": "uuid",
             "nullable": true
+          },
+          "accessToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "refreshToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "refreshTokenExpiration": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isEmailVerified": {
+            "type": "boolean"
+          },
+          "isApproved": {
+            "type": "boolean"
+          },
+          "canAccessDashboard": {
+            "type": "boolean"
+          },
+          "applicationStatus": {
+            "$ref": "#/components/schemas/InstructorApplicationStatus"
           }
         },
         "additionalProperties": false
@@ -35668,7 +35723,10 @@
           "email",
           "fullName",
           "roles",
-          "createdAt"
+          "createdAt",
+          "isEmailVerified",
+          "isApproved",
+          "canAccessDashboard"
         ],
         "type": "object",
         "properties": {
@@ -35716,6 +35774,18 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "isEmailVerified": {
+            "type": "boolean"
+          },
+          "isApproved": {
+            "type": "boolean"
+          },
+          "canAccessDashboard": {
+            "type": "boolean"
+          },
+          "applicationStatus": {
+            "$ref": "#/components/schemas/InstructorApplicationStatus"
           }
         },
         "additionalProperties": false
