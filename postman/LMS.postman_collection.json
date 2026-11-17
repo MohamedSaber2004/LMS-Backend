@@ -6,6 +6,316 @@
   },
   "item": [
     {
+      "name": "Admin: App Versions",
+      "description": "",
+      "item": [
+        {
+          "name": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "app-versions",
+                "admin"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions",
+                    "admin"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions",
+                    "admin"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions",
+                    "admin"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions",
+                    "admin"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions/admin",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions",
+                    "admin"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Replace the version requirements for Android and iOS: the latest version and the\r\nminimum supported version the app must be on before it can keep running.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"android\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  },\n  \"ios\": {\n    \"latestVersion\": \"string\",\n    \"minimumVersion\": \"string\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Admin: Availability",
       "description": "",
       "item": [
@@ -27759,6 +28069,194 @@
                     }
                   }
                 }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "App Versions (Public)",
+      "description": "",
+      "item": [
+        {
+          "name": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/app-versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "app-versions"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/app-versions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "app-versions"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get the latest and minimum supported version for Android and iOS.\r\nNo sign-in is required. Returns 1.0.0 for a platform until an admin sets a version.",
+                "body": null
               },
               "status": "Server error",
               "code": 500,
