@@ -2,6 +2,7 @@ using LMS.API.Services;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Application.Features.Sessions;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -32,6 +33,14 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             GetInstructorsForLearnerQuery request,
             CancellationToken cancellationToken)
         {
+            var learner = _currentUserService.UserId == Guid.Empty
+                ? null
+                : await _context.Learners
+                    .AsNoTracking()
+                    .Where(l => l.UserId == _currentUserService.UserId)
+                    .Select(l => new { l.Id, l.HourlyRate })
+                    .FirstOrDefaultAsync(cancellationToken);
+
             var query = _context.Instructors
                 .AsNoTracking()
                 .Include(instructor => instructor.Application)
@@ -47,16 +56,9 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             {
                 query = query.Where(instructor => instructor.HourlyRate <= request.MaxPrice.Value);
             }
-            else if (_currentUserService.UserId != Guid.Empty)
+            else if (learner?.HourlyRate.HasValue == true)
             {
-                var learner = await _context.Learners
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(l => l.UserId == _currentUserService.UserId, cancellationToken);
-
-                if (learner?.HourlyRate.HasValue == true)
-                {
-                    query = query.Where(instructor => instructor.HourlyRate <= learner.HourlyRate.Value);
-                }
+                query = query.Where(instructor => instructor.HourlyRate <= learner.HourlyRate.Value);
             }
 
             if (request.MinPrice.HasValue)
@@ -88,10 +90,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
 
             if (request.Ranking != RankingFilter.All)
             {
-                query = query
-                    .OrderByDescending(i => i.RatingAverage)
-                    .ThenByDescending(i => i.CompletedSessionsCount)
-                    .ThenByDescending(i => i.TotalReviews);
+                query = ApplyRelevanceOrder(query);
 
                 if (request.Ranking == RankingFilter.Top5)
                 {
@@ -125,15 +124,49 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 ? PagginatedResult<InstructorCardDto>.DefaultPageSize
                 : Math.Min(request.PageSize, PagginatedResult<InstructorCardDto>.MaxPageSize);
 
-            var instructors = await query
-                .OrderBy(instructor => instructor.HourlyRate)
-                .ThenByDescending(instructor => instructor.Application!.ReviewedAt)
+            var instructors = await ApplySort(query, request.Sort)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
+            var instructorIds = instructors.Select(i => i.Id).ToList();
+
+            var completedSessionsDict = await _context.Sessions
+                .AsNoTracking()
+                .Where(s => instructorIds.Contains(s.InstructorId) && s.Status == SessionStatus.Completed)
+                .GroupBy(s => s.InstructorId)
+                .Select(g => new { InstructorId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.InstructorId, x => x.Count, cancellationToken);
+
+            var totalStudentsDict = await _context.SessionBookings
+                .AsNoTracking()
+                .Where(b => instructorIds.Contains(b.Session.InstructorId) && b.Session.Status == SessionStatus.Completed)
+                .GroupBy(b => b.Session.InstructorId)
+                .Select(g => new { InstructorId = g.Key, Count = g.Select(b => b.LearnerId).Distinct().Count() })
+                .ToDictionaryAsync(x => x.InstructorId, x => x.Count, cancellationToken);
+
+            var wishlistedInstructorIds = new HashSet<Guid>();
+            if (learner != null)
+            {
+                var wishlisted = await _context.Set<WishlistItem>()
+                    .AsNoTracking()
+                    .Where(w => w.LearnerId == learner.Id && instructorIds.Contains(w.InstructorId))
+                    .Select(w => w.InstructorId)
+                    .ToListAsync(cancellationToken);
+
+                wishlistedInstructorIds = new HashSet<Guid>(wishlisted);
+            }
+
+            var hasFreeTrialAvailable = learner != null
+                && await SessionsValidation.HasFreeTrialAsync(_context, learner.Id, cancellationToken);
+
             var items = instructors
-                .Select(MapToCard)
+                .Select(instructor => MapToCard(
+                    instructor,
+                    completedSessionsCount: Math.Max(instructor.CompletedSessionsCount, completedSessionsDict.GetValueOrDefault(instructor.Id, 0)),
+                    totalStudentsCount: totalStudentsDict.GetValueOrDefault(instructor.Id, 0),
+                    isWishlisted: wishlistedInstructorIds.Contains(instructor.Id),
+                    hasFreeTrialAvailable: hasFreeTrialAvailable))
                 .ToArray();
 
             var result = PagginatedResult<InstructorCardDto>.Create(items, totalCount, pageNumber, pageSize);
@@ -143,11 +176,53 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 _localizer[LocalizationKeys.Onboarding.InstructorsRetrieved].Value);
         }
 
-        private static InstructorCardDto MapToCard(Instructor instructor)
+        private static IQueryable<Instructor> ApplyRelevanceOrder(IQueryable<Instructor> query)
+        {
+            return query
+                .OrderByDescending(i => i.RatingAverage)
+                .ThenByDescending(i => i.Sessions.Count(s => s.Status == SessionStatus.Completed))
+                .ThenByDescending(i => i.TotalReviews)
+                .ThenBy(i => i.Id);
+        }
+
+        private static IQueryable<Instructor> ApplySort(IQueryable<Instructor> query, InstructorSort sort)
+        {
+            return sort switch
+            {
+                InstructorSort.PriceLowToHigh => query
+                    .OrderBy(i => i.HourlyRate)
+                    .ThenByDescending(i => i.RatingAverage)
+                    .ThenBy(i => i.Id),
+                InstructorSort.PriceHighToLow => query
+                    .OrderByDescending(i => i.HourlyRate)
+                    .ThenByDescending(i => i.RatingAverage)
+                    .ThenBy(i => i.Id),
+                InstructorSort.Rating => query
+                    .OrderByDescending(i => i.RatingAverage)
+                    .ThenByDescending(i => i.TotalReviews)
+                    .ThenBy(i => i.Id),
+                _ => ApplyRelevanceOrder(query)
+            };
+        }
+
+        private static InstructorCardDto MapToCard(
+            Instructor instructor,
+            int completedSessionsCount,
+            int totalStudentsCount,
+            bool isWishlisted,
+            bool hasFreeTrialAvailable)
         {
             var certificates = instructor.Certificates
                 .Where(certificate => certificate.Type != InstructorCertificateType.IntroVideo)
-                .Select(certificate => certificate.FilePath)
+                .OrderByDescending(certificate => certificate.CreatedAt)
+                .Select(certificate => new InstructorCertificateItemDto
+                {
+                    Id = certificate.Id,
+                    FilePath = certificate.FilePath,
+                    OriginalFileName = certificate.OriginalFileName,
+                    Type = certificate.Type,
+                    UploadedAt = certificate.CreatedAt
+                })
                 .ToArray();
 
             var introVideo = instructor.Certificates
@@ -171,11 +246,20 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 certificates,
                 instructor.Application?.ReviewedAt ?? instructor.CreatedAt,
                 instructor.IsNativeSpeaker,
-                instructor.Rank,
                 instructor.GetLanguagesList(),
                 instructor.RatingAverage,
                 instructor.TotalReviews,
-                instructor.CompletedSessionsCount);
+                completedSessionsCount,
+                instructor.User.ProfilePictureUrl,
+                instructor.User.Country?.Code,
+                totalStudentsCount,
+                isWishlisted,
+                session30MinPrice: ResolveSessionPrice(instructor.HourlyRate, 30),
+                session60MinPrice: ResolveSessionPrice(instructor.HourlyRate, 60),
+                hasFreeTrialAvailable: hasFreeTrialAvailable);
         }
+
+        private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)
+            => Math.Round(hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes), 2);
     }
 }

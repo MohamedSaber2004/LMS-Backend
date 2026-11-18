@@ -195,6 +195,7 @@ namespace LMS.Application.Localization
             public const string AnswersRetrieved = "Onboarding.AnswersRetrieved";
             public const string InstructorsRetrieved = "Onboarding.InstructorsRetrieved";
             public const string InstructorDetailsRetrieved = "Onboarding.InstructorDetailsRetrieved";
+            public const string InstructorReviewsRetrieved = "Onboarding.InstructorReviewsRetrieved";
             public const string PriceRangeInvalid = "Onboarding.PriceRangeInvalid";
             public const string PageNumberInvalid = "Onboarding.PageNumberInvalid";
             public const string PageSizeInvalid = "Onboarding.PageSizeInvalid";

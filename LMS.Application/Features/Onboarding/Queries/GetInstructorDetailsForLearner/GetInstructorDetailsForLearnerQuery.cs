@@ -1,7 +1,9 @@
+using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Application.Features.Sessions;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -20,13 +22,16 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
     {
         private readonly ILmsDbContext _context;
         private readonly IStringLocalizer<Messages> _localizer;
+        private readonly ICurrentUserService _currentUserService;
 
         public GetInstructorDetailsForLearnerQueryHandler(
             ILmsDbContext context,
-            IStringLocalizer<Messages> localizer)
+            IStringLocalizer<Messages> localizer,
+            ICurrentUserService currentUserService)
         {
             _context = context;
             _localizer = localizer;
+            _currentUserService = currentUserService;
         }
 
         public async Task<Result<InstructorCardDto>> Handle(
@@ -49,7 +54,15 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
 
             var certificates = instructor.Certificates
                 .Where(c => c.Type != InstructorCertificateType.IntroVideo)
-                .Select(c => c.FilePath)
+                .OrderByDescending(c => c.CreatedAt)
+                .Select(c => new InstructorCertificateItemDto
+                {
+                    Id = c.Id,
+                    FilePath = c.FilePath,
+                    OriginalFileName = c.OriginalFileName,
+                    Type = c.Type,
+                    UploadedAt = c.CreatedAt
+                })
                 .ToArray();
 
             var introVideo = instructor.Certificates
@@ -57,6 +70,38 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 .OrderByDescending(c => c.CreatedAt)
                 .Select(c => c.FilePath)
                 .FirstOrDefault();
+
+            var completedSessionsDb = await _context.Sessions
+                .AsNoTracking()
+                .CountAsync(s => s.InstructorId == instructor.Id && s.Status == SessionStatus.Completed, cancellationToken);
+
+            var totalStudents = await _context.SessionBookings
+                .AsNoTracking()
+                .Where(b => b.Session.InstructorId == instructor.Id && b.Session.Status == SessionStatus.Completed)
+                .Select(b => b.LearnerId)
+                .Distinct()
+                .CountAsync(cancellationToken);
+
+            var isWishlisted = false;
+            var hasFreeTrialAvailable = false;
+            if (_currentUserService.UserId != Guid.Empty)
+            {
+                var learnerId = await _context.Learners
+                    .AsNoTracking()
+                    .Where(l => l.UserId == _currentUserService.UserId)
+                    .Select(l => (Guid?)l.Id)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (learnerId.HasValue)
+                {
+                    isWishlisted = await _context.Set<WishlistItem>()
+                        .AsNoTracking()
+                        .AnyAsync(w => w.LearnerId == learnerId.Value && w.InstructorId == instructor.Id, cancellationToken);
+
+                    hasFreeTrialAvailable = await SessionsValidation.HasFreeTrialAsync(
+                        _context, learnerId.Value, cancellationToken);
+                }
+            }
 
             var dto = new InstructorCardDto(
                 instructor.Id,
@@ -73,16 +118,25 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 certificates,
                 instructor.Application?.ReviewedAt ?? instructor.CreatedAt,
                 instructor.IsNativeSpeaker,
-                instructor.Rank,
                 instructor.GetLanguagesList(),
                 instructor.RatingAverage,
                 instructor.TotalReviews,
-                instructor.CompletedSessionsCount);
+                Math.Max(instructor.CompletedSessionsCount, completedSessionsDb),
+                instructor.User.ProfilePictureUrl,
+                instructor.User.Country?.Code,
+                totalStudents,
+                isWishlisted,
+                session30MinPrice: ResolveSessionPrice(instructor.HourlyRate, 30),
+                session60MinPrice: ResolveSessionPrice(instructor.HourlyRate, 60),
+                hasFreeTrialAvailable: hasFreeTrialAvailable);
 
             return Result<InstructorCardDto>.Success(
                 dto,
                 _localizer[LocalizationKeys.Onboarding.InstructorDetailsRetrieved].Value);
         }
+
+        private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)
+            => Math.Round(hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes), 2);
     }
 }
 

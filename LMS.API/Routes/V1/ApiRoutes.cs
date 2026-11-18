@@ -107,6 +107,7 @@ namespace LMS.API.Routes.V1
                 public const string Base = Learner.Base + "/teachers";
                 public const string GetAll = "";
                 public const string GetById = "{id:guid}";
+                public const string Reviews = "{id:guid}/reviews";
                 public const string Schedule = "{id:guid}/schedule";
             }
 

@@ -4,6 +4,7 @@ using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
 using LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLearner;
+using LMS.Application.Features.Onboarding.Queries.GetInstructorReviews;
 using LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
@@ -47,6 +48,29 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetById([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetInstructorDetailsForLearnerQuery { InstructorId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// View the teacher's student reviews, newest first.
+        /// </summary>
+        [HttpGet(ApiRoutes.Learner.Teachers.Reviews)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorReviewDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetReviews(
+            [FromRoute] Guid id,
+            [FromQuery] int pageNumber = PagginatedResult<InstructorReviewDto>.DefaultPageNumber,
+            [FromQuery] int pageSize = PagginatedResult<InstructorReviewDto>.DefaultPageSize,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetInstructorReviewsQuery
+            {
+                InstructorId = id,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+            var result = await Mediator.Send(query, cancellationToken);
             return FromResult(result);
         }
 

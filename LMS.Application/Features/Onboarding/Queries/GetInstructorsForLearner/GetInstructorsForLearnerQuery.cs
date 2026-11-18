@@ -16,6 +16,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
         public string? Language { get; set; }
         public bool? IsNativeSpeaker { get; set; }
         public RankingFilter Ranking { get; set; } = RankingFilter.All;
+        public InstructorSort Sort { get; set; } = InstructorSort.Relevance;
         public DayOfWeek? Day { get; set; }
 
         public TimeSpan? After { get; set; }

@@ -180,6 +180,7 @@
     "AnswersRetrieved": "Your onboarding answers have been retrieved successfully.",
     "InstructorsRetrieved": "Instructors retrieved successfully.",
     "InstructorDetailsRetrieved": "Instructor details retrieved successfully.",
+    "InstructorReviewsRetrieved": "Instructor reviews retrieved successfully.",
     "PriceRangeInvalid": "Price filters must be greater than zero and the maximum cannot be lower than the minimum.",
     "PageNumberInvalid": "Page number must be greater than zero.",
     "PageSizeInvalid": "Page size must be between 1 and {0}.",

@@ -107,6 +107,12 @@ namespace LMS.Persistence
 
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
             {
+                if (entry.State == EntityState.Modified
+                    && entry.Property(entity => entity.Version).OriginalValue is null)
+                {
+                    entry.State = EntityState.Added;
+                }
+
                 switch (entry.State)
                 {
                     case EntityState.Added:

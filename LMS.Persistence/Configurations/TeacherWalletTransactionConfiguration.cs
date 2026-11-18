@@ -36,6 +36,7 @@ namespace LMS.Persistence.Configurations
             builder.Property(t => t.Status)
                 .HasConversion<int>()
                 .HasDefaultValue(WalletTransactionStatus.Released)
+                .HasSentinel((WalletTransactionStatus)(-1))
                 .IsRequired();
 
             builder.Property(t => t.Description)
