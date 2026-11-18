@@ -20,6 +20,12 @@ namespace LMS.API.Swagger
             return options;
         }
 
+        public static SwaggerGenOptions AddDayOfWeekQueryNames(this SwaggerGenOptions options)
+        {
+            options.ParameterFilter<DayOfWeekQueryParameterFilter>();
+            return options;
+        }
+
         public static SwaggerGenOptions AddJwtBearerSecurity(this SwaggerGenOptions options)
         {
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme

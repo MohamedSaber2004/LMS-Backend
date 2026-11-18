@@ -74,6 +74,42 @@ namespace LMS.API.Swagger
         }
     }
 
+    public class DayOfWeekQueryParameterFilter : IParameterFilter
+    {
+        public void Apply(OpenApiParameter parameter, ParameterFilterContext context)
+        {
+            if (parameter.In != ParameterLocation.Query || parameter.Schema is null)
+            {
+                return;
+            }
+
+            var type = context.ApiParameterDescription.Type
+                ?? context.ApiParameterDescription.ModelMetadata?.ModelType
+                ?? context.ParameterInfo?.ParameterType
+                ?? context.PropertyInfo?.PropertyType;
+
+            var isDayOfWeek = type is not null
+                && (Nullable.GetUnderlyingType(type) ?? type) == typeof(DayOfWeek);
+
+            isDayOfWeek = isDayOfWeek
+                || string.Equals(parameter.Schema.Reference?.Id, nameof(DayOfWeek), StringComparison.Ordinal);
+
+            if (!isDayOfWeek)
+            {
+                return;
+            }
+
+            parameter.Schema = new OpenApiSchema
+            {
+                Type = "string",
+                Enum = Enum.GetNames<DayOfWeek>()
+                    .Select(name => (IOpenApiAny)new OpenApiString(name))
+                    .ToList(),
+                Description = "Day of week. The name is accepted (e.g. Saturday); numbers follow .NET DayOfWeek where 0=Sunday, 1=Monday, ... 6=Saturday."
+            };
+        }
+    }
+
     public class AuthorizeCheckOperationFilter : IOperationFilter
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)

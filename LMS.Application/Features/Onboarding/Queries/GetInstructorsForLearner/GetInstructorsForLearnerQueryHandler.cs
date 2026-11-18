@@ -176,6 +176,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 .ToListAsync(cancellationToken);
 
             var availabilitySlotsByInstructor = availabilitySlots
+                .Where(slot => !request.Day.HasValue || slot.Day == request.Day.Value)
                 .GroupBy(slot => slot.InstructorId)
                 .ToDictionary(group => group.Key, group => group.ToArray());
 
