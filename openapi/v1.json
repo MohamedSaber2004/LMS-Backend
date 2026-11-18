@@ -22896,6 +22896,13 @@
         "summary": "List approved instructors, optionally filtered by the learner's budget.",
         "parameters": [
           {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "MinPrice",
             "in": "query",
             "schema": {
@@ -25107,8 +25114,15 @@
         "tags": [
           "Learner: Teachers"
         ],
-        "summary": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+        "summary": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
         "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "MinPrice",
             "in": "query",

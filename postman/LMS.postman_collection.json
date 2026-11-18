@@ -44433,6 +44433,11 @@
               ],
               "query": [
                 {
+                  "key": "Search",
+                  "value": "string",
+                  "description": ""
+                },
+                {
                   "key": "MinPrice",
                   "value": "0",
                   "description": ""
@@ -44532,6 +44537,11 @@
                     "instructors"
                   ],
                   "query": [
+                    {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
                     {
                       "key": "MinPrice",
                       "value": "0",
@@ -44643,6 +44653,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -44752,6 +44767,11 @@
                     "instructors"
                   ],
                   "query": [
+                    {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
                     {
                       "key": "MinPrice",
                       "value": "0",
@@ -44863,6 +44883,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -44972,6 +44997,11 @@
                     "instructors"
                   ],
                   "query": [
+                    {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
                     {
                       "key": "MinPrice",
                       "value": "0",
@@ -48520,7 +48550,7 @@
       "description": "",
       "item": [
         {
-          "name": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+          "name": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
           "request": {
             "method": "GET",
             "header": [
@@ -48547,6 +48577,11 @@
                 "teachers"
               ],
               "query": [
+                {
+                  "key": "Search",
+                  "value": "string",
+                  "description": ""
+                },
                 {
                   "key": "MinPrice",
                   "value": "0",
@@ -48615,7 +48650,7 @@
               ],
               "variable": []
             },
-            "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+            "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
             "body": null
           },
           "response": [
@@ -48647,6 +48682,11 @@
                     "teachers"
                   ],
                   "query": [
+                    {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
                     {
                       "key": "MinPrice",
                       "value": "0",
@@ -48715,7 +48755,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
                 "body": null
               },
               "status": "OK",
@@ -48758,6 +48798,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -48825,7 +48870,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -48868,6 +48913,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -48935,7 +48985,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
                 "body": null
               },
               "status": "Forbidden",
@@ -48973,6 +49023,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -49040,7 +49095,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
                 "body": null
               },
               "status": "Validation failed",
@@ -49083,6 +49138,11 @@
                   ],
                   "query": [
                     {
+                      "key": "Search",
+                      "value": "string",
+                      "description": ""
+                    },
+                    {
                       "key": "MinPrice",
                       "value": "0",
                       "description": ""
@@ -49150,7 +49210,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
                 "body": null
               },
               "status": "Server error",
