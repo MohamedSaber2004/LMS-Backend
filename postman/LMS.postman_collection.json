@@ -384,7 +384,7 @@
                 },
                 {
                   "key": "Day",
-                  "value": "0",
+                  "value": "Sunday",
                   "description": ""
                 },
                 {
@@ -439,7 +439,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -504,7 +504,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -569,7 +569,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -634,7 +634,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -699,7 +699,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -44479,7 +44479,7 @@
                 },
                 {
                   "key": "Day",
-                  "value": "0",
+                  "value": "Sunday",
                   "description": ""
                 },
                 {
@@ -44584,7 +44584,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -44699,7 +44699,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -44814,7 +44814,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -44929,7 +44929,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -45044,7 +45044,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -48550,7 +48550,7 @@
       "description": "",
       "item": [
         {
-          "name": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+          "name": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
           "request": {
             "method": "GET",
             "header": [
@@ -48624,7 +48624,7 @@
                 },
                 {
                   "key": "Day",
-                  "value": "0",
+                  "value": "Sunday",
                   "description": ""
                 },
                 {
@@ -48650,7 +48650,7 @@
               ],
               "variable": []
             },
-            "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+            "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
             "body": null
           },
           "response": [
@@ -48729,7 +48729,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -48755,7 +48755,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
                 "body": null
               },
               "status": "OK",
@@ -48844,7 +48844,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -48870,7 +48870,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -48959,7 +48959,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -48985,7 +48985,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
                 "body": null
               },
               "status": "Forbidden",
@@ -49069,7 +49069,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -49095,7 +49095,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
                 "body": null
               },
               "status": "Validation failed",
@@ -49184,7 +49184,7 @@
                     },
                     {
                       "key": "Day",
-                      "value": "0",
+                      "value": "Sunday",
                       "description": ""
                     },
                     {
@@ -49210,7 +49210,7 @@
                   ],
                   "variable": []
                 },
-                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+                "description": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
                 "body": null
               },
               "status": "Server error",
