@@ -209,7 +209,17 @@
             "name": "Day",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/DayOfWeek"
+              "enum": [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ],
+              "type": "string",
+              "description": "Day of week. The name is accepted (e.g. Saturday); numbers follow .NET DayOfWeek where 0=Sunday, 1=Monday, ... 6=Saturday."
             }
           },
           {
@@ -22965,7 +22975,17 @@
             "name": "Day",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/DayOfWeek"
+              "enum": [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ],
+              "type": "string",
+              "description": "Day of week. The name is accepted (e.g. Saturday); numbers follow .NET DayOfWeek where 0=Sunday, 1=Monday, ... 6=Saturday."
             }
           },
           {
@@ -25114,7 +25134,7 @@
         "tags": [
           "Learner: Teachers"
         ],
-        "summary": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.",
+        "summary": "[Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).\r\nGuests cannot search the teacher catalog until they register as a student.\r\nWhen Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.",
         "parameters": [
           {
             "name": "Search",
@@ -25186,7 +25206,17 @@
             "name": "Day",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/DayOfWeek"
+              "enum": [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ],
+              "type": "string",
+              "description": "Day of week. The name is accepted (e.g. Saturday); numbers follow .NET DayOfWeek where 0=Sunday, 1=Monday, ... 6=Saturday."
             }
           },
           {
