@@ -115,7 +115,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             {
                 var day = request.Day.Value;
 
-                var after = request.After ?? new TimeSpan(23, 59, 59, 999);
+                var after = request.After ?? new TimeSpan(0, 23, 59, 59, 999);
                 var before = request.Before ?? TimeSpan.Zero;
 
                 query = query.Where(instructor => instructor.AvailabilitySlots.Any(slot =>

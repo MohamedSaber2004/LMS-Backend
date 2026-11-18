@@ -51,6 +51,17 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             RuleFor(x => x.Before)
                 .Must((x, before) => before is null || x.After is null || before > x.After)
                 .WithMessage(localizer[LocalizationKeys.Availability.FilterTimeRangeInvalid].Value);
+
+            RuleFor(x => x.After)
+                .Must(BeWithinSingleDay)
+                .WithMessage(localizer[LocalizationKeys.Availability.FilterTimeOutOfRange].Value);
+
+            RuleFor(x => x.Before)
+                .Must(BeWithinSingleDay)
+                .WithMessage(localizer[LocalizationKeys.Availability.FilterTimeOutOfRange].Value);
         }
+
+        private static bool BeWithinSingleDay(TimeSpan? value)
+            => value is null || (value.Value >= TimeSpan.Zero && value.Value < TimeSpan.FromDays(1));
     }
 }

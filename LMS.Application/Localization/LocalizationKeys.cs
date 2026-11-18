@@ -213,6 +213,7 @@ namespace LMS.Application.Localization
             public const string DayInvalid = "Availability.DayInvalid";
             public const string DayRequiredForTimeFilter = "Availability.DayRequiredForTimeFilter";
             public const string FilterTimeRangeInvalid = "Availability.FilterTimeRangeInvalid";
+            public const string FilterTimeOutOfRange = "Availability.FilterTimeOutOfRange";
             public const string EndTimeAfterStartTime = "Availability.EndTimeAfterStartTime";
             public const string OverlappingSlot = "Availability.OverlappingSlot";
             public const string SlotCreatedSuccess = "Availability.SlotCreatedSuccess";

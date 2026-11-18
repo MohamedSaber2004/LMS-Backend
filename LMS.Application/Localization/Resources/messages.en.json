@@ -196,6 +196,7 @@
     "DayInvalid": "The day of week must be between Sunday (0) and Saturday (6).",
     "DayRequiredForTimeFilter": "A day of week is required when filtering by time.",
     "FilterTimeRangeInvalid": "The availability time range must end after it starts.",
+    "FilterTimeOutOfRange": "Time filters must be within a single day (00:00:00 to 23:59:59).",
     "EndTimeAfterStartTime": "The end time must be later than the start time.",
     "OverlappingSlot": "This window overlaps another availability slot for the same day.",
     "SlotCreatedSuccess": "Availability slot created successfully.",
