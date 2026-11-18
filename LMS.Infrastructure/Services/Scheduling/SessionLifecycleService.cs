@@ -476,6 +476,37 @@ namespace LMS.Infrastructure.Services.Scheduling
             return orphanedRooms.Count;
         }
 
+        public async Task<int> ExpireStaleRescheduleRequestsAsync(CancellationToken cancellationToken = default)
+        {
+            var now = DateTime.UtcNow;
+            var lockHours = Math.Max(0, Math.Max(_options.InstructorLockHours, _options.LearnerLockHours));
+            var lockStartsAt = now.AddHours(lockHours);
+
+            var stale = await _context.RescheduleRequests
+                .Include(request => request.Session)
+                .Where(request => request.Status == RescheduleRequestStatus.Pending
+                    && (request.Session.Type == SessionType.Group
+                        || (request.Session.Status != SessionStatus.Pending
+                            && request.Session.Status != SessionStatus.Confirmed)
+                        || request.Session.EndsAtUtc <= now
+                        || request.Session.StartsAtUtc < lockStartsAt))
+                .Take(BatchSize)
+                .ToListAsync(cancellationToken);
+
+            if (stale.Count == 0)
+            {
+                return 0;
+            }
+
+            foreach (var request in stale)
+            {
+                request.Expire();
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+            return stale.Count;
+        }
+
         public async Task<int> LiftExpiredBansAsync(CancellationToken cancellationToken = default)
         {
             var now = DateTime.UtcNow;

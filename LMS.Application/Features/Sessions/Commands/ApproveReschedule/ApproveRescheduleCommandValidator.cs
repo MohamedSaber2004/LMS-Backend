@@ -71,6 +71,24 @@ namespace LMS.Application.Features.Sessions.Commands.ApproveReschedule
                 return;
             }
 
+            if (session.Type == SessionType.Group)
+            {
+                context.AddFailure(
+                    nameof(ApproveRescheduleCommand.Id),
+                    _localizer[LocalizationKeys.Sessions.RescheduleNotAllowedForGroup].Value);
+                return;
+            }
+
+            var lockHours = Math.Max(0, Math.Max(_scheduling.InstructorLockHours, _scheduling.LearnerLockHours));
+
+            if (DateTime.UtcNow > session.StartsAtUtc.AddHours(-lockHours))
+            {
+                context.AddFailure(
+                    nameof(ApproveRescheduleCommand.Id),
+                    _localizer[LocalizationKeys.Sessions.RescheduleExpired, lockHours].Value);
+                return;
+            }
+
             await SessionGuards.EnsureOtherSideAsync(
                 _context, _currentUser, session, reschedule.RequestedByType, cancellationToken);
 

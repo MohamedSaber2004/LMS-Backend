@@ -271,6 +271,8 @@ namespace LMS.Application.Localization
             public const string RescheduleAlreadyPending = "Sessions.RescheduleAlreadyPending";
             public const string RescheduleDurationChanged = "Sessions.RescheduleDurationChanged";
             public const string RescheduleConflicted = "Sessions.RescheduleConflicted";
+            public const string RescheduleNotAllowedForGroup = "Sessions.RescheduleNotAllowedForGroup";
+            public const string RescheduleExpired = "Sessions.RescheduleExpired";
             public const string RescheduleWithdrawnSuccess = "Sessions.RescheduleWithdrawnSuccess";
             public const string RescheduleNotWithdrawable = "Sessions.RescheduleNotWithdrawable";
             public const string RescheduleNotOwner = "Sessions.RescheduleNotOwner";

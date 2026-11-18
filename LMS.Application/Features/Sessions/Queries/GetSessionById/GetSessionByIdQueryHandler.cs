@@ -59,6 +59,14 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionById
                 ? null
                 : session.Bookings.FirstOrDefault(booking => booking.LearnerId == ownLearnerId);
 
+            var holdsSeat = ownLearnerId.HasValue
+                && session.Bookings.Any(booking => booking.LearnerId == ownLearnerId.Value);
+
+            if (!isTeacher && !holdsSeat && !seesAllBookings)
+            {
+                throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
+            }
+
             var response = new SessionDetailDto
             {
                 Session = SessionMapper.ToDto(

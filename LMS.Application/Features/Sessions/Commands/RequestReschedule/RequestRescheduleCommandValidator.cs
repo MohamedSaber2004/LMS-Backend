@@ -4,6 +4,7 @@ using LMS.API.Services;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
@@ -62,6 +63,14 @@ namespace LMS.Application.Features.Sessions.Commands.RequestReschedule
                 context.AddFailure(
                     nameof(RequestRescheduleCommand.Id),
                     _localizer[LocalizationKeys.Sessions.SessionNotReschedulable].Value);
+                return;
+            }
+
+            if (session.Type == SessionType.Group)
+            {
+                context.AddFailure(
+                    nameof(RequestRescheduleCommand.Id),
+                    _localizer[LocalizationKeys.Sessions.RescheduleNotAllowedForGroup].Value);
                 return;
             }
 

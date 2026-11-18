@@ -140,6 +140,13 @@ namespace LMS.API.Routes.V1
                 public const string ByInstructor = "{instructorId:guid}";
             }
 
+            public static class RescheduleRequests
+            {
+                public const string Base = Learner.Base + "/reschedule-requests";
+                public const string GetAll = "";
+                public const string Withdraw = "{id:guid}/withdraw";
+            }
+
             public static class Profile
             {
                 public const string Base = Learner.Base + "/profile";

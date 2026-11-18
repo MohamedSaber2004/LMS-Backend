@@ -1,7 +1,6 @@
 using FluentValidation;
 using FluentValidation.Validators;
 using LMS.API.Services;
-using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
 using LMS.Domain.Enums;
@@ -39,7 +38,6 @@ namespace LMS.Application.Features.Sessions.Commands.WithdrawReschedule
             CancellationToken cancellationToken)
         {
             var reschedule = await _context.RescheduleRequests
-                .Include(r => r.Session)
                 .FirstOrDefaultAsync(r => r.Id == command.Id, cancellationToken);
 
             if (reschedule is null)
@@ -55,12 +53,7 @@ namespace LMS.Application.Features.Sessions.Commands.WithdrawReschedule
                 return;
             }
 
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUser.UserId, cancellationToken);
-
-            if (reschedule.Session.InstructorId != instructorId ||
-                reschedule.RequestedByType != UserType.Instructor ||
-                reschedule.RequestedByUserId != _currentUser.UserId)
+            if (reschedule.RequestedByUserId != _currentUser.UserId)
             {
                 context.AddFailure(
                     nameof(WithdrawRescheduleRequestCommand.Id),
@@ -69,4 +62,3 @@ namespace LMS.Application.Features.Sessions.Commands.WithdrawReschedule
         }
     }
 }
-

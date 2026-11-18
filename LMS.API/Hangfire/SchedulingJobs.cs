@@ -38,6 +38,15 @@ namespace LMS.API.Hangfire
             {
                 _logger.LogInformation("Ban lifecycle lifted {Lifted} expired instructor ban(s).", lifted);
             }
+
+            var expiredReschedules = await _sessionLifecycle.ExpireStaleRescheduleRequestsAsync(CancellationToken.None);
+
+            if (expiredReschedules > 0)
+            {
+                _logger.LogInformation(
+                    "Reschedule lifecycle expired {Expired} stale reschedule request(s).",
+                    expiredReschedules);
+            }
         }
 
         public async Task CleanupOrphanedLiveRoomsAsync()

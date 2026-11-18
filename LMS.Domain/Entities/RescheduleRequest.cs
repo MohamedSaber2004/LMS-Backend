@@ -60,6 +60,12 @@ namespace LMS.Domain.Entities
             RespondedAt = AppNow;
         }
 
+        public void Expire()
+        {
+            Status = RescheduleRequestStatus.Expired;
+            RespondedAt = AppNow;
+        }
+
         public bool IsRequestedByInstructor()
         {
             return RequestedByType == UserType.Instructor;

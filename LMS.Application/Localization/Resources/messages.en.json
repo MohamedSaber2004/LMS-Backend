@@ -252,6 +252,8 @@
     "RescheduleAlreadyPending": "A reschedule request for this session is already waiting for an answer.",
     "RescheduleDurationChanged": "The proposed window must be the same length as the current session.",
     "RescheduleConflicted": "The proposed window no longer fits the instructor's availability or the calendar of either side.",
+    "RescheduleNotAllowedForGroup": "Group sessions cannot be rescheduled. Cancel the session and book a new time instead.",
+    "RescheduleExpired": "This reschedule request has expired: the session starts inside the {0}-hour lock window.",
     "SlotsRetrieved": "Bookable availability slots retrieved successfully.",
     "SessionsRetrieved": "Sessions retrieved successfully.",
     "SessionRetrieved": "Session retrieved successfully.",
