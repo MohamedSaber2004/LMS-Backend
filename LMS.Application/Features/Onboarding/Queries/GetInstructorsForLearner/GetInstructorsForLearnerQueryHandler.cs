@@ -254,8 +254,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 instructor.User.Country?.Code,
                 totalStudentsCount,
                 isWishlisted,
-                session30MinPrice: ResolveSessionPrice(instructor.HourlyRate, 30),
-                session60MinPrice: ResolveSessionPrice(instructor.HourlyRate, 60),
+                session25MinPrice: ResolveSessionPrice(instructor.HourlyRate, 25),
+                session50MinPrice: ResolveSessionPrice(instructor.HourlyRate, 50),
                 hasFreeTrialAvailable: hasFreeTrialAvailable);
         }
 

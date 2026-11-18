@@ -26,8 +26,8 @@ namespace LMS.Application.Common.Options
 
         public int BreakMinutesFor(int durationMinutes) => durationMinutes switch
         {
-            30 => BreakMinutes30,
-            60 => BreakMinutes60,
+            25 or 30 => BreakMinutes30,
+            50 or 60 => BreakMinutes60,
             _ => BreakMinutes60
         };
 

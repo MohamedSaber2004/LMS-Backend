@@ -109,7 +109,7 @@ namespace LMS.API.Controllers.V1
         /// nothing, snapshots its times onto the session, and books the seat straight away — the instructor is
         /// never asked to accept. With <c>type = 0</c> (one-to-one) the seat takes a one-to-one package: the free
         /// trial applies while the student has never taken a lesson, otherwise the lesson's session credits
-        /// (1 for 30m, 2 for 60m) are taken immediately. With <c>type = 1</c> (group) the student opens a group
+        /// (1 for 25m, 2 for 50m) are taken immediately. With <c>type = 1</c> (group) the student opens a group
         /// slot at that time, becomes its first paid seat, and other students with group packages can join it
         /// until <c>Scheduling:GroupJoinCutoffHours</c> before the start; the slot must be created at least that
         /// far ahead, and is cancelled with full refunds if it does not reach
@@ -238,8 +238,8 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// [Student] Take a seat in an open group session. The seat costs the session's credits (1 for 30m,
-        /// 2 for 60m), taken from the student's group package at the moment of joining, which is also what
+        /// [Student] Take a seat in an open group session. The seat costs the session's credits (1 for 25m,
+        /// 2 for 50m), taken from the student's group package at the moment of joining, which is also what
         /// unlocks the live class for that seat. Seats close <c>Scheduling:GroupJoinCutoffHours</c> before the
         /// start so the session either reaches the minimum number of paid seats or is cancelled with refunds.
         /// </summary>

@@ -10,7 +10,7 @@ namespace LMS.Application.Features.Sessions
     internal static class SessionsValidation
     {
         public static int ResolveDurationMinutes(AcademicSessionDuration duration)
-            => (int)duration is 30 or 60 ? (int)duration : 60;
+            => (int)duration is 25 or 50 ? (int)duration : 50;
 
         public static decimal ResolveSessionHours(int durationMinutes)
             => durationMinutes / 60m;

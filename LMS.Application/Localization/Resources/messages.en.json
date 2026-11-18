@@ -261,7 +261,7 @@
     "RescheduleApprovedSuccess": "Reschedule request approved and the session moved.",
     "RescheduleDeclinedSuccess": "Reschedule request declined and the session kept its time.",
     "RescheduleWithdrawnSuccess": "Reschedule request withdrawn successfully.",
-    "DurationInvalid": "Session duration must be either 30 or 60 minutes.",
+    "DurationInvalid": "Session duration must be either 25 or 50 minutes.",
     "SessionTypeInvalid": "Session type must be either one-to-one or group.",
     "InsufficientPackageHours": "Insufficient package session balance. Please subscribe to a package plan first.",
     "FreeTrialLessonTitle": "Free Trial Lesson",

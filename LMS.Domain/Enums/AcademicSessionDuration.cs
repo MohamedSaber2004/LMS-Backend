@@ -2,7 +2,7 @@ namespace LMS.Domain.Enums
 {
     public enum AcademicSessionDuration
     {
-        Session30Min = 30,
-        Session60Min = 60
+        Session25Min = 25,
+        Session50Min = 50
     }
 }

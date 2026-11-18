@@ -27,8 +27,8 @@ namespace LMS.Application.Features.Onboarding.DTOs
             string? countryCode = null,
             int totalStudentsCount = 0,
             bool isWishlisted = false,
-            decimal session30MinPrice = 0.0m,
-            decimal session60MinPrice = 0.0m,
+            decimal session25MinPrice = 0.0m,
+            decimal session50MinPrice = 0.0m,
             bool hasFreeTrialAvailable = false)
         {
             Id = id;
@@ -53,8 +53,8 @@ namespace LMS.Application.Features.Onboarding.DTOs
             CompletedSessionsCount = completedSessionsCount;
             TotalStudentsCount = totalStudentsCount;
             IsWishlisted = isWishlisted;
-            Session30MinPrice = session30MinPrice;
-            Session60MinPrice = session60MinPrice;
+            Session25MinPrice = session25MinPrice;
+            Session50MinPrice = session50MinPrice;
             HasFreeTrialAvailable = hasFreeTrialAvailable;
         }
 
@@ -68,8 +68,8 @@ namespace LMS.Application.Features.Onboarding.DTOs
         public string Education { get; set; } = string.Empty;
         public string? LinkedInUrl { get; set; }
         public decimal HourlyRate { get; set; }
-        public decimal Session30MinPrice { get; set; }
-        public decimal Session60MinPrice { get; set; }
+        public decimal Session25MinPrice { get; set; }
+        public decimal Session50MinPrice { get; set; }
         public string? CountryName { get; set; }
         public string? CountryCode { get; set; }
         public string? IntroVideoPath { get; set; }

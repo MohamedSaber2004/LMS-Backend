@@ -126,8 +126,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 instructor.User.Country?.Code,
                 totalStudents,
                 isWishlisted,
-                session30MinPrice: ResolveSessionPrice(instructor.HourlyRate, 30),
-                session60MinPrice: ResolveSessionPrice(instructor.HourlyRate, 60),
+                session25MinPrice: ResolveSessionPrice(instructor.HourlyRate, 25),
+                session50MinPrice: ResolveSessionPrice(instructor.HourlyRate, 50),
                 hasFreeTrialAvailable: hasFreeTrialAvailable);
 
             return Result<InstructorCardDto>.Success(

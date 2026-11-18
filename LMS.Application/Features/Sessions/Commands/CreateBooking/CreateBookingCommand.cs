@@ -13,6 +13,6 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
         public DateTime? StartsAtUtc { get; set; }
 
-        public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session60Min;
+        public AcademicSessionDuration DurationMinutes { get; set; } = AcademicSessionDuration.Session50Min;
     }
 }
