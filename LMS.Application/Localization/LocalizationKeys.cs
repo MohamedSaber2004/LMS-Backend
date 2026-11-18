@@ -200,6 +200,7 @@ namespace LMS.Application.Localization
             public const string PageNumberInvalid = "Onboarding.PageNumberInvalid";
             public const string PageSizeInvalid = "Onboarding.PageSizeInvalid";
             public const string SpecializationTooLong = "Onboarding.SpecializationTooLong";
+            public const string SearchTooLong = "Onboarding.SearchTooLong";
         }
 
         public static class Availability

@@ -24,7 +24,7 @@ namespace LMS.API.Controllers.V1
     public class LearnerTeachersController : BaseController
     {
         /// <summary>
-        /// [Student] Search and filter teachers (by language, native speaker status, rating ranking Top 5/10, price range, etc.).
+        /// [Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).
         /// Guests cannot search the teacher catalog until they register as a student.
         /// </summary>
         [HttpGet(ApiRoutes.Learner.Teachers.GetAll)]

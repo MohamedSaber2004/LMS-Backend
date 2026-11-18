@@ -36,6 +36,10 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 .MaximumLength(150)
                 .WithMessage(localizer[LocalizationKeys.Onboarding.SpecializationTooLong, 150].Value);
 
+            RuleFor(x => x.Search)
+                .MaximumLength(200)
+                .WithMessage(localizer[LocalizationKeys.Onboarding.SearchTooLong, 200].Value);
+
             RuleFor(x => x.Day)
                 .Must(day => day is null || Enum.IsDefined(day.Value))
                 .WithMessage(localizer[LocalizationKeys.Availability.DayInvalid].Value);

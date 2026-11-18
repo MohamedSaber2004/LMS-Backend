@@ -184,7 +184,8 @@
     "PriceRangeInvalid": "Price filters must be greater than zero and the maximum cannot be lower than the minimum.",
     "PageNumberInvalid": "Page number must be greater than zero.",
     "PageSizeInvalid": "Page size must be between 1 and {0}.",
-    "SpecializationTooLong": "Specialization filter cannot exceed {0} characters."
+    "SpecializationTooLong": "Specialization filter cannot exceed {0} characters.",
+    "SearchTooLong": "Search term cannot exceed {0} characters."
   },
   "Availability": {
     "InstructorIdRequired": "Instructor identifier is required.",

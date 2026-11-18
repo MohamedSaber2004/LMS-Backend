@@ -66,6 +66,15 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 query = query.Where(instructor => instructor.HourlyRate >= request.MinPrice.Value);
             }
 
+            if (!string.IsNullOrWhiteSpace(request.Search))
+            {
+                var search = request.Search.Trim().ToLower();
+                query = query.Where(instructor =>
+                    instructor.User.FullName.ToLower().Contains(search) ||
+                    (instructor.User.Email != null && instructor.User.Email.ToLower().Contains(search)) ||
+                    instructor.Specialization.ToLower().Contains(search));
+            }
+
             if (!string.IsNullOrWhiteSpace(request.Specialization))
             {
                 var specialization = request.Specialization.Trim();

@@ -9,6 +9,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
     {
         public GetInstructorsForLearnerQuery() { }
 
+        public string? Search { get; set; }
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }
         public string? Specialization { get; set; }
