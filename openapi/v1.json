@@ -18196,6 +18196,13 @@
             }
           },
           {
+            "name": "Sort",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InstructorSort"
+            }
+          },
+          {
             "name": "Day",
             "in": "query",
             "schema": {
@@ -19588,6 +19595,13 @@
             }
           },
           {
+            "name": "Sort",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InstructorSort"
+            }
+          },
+          {
             "name": "Day",
             "in": "query",
             "schema": {
@@ -19783,6 +19797,179 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InstructorCardDtoApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"An unexpected error occurred.\", \"data\": null, \"statusCode\": 500 }"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/learner/teachers/{id}/reviews": {
+      "get": {
+        "tags": [
+          "Learner: Teachers"
+        ],
+        "summary": "View the teacher's student reviews, newest first.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Response language En.",
+            "schema": {
+              "enum": [
+                "En"
+              ],
+              "type": "string",
+              "default": "En"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstructorReviewDtoPagginatedResultApiResponse"
                 },
                 "examples": {
                   "application/json": {
@@ -30138,13 +30325,18 @@
           "yearsOfExperience",
           "education",
           "hourlyRate",
-          "certificatePaths",
+          "session30MinPrice",
+          "session60MinPrice",
+          "certificates",
           "approvedAt",
           "isNativeSpeaker",
           "languages",
           "ratingAverage",
           "totalReviews",
-          "completedSessionsCount"
+          "completedSessionsCount",
+          "totalStudentsCount",
+          "isWishlisted",
+          "hasFreeTrialAvailable"
         ],
         "type": "object",
         "properties": {
@@ -30158,6 +30350,10 @@
           },
           "fullName": {
             "type": "string"
+          },
+          "profilePictureUrl": {
+            "type": "string",
+            "nullable": true
           },
           "specialization": {
             "type": "string"
@@ -30180,7 +30376,19 @@
             "type": "number",
             "format": "double"
           },
+          "session30MinPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "session60MinPrice": {
+            "type": "number",
+            "format": "double"
+          },
           "countryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "countryCode": {
             "type": "string",
             "nullable": true
           },
@@ -30188,10 +30396,10 @@
             "type": "string",
             "nullable": true
           },
-          "certificatePaths": {
+          "certificates": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/InstructorCertificateItemDto"
             }
           },
           "approvedAt": {
@@ -30200,11 +30408,6 @@
           },
           "isNativeSpeaker": {
             "type": "boolean"
-          },
-          "rank": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
           },
           "languages": {
             "type": "array",
@@ -30223,6 +30426,16 @@
           "completedSessionsCount": {
             "type": "integer",
             "format": "int32"
+          },
+          "totalStudentsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isWishlisted": {
+            "type": "boolean"
+          },
+          "hasFreeTrialAvailable": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -30365,6 +30578,35 @@
         },
         "additionalProperties": false
       },
+      "InstructorCertificateItemDto": {
+        "required": [
+          "id",
+          "filePath",
+          "originalFileName",
+          "uploadedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "originalFileName": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/InstructorCertificateType"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "InstructorCertificateType": {
         "enum": [
           0,
@@ -30486,6 +30728,122 @@
           }
         },
         "additionalProperties": false
+      },
+      "InstructorReviewDto": {
+        "required": [
+          "rating",
+          "createdAt",
+          "learnerFirstName"
+        ],
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "learnerFirstName": {
+            "type": "string"
+          },
+          "learnerCountryCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstructorReviewDtoPagginatedResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstructorReviewDto"
+            }
+          },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstructorReviewDtoPagginatedResultApiResponse": {
+        "required": [
+          "success",
+          "errors",
+          "statusCode"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "isSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/InstructorReviewDtoPagginatedResult"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstructorSort": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
       },
       "Language": {
         "enum": [

@@ -40673,6 +40673,11 @@
                   "description": ""
                 },
                 {
+                  "key": "Sort",
+                  "value": "0",
+                  "description": ""
+                },
+                {
                   "key": "Day",
                   "value": "0",
                   "description": ""
@@ -40759,6 +40764,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -40863,6 +40873,11 @@
                       "description": ""
                     },
                     {
+                      "key": "Sort",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
                       "key": "Day",
                       "value": "0",
                       "description": ""
@@ -40959,6 +40974,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -41063,6 +41083,11 @@
                       "description": ""
                     },
                     {
+                      "key": "Sort",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
                       "key": "Day",
                       "value": "0",
                       "description": ""
@@ -41159,6 +41184,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -43440,6 +43470,11 @@
                   "description": ""
                 },
                 {
+                  "key": "Sort",
+                  "value": "0",
+                  "description": ""
+                },
+                {
                   "key": "Day",
                   "value": "0",
                   "description": ""
@@ -43526,6 +43561,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -43630,6 +43670,11 @@
                       "description": ""
                     },
                     {
+                      "key": "Sort",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
                       "key": "Day",
                       "value": "0",
                       "description": ""
@@ -43730,6 +43775,11 @@
                       "description": ""
                     },
                     {
+                      "key": "Sort",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
                       "key": "Day",
                       "value": "0",
                       "description": ""
@@ -43821,6 +43871,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -43921,6 +43976,11 @@
                     },
                     {
                       "key": "Ranking",
+                      "value": "0",
+                      "description": ""
+                    },
+                    {
+                      "key": "Sort",
                       "value": "0",
                       "description": ""
                     },
@@ -44221,6 +44281,346 @@
                   ]
                 },
                 "description": "View detailed public profile of a teacher for landing page and mobile app.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "View the teacher's student reviews, newest first.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "learner",
+                "teachers",
+                "{{id}}",
+                "reviews"
+              ],
+              "query": [
+                {
+                  "key": "pageNumber",
+                  "value": "1",
+                  "description": ""
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20",
+                  "description": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "View the teacher's student reviews, newest first.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "learner",
+                    "teachers",
+                    "{{id}}",
+                    "reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "pageNumber",
+                      "value": "1",
+                      "description": ""
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "View the teacher's student reviews, newest first.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "learner",
+                    "teachers",
+                    "{{id}}",
+                    "reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "pageNumber",
+                      "value": "1",
+                      "description": ""
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "View the teacher's student reviews, newest first.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "learner",
+                    "teachers",
+                    "{{id}}",
+                    "reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "pageNumber",
+                      "value": "1",
+                      "description": ""
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "View the teacher's student reviews, newest first.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "learner",
+                    "teachers",
+                    "{{id}}",
+                    "reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "pageNumber",
+                      "value": "1",
+                      "description": ""
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "View the teacher's student reviews, newest first.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/learner/teachers/{{id}}/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "learner",
+                    "teachers",
+                    "{{id}}",
+                    "reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "pageNumber",
+                      "value": "1",
+                      "description": ""
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "20",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "View the teacher's student reviews, newest first.",
                 "body": null
               },
               "status": "Server error",
