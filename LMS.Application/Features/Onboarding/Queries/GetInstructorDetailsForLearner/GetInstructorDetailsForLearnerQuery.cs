@@ -1,5 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
@@ -52,25 +53,6 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                     cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Availability.InstructorNotFound);
 
-            var certificates = instructor.Certificates
-                .Where(c => c.Type != InstructorCertificateType.IntroVideo)
-                .OrderByDescending(c => c.CreatedAt)
-                .Select(c => new InstructorCertificateItemDto
-                {
-                    Id = c.Id,
-                    FilePath = c.FilePath,
-                    OriginalFileName = c.OriginalFileName,
-                    Type = c.Type,
-                    UploadedAt = c.CreatedAt
-                })
-                .ToArray();
-
-            var introVideo = instructor.Certificates
-                .Where(c => c.Type == InstructorCertificateType.IntroVideo)
-                .OrderByDescending(c => c.CreatedAt)
-                .Select(c => c.FilePath)
-                .FirstOrDefault();
-
             var completedSessionsDb = await _context.Sessions
                 .AsNoTracking()
                 .CountAsync(s => s.InstructorId == instructor.Id && s.Status == SessionStatus.Completed, cancellationToken);
@@ -103,40 +85,17 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 }
             }
 
-            var dto = new InstructorCardDto(
-                instructor.Id,
-                instructor.UserId,
-                instructor.User.FullName,
-                instructor.Specialization,
-                instructor.Bio,
-                instructor.YearsOfExperience,
-                instructor.Education,
-                instructor.LinkedInUrl,
-                instructor.HourlyRate,
-                instructor.User.Country?.CountryEnName,
-                introVideo,
-                certificates,
-                instructor.Application?.ReviewedAt ?? instructor.CreatedAt,
-                instructor.IsNativeSpeaker,
-                instructor.GetLanguagesList(),
-                instructor.RatingAverage,
-                instructor.TotalReviews,
-                Math.Max(instructor.CompletedSessionsCount, completedSessionsDb),
-                instructor.User.ProfilePictureUrl,
-                instructor.User.Country?.Code,
+            var dto = InstructorCardFactory.Build(
+                instructor,
+                completedSessionsDb,
                 totalStudents,
                 isWishlisted,
-                session25MinPrice: ResolveSessionPrice(instructor.HourlyRate, 25),
-                session50MinPrice: ResolveSessionPrice(instructor.HourlyRate, 50),
-                hasFreeTrialAvailable: hasFreeTrialAvailable);
+                hasFreeTrialAvailable);
 
             return Result<InstructorCardDto>.Success(
                 dto,
                 _localizer[LocalizationKeys.Onboarding.InstructorDetailsRetrieved].Value);
         }
-
-        private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)
-            => Math.Round(hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes), 2);
     }
 }
 

@@ -605,6 +605,18 @@ namespace LMS.Application.Localization
             public const string CannotReviewIncomplete = "Reviews.CannotReviewIncomplete";
             public const string AlreadyReviewed = "Reviews.AlreadyReviewed";
             public const string ReviewSuccess = "Reviews.ReviewSuccess";
+            public const string CannotRateLearnerIncomplete = "Reviews.CannotRateLearnerIncomplete";
+            public const string LearnerIdRequired = "Reviews.LearnerIdRequired";
+            public const string LearnerNotInSession = "Reviews.LearnerNotInSession";
+            public const string LearnerAlreadyRated = "Reviews.LearnerAlreadyRated";
+            public const string LearnerRatingSuccess = "Reviews.LearnerRatingSuccess";
+        }
+
+        public static class LearnerProfile
+        {
+            public const string ReviewsRetrieved = "LearnerProfile.ReviewsRetrieved";
+            public const string InstructorsRetrieved = "LearnerProfile.InstructorsRetrieved";
+            public const string InstructorDetailsRetrieved = "LearnerProfile.InstructorDetailsRetrieved";
         }
 
         public static class Pricing

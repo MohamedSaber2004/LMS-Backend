@@ -139,6 +139,14 @@ namespace LMS.API.Routes.V1
                 public const string Base = Learner.Base + "/wishlist";
                 public const string ByInstructor = "{instructorId:guid}";
             }
+
+            public static class Profile
+            {
+                public const string Base = Learner.Base + "/profile";
+                public const string Reviews = "reviews";
+                public const string Instructors = "instructors";
+                public const string InstructorById = "instructors/{id:guid}";
+            }
         }
 
         public static class Admin
@@ -249,6 +257,12 @@ namespace LMS.API.Routes.V1
                 public const string Summary = "";
                 public const string Transactions = "transactions";
                 public const string Withdraw = "withdraw";
+            }
+
+            public static class Sessions
+            {
+                public const string Base = Teacher.Base + "/sessions";
+                public const string RateLearner = "{id:guid}/rate";
             }
 
             public static class Profile

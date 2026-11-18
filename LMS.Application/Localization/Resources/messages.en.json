@@ -558,7 +558,12 @@
     "CommentTooLong": "Comment cannot exceed 1000 characters.",
     "CannotReviewIncomplete": "Cannot review a session that is not yet completed.",
     "AlreadyReviewed": "This session has already been reviewed.",
-    "ReviewSuccess": "Thank you! Your review has been submitted successfully."
+    "ReviewSuccess": "Thank you! Your review has been submitted successfully.",
+    "CannotRateLearnerIncomplete": "Cannot rate a learner for a session that is not yet completed.",
+    "LearnerIdRequired": "Learner identifier is required to rate a learner in a group session.",
+    "LearnerNotInSession": "The selected learner did not attend this session.",
+    "LearnerAlreadyRated": "This learner has already been rated for this session.",
+    "LearnerRatingSuccess": "The learner rating has been submitted successfully."
   },
   "Pricing": {
     "InstructorIdRequired": "Instructor identifier is required.",
@@ -634,5 +639,10 @@
     "InstructorNotFound": "The selected instructor was not found.",
     "AlreadyExists": "This instructor is already in your wishlist.",
     "NotInWishlist": "This instructor is not in your wishlist."
+  },
+  "LearnerProfile": {
+    "ReviewsRetrieved": "Your reviews retrieved successfully.",
+    "InstructorsRetrieved": "Your instructors retrieved successfully.",
+    "InstructorDetailsRetrieved": "Instructor details and your history retrieved successfully."
   }
 }
