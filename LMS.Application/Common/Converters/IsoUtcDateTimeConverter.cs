@@ -17,7 +17,7 @@ namespace LMS.Application.Common.Converters
 
         public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options)
         {
-            writer.WriteStringValue(DateTimeHelper.FormatUtc(value));
+            IsoDateTimeWriter.Write(writer, DateTimeHelper.Format(value, RequestTimeZoneContext.Current));
         }
     }
 
@@ -44,7 +44,15 @@ namespace LMS.Application.Common.Converters
                 return;
             }
 
-            writer.WriteStringValue(DateTimeHelper.FormatUtc(value.Value));
+            IsoDateTimeWriter.Write(writer, DateTimeHelper.Format(value.Value, RequestTimeZoneContext.Current));
         }
+    }
+
+    internal static class IsoDateTimeWriter
+    {
+        // The JSON encoder escapes '+' as \u002B, so the ISO string is written raw; its characters
+        // come from a fixed DateTime format (digits, '-', ':', 'T', '.' and a sign) only.
+        public static void Write(Utf8JsonWriter writer, string value)
+            => writer.WriteRawValue($"\"{value}\"", skipInputValidation: true);
     }
 }

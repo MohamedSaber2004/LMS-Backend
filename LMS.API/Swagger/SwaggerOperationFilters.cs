@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using LMS.API.Middlewares;
 
 namespace LMS.API.Swagger
 {
@@ -32,6 +33,44 @@ namespace LMS.API.Swagger
                     }
                 }
             });
+        }
+    }
+
+    public class TimeZoneHeaderOperationFilter : IOperationFilter
+    {
+        public void Apply(OpenApiOperation operation, OperationFilterContext context)
+        {
+            operation.Parameters ??= new List<OpenApiParameter>();
+
+            if (!operation.Parameters.Any(p => string.Equals(p.Name, RequestTimeZoneMiddleware.RequestHeaderName, StringComparison.OrdinalIgnoreCase)))
+            {
+                operation.Parameters.Add(new OpenApiParameter
+                {
+                    Name = RequestTimeZoneMiddleware.RequestHeaderName,
+                    In = ParameterLocation.Header,
+                    Required = false,
+                    Description = "Optional IANA time zone id for the datetimes in the response. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
+                    Schema = new OpenApiSchema
+                    {
+                        Type = "string",
+                        Default = new OpenApiString(RequestTimeZoneMiddleware.DefaultTimeZoneId)
+                    }
+                });
+            }
+
+            foreach (var response in operation.Responses.Values)
+            {
+                response.Headers ??= new Dictionary<string, OpenApiHeader>();
+                response.Headers[RequestTimeZoneMiddleware.ResponseHeaderName] = new OpenApiHeader
+                {
+                    Description = "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                    Schema = new OpenApiSchema
+                    {
+                        Type = "string",
+                        Default = new OpenApiString(RequestTimeZoneMiddleware.DefaultTimeZoneId)
+                    }
+                };
+            }
         }
     }
 

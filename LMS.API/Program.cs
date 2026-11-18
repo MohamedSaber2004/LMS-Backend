@@ -249,6 +249,7 @@ namespace LMS.API
                           .AllowAnyMethod()
                           .AllowAnyHeader()
                           .AllowCredentials()
+                          .WithExposedHeaders(RequestTimeZoneMiddleware.ResponseHeaderName)
                           .SetPreflightMaxAge(TimeSpan.FromHours(24));
                 });
                 options.AddPolicy(policyName, policy =>
@@ -257,6 +258,7 @@ namespace LMS.API
                           .AllowAnyMethod()
                           .AllowAnyHeader()
                           .AllowCredentials()
+                          .WithExposedHeaders(RequestTimeZoneMiddleware.ResponseHeaderName)
                           .SetPreflightMaxAge(TimeSpan.FromHours(24));
                 });
             });
@@ -367,7 +369,7 @@ namespace LMS.API
 
             builder.Services.AddSwaggerGen(options =>
             {
-                options.AddAcceptLanguageHeader().IncludeApiXmlComments().AddJwtBearerSecurity().AddApiResponseExamples();
+                options.AddAcceptLanguageHeader().AddTimeZoneHeaders().IncludeApiXmlComments().AddJwtBearerSecurity().AddApiResponseExamples();
                 options.SupportNonNullableReferenceTypes();
                 options.SchemaFilter<RequiredFieldsSchemaFilter>();
                 options.DocumentFilter<RequiredFieldsDocumentFilter>();
@@ -438,6 +440,7 @@ namespace LMS.API
 
             app.UseHttpsRedirection();
             app.UseAuthentication();
+            app.UseMiddleware<RequestTimeZoneMiddleware>();
             app.UseAuthorization();
 
             app.UseSwagger();

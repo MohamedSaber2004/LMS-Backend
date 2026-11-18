@@ -14,6 +14,12 @@ namespace LMS.API.Swagger
             return options;
         }
 
+        public static SwaggerGenOptions AddTimeZoneHeaders(this SwaggerGenOptions options)
+        {
+            options.OperationFilter<TimeZoneHeaderOperationFilter>();
+            return options;
+        }
+
         public static SwaggerGenOptions AddJwtBearerSecurity(this SwaggerGenOptions options)
         {
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
