@@ -38035,6 +38035,33 @@
         },
         "additionalProperties": false
       },
+      "InstructorAvailabilitySlotItemDto": {
+        "required": [
+          "day",
+          "dayName",
+          "startTime",
+          "endTime"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dayName": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-span"
+          }
+        },
+        "additionalProperties": false
+      },
       "InstructorBanPolicyDto": {
         "required": [
           "autoBanEnabled",
@@ -38116,7 +38143,8 @@
           "completedSessionsCount",
           "totalStudentsCount",
           "isWishlisted",
-          "hasFreeTrialAvailable"
+          "hasFreeTrialAvailable",
+          "availabilitySlots"
         ],
         "type": "object",
         "properties": {
@@ -38216,6 +38244,12 @@
           },
           "hasFreeTrialAvailable": {
             "type": "boolean"
+          },
+          "availabilitySlots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstructorAvailabilitySlotItemDto"
+            }
           }
         },
         "additionalProperties": false
