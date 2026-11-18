@@ -64,6 +64,11 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 .Distinct()
                 .CountAsync(cancellationToken);
 
+            var availabilitySlots = await _context.InstructorAvailabilitySlots
+                .AsNoTracking()
+                .Where(slot => slot.InstructorId == instructor.Id)
+                .ToListAsync(cancellationToken);
+
             var isWishlisted = false;
             var hasFreeTrialAvailable = false;
             if (_currentUserService.UserId != Guid.Empty)
@@ -90,7 +95,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorDetailsForLea
                 completedSessionsDb,
                 totalStudents,
                 isWishlisted,
-                hasFreeTrialAvailable);
+                hasFreeTrialAvailable,
+                availabilitySlots);
 
             return Result<InstructorCardDto>.Success(
                 dto,

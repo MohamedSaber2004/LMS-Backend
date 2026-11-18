@@ -1,4 +1,5 @@
 using LMS.API.Services;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
@@ -169,13 +170,23 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             var hasFreeTrialAvailable = learner != null
                 && await SessionsValidation.HasFreeTrialAsync(_context, learner.Id, cancellationToken);
 
+            var availabilitySlots = await _context.InstructorAvailabilitySlots
+                .AsNoTracking()
+                .Where(slot => instructorIds.Contains(slot.InstructorId))
+                .ToListAsync(cancellationToken);
+
+            var availabilitySlotsByInstructor = availabilitySlots
+                .GroupBy(slot => slot.InstructorId)
+                .ToDictionary(group => group.Key, group => group.ToArray());
+
             var items = instructors
                 .Select(instructor => MapToCard(
                     instructor,
                     completedSessionsCount: Math.Max(instructor.CompletedSessionsCount, completedSessionsDict.GetValueOrDefault(instructor.Id, 0)),
                     totalStudentsCount: totalStudentsDict.GetValueOrDefault(instructor.Id, 0),
                     isWishlisted: wishlistedInstructorIds.Contains(instructor.Id),
-                    hasFreeTrialAvailable: hasFreeTrialAvailable))
+                    hasFreeTrialAvailable: hasFreeTrialAvailable,
+                    availabilitySlots: availabilitySlotsByInstructor.GetValueOrDefault(instructor.Id)))
                 .ToArray();
 
             var result = PagginatedResult<InstructorCardDto>.Create(items, totalCount, pageNumber, pageSize);
@@ -219,7 +230,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
             int completedSessionsCount,
             int totalStudentsCount,
             bool isWishlisted,
-            bool hasFreeTrialAvailable)
+            bool hasFreeTrialAvailable,
+            IEnumerable<InstructorAvailabilitySlot>? availabilitySlots)
         {
             var certificates = instructor.Certificates
                 .Where(certificate => certificate.Type != InstructorCertificateType.IntroVideo)
@@ -265,7 +277,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 isWishlisted,
                 session25MinPrice: ResolveSessionPrice(instructor.HourlyRate, 25),
                 session50MinPrice: ResolveSessionPrice(instructor.HourlyRate, 50),
-                hasFreeTrialAvailable: hasFreeTrialAvailable);
+                hasFreeTrialAvailable: hasFreeTrialAvailable,
+                availabilitySlots: InstructorCardFactory.ResolveAvailabilitySlots(availabilitySlots));
         }
 
         private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)

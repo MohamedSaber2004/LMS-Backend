@@ -12,7 +12,8 @@ namespace LMS.Application.Common.Helpers
             int completedSessionsCount,
             int totalStudentsCount,
             bool isWishlisted,
-            bool hasFreeTrialAvailable)
+            bool hasFreeTrialAvailable,
+            IEnumerable<InstructorAvailabilitySlot>? availabilitySlots = null)
         {
             var certificates = instructor.Certificates
                 .Where(c => c.Type != InstructorCertificateType.IntroVideo)
@@ -58,7 +59,29 @@ namespace LMS.Application.Common.Helpers
                 isWishlisted,
                 session25MinPrice: ResolveSessionPrice(instructor.HourlyRate, 25),
                 session50MinPrice: ResolveSessionPrice(instructor.HourlyRate, 50),
-                hasFreeTrialAvailable: hasFreeTrialAvailable);
+                hasFreeTrialAvailable: hasFreeTrialAvailable,
+                availabilitySlots: ResolveAvailabilitySlots(availabilitySlots));
+        }
+
+        public static IReadOnlyCollection<InstructorAvailabilitySlotItemDto> ResolveAvailabilitySlots(
+            IEnumerable<InstructorAvailabilitySlot>? slots)
+        {
+            if (slots is null)
+            {
+                return Array.Empty<InstructorAvailabilitySlotItemDto>();
+            }
+
+            return slots
+                .OrderBy(slot => slot.Day)
+                .ThenBy(slot => slot.StartTime)
+                .Select(slot => new InstructorAvailabilitySlotItemDto
+                {
+                    Day = (int)slot.Day,
+                    DayName = slot.Day.ToString(),
+                    StartTime = slot.StartTime,
+                    EndTime = slot.EndTime
+                })
+                .ToArray();
         }
 
         public static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)

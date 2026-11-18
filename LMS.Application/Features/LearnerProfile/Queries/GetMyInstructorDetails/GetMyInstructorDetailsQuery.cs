@@ -77,12 +77,18 @@ namespace LMS.Application.Features.LearnerProfile.Queries.GetMyInstructorDetails
             var hasFreeTrialAvailable = await SessionsValidation.HasFreeTrialAsync(
                 _context, learnerId, cancellationToken);
 
+            var availabilitySlots = await _context.InstructorAvailabilitySlots
+                .AsNoTracking()
+                .Where(slot => slot.InstructorId == instructor.Id)
+                .ToListAsync(cancellationToken);
+
             var card = InstructorCardFactory.Build(
                 instructor,
                 completedSessionsDb,
                 totalStudents,
                 isWishlisted,
-                hasFreeTrialAvailable);
+                hasFreeTrialAvailable,
+                availabilitySlots);
 
             var reviews = await _context.Set<SessionReview>()
                 .AsNoTracking()

@@ -29,7 +29,8 @@ namespace LMS.Application.Features.Onboarding.DTOs
             bool isWishlisted = false,
             decimal session25MinPrice = 0.0m,
             decimal session50MinPrice = 0.0m,
-            bool hasFreeTrialAvailable = false)
+            bool hasFreeTrialAvailable = false,
+            IReadOnlyCollection<InstructorAvailabilitySlotItemDto>? availabilitySlots = null)
         {
             Id = id;
             UserId = userId;
@@ -56,6 +57,7 @@ namespace LMS.Application.Features.Onboarding.DTOs
             Session25MinPrice = session25MinPrice;
             Session50MinPrice = session50MinPrice;
             HasFreeTrialAvailable = hasFreeTrialAvailable;
+            AvailabilitySlots = availabilitySlots ?? Array.Empty<InstructorAvailabilitySlotItemDto>();
         }
 
         public Guid Id { get; set; }
@@ -83,5 +85,6 @@ namespace LMS.Application.Features.Onboarding.DTOs
         public int TotalStudentsCount { get; set; }
         public bool IsWishlisted { get; set; }
         public bool HasFreeTrialAvailable { get; set; }
+        public IReadOnlyCollection<InstructorAvailabilitySlotItemDto> AvailabilitySlots { get; set; } = Array.Empty<InstructorAvailabilitySlotItemDto>();
     }
 }
