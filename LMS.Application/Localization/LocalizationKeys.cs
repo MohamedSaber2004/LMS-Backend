@@ -583,6 +583,18 @@ namespace LMS.Application.Localization
             public const string DurationOutOfRange = "InstructorBanPolicy.DurationOutOfRange";
         }
 
+        public static class InstructorBan
+        {
+            public const string InstructorIdRequired = "InstructorBan.InstructorIdRequired";
+            public const string ReasonRequired = "InstructorBan.ReasonRequired";
+            public const string ReasonTooLong = "InstructorBan.ReasonTooLong";
+            public const string AlreadyBanned = "InstructorBan.AlreadyBanned";
+            public const string AlreadyBannedIndefinitely = "InstructorBan.AlreadyBannedIndefinitely";
+            public const string BannedSuccess = "InstructorBan.BannedSuccess";
+            public const string NotBanned = "InstructorBan.NotBanned";
+            public const string UnbannedSuccess = "InstructorBan.UnbannedSuccess";
+        }
+
         public static class AdminManagement
         {
             public const string TeachersRetrievedSuccess = "AdminManagement.TeachersRetrievedSuccess";

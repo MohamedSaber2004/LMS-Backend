@@ -1,5 +1,4 @@
 using System;
-using LMS.Application.Common.Options;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -13,7 +12,6 @@ namespace LMS.Application.Features.Sessions
             string instructorFullName,
             SessionBooking? myBooking = null,
             int joinLeadMinutes = 15,
-            int joinTailMinutes = SchedulingOptions.DefaultJoinTailMinutes,
             bool? isRated = null,
             string? instructorProfilePictureUrl = null) => new()
         {
@@ -47,7 +45,7 @@ namespace LMS.Application.Features.Sessions
                 CanJoinNow = session.Status == SessionStatus.Confirmed &&
                              session.LiveRoom.Status != LiveRoomStatus.Ended &&
                              DateTime.UtcNow >= session.StartsAtUtc.AddMinutes(-joinLeadMinutes) &&
-                             DateTime.UtcNow <= session.EndsAtUtc.AddMinutes(joinTailMinutes),
+                             DateTime.UtcNow <= session.EndsAtUtc,
                 StartedAtUtc = session.LiveRoom.StartedAtUtc,
                 EndedAtUtc = session.LiveRoom.EndedAtUtc
             }

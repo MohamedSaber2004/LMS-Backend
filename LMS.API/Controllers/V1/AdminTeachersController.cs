@@ -2,7 +2,9 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.InstructorProfile.Commands.BanInstructor;
 using LMS.Application.Features.InstructorProfile.Commands.ToggleInstructorStatus;
+using LMS.Application.Features.InstructorProfile.Commands.UnbanInstructor;
 using LMS.Application.Features.InstructorProfile.DTOs;
 using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById;
 using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeachers;
@@ -59,6 +61,40 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> ToggleStatus([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new ToggleInstructorStatusCommand { InstructorId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Ban a teacher for the duration configured in the instructor ban policy, deactivate the
+        /// account, and let the automatic lift restore it when the ban expires.
+        /// </summary>
+        [HttpPost(ApiRoutes.Admin.Teachers.Ban)]
+        [RequirePermission(AdminPermission.InstructorBanUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Ban(
+            [FromRoute] Guid id,
+            [FromBody] BanInstructorCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.InstructorId = id;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Lift an instructor's ban immediately and reactivate the account, without waiting for the
+        /// automatic lift at the stored ban deadline.
+        /// </summary>
+        [HttpPost(ApiRoutes.Admin.Teachers.Unban)]
+        [RequirePermission(AdminPermission.InstructorBanUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Unban([FromRoute] Guid id, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new UnbanInstructorCommand { InstructorId = id }, cancellationToken);
             return FromResult(result);
         }
 

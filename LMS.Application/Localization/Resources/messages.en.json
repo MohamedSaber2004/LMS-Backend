@@ -542,6 +542,16 @@
     "Updated": "Instructor ban policy updated successfully. New bans use the new duration immediately.",
     "DurationOutOfRange": "Ban duration must be between 1 and {0} hours."
   },
+  "InstructorBan": {
+    "InstructorIdRequired": "Instructor identifier is required.",
+    "ReasonRequired": "A ban reason is required.",
+    "ReasonTooLong": "The ban reason cannot exceed {0} characters.",
+    "AlreadyBanned": "This instructor is already banned until {0} UTC.",
+    "AlreadyBannedIndefinitely": "This instructor is already banned with no expiry.",
+    "BannedSuccess": "Instructor banned successfully until {0} UTC.",
+    "NotBanned": "This instructor does not have a ban to lift.",
+    "UnbannedSuccess": "Instructor ban lifted successfully."
+  },
   "AdminManagement": {
     "TeachersRetrievedSuccess": "Teachers list retrieved successfully.",
     "TeacherDetailsRetrievedSuccess": "Teacher details retrieved successfully.",
@@ -603,7 +613,8 @@
       "Finances": "Financial overview",
       "Subscriptions": "Subscription plans",
       "Policies": "Policies",
-      "AppVersions": "App versions"
+      "AppVersions": "App versions",
+      "InstructorBan": "Instructor bans"
     },
     "Actions": {
       "Read": "View",

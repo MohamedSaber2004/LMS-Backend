@@ -68,6 +68,8 @@ namespace LMS.Domain.Enums
 
         PoliciesUpdate = 1703,
 
-        AppVersionsUpdate = 1803
+        AppVersionsUpdate = 1803,
+
+        InstructorBanUpdate = 1903
     }
 }

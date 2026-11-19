@@ -25,7 +25,7 @@ namespace LMS.Infrastructure.Services.Scheduling
         public async Task<int> ExpireElapsedSessionsAsync(CancellationToken cancellationToken = default)
         {
             var now = DateTime.UtcNow;
-            var confirmedCutoff = now.AddMinutes(-_options.JoinTailMinutes);
+            var confirmedCutoff = now;
 
             var elapsed = await _context.Sessions
                 .Where(session => session.Status == SessionStatus.Confirmed
@@ -58,6 +58,35 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             await _context.SaveChangesAsync(cancellationToken);
             return elapsed.Count;
+        }
+
+        public async Task FinalizeSessionAsync(
+            Guid sessionId,
+            DateTime endedAtUtc,
+            CancellationToken cancellationToken = default)
+        {
+            var session = await _context.Sessions
+                .FirstOrDefaultAsync(item => item.Id == sessionId, cancellationToken);
+
+            if (session is null || session.Status != SessionStatus.Confirmed)
+            {
+                return;
+            }
+
+            session.Complete();
+
+            await RecordAttendanceAsync(
+                new List<Session> { session },
+                new List<Session>(),
+                endedAtUtc,
+                cancellationToken);
+
+            if (session.Status == SessionStatus.Completed)
+            {
+                await ReleaseSessionEarningsAsync(session.Id, cancellationToken);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
         private static void CloseElapsedSessions(IEnumerable<Domain.Entities.Session> elapsed)
@@ -399,10 +428,26 @@ namespace LMS.Infrastructure.Services.Scheduling
             }
         }
 
+        private async Task ReleaseSessionEarningsAsync(Guid sessionId, CancellationToken cancellationToken)
+        {
+            var heldEarnings = await _context.TeacherWalletTransactions
+                .Include(transaction => transaction.Wallet)
+                    .ThenInclude(wallet => wallet.Transactions)
+                .Where(transaction => transaction.Type == WalletTransactionType.SessionEarning
+                    && transaction.Status == WalletTransactionStatus.Held
+                    && transaction.SessionId == sessionId)
+                .ToListAsync(cancellationToken);
+
+            foreach (var earning in heldEarnings)
+            {
+                earning.Wallet.ReleaseSessionEarnings(sessionId);
+            }
+        }
+
         public async Task<int> CleanupOrphanedLiveRoomsAsync(CancellationToken cancellationToken = default)
         {
             var now = DateTime.UtcNow;
-            var cutoff = now.AddMinutes(-_options.JoinTailMinutes);
+            var cutoff = now;
 
             var orphanedRooms = await _context.LiveRooms
                 .Include(r => r.Session)

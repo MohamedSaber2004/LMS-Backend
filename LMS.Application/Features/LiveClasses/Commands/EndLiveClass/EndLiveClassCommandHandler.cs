@@ -18,15 +18,18 @@ namespace LMS.Application.Features.LiveClasses.Commands.EndLiveClass
     {
         private readonly ILmsDbContext _context;
         private readonly ICurrentUserService _currentUserService;
+        private readonly ISessionLifecycleService _sessionLifecycle;
         private readonly IStringLocalizer<Messages> _localizer;
 
         public EndLiveClassCommandHandler(
             ILmsDbContext context,
             ICurrentUserService currentUserService,
+            ISessionLifecycleService sessionLifecycle,
             IStringLocalizer<Messages> localizer)
         {
             _context = context;
             _currentUserService = currentUserService;
+            _sessionLifecycle = sessionLifecycle;
             _localizer = localizer;
         }
 
@@ -65,6 +68,9 @@ namespace LMS.Application.Features.LiveClasses.Commands.EndLiveClass
             }
 
             await _context.SaveChangesAsync(cancellationToken);
+
+            await _sessionLifecycle.FinalizeSessionAsync(session.Id, now, cancellationToken);
+
             return Result<bool>.Success(true, _localizer[LocalizationKeys.LiveClasses.ClassEndedSuccess].Value);
         }
     }

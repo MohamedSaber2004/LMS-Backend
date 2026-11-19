@@ -260,6 +260,8 @@ namespace LMS.Application
 
             services.AddTransient<IValidator<LMS.Application.Features.InstructorBanPolicy.Commands.UpdateInstructorBanPolicy.UpdateInstructorBanPolicyCommand>, LMS.Application.Features.InstructorBanPolicy.Commands.UpdateInstructorBanPolicy.UpdateInstructorBanPolicyCommandValidator>();
 
+            services.AddTransient<IValidator<LMS.Application.Features.InstructorProfile.Commands.BanInstructor.BanInstructorCommand>, LMS.Application.Features.InstructorProfile.Commands.BanInstructor.BanInstructorCommandValidator>();
+
             services.AddTransient<IValidator<LMS.Application.Features.Home.Queries.GetLearnerHome.GetLearnerHomeQuery>, LMS.Application.Features.Home.Queries.GetLearnerHome.GetLearnerHomeQueryValidator>();
             services.AddTransient<IValidator<LMS.Application.Features.Home.Commands.UpdateLearnerBudget.UpdateLearnerBudgetCommand>, LMS.Application.Features.Home.Commands.UpdateLearnerBudget.UpdateLearnerBudgetCommandValidator>();
 
