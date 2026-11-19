@@ -26,7 +26,10 @@ namespace LMS.Application.Features.Authentication
                 context, user.CountryId, user.PhoneNumber, cancellationToken);
 
             var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
+            var isLearner = !isInstructor
+                && roles.Any(r => string.Equals(r, nameof(UserType.Learner), StringComparison.OrdinalIgnoreCase));
             Guid? instructorId = null;
+            Guid? learnerId = null;
             InstructorApplicationStatus? applicationStatus = null;
             var isApproved = false;
 
@@ -53,6 +56,14 @@ namespace LMS.Application.Features.Authentication
                 isApproved = true;
             }
 
+            if (isLearner)
+            {
+                learnerId = await context.Learners
+                    .Where(learner => learner.UserId == user.Id)
+                    .Select(learner => (Guid?)learner.Id)
+                    .FirstOrDefaultAsync(cancellationToken);
+            }
+
             var isEmailVerified = user.EmailConfirmed;
             var canAccessDashboard = isEmailVerified && isApproved;
 
@@ -69,6 +80,7 @@ namespace LMS.Application.Features.Authentication
             {
                 TimezoneId = timezoneId,
                 InstructorId = instructorId,
+                LearnerId = learnerId,
                 IsEmailVerified = isEmailVerified,
                 IsApproved = isApproved,
                 CanAccessDashboard = canAccessDashboard,

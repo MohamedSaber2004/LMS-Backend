@@ -38,6 +38,7 @@ namespace LMS.Application.Features.Authentication.DTOs
         public Language Language { get; set; }
         public IList<string> Roles { get; set; } = new List<string>();
         public Guid? InstructorId { get; set; }
+        public Guid? LearnerId { get; set; }
         public DateTime CreatedAt { get; set; }
 
         public bool IsEmailVerified { get; set; }
