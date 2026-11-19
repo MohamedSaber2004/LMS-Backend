@@ -7,8 +7,6 @@ namespace LMS.Application.Features.Availability
 {
     internal static class AvailabilityValidation
     {
-        private static readonly TimeSpan DayEnd = TimeSpan.FromHours(24);
-
         public static async Task<bool> HasNoOverlapAsync(
             ILmsDbContext context,
             Guid instructorId,
@@ -16,7 +14,6 @@ namespace LMS.Application.Features.Availability
             TimeSpan startTime,
             TimeSpan endTime,
             Guid? excludedSlotId,
-            int breakMinutes,
             CancellationToken cancellationToken)
         {
             if (instructorId == Guid.Empty || endTime <= startTime)
@@ -24,24 +21,13 @@ namespace LMS.Application.Features.Availability
                 return true;
             }
 
-            var pad = TimeSpan.FromMinutes(Math.Max(0, breakMinutes));
-            var lower = startTime > pad ? startTime - pad : TimeSpan.Zero;
-
-            var padsPastDayEnd = endTime + pad >= DayEnd;
-
-            var candidates = context.InstructorAvailabilitySlots
-                .Where(slot => slot.InstructorId == instructorId
+            return !await context.InstructorAvailabilitySlots.AnyAsync(
+                slot => slot.InstructorId == instructorId
                     && slot.Day == day
                     && slot.Id != excludedSlotId
-                    && slot.EndTime > lower);
-
-            if (!padsPastDayEnd)
-            {
-                var upper = endTime + pad;
-                candidates = candidates.Where(slot => slot.StartTime < upper);
-            }
-
-            return !await candidates.AnyAsync(cancellationToken);
+                    && slot.EndTime > startTime
+                    && slot.StartTime < endTime,
+                cancellationToken);
         }
 
         public static async Task<bool> InstructorExistsAsync(
