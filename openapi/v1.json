@@ -22372,6 +22372,362 @@
         }
       }
     },
+    "/api/v1/learner/home": {
+      "get": {
+        "tags": [
+          "Learner: Home"
+        ],
+        "summary": "Get everything the home screen renders in one response. Limits are fixed: 5 upcoming sessions\r\n(one hero + 4 later), 5 attention items per kind, 5 continue-watching courses, 8 instructors,\r\n5 group sessions and 5 catalog courses. Pass `maxPrice` to override the saved discovery\r\nbudget for this response only; omit it to use the learner's saved budget.",
+        "parameters": [
+          {
+            "name": "MaxPrice",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Response language En.",
+            "schema": {
+              "enum": [
+                "En"
+              ],
+              "type": "string",
+              "default": "En"
+            }
+          },
+          {
+            "name": "X-TimeZone-Id",
+            "in": "header",
+            "description": "Optional IANA time zone id for the datetimes in the response. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
+            "schema": {
+              "type": "string",
+              "default": "Africa/Cairo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnerHomeDtoApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"An unexpected error occurred.\", \"data\": null, \"statusCode\": 500 }"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/learner/home/budget": {
+      "put": {
+        "tags": [
+          "Learner: Home"
+        ],
+        "summary": "Save the learner's discovery budget used to filter the home instructors section.",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Response language En.",
+            "schema": {
+              "enum": [
+                "En"
+              ],
+              "type": "string",
+              "default": "En"
+            }
+          },
+          {
+            "name": "X-TimeZone-Id",
+            "in": "header",
+            "description": "Optional IANA time zone id for the datetimes in the response. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
+            "schema": {
+              "type": "string",
+              "default": "Africa/Cairo"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearnerBudgetCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearnerBudgetCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearnerBudgetCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecimalApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"An unexpected error occurred.\", \"data\": null, \"statusCode\": 500 }"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/onboarding/questions": {
       "get": {
         "tags": [
@@ -37754,6 +38110,46 @@
         "type": "integer",
         "format": "int32"
       },
+      "DecimalApiResponse": {
+        "required": [
+          "success",
+          "errors",
+          "data",
+          "statusCode"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "isSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "data": {
+            "type": "number",
+            "format": "double"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "DeleteAccountCommand": {
         "required": [
           "password"
@@ -38076,6 +38472,22 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HomeActionDto": {
+        "required": [
+          "method",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -39122,6 +39534,195 @@
         "type": "integer",
         "format": "int32"
       },
+      "LearnerHomeAttentionDto": {
+        "required": [
+          "count",
+          "pendingRescheduleRequests",
+          "sessionsToRate"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pendingRescheduleRequests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LearnerRescheduleRequestDto"
+            }
+          },
+          "sessionsToRate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeBalanceDto": {
+        "type": "object",
+        "properties": {
+          "wallet": {
+            "$ref": "#/components/schemas/LearnerSessionsWalletDto"
+          },
+          "activeSubscription": {
+            "$ref": "#/components/schemas/LearnerSubscriptionDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeCoursesDto": {
+        "required": [
+          "categories",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CourseCategoryDto"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CourseListItemDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeDiscoverDto": {
+        "required": [
+          "instructors"
+        ],
+        "type": "object",
+        "properties": {
+          "maxPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "instructors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstructorCardDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeDto": {
+        "required": [
+          "laterSessions",
+          "continueWatching",
+          "groupSessions",
+          "actions"
+        ],
+        "type": "object",
+        "properties": {
+          "header": {
+            "$ref": "#/components/schemas/LearnerHomeHeaderDto"
+          },
+          "balance": {
+            "$ref": "#/components/schemas/LearnerHomeBalanceDto"
+          },
+          "nextSession": {
+            "$ref": "#/components/schemas/SessionDto"
+          },
+          "laterSessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionDto"
+            }
+          },
+          "attention": {
+            "$ref": "#/components/schemas/LearnerHomeAttentionDto"
+          },
+          "continueWatching": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyCourseDto"
+            }
+          },
+          "discover": {
+            "$ref": "#/components/schemas/LearnerHomeDiscoverDto"
+          },
+          "groupSessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionDto"
+            }
+          },
+          "courses": {
+            "$ref": "#/components/schemas/LearnerHomeCoursesDto"
+          },
+          "actions": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/HomeActionDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeDtoApiResponse": {
+        "required": [
+          "success",
+          "errors",
+          "statusCode"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "isSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/LearnerHomeDto"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LearnerHomeHeaderDto": {
+        "required": [
+          "fullName"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "profilePictureUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "LearnerInstructorDetailsDto": {
         "required": [
           "myReviews",
@@ -39732,6 +40333,11 @@
           "remainingFreeTrials": {
             "type": "integer",
             "format": "int32"
+          },
+          "freeTrialEndsAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           },
           "packages": {
             "type": "array",
@@ -42832,6 +43438,10 @@
           "instructorFullName": {
             "type": "string"
           },
+          "instructorProfilePictureUrl": {
+            "type": "string",
+            "nullable": true
+          },
           "title": {
             "type": "string",
             "nullable": true
@@ -42896,6 +43506,10 @@
           },
           "myBookingIsPaid": {
             "type": "boolean"
+          },
+          "isRated": {
+            "type": "boolean",
+            "nullable": true
           },
           "live": {
             "$ref": "#/components/schemas/LiveSessionInfoDto"
@@ -44415,6 +45029,19 @@
         },
         "additionalProperties": false
       },
+      "UpdateLearnerBudgetCommand": {
+        "required": [
+          "maxPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "maxPrice": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateLessonProgressCommand": {
         "required": [
           "lessonId",
@@ -45383,6 +46010,10 @@
     {
       "name": "Teacher: Profile",
       "description": "Allowed Roles: [Instructor] — Public bio, specialization, years of experience, and credentials management."
+    },
+    {
+      "name": "Learner: Home",
+      "description": "[Allowed Roles: Learner]\r\nOne aggregated call that feeds the learner home screen: header, wallet and active subscription,\r\nnext sessions, attention items, continue-watching courses, discovery instructors filtered by the\r\nlearner's budget, group sessions, and the course catalog. Every write the screen offers is listed\r\nunder `actions` with its HTTP method and URL template."
     },
     {
       "name": "Learner: Packages",
