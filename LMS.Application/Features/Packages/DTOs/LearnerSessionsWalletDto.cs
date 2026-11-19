@@ -11,6 +11,7 @@ namespace LMS.Application.Features.Packages.DTOs
         public string? ActivePlanName { get; set; }
         public bool HasFreeTrialAvailable { get; set; }
         public int RemainingFreeTrials { get; set; }
+        public DateTime? FreeTrialEndsAtUtc { get; set; }
         public IReadOnlyCollection<LearnerPackageDto> Packages { get; set; } = Array.Empty<LearnerPackageDto>();
     }
 }

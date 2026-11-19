@@ -63,7 +63,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
             var items = sessions
                 .Select(session => SessionMapper.ToDto(
                     session,
-                    session.Instructor?.User?.FullName ?? string.Empty))
+                    session.Instructor?.User?.FullName ?? string.Empty,
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl))
                 .ToArray();
 
             return Result<PagginatedResult<SessionDto>>.Success(

@@ -1,6 +1,7 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
+using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
@@ -67,12 +68,24 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionById
                 throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
             }
 
+            bool? isRated = null;
+            if (myBooking is not null && ownLearnerId.HasValue)
+            {
+                isRated = await _context.Set<SessionReview>()
+                    .AsNoTracking()
+                    .AnyAsync(
+                        review => review.SessionId == session.Id && review.LearnerId == ownLearnerId.Value,
+                        cancellationToken);
+            }
+
             var response = new SessionDetailDto
             {
                 Session = SessionMapper.ToDto(
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
-                    myBooking),
+                    myBooking,
+                    isRated: isRated,
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
                 Bookings = seesAllBookings
                     ? session.Bookings
                         .OrderBy(booking => booking.CreatedAt)

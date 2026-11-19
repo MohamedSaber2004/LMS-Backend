@@ -5,6 +5,7 @@ using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
+using LMS.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -63,11 +64,22 @@ namespace LMS.Application.Features.Sessions.Queries.GetMyBookings
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
+            var sessionIds = bookings.Select(booking => booking.SessionId).ToList();
+
+            var ratedSessionIds = (await _context.Set<SessionReview>()
+                .AsNoTracking()
+                .Where(review => review.LearnerId == learnerId && sessionIds.Contains(review.SessionId))
+                .Select(review => review.SessionId)
+                .ToListAsync(cancellationToken))
+                .ToHashSet();
+
             var items = bookings
                 .Select(booking => SessionMapper.ToDto(
                     booking.Session,
                     booking.Session.Instructor?.User?.FullName ?? string.Empty,
-                    booking))
+                    booking,
+                    isRated: ratedSessionIds.Contains(booking.SessionId),
+                    instructorProfilePictureUrl: booking.Session.Instructor?.User?.ProfilePictureUrl))
                 .ToArray();
 
             return Result<PagginatedResult<SessionDto>>.Success(

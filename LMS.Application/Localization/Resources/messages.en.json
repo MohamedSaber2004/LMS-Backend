@@ -648,5 +648,10 @@
     "ReviewsRetrieved": "Your reviews retrieved successfully.",
     "InstructorsRetrieved": "Your instructors retrieved successfully.",
     "InstructorDetailsRetrieved": "Instructor details and your history retrieved successfully."
+  },
+  "Home": {
+    "Retrieved": "Home screen retrieved successfully.",
+    "BudgetUpdated": "Your discovery budget was updated successfully.",
+    "MaxPriceInvalid": "Maximum price must be greater than zero."
   }
 }

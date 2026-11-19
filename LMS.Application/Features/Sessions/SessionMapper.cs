@@ -13,11 +13,14 @@ namespace LMS.Application.Features.Sessions
             string instructorFullName,
             SessionBooking? myBooking = null,
             int joinLeadMinutes = 15,
-            int joinTailMinutes = SchedulingOptions.DefaultJoinTailMinutes) => new()
+            int joinTailMinutes = SchedulingOptions.DefaultJoinTailMinutes,
+            bool? isRated = null,
+            string? instructorProfilePictureUrl = null) => new()
         {
             Id = session.Id,
             InstructorId = session.InstructorId,
             InstructorFullName = instructorFullName,
+            InstructorProfilePictureUrl = instructorProfilePictureUrl,
             Title = session.Title,
             Type = session.Type,
             StartsAtUtc = session.StartsAtUtc,
@@ -35,6 +38,7 @@ namespace LMS.Application.Features.Sessions
             MyBookingId = myBooking?.Id,
             MyBookingStatus = myBooking?.Status,
             MyBookingIsPaid = myBooking?.IsPaid ?? false,
+            IsRated = isRated,
             Live = session.LiveRoom == null ? null : new LiveSessionInfoDto
             {
                 RoomId = session.LiveRoom.Id,

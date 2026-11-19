@@ -55,7 +55,8 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                     SessionMapper.ToDto(
                         session,
                         session.Instructor?.User?.FullName ?? string.Empty,
-                        booking),
+                        booking,
+                        instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
                     _localizer[LocalizationKeys.Sessions.GroupSeatReservedSuccess].Value);
             }
 
@@ -107,7 +108,8 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 SessionMapper.ToDto(
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
-                    booking),
+                    booking,
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
                 _localizer[LocalizationKeys.Sessions.GroupSeatReservedSuccess].Value,
                 StatusCodes.Status201Created);
         }

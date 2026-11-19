@@ -158,7 +158,11 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                     : _localizer[LocalizationKeys.Sessions.BookingCreatedSuccess].Value;
 
             return Result<SessionDto>.Success(
-                SessionMapper.ToDto(session, instructor.User?.FullName ?? string.Empty, booking),
+                SessionMapper.ToDto(
+                    session,
+                    instructor.User?.FullName ?? string.Empty,
+                    booking,
+                    instructorProfilePictureUrl: instructor.User?.ProfilePictureUrl),
                 message,
                 StatusCodes.Status201Created);
         }

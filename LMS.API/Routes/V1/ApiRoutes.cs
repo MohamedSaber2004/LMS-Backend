@@ -154,6 +154,13 @@ namespace LMS.API.Routes.V1
                 public const string Instructors = "instructors";
                 public const string InstructorById = "instructors/{id:guid}";
             }
+
+            public static class Home
+            {
+                public const string Base = Learner.Base + "/home";
+                public const string GetAll = "";
+                public const string Budget = "budget";
+            }
         }
 
         public static class Admin

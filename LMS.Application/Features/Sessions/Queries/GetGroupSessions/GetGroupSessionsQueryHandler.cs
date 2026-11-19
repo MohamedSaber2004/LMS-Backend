@@ -83,7 +83,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetGroupSessions
                     session.Instructor?.User?.FullName ?? string.Empty,
                     session.Bookings.FirstOrDefault(booking => booking.LearnerId == learnerId
                         && booking.Status != BookingStatus.Cancelled
-                        && booking.Status != BookingStatus.Declined)))
+                        && booking.Status != BookingStatus.Declined),
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl))
                 .ToArray();
 
             return Result<PagginatedResult<SessionDto>>.Success(

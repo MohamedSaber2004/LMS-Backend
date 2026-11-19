@@ -64,8 +64,11 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                 })
                 .ToListAsync(cancellationToken);
 
+            var trialPeriod = await SessionsValidation.ResolveCurrentTrialPeriodAsync(
+                _context, DateTime.UtcNow, cancellationToken);
+
             var remainingFreeTrials = await SessionsValidation.RemainingFreeTrialsAsync(
-                _context, learnerId, cancellationToken);
+                _context, learnerId, trialPeriod, cancellationToken);
 
             var activePackages = packages.Where(p => p.IsActive && p.RemainingHours > 0).ToList();
             var totalSessions = activePackages.Sum(p => p.TotalHours);
@@ -79,6 +82,7 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                 ActivePlanName = activePlanName,
                 HasFreeTrialAvailable = remainingFreeTrials > 0,
                 RemainingFreeTrials = remainingFreeTrials,
+                FreeTrialEndsAtUtc = remainingFreeTrials > 0 ? trialPeriod?.EndsAtUtc : null,
                 Packages = packages
             };
 

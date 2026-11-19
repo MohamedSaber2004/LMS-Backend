@@ -10,6 +10,8 @@ namespace LMS.Application.Features.Sessions.DTOs
 
         public string InstructorFullName { get; set; } = string.Empty;
 
+        public string? InstructorProfilePictureUrl { get; set; }
+
         public string? Title { get; set; }
 
         public SessionType Type { get; set; }
@@ -43,6 +45,8 @@ namespace LMS.Application.Features.Sessions.DTOs
         public BookingStatus? MyBookingStatus { get; set; }
 
         public bool MyBookingIsPaid { get; set; }
+
+        public bool? IsRated { get; set; }
 
         public LiveSessionInfoDto? Live { get; set; }
     }

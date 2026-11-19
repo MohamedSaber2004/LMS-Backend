@@ -59,7 +59,10 @@ namespace LMS.Application.Features.Sessions.Commands.ApproveReschedule
             await _context.SaveChangesAsync(cancellationToken);
 
             return Result<SessionDto>.Success(
-                SessionMapper.ToDto(session, session.Instructor?.User?.FullName ?? string.Empty),
+                SessionMapper.ToDto(
+                    session,
+                    session.Instructor?.User?.FullName ?? string.Empty,
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
                 _localizer[LocalizationKeys.Sessions.RescheduleApprovedSuccess].Value);
         }
     }

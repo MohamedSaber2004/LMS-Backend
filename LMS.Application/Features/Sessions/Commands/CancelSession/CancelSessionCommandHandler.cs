@@ -114,7 +114,11 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
                 : null;
 
             return Result<SessionDto>.Success(
-                SessionMapper.ToDto(session, session.Instructor?.User?.FullName ?? string.Empty, myBooking),
+                SessionMapper.ToDto(
+                    session,
+                    session.Instructor?.User?.FullName ?? string.Empty,
+                    myBooking,
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
                 _localizer[LocalizationKeys.Sessions.SessionCancelledSuccess].Value);
         }
 

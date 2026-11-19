@@ -683,5 +683,12 @@ namespace LMS.Application.Localization
             public const string GrantsUpdatedSuccess = "Permissions.GrantsUpdatedSuccess";
             public const string ForbiddenMissingPermission = "Permissions.ForbiddenMissingPermission";
         }
+
+        public static class Home
+        {
+            public const string Retrieved = "Home.Retrieved";
+            public const string BudgetUpdated = "Home.BudgetUpdated";
+            public const string MaxPriceInvalid = "Home.MaxPriceInvalid";
+        }
     }
 }

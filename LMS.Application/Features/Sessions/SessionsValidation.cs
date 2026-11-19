@@ -34,6 +34,15 @@ namespace LMS.Application.Features.Sessions
             var now = DateTime.UtcNow;
             var period = await ResolveCurrentTrialPeriodAsync(context, now, cancellationToken);
 
+            return await RemainingFreeTrialsAsync(context, learnerId, period, cancellationToken);
+        }
+
+        public static async Task<int> RemainingFreeTrialsAsync(
+            ILmsDbContext context,
+            Guid learnerId,
+            TrialPeriod? period,
+            CancellationToken cancellationToken)
+        {
             if (period is null)
             {
                 return 0;
