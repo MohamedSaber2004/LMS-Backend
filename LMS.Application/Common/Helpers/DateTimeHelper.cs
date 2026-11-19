@@ -6,7 +6,7 @@ namespace LMS.Application.Common.Helpers
     {
         public const string OutputFormat = "yyyy-MM-dd'T'HH:mm:ss'Z'";
 
-        public const string LocalOutputFormat = "yyyy-MM-dd'T'HH:mm:sszzz";
+        public const string LocalOutputFormat = "yyyy-MM-dd'T'HH:mm:ss";
 
         public static DateTime EnsureUtc(DateTime value) => value.Kind switch
         {
@@ -14,6 +14,16 @@ namespace LMS.Application.Common.Helpers
             DateTimeKind.Unspecified => DateTime.SpecifyKind(value, DateTimeKind.Utc),
             _ => value.ToUniversalTime()
         };
+
+        public static DateTime ParseRequest(DateTime value, TimeZoneInfo? zone)
+        {
+            if (value.Kind != DateTimeKind.Unspecified || zone is null || zone.IsInvalidTime(value))
+            {
+                return EnsureUtc(value);
+            }
+
+            return TimeZoneInfo.ConvertTimeToUtc(value, zone);
+        }
 
         public static string FormatUtc(DateTime value)
             => EnsureUtc(value).ToString(OutputFormat, CultureInfo.InvariantCulture);
@@ -30,13 +40,7 @@ namespace LMS.Application.Common.Helpers
                 return utc.ToString(OutputFormat, CultureInfo.InvariantCulture);
             }
 
-            var offset = zone.GetUtcOffset(utc);
-            if (offset == TimeSpan.Zero)
-            {
-                return utc.ToString(OutputFormat, CultureInfo.InvariantCulture);
-            }
-
-            return new DateTimeOffset(utc).ToOffset(offset)
+            return TimeZoneInfo.ConvertTimeFromUtc(utc, zone)
                 .ToString(LocalOutputFormat, CultureInfo.InvariantCulture);
         }
 

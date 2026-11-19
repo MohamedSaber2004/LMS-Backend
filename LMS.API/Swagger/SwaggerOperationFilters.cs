@@ -49,7 +49,7 @@ namespace LMS.API.Swagger
                     Name = RequestTimeZoneMiddleware.RequestHeaderName,
                     In = ParameterLocation.Header,
                     Required = false,
-                    Description = "Optional IANA time zone id for the datetimes in the response. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
+                    Description = "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
                     Schema = new OpenApiSchema
                     {
                         Type = "string",
@@ -63,7 +63,7 @@ namespace LMS.API.Swagger
                 response.Headers ??= new Dictionary<string, OpenApiHeader>();
                 response.Headers[RequestTimeZoneMiddleware.ResponseHeaderName] = new OpenApiHeader
                 {
-                    Description = "IANA time zone id used to render every DateTime in this response body as local time with its offset.",
+                    Description = "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
                     Schema = new OpenApiSchema
                     {
                         Type = "string",

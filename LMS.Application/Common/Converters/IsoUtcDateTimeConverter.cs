@@ -10,9 +10,9 @@ namespace LMS.Application.Common.Converters
         {
             if (reader.TokenType == JsonTokenType.String && reader.TryGetDateTime(out var date))
             {
-                return DateTimeHelper.EnsureUtc(date);
+                return DateTimeHelper.ParseRequest(date, RequestTimeZoneContext.Current);
             }
-            return DateTimeHelper.EnsureUtc(reader.GetDateTime());
+            return DateTimeHelper.ParseRequest(reader.GetDateTime(), RequestTimeZoneContext.Current);
         }
 
         public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options)
@@ -31,9 +31,9 @@ namespace LMS.Application.Common.Converters
 
             if (reader.TokenType == JsonTokenType.String && reader.TryGetDateTime(out var date))
             {
-                return DateTimeHelper.EnsureUtc(date);
+                return DateTimeHelper.ParseRequest(date, RequestTimeZoneContext.Current);
             }
-            return DateTimeHelper.EnsureUtc(reader.GetDateTime());
+            return DateTimeHelper.ParseRequest(reader.GetDateTime(), RequestTimeZoneContext.Current);
         }
 
         public override void Write(Utf8JsonWriter writer, DateTime? value, JsonSerializerOptions options)
