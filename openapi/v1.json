@@ -45673,6 +45673,11 @@
             "format": "uuid",
             "nullable": true
           },
+          "learnerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
