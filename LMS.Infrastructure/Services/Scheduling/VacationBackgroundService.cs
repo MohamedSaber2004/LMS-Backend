@@ -27,7 +27,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                     .ThenInclude(b => b.Learner)
                         .ThenInclude(l => l.User)
                 .Where(s => s.InstructorId == instructorId
-                    && (s.Status == SessionStatus.Confirmed || s.Status == SessionStatus.Pending)
+                    && s.Status == SessionStatus.Confirmed
                     && s.EndsAtUtc > now)
                 .OrderBy(s => s.StartsAtUtc)
                 .ToListAsync(cancellationToken);

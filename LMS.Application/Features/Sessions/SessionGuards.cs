@@ -44,7 +44,7 @@ namespace LMS.Application.Features.Sessions
             var holdsSeat = await context.SessionBookings.AnyAsync(
                 booking => booking.SessionId == session.Id
                     && booking.LearnerId == id
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed),
+                    && booking.Status == BookingStatus.Confirmed,
                 cancellationToken);
 
             if (!holdsSeat)

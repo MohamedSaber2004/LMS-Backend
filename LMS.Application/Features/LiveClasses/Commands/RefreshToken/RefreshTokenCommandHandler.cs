@@ -60,8 +60,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.RefreshToken
             bool isHost = session.Instructor.UserId == currentUserId;
             bool isLearner = session.Bookings.Any(b =>
                 b.Learner.UserId == currentUserId &&
-                b.Status != BookingStatus.Cancelled &&
-                b.Status != BookingStatus.Declined);
+                b.Status == BookingStatus.Confirmed);
 
             if (!isHost && !isLearner)
             {

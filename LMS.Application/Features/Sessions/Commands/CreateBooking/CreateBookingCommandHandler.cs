@@ -110,18 +110,11 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
             var booking = SessionBooking.Create(session.Id, learnerId);
 
-            booking.Confirm();
-
             var now = DateTime.UtcNow;
 
-            if (isTrial)
-            {
-                session.Confirm();
-            }
-            else
+            if (!isTrial)
             {
                 booking.MarkPaid(now);
-                session.Confirm();
                 session.MarkPaid(now);
 
                 await SessionEarnings.HoldAsync(

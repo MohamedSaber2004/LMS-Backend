@@ -70,8 +70,6 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 booking.Reopen();
             }
 
-            booking.Confirm();
-
             var requiredSessions = session.Credits;
             var grossAmount = session.Price > 0
                 ? session.Price

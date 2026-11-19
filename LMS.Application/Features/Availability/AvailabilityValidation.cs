@@ -86,7 +86,7 @@ namespace LMS.Application.Features.Availability
             var now = DateTime.UtcNow;
 
             return !await context.Sessions.AnyAsync(
-                session => (session.Status == SessionStatus.Pending || session.Status == SessionStatus.Confirmed)
+                session => session.Status == SessionStatus.Confirmed
                     && session.EndsAtUtc > now
                     && context.AvailabilityInstances.Any(instance => instance.WeeklySlotId == slotId
                         && instance.InstructorId == session.InstructorId

@@ -93,8 +93,7 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
             }
 
             var holdsSeat = session.Bookings.Any(booking => booking.LearnerId == learnerId
-                && (booking.Status == BookingStatus.Pending
-                    || booking.Status == BookingStatus.Confirmed));
+                && booking.Status == BookingStatus.Confirmed);
 
             if (holdsSeat)
             {

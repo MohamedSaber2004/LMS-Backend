@@ -80,7 +80,7 @@ namespace LMS.Application.Features.Sessions.Commands.RateLearner
             }
 
             var attendeeIds = session.Bookings
-                .Where(b => b.Status != BookingStatus.Cancelled && b.Status != BookingStatus.Declined)
+                .Where(b => b.Status == BookingStatus.Confirmed)
                 .Select(b => b.LearnerId)
                 .Distinct()
                 .ToList();

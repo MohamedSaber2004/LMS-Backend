@@ -180,7 +180,7 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             var liveSessions = await _context.Sessions.AsNoTracking()
                 .Where(session => session.InstructorId == instructorId
-                    && (session.Status == SessionStatus.Pending || session.Status == SessionStatus.Confirmed)
+                    && session.Status == SessionStatus.Confirmed
                     && session.EndsAtUtc > now
                     && session.StartsAtUtc < horizonEndUtc
                     && session.StartsAtUtc >= horizonStartUtc)

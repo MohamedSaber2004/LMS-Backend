@@ -66,8 +66,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.JoinLiveClass
             bool isHost = session.Instructor.UserId == currentUserId;
             var myBooking = session.Bookings.FirstOrDefault(b =>
                 b.Learner.UserId == currentUserId &&
-                b.Status != BookingStatus.Cancelled &&
-                b.Status != BookingStatus.Declined);
+                b.Status == BookingStatus.Confirmed);
 
             bool isLearner = myBooking != null;
 

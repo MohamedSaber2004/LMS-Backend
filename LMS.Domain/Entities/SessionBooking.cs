@@ -27,18 +27,13 @@ namespace LMS.Domain.Entities
             {
                 SessionId = sessionId,
                 LearnerId = learnerId,
-                Status = BookingStatus.Pending
+                Status = BookingStatus.Confirmed
             };
-        }
-
-        public void Confirm()
-        {
-            Status = BookingStatus.Confirmed;
         }
 
         public void Reopen()
         {
-            Status = BookingStatus.Pending;
+            Status = BookingStatus.Confirmed;
             CancelledByUserId = null;
             CancelReason = null;
             CancelledAt = null;
@@ -52,13 +47,6 @@ namespace LMS.Domain.Entities
             PaidAtUtc = paidAtUtc;
         }
 
-        public void Decline(Guid actorUserId)
-        {
-            Status = BookingStatus.Declined;
-            CancelledByUserId = actorUserId;
-            CancelledAt = AppNow;
-        }
-
         public void Cancel(Guid? actorUserId, string? reason)
         {
             Status = BookingStatus.Cancelled;
@@ -69,7 +57,7 @@ namespace LMS.Domain.Entities
 
         public bool HoldsSeat()
         {
-            return Status == BookingStatus.Pending || Status == BookingStatus.Confirmed;
+            return Status == BookingStatus.Confirmed;
         }
     }
 }

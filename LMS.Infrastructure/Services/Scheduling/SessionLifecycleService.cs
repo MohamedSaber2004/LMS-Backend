@@ -27,10 +27,9 @@ namespace LMS.Infrastructure.Services.Scheduling
             var now = DateTime.UtcNow;
             var confirmedCutoff = now.AddMinutes(-_options.JoinTailMinutes);
 
-            // An unpaid booking loses its slot as soon as it was due to start; a paid one runs to its end.
             var elapsed = await _context.Sessions
-                .Where(session => (session.Status == SessionStatus.Pending && session.StartsAtUtc <= now)
-                                || (session.Status == SessionStatus.Confirmed && session.EndsAtUtc <= confirmedCutoff))
+                .Where(session => session.Status == SessionStatus.Confirmed
+                    && session.EndsAtUtc <= confirmedCutoff)
                 .OrderBy(session => session.EndsAtUtc)
                 .Take(BatchSize)
                 .ToListAsync(cancellationToken);
@@ -39,15 +38,14 @@ namespace LMS.Infrastructure.Services.Scheduling
                 .Where(session => session.Status == SessionStatus.Completed
                     && session.EndsAtUtc >= now.AddDays(-AttendanceBackfillDays)
                     && !session.Attendances.Any()
-                    && session.Bookings.Any(booking => booking.Status == BookingStatus.Pending
-                        || booking.Status == BookingStatus.Confirmed))
+                    && session.Bookings.Any(booking => booking.Status == BookingStatus.Confirmed))
                 .OrderBy(session => session.EndsAtUtc)
                 .Take(BatchSize)
                 .ToListAsync(cancellationToken);
 
             if (elapsed.Count > 0)
             {
-                await CloseElapsedSessionsAsync(elapsed, cancellationToken);
+                CloseElapsedSessions(elapsed);
             }
 
             await RecordAttendanceAsync(elapsed, backfilled, now, cancellationToken);
@@ -62,43 +60,11 @@ namespace LMS.Infrastructure.Services.Scheduling
             return elapsed.Count;
         }
 
-        private async Task CloseElapsedSessionsAsync(
-            List<Domain.Entities.Session> elapsed,
-            CancellationToken cancellationToken)
+        private static void CloseElapsedSessions(IEnumerable<Domain.Entities.Session> elapsed)
         {
-            var unpaidIds = elapsed
-                .Where(session => session.Status == SessionStatus.Pending)
-                .Select(session => session.Id)
-                .ToList();
-
-            var heldSeats = unpaidIds.Count == 0
-                ? new List<Domain.Entities.SessionBooking>()
-                : await _context.SessionBookings
-                    .Where(booking => unpaidIds.Contains(booking.SessionId)
-                        && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
-                    .ToListAsync(cancellationToken);
-
-            var sessionsById = elapsed.ToDictionary(session => session.Id);
-
-            foreach (var booking in heldSeats)
-            {
-                booking.Cancel(null, null);
-                if (sessionsById.TryGetValue(booking.SessionId, out var session))
-                {
-                    session.ReleaseSeat();
-                }
-            }
-
             foreach (var session in elapsed)
             {
-                if (session.Status == SessionStatus.Confirmed)
-                {
-                    session.Complete();
-                }
-                else
-                {
-                    session.Cancel(null, null);
-                }
+                session.Complete();
             }
         }
 
@@ -129,7 +95,7 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             var seats = await _context.SessionBookings
                 .Where(booking => sessionIds.Contains(booking.SessionId)
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .Select(booking => new Seat(
                     booking.SessionId,
                     booking.LearnerId,
@@ -282,7 +248,7 @@ namespace LMS.Infrastructure.Services.Scheduling
             var paidSeats = await _context.SessionBookings
                 .Where(booking => candidateIds.Contains(booking.SessionId)
                     && booking.IsPaid
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .Select(booking => new Seat(
                     booking.SessionId,
                     booking.LearnerId,
@@ -292,7 +258,7 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             var heldBookings = await _context.SessionBookings
                 .Where(booking => candidateIds.Contains(booking.SessionId)
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .ToListAsync(cancellationToken);
 
             foreach (var session in candidates)
@@ -377,7 +343,7 @@ namespace LMS.Infrastructure.Services.Scheduling
             var paidSeats = await _context.SessionBookings
                 .Where(booking => absentIds.Contains(booking.SessionId)
                     && booking.IsPaid
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .Select(booking => new Seat(
                     booking.SessionId,
                     booking.LearnerId,
@@ -486,8 +452,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                 .Include(request => request.Session)
                 .Where(request => request.Status == RescheduleRequestStatus.Pending
                     && (request.Session.Type == SessionType.Group
-                        || (request.Session.Status != SessionStatus.Pending
-                            && request.Session.Status != SessionStatus.Confirmed)
+                        || request.Session.Status != SessionStatus.Confirmed
                         || request.Session.EndsAtUtc <= now
                         || request.Session.StartsAtUtc < lockStartsAt))
                 .Take(BatchSize)

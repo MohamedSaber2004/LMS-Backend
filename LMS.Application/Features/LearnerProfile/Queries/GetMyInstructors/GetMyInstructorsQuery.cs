@@ -49,8 +49,7 @@ namespace LMS.Application.Features.LearnerProfile.Queries.GetMyInstructors
                 .AsNoTracking()
                 .Where(booking => booking.LearnerId == learnerId
                     && booking.Session.Status == SessionStatus.Completed
-                    && booking.Status != BookingStatus.Cancelled
-                    && booking.Status != BookingStatus.Declined
+                    && booking.Status == BookingStatus.Confirmed
                     && booking.Session.Instructor.Application != null
                     && booking.Session.Instructor.Application.Status == InstructorApplicationStatus.Approved
                     && booking.Session.Instructor.User.IsActive

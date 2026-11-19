@@ -53,7 +53,7 @@ namespace LMS.Application.Features.Availability.Commands.SetTeacherVacationMode
                 var now = DateTime.UtcNow;
                 conflictCount = await _context.Sessions
                     .CountAsync(s => s.InstructorId == instructorId
-                        && (s.Status == SessionStatus.Confirmed || s.Status == SessionStatus.Pending)
+                        && s.Status == SessionStatus.Confirmed
                         && s.EndsAtUtc > now,
                         cancellationToken);
 

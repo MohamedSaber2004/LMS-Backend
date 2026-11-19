@@ -157,8 +157,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                 .AsNoTracking()
                 .Where(reschedule => reschedule.Status == RescheduleRequestStatus.Pending
                     && reschedule.Session.Bookings.Any(booking => booking.LearnerId == learnerId
-                        && (booking.Status == BookingStatus.Pending
-                            || booking.Status == BookingStatus.Confirmed)));
+                        && booking.Status == BookingStatus.Confirmed));
 
             var sessionsToRateQuery = SessionsToRateQuery(context, learnerId);
 
@@ -349,8 +348,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
                     session.Bookings.FirstOrDefault(booking => booking.LearnerId == learnerId
-                        && booking.Status != BookingStatus.Cancelled
-                        && booking.Status != BookingStatus.Declined),
+                        && booking.Status == BookingStatus.Confirmed),
                     instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl))
                 .ToArray();
 

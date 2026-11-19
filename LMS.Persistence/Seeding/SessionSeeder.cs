@@ -58,7 +58,7 @@ namespace LMS.Persistence.Seeding
                 return 0;
             }
 
-            // Only a holding booking keeps time: a cancelled or declined one gave its seat and its slice of the
+            // Only a holding booking keeps time: a cancelled one gave its seat and its slice of the
             // calendar back, so it must not stop a new session from being placed on the same window.
             var learnerBusy = (await context.SessionBookings
                 .Select(booking => new
@@ -70,7 +70,7 @@ namespace LMS.Persistence.Seeding
                     BookingStatus = booking.Status
                 })
                 .ToListAsync(cancellationToken))
-                .Where(row => row.BookingStatus == BookingStatus.Pending || row.BookingStatus == BookingStatus.Confirmed)
+                .Where(row => row.BookingStatus == BookingStatus.Confirmed)
                 .GroupBy(row => row.LearnerId)
                 .ToDictionary(
                     group => group.Key,
@@ -164,20 +164,16 @@ namespace LMS.Persistence.Seeding
                 session.ReserveSeat();
 
                 // The states the endpoints produce, in a fixed rotation, so every tab of the session list has
-                // real rows: confirmed, waiting on the teacher, called off by the learner, declined by the teacher.
-                switch (written % 4)
+                // real rows: confirmed, called off by the learner, called off by the teacher.
+                switch (written % 3)
                 {
-                    case 0:
-                        booking.Confirm();
-                        session.Confirm();
-                        break;
-                    case 2:
+                    case 1:
                         booking.Cancel(learner.UserId, LearnerCancelReason);
                         session.Cancel(learner.UserId, LearnerCancelReason);
                         session.ReleaseSeat();
                         break;
-                    case 3:
-                        booking.Decline(teacher.UserId);
+                    case 2:
+                        booking.Cancel(teacher.UserId, null);
                         session.Cancel(teacher.UserId, null);
                         session.ReleaseSeat();
                         break;
@@ -297,8 +293,6 @@ namespace LMS.Persistence.Seeding
 
                     var booking = SessionBooking.Create(session.Id, learner.LearnerId);
                     session.ReserveSeat();
-                    booking.Confirm();
-                    session.Confirm();
 
                     // The lifecycle job would complete this once the window elapsed; the row is written already
                     // elapsed, so the state it lands in is the state the job produces.
@@ -347,7 +341,7 @@ namespace LMS.Persistence.Seeding
 
             var session = await context.Sessions
                 .Where(candidate => candidate.InstructorId == teacher.InstructorId
-                    && (candidate.Status == SessionStatus.Pending || candidate.Status == SessionStatus.Confirmed)
+                    && candidate.Status == SessionStatus.Confirmed
                     && candidate.StartsAtUtc > earliestStart)
                 .OrderBy(candidate => candidate.StartsAtUtc)
                 .Select(candidate => new { candidate.Id, candidate.StartsAtUtc, candidate.EndsAtUtc })
@@ -362,7 +356,7 @@ namespace LMS.Persistence.Seeding
 
             var holders = (await context.SessionBookings
                 .Where(booking => booking.SessionId == session.Id
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .Select(booking => new { booking.LearnerId, booking.Learner.UserId })
                 .ToListAsync(cancellationToken))
                 .Select(row => new Learner(row.LearnerId, row.UserId))
@@ -376,7 +370,7 @@ namespace LMS.Persistence.Seeding
             var otherSessions = (await context.Sessions
                 .Where(other => other.InstructorId == teacher.InstructorId
                     && other.Id != session.Id
-                    && (other.Status == SessionStatus.Pending || other.Status == SessionStatus.Confirmed))
+                    && other.Status == SessionStatus.Confirmed)
                 .Select(other => new { other.StartsAtUtc, other.EndsAtUtc })
                 .ToListAsync(cancellationToken))
                 .Select(row => new Span(row.StartsAtUtc, row.EndsAtUtc, true))
@@ -389,7 +383,7 @@ namespace LMS.Persistence.Seeding
                 busyByLearner[holder.LearnerId] = (await context.SessionBookings
                     .Where(booking => booking.LearnerId == holder.LearnerId
                         && booking.SessionId != session.Id
-                        && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                        && booking.Status == BookingStatus.Confirmed)
                     .Select(booking => new { booking.Session.StartsAtUtc, booking.Session.EndsAtUtc })
                     .ToListAsync(cancellationToken))
                     .Select(row => new Span(row.StartsAtUtc, row.EndsAtUtc, true))
@@ -472,7 +466,7 @@ namespace LMS.Persistence.Seeding
         }
 
         private static bool IsLive(SessionStatus status)
-            => status == SessionStatus.Pending || status == SessionStatus.Confirmed;
+            => status == SessionStatus.Confirmed;
 
         private sealed record Teacher(Guid InstructorId, Guid UserId, decimal HourlyRate);
 

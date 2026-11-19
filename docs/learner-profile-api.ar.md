@@ -31,8 +31,8 @@
 
 | Enum | القيم |
 |---|---|
-| `SessionStatus` | Pending=0, Confirmed=1, Completed=2, Cancelled=3, NoShow=4 |
-| `BookingStatus` | Pending=0, Confirmed=1, Cancelled=2, Declined=3 |
+| `SessionStatus` | Confirmed=1, Completed=2, Cancelled=3, NoShow=4 |
+| `BookingStatus` | Confirmed=1, Cancelled=2 |
 | `SessionType` | OneToOne=0, Group=1 |
 
 - **الباجنيشن:** `pageNumber` (default 1) و `pageSize` (default 20، أقصى 50). شكلها:
@@ -425,12 +425,12 @@ Authorization: Bearer <instructor-token>
 
 ## 7) الفخاخ (اقرأها قبل التنفيذ)
 
-1. **القائمة مش "كل مدرس حجزت معاه".** `/learner/profile/instructors` بيرجع بس اللي عندك معاه جلسة **Completed**، والجلسات الملغية أو الحجوزات `Cancelled/Declined` مش بتتحسب. الحجز الجاي لسه مكانه `/sessions/my-bookings`.
+1. **القائمة مش "كل مدرس حجزت معاه".** `/learner/profile/instructors` بيرجع بس اللي عندك معاه جلسة **Completed** وحجزك عليها `Confirmed`، أما الحجوزات `Cancelled` مش بتتحسب. الحجز الجاي لسه مكانه `/sessions/my-bookings`.
 2. **المدرس لازم يكون معتمد ونشط حالياً.** لو اتعمله إيقاف/حذف بعد الجلسات، هيختفي من القائمة، و`/learner/profile/instructors/{id}` هيرجع **404** حتى لو ليه تاريخ معاك. التقييمات بتاعته هتفضل ظاهرة في `/learner/profile/reviews` (لأنها تاريخ).
 3. **`ratingAverage` ≠ `stats.myAverageRating`.** الأول سمعة المدرس العامة (كل الطلبة)، والتاني متوسط تقييماتك أنت بس له.
 4. **`stats.totalMinutes` بالدقائق مش الساعات.**
 5. **`mySessions` مش المكتمل بس** — بيشمل الجلسات الجاية والملغية كمان. اعتمد على `status` + `bookingStatus` في العرض.
-6. **`canReview`** بيبقى `true` فقط لو: الجلسة `Completed` + حجزك مش `Cancelled/Declined` + لسه مفيش ريفيو. لو رجعت `true` اعرض زرار التقييم وابعت `POST /learner/sessions/{sessionId}/rate`. كل جلسة ليها ريفيو واحد كحد أقصى (لو حاولت تاني هيرجع 400 `AlreadyReviewed`).
+6. **`canReview`** بيبقى `true` فقط لو: الجلسة `Completed` + حجزك `Confirmed` + لسه مفيش ريفيو. لو رجعت `true` اعرض زرار التقييم وابعت `POST /learner/sessions/{sessionId}/rate`. كل جلسة ليها ريفيو واحد كحد أقصى (لو حاولت تاني هيرجع 400 `AlreadyReviewed`).
 7. **`instructorId` هو `Instructor.Id` مش `UserId`.** ده اللي بيتغير بين الـ endpoints؛ ابعته زي ما هو.
 8. **`sessionTitle` ممكن `null`** لجلسات قديمة، و`comment` ممكن `null` لو المتعلم قيّم بالنجوم بس.
 9. **`InstructorCardDto.isWishlisted` و `hasFreeTrialAvailable`** محسوبين ليك أنت (حتى جوه صفحة البروفايل)، فتقدر تستخدمهم لعرض زرار الـ wishlist والـ trial.

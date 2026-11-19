@@ -182,16 +182,14 @@ namespace LMS.Application.Features.LearnerProfile.Queries.GetMyInstructorDetails
                     IsReviewed = reviewIdsBySession.ContainsKey(booking.SessionId),
                     ReviewId = reviewIdsBySession.TryGetValue(booking.SessionId, out var reviewId) ? reviewId : null,
                     CanReview = booking.Session.Status == SessionStatus.Completed
-                        && booking.Status != BookingStatus.Cancelled
-                        && booking.Status != BookingStatus.Declined
+                        && booking.Status == BookingStatus.Confirmed
                         && !reviewIdsBySession.ContainsKey(booking.SessionId)
                 })
                 .ToArray();
 
             var completedSessions = bookings
                 .Where(booking => booking.Session.Status == SessionStatus.Completed
-                    && booking.Status != BookingStatus.Cancelled
-                    && booking.Status != BookingStatus.Declined)
+                    && booking.Status == BookingStatus.Confirmed)
                 .ToList();
 
             var stats = new LearnerInstructorStatsDto

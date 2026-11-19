@@ -40,7 +40,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherRescheduleRequests
             var query = _context.RescheduleRequests
                 .AsNoTracking()
                 .Include(r => r.Session)
-                    .ThenInclude(s => s.Bookings.Where(b => b.Status == BookingStatus.Confirmed || b.Status == BookingStatus.Pending))
+                    .ThenInclude(s => s.Bookings.Where(b => b.Status == BookingStatus.Confirmed))
                         .ThenInclude(b => b.Learner)
                             .ThenInclude(l => l.User)
                 .Where(r => r.Session.InstructorId == instructorId);
@@ -70,7 +70,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherRescheduleRequests
                     IsRequestedByMe = r.RequestedByUserId == _currentUserService.UserId,
                     CreatedAt = r.CreatedAt,
                     Participants = r.Session.Bookings
-                        .Where(b => b.Status == BookingStatus.Confirmed || b.Status == BookingStatus.Pending)
+                        .Where(b => b.Status == BookingStatus.Confirmed)
                         .Select(b => new SessionParticipantSummaryDto
                         {
                             LearnerId = b.LearnerId,

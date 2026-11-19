@@ -45,7 +45,7 @@ namespace LMS.Application.Features.Sessions.Commands.AdminCancelSession
             session.Cancel(null, request.Reason ?? "Cancelled by platform administrator.");
 
             var paidBookings = session.Bookings
-                .Where(b => b.IsPaid && b.Status != BookingStatus.Cancelled)
+                .Where(b => b.IsPaid && b.Status == BookingStatus.Confirmed)
                 .ToList();
 
             foreach (var booking in paidBookings)

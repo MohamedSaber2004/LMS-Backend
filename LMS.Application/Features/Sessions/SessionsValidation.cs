@@ -222,8 +222,8 @@ namespace LMS.Application.Features.Sessions
 
             return context.Sessions.AnyAsync(
                 session => session.InstructorId == instructorId
-                    && ((session.Status == SessionStatus.Confirmed && session.EndsAtUtc > now)
-                        || (session.Status == SessionStatus.Pending && session.StartsAtUtc > now))
+                    && session.Status == SessionStatus.Confirmed
+                    && session.EndsAtUtc > now
                     && session.Id != excludedSessionId
                     && session.StartsAtUtc < endsAtUtc
                     && session.EndsAtUtc > startsAtUtc,
@@ -242,9 +242,9 @@ namespace LMS.Application.Features.Sessions
 
             return context.SessionBookings.AnyAsync(
                 booking => booking.LearnerId == learnerId
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed)
-                    && ((booking.Session.Status == SessionStatus.Confirmed && booking.Session.EndsAtUtc > now)
-                        || (booking.Session.Status == SessionStatus.Pending && booking.Session.StartsAtUtc > now))
+                    && booking.Status == BookingStatus.Confirmed
+                    && booking.Session.Status == SessionStatus.Confirmed
+                    && booking.Session.EndsAtUtc > now
                     && booking.SessionId != excludedSessionId
                     && booking.Session.StartsAtUtc < endsAtUtc
                     && booking.Session.EndsAtUtc > startsAtUtc,
@@ -262,8 +262,8 @@ namespace LMS.Application.Features.Sessions
 
             var windows = await context.Sessions.AsNoTracking()
                 .Where(session => session.InstructorId == instructorId
-                    && ((session.Status == SessionStatus.Confirmed && session.EndsAtUtc > now)
-                        || (session.Status == SessionStatus.Pending && session.StartsAtUtc > now))
+                    && session.Status == SessionStatus.Confirmed
+                    && session.EndsAtUtc > now
                     && session.StartsAtUtc < rangeEndUtc
                     && session.EndsAtUtc > rangeStartUtc)
                 .Select(session => new
@@ -292,9 +292,9 @@ namespace LMS.Application.Features.Sessions
 
             var windows = await context.SessionBookings.AsNoTracking()
                 .Where(booking => booking.LearnerId == learnerId
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed)
-                    && ((booking.Session.Status == SessionStatus.Confirmed && booking.Session.EndsAtUtc > now)
-                        || (booking.Session.Status == SessionStatus.Pending && booking.Session.StartsAtUtc > now))
+                    && booking.Status == BookingStatus.Confirmed
+                    && booking.Session.Status == SessionStatus.Confirmed
+                    && booking.Session.EndsAtUtc > now
                     && booking.Session.StartsAtUtc < rangeEndUtc
                     && booking.Session.EndsAtUtc > rangeStartUtc)
                 .Select(booking => new
@@ -462,12 +462,11 @@ namespace LMS.Application.Features.Sessions
             => status switch
             {
                 SessionStatus.Confirmed => endsAtUtc > now,
-                SessionStatus.Pending => startsAtUtc > now,
                 _ => false
             };
 
         public static bool IsLiveSession(Session? session) => session is not null
-            && (session.Status == SessionStatus.Pending || session.Status == SessionStatus.Confirmed)
+            && session.Status == SessionStatus.Confirmed
             && session.EndsAtUtc > DateTime.UtcNow;
 
         public static Task<bool> WindowIsInsideAvailabilityAsync(
@@ -504,7 +503,7 @@ namespace LMS.Application.Features.Sessions
 
             var learnerIds = await context.SessionBookings
                 .Where(booking => booking.SessionId == sessionId
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed))
+                    && booking.Status == BookingStatus.Confirmed)
                 .Select(booking => booking.LearnerId)
                 .ToListAsync(cancellationToken);
 
@@ -558,7 +557,7 @@ namespace LMS.Application.Features.Sessions
                 booking => booking.SessionId == sessionId
                     && booking.Learner != null
                     && booking.Learner.UserId == userId
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed),
+                    && booking.Status == BookingStatus.Confirmed,
                 cancellationToken);
         }
     }

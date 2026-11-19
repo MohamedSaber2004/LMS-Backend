@@ -63,7 +63,7 @@ namespace LMS.Domain.Entities
                 Price = price,
                 Title = title,
                 SeatCapacity = type == SessionType.OneToOne ? 1 : seatCapacity,
-                Status = SessionStatus.Pending,
+                Status = SessionStatus.Confirmed,
                 SeatsBooked = 0,
                 DurationMinutes = durationMinutes,
                 IsTrial = isTrial,
@@ -78,11 +78,6 @@ namespace LMS.Domain.Entities
         {
             IsPaid = true;
             PaidAtUtc = paidAtUtc;
-        }
-
-        public void Confirm()
-        {
-            Status = SessionStatus.Confirmed;
         }
 
         public void Complete()

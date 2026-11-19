@@ -126,7 +126,7 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
             => session.Bookings.Where(Held).ToArray();
 
         private static bool Held(SessionBooking booking)
-            => booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed;
+            => booking.Status == BookingStatus.Confirmed;
 
         private async Task RefundSeatAsync(
             Session session,

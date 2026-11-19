@@ -42,7 +42,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetLearnerRescheduleRequests
                 .AsNoTracking()
                 .Where(reschedule => reschedule.Session.Bookings.Any(booking =>
                     booking.LearnerId == learnerId
-                    && (booking.Status == BookingStatus.Pending || booking.Status == BookingStatus.Confirmed)));
+                    && booking.Status == BookingStatus.Confirmed));
 
             if (request.Status.HasValue)
             {

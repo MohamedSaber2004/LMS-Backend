@@ -68,7 +68,7 @@ namespace LMS.Application.Features.Availability.Queries.GetMyAvailabilityCalenda
                 var sessions = await _context.Sessions
                     .AsNoTracking()
                     .Where(session => session.InstructorId == instructorId
-                        && (session.Status == SessionStatus.Pending || session.Status == SessionStatus.Confirmed)
+                        && session.Status == SessionStatus.Confirmed
                         && session.StartsAtUtc < rangeEndUtc
                         && session.EndsAtUtc > rangeStartUtc)
                     .OrderBy(session => session.StartsAtUtc)
