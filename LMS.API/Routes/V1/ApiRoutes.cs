@@ -21,6 +21,11 @@ namespace LMS.API.Routes.V1
             public const string UploadMultiple = "upload-multiple";
             public const string Download = "download";
             public const string Update = "update";
+
+            public const string InitiateChunkedUpload = "chunked/initiate";
+            public const string UploadChunk = "chunked/{uploadId:guid}/{index:int}";
+            public const string CompleteChunkedUpload = "chunked/{uploadId:guid}/complete";
+            public const string AbortChunkedUpload = "chunked/{uploadId:guid}";
         }
 
         public static class Authentication

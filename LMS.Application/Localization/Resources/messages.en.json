@@ -45,7 +45,14 @@
     "StoredNameRequired": "The stored file name is required.",
     "InvalidChunkParameters": "Chunk index and total chunk count must both be provided, and the index must be lower than the total.",
     "UnsupportedMediaKind": "The requested media kind is not supported.",
-    "InvalidPlace": "The requested storage place is not configured."
+    "InvalidPlace": "The requested storage place is not configured.",
+    "FileNameRequired": "The file name is required.",
+    "FileTooLarge": "The file exceeds the maximum allowed size of {0} MB.",
+    "ChunkedUploadNotFound": "The upload session was not found or has expired.",
+    "ChunkedUploadForbidden": "You are not allowed to access this upload session.",
+    "ChunkIndexOutOfRange": "The chunk index is outside the expected range.",
+    "ChunkSizeMismatch": "The chunk size does not match the expected size.",
+    "ChunkedUploadIncomplete": "The upload is incomplete; some chunks are missing."
   },
   "ActionResults": {
     "Updated": "The attachment was updated successfully.",

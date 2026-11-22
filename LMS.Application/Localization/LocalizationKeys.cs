@@ -52,6 +52,13 @@ namespace LMS.Application.Localization
             public const string InvalidChunkParameters = "Attachments.InvalidChunkParameters";
             public const string UnsupportedMediaKind = "Attachments.UnsupportedMediaKind";
             public const string InvalidPlace = "Attachments.InvalidPlace";
+            public const string FileNameRequired = "Attachments.FileNameRequired";
+            public const string FileTooLarge = "Attachments.FileTooLarge";
+            public const string ChunkedUploadNotFound = "Attachments.ChunkedUploadNotFound";
+            public const string ChunkedUploadForbidden = "Attachments.ChunkedUploadForbidden";
+            public const string ChunkIndexOutOfRange = "Attachments.ChunkIndexOutOfRange";
+            public const string ChunkSizeMismatch = "Attachments.ChunkSizeMismatch";
+            public const string ChunkedUploadIncomplete = "Attachments.ChunkedUploadIncomplete";
         }
 
         public static class ActionResults
