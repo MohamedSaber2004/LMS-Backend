@@ -4,11 +4,14 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
+using System.Buffers;
 
 namespace LMS.Infrastructure.Services.Attachments
 {
     public class BaseFileService : IBaseFileService
     {
+        private const int CopyBufferSize = 1024 * 1024;
+
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly IStringLocalizer<Messages> _localizer;
         private readonly ILogger<BaseFileService> _logger;
@@ -25,7 +28,10 @@ namespace LMS.Infrastructure.Services.Attachments
             _logger = logger;
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadFileAsync(IFormFile? file, string folderPath)
+        public async Task<(bool Uploaded, string Result)> UploadFileAsync(
+            IFormFile? file,
+            string folderPath,
+            CancellationToken cancellationToken = default)
         {
             if (file == null || file.Length == 0)
                 return (false, _localizer[LocalizationKeys.Attachments.FileEmpty].Value);
@@ -35,6 +41,8 @@ namespace LMS.Infrastructure.Services.Attachments
                 _logger.LogWarning("Upload file failed: folderPath is null or empty. Please check the requested place parameter or UploadPaths configuration.");
                 return (false, _localizer[LocalizationKeys.Attachments.UploadFailed].Value);
             }
+
+            string? partialFilePath = null;
 
             try
             {
@@ -46,18 +54,68 @@ namespace LMS.Infrastructure.Services.Attachments
 
                 string uniqueFileName = GetUniqueFileName(file.FileName);
                 string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+                partialFilePath = filePath + ".part";
 
-                await using (var fileStream = new FileStream(filePath, FileMode.Create))
+                await using (var source = file.OpenReadStream())
+                await using (var destination = new FileStream(
+                    partialFilePath,
+                    FileMode.CreateNew,
+                    FileAccess.Write,
+                    FileShare.None,
+                    CopyBufferSize,
+                    FileOptions.Asynchronous | FileOptions.SequentialScan))
                 {
-                    await file.CopyToAsync(fileStream);
+                    var buffer = ArrayPool<byte>.Shared.Rent(CopyBufferSize);
+                    try
+                    {
+                        int bytesRead;
+                        while ((bytesRead = await source.ReadAsync(
+                                   buffer.AsMemory(0, CopyBufferSize),
+                                   cancellationToken)) > 0)
+                        {
+                            await destination.WriteAsync(
+                                buffer.AsMemory(0, bytesRead),
+                                cancellationToken);
+                        }
+
+                        await destination.FlushAsync(cancellationToken);
+                    }
+                    finally
+                    {
+                        ArrayPool<byte>.Shared.Return(buffer);
+                    }
                 }
+
+                File.Move(partialFilePath, filePath);
+                partialFilePath = null;
 
                 return (true, Path.Combine(sanitizedFolder, uniqueFileName).Replace("\\", "/"));
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                TryDelete(partialFilePath);
+                throw;
+            }
             catch (Exception ex)
             {
+                TryDelete(partialFilePath);
                 _logger.LogError(ex, "Upload file failed due to exception: {Message}", ex.Message);
                 return (false, _localizer[LocalizationKeys.Attachments.UploadFailed].Value);
+            }
+        }
+
+        private static void TryDelete(string? filePath)
+        {
+            if (string.IsNullOrWhiteSpace(filePath))
+                return;
+
+            try
+            {
+                if (File.Exists(filePath))
+                    File.Delete(filePath);
+            }
+            catch
+            {
             }
         }
 

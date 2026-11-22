@@ -37,7 +37,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddCourseExpert
 
             foreach (var file in request.CertificateFiles ?? [])
             {
-                var (uploaded, token) = await _fileValidator.UploadFile(file, CertificateFilePlace);
+                var (uploaded, token) = await _fileValidator.UploadFile(
+                    file, CertificateFilePlace, cancellationToken);
                 if (!uploaded)
                 {
                     await DeleteFilesAsync(uploadedFiles);

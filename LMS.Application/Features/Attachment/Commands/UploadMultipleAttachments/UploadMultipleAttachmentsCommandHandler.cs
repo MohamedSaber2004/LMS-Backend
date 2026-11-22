@@ -36,7 +36,7 @@ namespace LMS.Application.Features.Attachment.Commands.UploadMultipleAttachments
                 return Result<List<string>>.Failure(_localizer[LocalizationKeys.Attachments.NoMediaProvided].Value,
                     StatusCodes.Status400BadRequest);
 
-            var (uploaded, result) = await UploadAsync(request);
+            var (uploaded, result) = await UploadAsync(request, cancellationToken);
 
             if (!uploaded)
                 return Result<List<string>>.Failure(result, StatusCodes.Status400BadRequest);
@@ -48,25 +48,30 @@ namespace LMS.Application.Features.Attachment.Commands.UploadMultipleAttachments
             return Result<List<string>>.Success(paths);
         }
 
-        private Task<(bool Uploaded, string Result)> UploadAsync(UploadMultipleAttachmentsCommand request)
+        private Task<(bool Uploaded, string Result)> UploadAsync(
+            UploadMultipleAttachmentsCommand request,
+            CancellationToken cancellationToken)
         {
             return request.MediaType switch
             {
-                MediaKind.Image => _imageValidator.UploadMultipleImage(request.Files, request.Place),
-                MediaKind.Video => _videoValidator.UploadMultipleVideo(request.Files, request.Place),
-                MediaKind.Audio => UploadMultipleAudioAsync(request.Files!, request.Place),
-                MediaKind.Document => _fileValidator.UploadMultipleFile(request.Files, request.Place),
+                MediaKind.Image => _imageValidator.UploadMultipleImage(request.Files, request.Place, cancellationToken),
+                MediaKind.Video => _videoValidator.UploadMultipleVideo(request.Files, request.Place, cancellationToken),
+                MediaKind.Audio => UploadMultipleAudioAsync(request.Files!, request.Place, cancellationToken),
+                MediaKind.Document => _fileValidator.UploadMultipleFile(request.Files, request.Place, cancellationToken),
                 _ => Task.FromResult((false, _localizer[LocalizationKeys.Attachments.UnsupportedMediaKind].Value))
             };
         }
 
-        private async Task<(bool Uploaded, string Result)> UploadMultipleAudioAsync(List<IFormFile> files, int place)
+        private async Task<(bool Uploaded, string Result)> UploadMultipleAudioAsync(
+            List<IFormFile> files,
+            int place,
+            CancellationToken cancellationToken)
         {
             var uploadedNames = new List<string>();
 
             foreach (var file in files)
             {
-                var (uploaded, path) = await _audioValidator.UploadAudio(file, place);
+                var (uploaded, path) = await _audioValidator.UploadAudio(file, place, cancellationToken);
                 if (uploaded)
                     uploadedNames.Add(path);
             }

@@ -45,7 +45,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddLesson
 
                 if (request.VideoFile is not null)
                 {
-                    var (uploaded, token) = await _videoValidator.UploadVideo(request.VideoFile, VideoFilePlace);
+                    var (uploaded, token) = await _videoValidator.UploadVideo(
+                        request.VideoFile, VideoFilePlace, cancellationToken);
                     if (!uploaded)
                     {
                         return Result<LessonAdminDto>.Failure(token, StatusCodes.Status400BadRequest);
@@ -57,7 +58,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.AddLesson
 
                 if (request.StudyBookFile is not null)
                 {
-                    var (uploaded, token) = await _fileValidator.UploadFile(request.StudyBookFile, StudyBookFilePlace);
+                    var (uploaded, token) = await _fileValidator.UploadFile(
+                        request.StudyBookFile, StudyBookFilePlace, cancellationToken);
                     if (!uploaded)
                     {
                         await DeleteUploadedFilesAsync(uploadedFiles);

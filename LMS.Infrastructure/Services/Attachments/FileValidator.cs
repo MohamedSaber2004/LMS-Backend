@@ -19,12 +19,16 @@ namespace LMS.Infrastructure.Services.Attachments
             _localizer = localizer;
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadFile(IFormFile? file, int place)
+        public async Task<(bool Uploaded, string Result)> UploadFile(
+            IFormFile? file,
+            int place,
+            CancellationToken cancellationToken = default)
         {
             if (!IsValidFile(file))
                 return (false, _localizer[LocalizationKeys.Attachments.InvalidFileFormat].Value);
 
-            var (uploaded, result) = await _baseFileService.UploadFileAsync(file, GetFolderPath(place));
+            var (uploaded, result) = await _baseFileService.UploadFileAsync(
+                file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
                 return (true, $"{place}_{Path.GetFileName(result)}");
@@ -74,7 +78,10 @@ namespace LMS.Infrastructure.Services.Attachments
             return await _baseFileService.DownloadFileAsync(GetFolderPath(filePlace), fileName);
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadMultipleFile(List<IFormFile>? files, int place)
+        public async Task<(bool Uploaded, string Result)> UploadMultipleFile(
+            List<IFormFile>? files,
+            int place,
+            CancellationToken cancellationToken = default)
         {
             if (files == null || files.Count == 0)
                 return (false, _localizer[LocalizationKeys.Attachments.NoMediaProvided].Value);
@@ -82,7 +89,7 @@ namespace LMS.Infrastructure.Services.Attachments
             var results = new List<string>();
             foreach (var file in files)
             {
-                var (uploaded, result) = await UploadFile(file, place);
+                var (uploaded, result) = await UploadFile(file, place, cancellationToken);
                 if (uploaded)
                 {
                     results.Add(result);

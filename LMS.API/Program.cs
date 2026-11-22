@@ -326,6 +326,7 @@ namespace LMS.API
             });
 
             builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddRequestDecompression();
             builder.Services.AddMemoryCache();
             builder.Services.AddInMemoryRateLimiting();
             builder.Services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
@@ -412,6 +413,8 @@ namespace LMS.API
             forwardedHeadersOptions.KnownNetworks.Clear();
             forwardedHeadersOptions.KnownProxies.Clear();
             app.UseForwardedHeaders(forwardedHeadersOptions);
+
+            app.UseRequestDecompression();
 
             app.UseSecurityHeaders();
 

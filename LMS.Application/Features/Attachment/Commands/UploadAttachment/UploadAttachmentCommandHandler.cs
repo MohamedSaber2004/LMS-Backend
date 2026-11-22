@@ -36,21 +36,23 @@ namespace LMS.Application.Features.Attachment.Commands.UploadAttachment
                 return Result<string>.Failure(_localizer[LocalizationKeys.Attachments.FileRequired].Value,
                     StatusCodes.Status400BadRequest);
 
-            var (uploaded, result) = await UploadAsync(request);
+            var (uploaded, result) = await UploadAsync(request, cancellationToken);
 
             return uploaded
                 ? Result<string>.Success(result)
                 : Result<string>.Failure(result, StatusCodes.Status400BadRequest);
         }
 
-        private Task<(bool Uploaded, string Result)> UploadAsync(UploadAttachmentCommand request)
+        private Task<(bool Uploaded, string Result)> UploadAsync(
+            UploadAttachmentCommand request,
+            CancellationToken cancellationToken)
         {
             return request.MediaType switch
             {
-                MediaKind.Image => _imageValidator.UploadImage(request.File, request.Place),
-                MediaKind.Video => _videoValidator.UploadVideo(request.File, request.Place),
-                MediaKind.Audio => _audioValidator.UploadAudio(request.File, request.Place),
-                MediaKind.Document => _fileValidator.UploadFile(request.File, request.Place),
+                MediaKind.Image => _imageValidator.UploadImage(request.File, request.Place, cancellationToken),
+                MediaKind.Video => _videoValidator.UploadVideo(request.File, request.Place, cancellationToken),
+                MediaKind.Audio => _audioValidator.UploadAudio(request.File, request.Place, cancellationToken),
+                MediaKind.Document => _fileValidator.UploadFile(request.File, request.Place, cancellationToken),
                 _ => Task.FromResult((false, _localizer[LocalizationKeys.Attachments.UnsupportedMediaKind].Value))
             };
         }

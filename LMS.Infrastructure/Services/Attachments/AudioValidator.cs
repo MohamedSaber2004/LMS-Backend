@@ -19,12 +19,16 @@ namespace LMS.Infrastructure.Services.Attachments
             _localizer = localizer;
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadAudio(IFormFile? file, int place)
+        public async Task<(bool Uploaded, string Result)> UploadAudio(
+            IFormFile? file,
+            int place,
+            CancellationToken cancellationToken = default)
         {
             if (!IsValidAudio(file))
                 return (false, _localizer[LocalizationKeys.Attachments.InvalidAudioFormat].Value);
 
-            var (uploaded, result) = await _baseFileService.UploadFileAsync(file, GetFolderPath(place));
+            var (uploaded, result) = await _baseFileService.UploadFileAsync(
+                file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
                 return (true, $"{place}_{Path.GetFileName(result)}");

@@ -65,7 +65,8 @@ namespace LMS.Application.Features.Authentication.Commands.ResubmitInstructorApp
             {
                 foreach (var file in request.Certificates ?? new List<IFormFile>())
                 {
-                    var (uploaded, path) = await _fileValidator.UploadFile(file, CertificateFilePlace);
+                    var (uploaded, path) = await _fileValidator.UploadFile(
+                        file, CertificateFilePlace, cancellationToken);
                     if (!uploaded)
                     {
                         throw new BadRequestException(LocalizationKeys.ExceptionMessages.BadRequest);

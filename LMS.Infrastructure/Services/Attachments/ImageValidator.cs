@@ -30,12 +30,16 @@ namespace LMS.Infrastructure.Services.Attachments
             _logger = logger;
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadImage(IFormFile? file, int place)
+        public async Task<(bool Uploaded, string Result)> UploadImage(
+            IFormFile? file,
+            int place,
+            CancellationToken cancellationToken = default)
         {
             if (!IsValidImage(file))
                 return (false, _localizer[LocalizationKeys.Attachments.InvalidImageFormat].Value);
 
-            var (uploaded, result) = await _baseFileService.UploadFileAsync(file, GetFolderPath(place));
+            var (uploaded, result) = await _baseFileService.UploadFileAsync(
+                file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
                 return (true, $"{place}_{Path.GetFileName(result)}");
@@ -43,7 +47,10 @@ namespace LMS.Infrastructure.Services.Attachments
             return (false, result);
         }
 
-        public async Task<(bool Uploaded, string Result)> UploadMultipleImage(List<IFormFile>? files, int place)
+        public async Task<(bool Uploaded, string Result)> UploadMultipleImage(
+            List<IFormFile>? files,
+            int place,
+            CancellationToken cancellationToken = default)
         {
             if (files == null || files.Count == 0)
                 return (false, _localizer[LocalizationKeys.Attachments.NoMediaProvided].Value);
@@ -51,7 +58,7 @@ namespace LMS.Infrastructure.Services.Attachments
             var results = new List<string>();
             foreach (var file in files)
             {
-                var (uploaded, result) = await UploadImage(file, place);
+                var (uploaded, result) = await UploadImage(file, place, cancellationToken);
                 if (uploaded)
                 {
                     results.Add(result);

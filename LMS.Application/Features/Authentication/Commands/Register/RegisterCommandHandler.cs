@@ -72,8 +72,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
 
             if (isInstructor)
             {
-                uploadedFiles.AddRange(await UploadCertificatesAsync(request.Certificates));
-                uploadedFiles.AddRange(await UploadIntroVideoAsync(request.IntroVideo));
+                uploadedFiles.AddRange(await UploadCertificatesAsync(request.Certificates, cancellationToken));
+                uploadedFiles.AddRange(await UploadIntroVideoAsync(request.IntroVideo, cancellationToken));
             }
 
             var user = new ApplicationUser
@@ -240,7 +240,9 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 cancellationToken);
         }
 
-        private async Task<List<UploadedFile>> UploadCertificatesAsync(List<IFormFile> files)
+        private async Task<List<UploadedFile>> UploadCertificatesAsync(
+            List<IFormFile> files,
+            CancellationToken cancellationToken)
         {
             var uploadedFiles = new List<UploadedFile>();
 
@@ -251,7 +253,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
 
             foreach (var file in files)
             {
-                var (uploaded, result) = await _fileValidator.UploadFile(file, CertificateFilePlace);
+                var (uploaded, result) = await _fileValidator.UploadFile(
+                    file, CertificateFilePlace, cancellationToken);
                 if (!uploaded)
                 {
                     await CleanupFilesAsync(uploadedFiles);
@@ -268,7 +271,9 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             return uploadedFiles;
         }
 
-        private async Task<List<UploadedFile>> UploadIntroVideoAsync(IFormFile? introVideo)
+        private async Task<List<UploadedFile>> UploadIntroVideoAsync(
+            IFormFile? introVideo,
+            CancellationToken cancellationToken)
         {
             var uploadedFiles = new List<UploadedFile>();
 
@@ -277,7 +282,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 return uploadedFiles;
             }
 
-            var (uploaded, result) = await _videoValidator.UploadVideo(introVideo, IntroVideoFilePlace);
+            var (uploaded, result) = await _videoValidator.UploadVideo(
+                introVideo, IntroVideoFilePlace, cancellationToken);
             if (!uploaded)
             {
                 await CleanupFilesAsync(uploadedFiles);

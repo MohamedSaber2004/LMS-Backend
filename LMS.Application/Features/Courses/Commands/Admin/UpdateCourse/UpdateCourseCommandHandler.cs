@@ -48,7 +48,8 @@ namespace LMS.Application.Features.Courses.Commands.Admin.UpdateCourse
 
             if (request.CoverFile is not null)
             {
-                var (uploaded, token) = await _imageValidator.UploadImage(request.CoverFile, CoverFilePlace);
+                var (uploaded, token) = await _imageValidator.UploadImage(
+                    request.CoverFile, CoverFilePlace, cancellationToken);
                 if (!uploaded)
                 {
                     return Result<CourseListItemDto>.Failure(token, StatusCodes.Status400BadRequest);
