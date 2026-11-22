@@ -37,6 +37,7 @@ namespace LMS.Infrastructure
             services.AddHttpClient();
 
             services.AddScoped<IBaseFileService, BaseFileService>();
+            services.AddScoped<IAttachmentCompressor, AttachmentCompressor>();
             services.AddScoped<IAudioValidator, AudioValidator>();
             services.AddScoped<IFileValidator, FileValidator>();
             services.AddScoped<IImageValidator, ImageValidator>();

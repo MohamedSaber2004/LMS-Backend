@@ -16,13 +16,16 @@ namespace LMS.Infrastructure.Services.Attachments
         private static readonly string[] AllowedExtensions = [".mp4", ".avi", ".mkv", ".mov", ".wmv"];
 
         private readonly IBaseFileService _baseFileService;
+        private readonly IAttachmentCompressor _attachmentCompressor;
         private readonly IStringLocalizer<Messages> _localizer;
 
         public VideoValidator(
             IBaseFileService baseFileService,
+            IAttachmentCompressor attachmentCompressor,
             IStringLocalizer<Messages> localizer)
         {
             _baseFileService = baseFileService;
+            _attachmentCompressor = attachmentCompressor;
             _localizer = localizer;
         }
 
@@ -38,7 +41,8 @@ namespace LMS.Infrastructure.Services.Attachments
                 file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
-                return (true, $"{place}_{Path.GetFileName(result)}");
+                var compressedPath = await _attachmentCompressor.CompressVideoAsync(result, cancellationToken);
+                return (true, $"{place}_{Path.GetFileName(compressedPath)}");
             }
             return (false, result);
         }

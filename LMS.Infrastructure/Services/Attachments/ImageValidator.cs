@@ -14,17 +14,20 @@ namespace LMS.Infrastructure.Services.Attachments
         private const long MaxRemoteImageBytes = 5 * 1024 * 1024;
 
         private readonly IBaseFileService _baseFileService;
+        private readonly IAttachmentCompressor _attachmentCompressor;
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IStringLocalizer<Messages> _localizer;
         private readonly ILogger<ImageValidator> _logger;
 
         public ImageValidator(
             IBaseFileService baseFileService,
+            IAttachmentCompressor attachmentCompressor,
             IHttpClientFactory httpClientFactory,
             IStringLocalizer<Messages> localizer,
             ILogger<ImageValidator> logger)
         {
             _baseFileService = baseFileService;
+            _attachmentCompressor = attachmentCompressor;
             _httpClientFactory = httpClientFactory;
             _localizer = localizer;
             _logger = logger;
@@ -42,7 +45,8 @@ namespace LMS.Infrastructure.Services.Attachments
                 file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
-                return (true, $"{place}_{Path.GetFileName(result)}");
+                var compressedPath = await _attachmentCompressor.CompressImageAsync(result, cancellationToken);
+                return (true, $"{place}_{Path.GetFileName(compressedPath)}");
             }
             return (false, result);
         }

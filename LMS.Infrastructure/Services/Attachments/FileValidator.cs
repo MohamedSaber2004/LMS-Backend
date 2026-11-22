@@ -11,11 +11,16 @@ namespace LMS.Infrastructure.Services.Attachments
         private static readonly string[] AllowedExtensions = [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".txt", ".zip", ".rar"];
 
         private readonly IBaseFileService _baseFileService;
+        private readonly IAttachmentCompressor _attachmentCompressor;
         private readonly IStringLocalizer<Messages> _localizer;
 
-        public FileValidator(IBaseFileService baseFileService, IStringLocalizer<Messages> localizer)
+        public FileValidator(
+            IBaseFileService baseFileService,
+            IAttachmentCompressor attachmentCompressor,
+            IStringLocalizer<Messages> localizer)
         {
             _baseFileService = baseFileService;
+            _attachmentCompressor = attachmentCompressor;
             _localizer = localizer;
         }
 
@@ -31,7 +36,8 @@ namespace LMS.Infrastructure.Services.Attachments
                 file, GetFolderPath(place), cancellationToken);
             if (uploaded)
             {
-                return (true, $"{place}_{Path.GetFileName(result)}");
+                var compressedPath = await _attachmentCompressor.CompressDocumentAsync(result, cancellationToken);
+                return (true, $"{place}_{Path.GetFileName(compressedPath)}");
             }
             return (false, result);
         }
