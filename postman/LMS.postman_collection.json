@@ -39713,7 +39713,7 @@
           ]
         },
         {
-          "name": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+          "name": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
           "request": {
             "method": "GET",
             "header": [
@@ -39742,13 +39742,13 @@
               ],
               "query": [
                 {
-                  "key": "beforeSeq",
-                  "value": "0",
+                  "key": "pageNumber",
+                  "value": "1",
                   "description": ""
                 },
                 {
                   "key": "pageSize",
-                  "value": "0",
+                  "value": "30",
                   "description": ""
                 }
               ],
@@ -39760,7 +39760,7 @@
                 }
               ]
             },
-            "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+            "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
             "body": null
           },
           "response": [
@@ -39794,13 +39794,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -39812,7 +39812,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "OK",
@@ -39856,13 +39856,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -39874,7 +39874,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "Not Found",
@@ -39918,13 +39918,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -39936,7 +39936,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -39980,13 +39980,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -39998,7 +39998,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "Forbidden",
@@ -40037,13 +40037,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -40055,7 +40055,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "Validation failed",
@@ -40099,13 +40099,13 @@
                   ],
                   "query": [
                     {
-                      "key": "beforeSeq",
-                      "value": "0",
+                      "key": "pageNumber",
+                      "value": "1",
                       "description": ""
                     },
                     {
                       "key": "pageSize",
-                      "value": "0",
+                      "value": "30",
                       "description": ""
                     }
                   ],
@@ -40117,7 +40117,7 @@
                     }
                   ]
                 },
-                "description": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+                "description": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
                 "body": null
               },
               "status": "Server error",
@@ -40510,7 +40510,7 @@
           ]
         },
         {
-          "name": "Mark the conversation as read up to the supplied message sequence.",
+          "name": "Mark all messages currently in the conversation as read.",
           "request": {
             "method": "POST",
             "header": [
@@ -40523,11 +40523,6 @@
                 "key": "X-TimeZone-Id",
                 "value": "Africa/Cairo",
                 "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "description": ""
               }
             ],
             "url": {
@@ -40551,16 +40546,8 @@
                 }
               ]
             },
-            "description": "Mark the conversation as read up to the supplied message sequence.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
+            "description": "Mark all messages currently in the conversation as read.",
+            "body": null
           },
           "response": [
             {
@@ -40577,11 +40564,6 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
                   }
                 ],
                 "url": {
@@ -40605,16 +40587,8 @@
                     }
                   ]
                 },
-                "description": "Mark the conversation as read up to the supplied message sequence.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
+                "description": "Mark all messages currently in the conversation as read.",
+                "body": null
               },
               "status": "OK",
               "code": 200,
@@ -40641,11 +40615,6 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
                   }
                 ],
                 "url": {
@@ -40669,16 +40638,8 @@
                     }
                   ]
                 },
-                "description": "Mark the conversation as read up to the supplied message sequence.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
+                "description": "Mark all messages currently in the conversation as read.",
+                "body": null
               },
               "status": "Bad Request",
               "code": 400,
@@ -40705,11 +40666,6 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
                   }
                 ],
                 "url": {
@@ -40733,16 +40689,8 @@
                     }
                   ]
                 },
-                "description": "Mark the conversation as read up to the supplied message sequence.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
+                "description": "Mark all messages currently in the conversation as read.",
+                "body": null
               },
               "status": "Forbidden",
               "code": 403,
@@ -40769,11 +40717,6 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
                   }
                 ],
                 "url": {
@@ -40797,16 +40740,8 @@
                     }
                   ]
                 },
-                "description": "Mark the conversation as read up to the supplied message sequence.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
+                "description": "Mark all messages currently in the conversation as read.",
+                "body": null
               },
               "status": "Unauthorized",
               "code": 401,
@@ -40833,11 +40768,6 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "description": ""
                   }
                 ],
                 "url": {
@@ -40861,16 +40791,8 @@
                     }
                   ]
                 },
-                "description": "Mark the conversation as read up to the supplied message sequence.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"conversationId\": \"00000000-0000-0000-0000-000000000000\",\n  \"lastReadSeq\": 0\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
+                "description": "Mark all messages currently in the conversation as read.",
+                "body": null
               },
               "status": "Server error",
               "code": 500,
@@ -43933,7 +43855,7 @@
           ]
         },
         {
-          "name": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+          "name": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
           "request": {
             "method": "GET",
             "header": [
@@ -43970,7 +43892,7 @@
                 }
               ]
             },
-            "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+            "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
             "body": null
           },
           "response": [
@@ -44012,7 +43934,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "OK",
@@ -44064,7 +43986,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "Bad Request",
@@ -44116,7 +44038,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "Forbidden",
@@ -44168,7 +44090,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "Not Found",
@@ -44220,7 +44142,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -44272,7 +44194,7 @@
                     }
                   ]
                 },
-                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+                "description": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
                 "body": null
               },
               "status": "Server error",
@@ -44611,7 +44533,7 @@
           ]
         },
         {
-          "name": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+          "name": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
           "request": {
             "method": "POST",
             "header": [
@@ -44647,7 +44569,7 @@
                 }
               ]
             },
-            "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+            "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
             "body": null
           },
           "response": [
@@ -44688,7 +44610,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "OK",
@@ -44739,7 +44661,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "Bad Request",
@@ -44790,7 +44712,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "Unauthorized",
@@ -44841,7 +44763,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "Forbidden",
@@ -44892,7 +44814,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "Not Found",
@@ -44943,7 +44865,7 @@
                     }
                   ]
                 },
-                "description": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+                "description": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
                 "body": null
               },
               "status": "Server error",

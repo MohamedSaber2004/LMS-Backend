@@ -20163,7 +20163,7 @@
         "tags": [
           "Conversations"
         ],
-        "summary": "Get a page of messages ordered oldest to newest. Page backward with beforeSeq.",
+        "summary": "Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.",
         "parameters": [
           {
             "name": "id",
@@ -20175,11 +20175,12 @@
             }
           },
           {
-            "name": "beforeSeq",
+            "name": "pageNumber",
             "in": "query",
             "schema": {
               "type": "integer",
-              "format": "int64"
+              "format": "int32",
+              "default": 1
             }
           },
           {
@@ -20187,7 +20188,8 @@
             "in": "query",
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "default": 30
             }
           },
           {
@@ -20566,7 +20568,7 @@
         "tags": [
           "Conversations"
         ],
-        "summary": "Mark the conversation as read up to the supplied message sequence.",
+        "summary": "Mark all messages currently in the conversation as read.",
         "parameters": [
           {
             "name": "id",
@@ -20599,25 +20601,6 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarkReadCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarkReadCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarkReadCommand"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "OK",
@@ -22554,7 +22537,7 @@
         "tags": [
           "Courses (Learner & Public)"
         ],
-        "summary": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. Free demo lessons answer for guests;\r\nevery other lesson answers 403 until the learner enrolls in its course.",
+        "summary": "Get one lesson's video link, study book link, quiz questions and the signed-in\r\nlearner's saved position plus last quiz result. The first published lesson is free\r\nwhen the course enables the free trial; every other lesson in a categorized course\r\nrequires an active category subscription. Uncategorized courses fall back to enrollment.",
         "parameters": [
           {
             "name": "id",
@@ -22929,7 +22912,7 @@
         "tags": [
           "Courses (Learner & Public)"
         ],
-        "summary": "Enroll the signed-in learner in a published course. Enrolling is free and idempotent;\r\nenrolling twice returns the same lesson list.",
+        "summary": "Enroll the signed-in learner in a published course. Enrolling is free and does not\r\nrequire a subscription; enrolling twice returns the same course.",
         "parameters": [
           {
             "name": "id",
@@ -39142,7 +39125,6 @@
         "required": [
           "id",
           "conversationId",
-          "seq",
           "senderUserId",
           "sentAt"
         ],
@@ -39155,10 +39137,6 @@
           "conversationId": {
             "type": "string",
             "format": "uuid"
-          },
-          "seq": {
-            "type": "integer",
-            "format": "int64"
           },
           "senderUserId": {
             "type": "string",
@@ -39226,6 +39204,8 @@
       "ConversationMessagePageDto": {
         "required": [
           "items",
+          "pageNumber",
+          "pageSize",
           "hasMore"
         ],
         "type": "object",
@@ -39236,13 +39216,16 @@
               "$ref": "#/components/schemas/ConversationMessageDto"
             }
           },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
           "hasMore": {
             "type": "boolean"
-          },
-          "nextBeforeSeq": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -43171,24 +43154,6 @@
         },
         "additionalProperties": false
       },
-      "MarkReadCommand": {
-        "required": [
-          "conversationId",
-          "lastReadSeq"
-        ],
-        "type": "object",
-        "properties": {
-          "conversationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "lastReadSeq": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "additionalProperties": false
-      },
       "MediaKind": {
         "enum": [
           0,
@@ -44908,8 +44873,7 @@
       "ReadChangedDto": {
         "required": [
           "conversationId",
-          "userId",
-          "lastReadSeq"
+          "userId"
         ],
         "type": "object",
         "properties": {
@@ -44921,9 +44885,9 @@
             "type": "string",
             "format": "uuid"
           },
-          "lastReadSeq": {
-            "type": "integer",
-            "format": "int64"
+          "lastReadAt": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
