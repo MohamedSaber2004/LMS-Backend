@@ -18,10 +18,6 @@ namespace LMS.Persistence.Configurations
             builder.Property(message => message.Version)
                 .IsRowVersion();
 
-            builder.Property(message => message.Seq)
-                .ValueGeneratedOnAdd()
-                .UseIdentityColumn(1, 1);
-
             builder.Property(message => message.Body)
                 .HasMaxLength(2000);
 
@@ -34,7 +30,7 @@ namespace LMS.Persistence.Configurations
             builder.Property(message => message.AttachmentName)
                 .HasMaxLength(255);
 
-            builder.HasIndex(message => new { message.ConversationId, message.Seq });
+            builder.HasIndex(message => new { message.ConversationId, message.CreatedAt });
 
             builder.HasIndex(message => message.SenderUserId);
 

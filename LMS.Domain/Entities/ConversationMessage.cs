@@ -5,8 +5,6 @@ namespace LMS.Domain.Entities
 {
     public class ConversationMessage : BaseEntity<Guid>
     {
-        public long Seq { get; private set; }
-
         public Guid ConversationId { get; private set; }
         public virtual Conversation Conversation { get; private set; } = null!;
 

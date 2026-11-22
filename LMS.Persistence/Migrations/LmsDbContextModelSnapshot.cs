@@ -583,12 +583,6 @@ namespace LMS.Persistence.Migrations
                     b.Property<Guid>("SenderUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<long>("Seq")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Seq"));
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -604,7 +598,7 @@ namespace LMS.Persistence.Migrations
 
                     b.HasIndex("SenderUserId");
 
-                    b.HasIndex("ConversationId", "Seq");
+                    b.HasIndex("ConversationId", "CreatedAt");
 
                     b.ToTable("ConversationMessages", (string)null);
                 });
@@ -639,9 +633,6 @@ namespace LMS.Persistence.Migrations
 
                     b.Property<DateTime?>("LastReadAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<long>("LastReadSeq")
-                        .HasColumnType("bigint");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

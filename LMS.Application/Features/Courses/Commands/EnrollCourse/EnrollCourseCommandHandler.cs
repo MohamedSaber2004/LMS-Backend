@@ -3,7 +3,6 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Courses.DTOs;
-using LMS.Application.Features.Subscriptions;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using MediatR;
@@ -46,14 +45,6 @@ namespace LMS.Application.Features.Courses.Commands.EnrollCourse
 
             var alreadyEnrolled = await CoursesValidation.LearnerIsEnrolledAsync(
                 _context, course.Id, learnerId, cancellationToken);
-
-            if (!alreadyEnrolled
-                && course.CategoryId.HasValue
-                && !await SubscriptionsValidation.HasActiveSubscriptionAsync(
-                    _context, learnerId, course.CategoryId.Value, DateTime.UtcNow, cancellationToken))
-            {
-                throw new ForbiddenException(LocalizationKeys.Subscriptions.SubscriptionRequired);
-            }
 
             if (!alreadyEnrolled)
             {

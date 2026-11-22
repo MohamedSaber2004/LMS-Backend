@@ -1,5 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Conversations.DTOs;
@@ -43,45 +44,47 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
                 throw new UnAuthorizedException();
             }
 
-            var currentLastReadSeq = await _context.ConversationParticipants.AsNoTracking()
+            var participant = await _context.ConversationParticipants.AsNoTracking()
                 .Where(participant => participant.ConversationId == request.ConversationId
                                       && participant.UserId == readerUserId)
-                .Select(participant => (long?)participant.LastReadSeq)
+                .Select(participant => new { participant.LastReadAt })
                 .FirstOrDefaultAsync(cancellationToken);
 
-            if (currentLastReadSeq is null)
+            if (participant is null)
             {
                 throw new ForbiddenException(LocalizationKeys.Conversations.NotParticipant);
             }
 
-            var latestSeq = await _context.ConversationMessages.AsNoTracking()
+            var currentLastReadAt = participant.LastReadAt;
+
+            var latestMessageAt = await _context.ConversationMessages.AsNoTracking()
                 .Where(message => message.ConversationId == request.ConversationId)
-                .MaxAsync(message => (long?)message.Seq, cancellationToken) ?? 0;
+                .MaxAsync(message => (DateTime?)message.CreatedAt, cancellationToken);
 
-            var targetSeq = Math.Min(request.LastReadSeq, latestSeq);
-
-            if (targetSeq <= currentLastReadSeq.Value)
+            if (!latestMessageAt.HasValue
+                || (currentLastReadAt.HasValue && latestMessageAt.Value <= currentLastReadAt.Value))
             {
                 return Result<ReadChangedDto>.Success(
-                    BuildDto(request.ConversationId, readerUserId, currentLastReadSeq.Value),
+                    BuildDto(request.ConversationId, readerUserId, currentLastReadAt),
                     _localizer[LocalizationKeys.Conversations.MarkedRead].Value);
             }
 
-            var readAt = DateTime.UtcNow;
+            var lastReadAt = latestMessageAt.Value;
+
             await _context.ConversationParticipants
                 .Where(participant => participant.ConversationId == request.ConversationId
                                       && participant.UserId == readerUserId
-                                      && participant.LastReadSeq < targetSeq)
+                                      && (participant.LastReadAt == null
+                                          || participant.LastReadAt < lastReadAt))
                 .ExecuteUpdateAsync(
-                    setters => setters
-                        .SetProperty(participant => participant.LastReadSeq, targetSeq)
-                        .SetProperty(participant => participant.LastReadAt, (DateTime?)readAt),
+                    setters => setters.SetProperty(
+                        participant => participant.LastReadAt, (DateTime?)lastReadAt),
                     cancellationToken);
 
             try
             {
                 await _notifier.ReadChangedAsync(
-                    request.ConversationId, readerUserId, targetSeq, CancellationToken.None);
+                    request.ConversationId, readerUserId, lastReadAt, CancellationToken.None);
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
@@ -98,7 +101,7 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
                     .CountAsync(
                         message => message.ConversationId == request.ConversationId
                                    && message.SenderUserId != readerUserId
-                                   && message.Seq > targetSeq,
+                                   && message.CreatedAt > lastReadAt,
                         CancellationToken.None);
 
                 await _notifier.UnreadChangedAsync(
@@ -114,17 +117,17 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
             }
 
             return Result<ReadChangedDto>.Success(
-                BuildDto(request.ConversationId, readerUserId, targetSeq),
+                BuildDto(request.ConversationId, readerUserId, lastReadAt),
                 _localizer[LocalizationKeys.Conversations.MarkedRead].Value);
         }
 
-        private static ReadChangedDto BuildDto(Guid conversationId, Guid userId, long lastReadSeq)
+        private static ReadChangedDto BuildDto(Guid conversationId, Guid userId, DateTime? lastReadAt)
         {
             return new ReadChangedDto
             {
                 ConversationId = conversationId,
                 UserId = userId,
-                LastReadSeq = lastReadSeq
+                LastReadAt = DateTimeHelper.FormatUtc(lastReadAt)
             };
         }
     }

@@ -44,11 +44,15 @@ namespace LMS.Application.Features.Courses
                     .Select(course => course.CategoryId)
                     .FirstOrDefaultAsync(cancellationToken);
 
-            if (categoryId.HasValue
-                && await SubscriptionsValidation.HasActiveSubscriptionAsync(
-                    context, learnerId.Value, categoryId.Value, DateTime.UtcNow, cancellationToken))
+            if (categoryId.HasValue)
             {
-                return;
+                if (await SubscriptionsValidation.HasActiveSubscriptionAsync(
+                        context, learnerId.Value, categoryId.Value, DateTime.UtcNow, cancellationToken))
+                {
+                    return;
+                }
+
+                throw new ForbiddenException(LocalizationKeys.Subscriptions.SubscriptionRequired);
             }
 
             if (!await CoursesValidation.LearnerIsEnrolledAsync(

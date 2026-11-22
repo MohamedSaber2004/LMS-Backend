@@ -28,11 +28,6 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationMessages
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Conversations.ConversationIdRequired].Value);
 
-            RuleFor(query => query.BeforeSeq)
-                .GreaterThan(0)
-                .WithMessage(localizer[LocalizationKeys.Conversations.BeforeSeqInvalid].Value)
-                .When(query => query.BeforeSeq.HasValue);
-
             RuleFor(query => query)
                 .CustomAsync(ValidateMembershipAsync);
         }

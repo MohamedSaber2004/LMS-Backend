@@ -85,8 +85,9 @@ namespace LMS.API.Controllers.V1
 
         /// <summary>
         /// Get one lesson's video link, study book link, quiz questions and the signed-in
-        /// learner's saved position plus last quiz result. Free demo lessons answer for guests;
-        /// every other lesson answers 403 until the learner enrolls in its course.
+        /// learner's saved position plus last quiz result. The first published lesson is free
+        /// when the course enables the free trial; every other lesson in a categorized course
+        /// requires an active category subscription. Uncategorized courses fall back to enrollment.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>
@@ -127,8 +128,8 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Enroll the signed-in learner in a published course. Enrolling is free and idempotent;
-        /// enrolling twice returns the same lesson list.
+        /// Enroll the signed-in learner in a published course. Enrolling is free and does not
+        /// require a subscription; enrolling twice returns the same course.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken"></param>

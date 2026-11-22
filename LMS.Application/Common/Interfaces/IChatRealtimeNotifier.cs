@@ -28,7 +28,7 @@ namespace LMS.Application.Common.Interfaces
         Task ReadChangedAsync(
             Guid conversationId,
             Guid readerUserId,
-            long lastReadSeq,
+            DateTime? lastReadAt,
             CancellationToken cancellationToken);
     }
 }

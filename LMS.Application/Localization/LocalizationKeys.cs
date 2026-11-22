@@ -731,8 +731,6 @@ namespace LMS.Application.Localization
             public const string AttachmentNameRequired = "Conversations.AttachmentNameRequired";
             public const string AttachmentInvalid = "Conversations.AttachmentInvalid";
             public const string AttachmentNotFound = "Conversations.AttachmentNotFound";
-            public const string BeforeSeqInvalid = "Conversations.BeforeSeqInvalid";
-            public const string LastReadSeqInvalid = "Conversations.LastReadSeqInvalid";
         }
     }
 }

@@ -48,15 +48,10 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationAccess
                 throw new ForbiddenException(LocalizationKeys.Conversations.NotParticipant);
             }
 
-            var latestSeq = await _context.ConversationMessages.AsNoTracking()
-                .Where(message => message.ConversationId == request.ConversationId)
-                .MaxAsync(message => (long?)message.Seq, cancellationToken) ?? 0;
-
             return Result<ConversationAccessDto>.Success(
                 new ConversationAccessDto
                 {
-                    ConversationId = request.ConversationId,
-                    LatestSeq = latestSeq
+                    ConversationId = request.ConversationId
                 },
                 _localizer[LocalizationKeys.Conversations.AccessGranted].Value);
         }

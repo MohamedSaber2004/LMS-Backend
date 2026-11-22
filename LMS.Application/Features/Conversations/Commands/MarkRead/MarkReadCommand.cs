@@ -7,6 +7,5 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
     public class MarkReadCommand : IRequest<Result<ReadChangedDto>>
     {
         public Guid ConversationId { get; set; }
-        public long LastReadSeq { get; set; }
     }
 }

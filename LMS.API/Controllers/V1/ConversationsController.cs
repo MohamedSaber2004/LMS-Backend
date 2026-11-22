@@ -70,21 +70,21 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Get a page of messages ordered oldest to newest. Page backward with beforeSeq.
+        /// Get a page of messages ordered oldest to newest. Page 1 contains the latest messages.
         /// </summary>
         [HttpGet(ApiRoutes.Conversations.Messages)]
         [ProducesResponseType(typeof(ApiResponse<ConversationMessagePageDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<ConversationMessagePageDto>), StatusCodes.Status404NotFound)]
         public async Task<ActionResult> GetMessages(
             [FromRoute] Guid id,
-            [FromQuery] long? beforeSeq,
-            [FromQuery] int pageSize,
-            CancellationToken cancellationToken)
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 30,
+            CancellationToken cancellationToken = default)
         {
             var query = new GetConversationMessagesQuery
             {
                 ConversationId = id,
-                BeforeSeq = beforeSeq,
+                PageNumber = pageNumber,
                 PageSize = pageSize
             };
 
@@ -108,7 +108,7 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Mark the conversation as read up to the supplied message sequence.
+        /// Mark all messages currently in the conversation as read.
         /// </summary>
         [HttpPost(ApiRoutes.Conversations.Read)]
         [ProducesResponseType(typeof(ApiResponse<ReadChangedDto>), StatusCodes.Status200OK)]
@@ -116,10 +116,9 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<ReadChangedDto>), StatusCodes.Status403Forbidden)]
         public async Task<ActionResult> MarkRead(
             [FromRoute] Guid id,
-            [FromBody] MarkReadCommand command,
             CancellationToken cancellationToken)
         {
-            command.ConversationId = id;
+            var command = new MarkReadCommand { ConversationId = id };
             return FromResult(await Mediator.Send(command, cancellationToken));
         }
 

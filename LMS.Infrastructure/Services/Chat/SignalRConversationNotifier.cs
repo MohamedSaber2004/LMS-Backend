@@ -1,3 +1,4 @@
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Realtime;
 using LMS.Application.Features.Conversations.DTOs;
@@ -75,14 +76,14 @@ namespace LMS.Infrastructure.Services.Chat
         public Task ReadChangedAsync(
             Guid conversationId,
             Guid readerUserId,
-            long lastReadSeq,
+            DateTime? lastReadAt,
             CancellationToken cancellationToken)
         {
             var payload = new ReadChangedDto
             {
                 ConversationId = conversationId,
                 UserId = readerUserId,
-                LastReadSeq = lastReadSeq
+                LastReadAt = DateTimeHelper.FormatUtc(lastReadAt)
             };
 
             return _hub.Clients

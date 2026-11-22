@@ -17,7 +17,6 @@ namespace LMS.Application.Features.Conversations.DTOs
     {
         public Guid Id { get; set; }
         public Guid ConversationId { get; set; }
-        public long Seq { get; set; }
         public Guid SenderUserId { get; set; }
         public string? Body { get; set; }
         public MediaKind? MediaKind { get; set; }
@@ -40,14 +39,14 @@ namespace LMS.Application.Features.Conversations.DTOs
     public class ConversationMessagePageDto
     {
         public IReadOnlyCollection<ConversationMessageDto> Items { get; set; } = Array.Empty<ConversationMessageDto>();
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
         public bool HasMore { get; set; }
-        public long? NextBeforeSeq { get; set; }
     }
 
     public class ConversationAccessDto
     {
         public Guid ConversationId { get; set; }
-        public long LatestSeq { get; set; }
     }
 
     public class UnreadCountDto
@@ -65,6 +64,6 @@ namespace LMS.Application.Features.Conversations.DTOs
     {
         public Guid ConversationId { get; set; }
         public Guid UserId { get; set; }
-        public long LastReadSeq { get; set; }
+        public string? LastReadAt { get; set; }
     }
 }

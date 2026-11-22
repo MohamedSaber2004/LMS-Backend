@@ -28,10 +28,6 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Conversations.ConversationIdRequired].Value);
 
-            RuleFor(command => command.LastReadSeq)
-                .GreaterThan(0)
-                .WithMessage(localizer[LocalizationKeys.Conversations.LastReadSeqInvalid].Value);
-
             RuleFor(command => command)
                 .CustomAsync(ValidateMembershipAsync);
         }

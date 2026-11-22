@@ -57,7 +57,7 @@
   - **GET فقط** (REST أو Hub) بيرجع التواريخ **وقت محلي بدون offset**، مثال `2026-11-22T12:00:00`. القيمة دي أصلًا محلية؛ اعرضها مباشرة أو بـ `new Date(value)` من غير ما تضيف `Z`.
   - لأي REST GET ابعت `X-TimeZone-Id: Africa/Cairo` أو `timezoneid: Africa/Cairo` في الـ header. الـ response header `timezoneid` بيقولك المنطقة اللي اتستخدمت.
   - لو مش باعت timezone في REST، السيرفر بيستخدم بلد المستخدم أو `Africa/Cairo` كـ fallback.
-  - **الأحداث اللحظية وردود POST** (`MessageReceived`, `ConversationUpdated`, `ConversationStarted`، وإرسال/بدء المحادثة) لسه **UTC صريحة بتنتهي بـ `Z`**، مثال `2026-11-22T10:00:00Z`؛ لأن نفس الرسالة بتوصل لأكتر من مستخدم في مناطق مختلفة. في الفرونت استخدم `new Date(value)` لها، **ومتضيفش `Z` تاني**.
+  - **الأحداث اللحظية وردود POST** (`MessageReceived`, `ConversationUpdated`, `ConversationStarted`, `ReadChanged`، وإرسال/بدء المحادثة وتعليم كمقروء) لسه **UTC صريحة بتنتهي بـ `Z`**، مثال `2026-11-22T10:00:00Z`؛ لأن نفس الرسالة بتوصل لأكتر من مستخدم في مناطق مختلفة. في الفرونت استخدم `new Date(value)` لها، **ومتضيفش `Z` تاني**.
 
 ---
 
@@ -113,20 +113,24 @@ Content-Type: application/json
 
 | اسم | نوع | إلزامي | ملاحظات |
 |---|---|---|---|
-| `beforeSeq` | long? | لا | الباجنيشن للخلف: هات الرسائل الأقدم من الـ sequence ده |
+| `pageNumber` | int | لا | default 1، صفحة 1 = أحدث الرسائل |
 | `pageSize` | int | لا | default 30، أقصى 50 |
 
 - الرسائل بترجع **من الأقدم للأحدث** داخل الصفحة.
-- لو `hasMore=true`، استخدم `nextBeforeSeq` كـ `beforeSeq` في الصفحة اللي بعدها.
-- `nextBeforeSeq` هو أقدم `seq` في الصفحة الحالية.
+- صفحة 1 هي الأحدث، وكل صفحة بعدها أقدم.
+- لو `hasMore=true`، فيه رسائل أقدم؛ اطلب `pageNumber + 1`.
+- وصول رسائل جديدة أثناء التصفح بيغيّر ترتيب الصفحات؛ اعمل dedupe بالـ `id`، واعتبر الصفحة 1 هي المرجع عند التحديث.
 
 ```json
 {
   "items": [],
-  "hasMore": false,
-  "nextBeforeSeq": null
+  "pageNumber": 1,
+  "pageSize": 30,
+  "hasMore": false
 }
 ```
+
+> `pageNumber` و`pageSize` في الرد هما القيمتين بعد التطبيع (أقل قيمة مسموحة وأقصى حجم صفحة).
 
 ---
 
@@ -163,19 +167,23 @@ Content-Type: application/json
 
 ### 2.6) `POST /conversations/{id}/read` — تعليم كمقروء
 
-**Body:**
+**مفيش Body.** الـ URL لوحده كفاية.
 
-| حقل | نوع | إلزامي | ملاحظات |
-|---|---|---|---|
-| `lastReadSeq` | long | نعم | لازم > 0، والسيرفر بيقصّه على آخر `seq` موجود |
-
+- السيرفر بيعلّم كل الرسائل الموجودة حاليًا في المحادثة كمقروءة.
 - المرسل بيتعلّم له تلقائيًا كمقروء بعد الإرسال.
 - المستقبل لازم ينادي الـ endpoint ده أو `MarkRead` من الـ Hub عند فتح المحادثة/قراءتها.
-- الرد `ReadChangedDto`.
+- الرد `ReadChangedDto` وفيه وقت آخر قراءة بالـ UTC.
+
+```http
+POST /api/v1/conversations/{conversationId}/read
+Authorization: Bearer <token>
+```
 
 ```json
 {
-  "lastReadSeq": 42
+  "conversationId": "3d6f9d2e-6a2b-4c1e-8b7a-1f2e3d4c5b6a",
+  "userId": "9b2c7e1f-4a3d-4f6e-8c5b-2d1e0f9a8b7c",
+  "lastReadAt": "2026-11-22T10:00:00Z"
 }
 ```
 
@@ -246,7 +254,6 @@ Content-Type: application/json
 |---|---|---|
 | `id` | guid | معرف الرسالة |
 | `conversationId` | guid | المحادثة |
-| `seq` | long | ترتيب عالمي متزايد، يُستخدم للباجنيشن والقراءة |
 | `senderUserId` | guid | المُرسل |
 | `body` | string? | النص |
 | `mediaKind` | int? | نوع المرفق |
@@ -256,7 +263,7 @@ Content-Type: application/json
 
 ### `ReadChangedDto`
 
-`conversationId`, `userId`, `lastReadSeq`.
+`conversationId`, `userId`, `lastReadAt` (UTC بـ `Z`).
 
 ---
 
@@ -289,7 +296,7 @@ await connection.start();
 
 - أحداث **المستخدم** (`ConversationStarted`, `ConversationUpdated`, `UnreadChanged`) بتوصل لكل اتصالات المستخدم تلقائيًا بمجرد الاتصال.
 - أحداث **المحادثة** (`MessageReceived`, `ReadChanged`) بتوصل فقط للاتصالات اللي عملت `JoinConversation` للمحادثة.
-- بعد أي Reconnect: أعد `JoinConversation` للمحادثة المفتوحة، ثم هات آخر صفحة بـ `GetMessages` وقلّب بـ `beforeSeq` لحد ما تغطي آخر `seq` كنت عارفه (اعمل dedupe بالـ `id`/`seq`).
+- بعد أي Reconnect: أعد `JoinConversation` للمحادثة المفتوحة، ثم هات `GetMessages` صفحة 1 واعمل dedupe بالـ `id` لحد ما تغطي آخر رسالة كنت عارفها؛ للرسائل الأقدم زوّد `pageNumber`.
 - كل الميثودز بترجع نفس شكل `ApiResponse`؛ افحص `success`.
 
 ### الميثودز
@@ -298,12 +305,12 @@ await connection.start();
 |---|---|---|
 | `GetConversations` | `pageNumber=1, pageSize=20` | نفس قائمة REST |
 | `GetConversation` | `conversationId` | نفس تفاصيل REST |
-| `GetMessages` | `conversationId, beforeSeq=null, pageSize=30` | نفس رسائل REST |
+| `GetMessages` | `conversationId, pageNumber=1, pageSize=30` | نفس رسائل REST |
 | `GetUnreadCount` | — | إجمالي غير المقروء |
 | `JoinConversation` | `conversationId` | انضمام لـ group المحادثة + التحقق من العضوية |
 | `LeaveConversation` | `conversationId` | مغادرة group المحادثة |
 | `SendMessage` | `conversationId, body=null, mediaKind=null, attachmentUrl=null, attachmentName=null` | إرسال رسالة |
-| `MarkRead` | `conversationId, lastReadSeq` | تعليم كمقروء |
+| `MarkRead` | `conversationId` | تعليم كل الرسائل الحالية كمقروءة |
 
 > للاحتياط مع SignalR، ابعت كل الـ arguments صريحة حتى لو `null`، إلا لو بتستخدم عميل بيدعم الـ optional arguments.
 
@@ -325,10 +332,10 @@ await connection.invoke(
 
 // فتح المحادثة
 const access = await connection.invoke("JoinConversation", conversationId);
-// access.data.latestSeq
+// access.data.conversationId
 
 // قراءة
-await connection.invoke("MarkRead", conversationId, lastSeq);
+await connection.invoke("MarkRead", conversationId);
 ```
 
 ### الأحداث القادمة من السيرفر
@@ -339,7 +346,7 @@ await connection.invoke("MarkRead", conversationId, lastSeq);
 | `ConversationStarted` | `ConversationDto` | كل اتصالات الطرفين عند أول إنشاء/إعادة تفعيل (اعمل upsert بالـ `id`) |
 | `ConversationUpdated` | `ConversationDto` | كل اتصالات الطرفين |
 | `UnreadChanged` | `{ conversationId, unreadCount }` | المستقبل عند وصول رسالة، والقارئ بعد `MarkRead` |
-| `ReadChanged` | `{ conversationId, userId, lastReadSeq }` | connections في conversation group |
+| `ReadChanged` | `{ conversationId, userId, lastReadAt }` | connections في conversation group |
 
 **ملاحظات:**
 - `ConversationStarted` بيتبعت للطرفين؛ الجهاز اللي بدأ المحادثة بياخد الـ response من الـ REST كمان، فاعمل upsert بالـ `id` ومتعملش إضافة مكررة.
@@ -365,14 +372,15 @@ connection.on("ReadChanged", (payload) => { /* read receipt */ });
 1. `GET /conversations` (أو Hub `GetConversations`) لعرض القائمة.
 2. عند فتح محادثة:
    - Hub: `JoinConversation(conversationId)`.
-   - `GetMessages(conversationId)` لآخر 30 رسالة.
-   - `MarkRead(conversationId, latestSeq)`.
+   - `GetMessages(conversationId)` صفحة 1 لأحدث 30 رسالة.
+   - `MarkRead(conversationId)`.
 3. استمع لـ `MessageReceived` وأضف الرسالة.
 4. عند إرسال رسالة: استخدم `SendMessage`؛ لو حصل خطأ اعرض `errors` من الـ envelope.
 5. عند العودة من انقطاع:
    - `JoinConversation` تاني.
-   - `GetMessages(conversationId)` لآخر صفحة، وقلّب بـ `beforeSeq` لحد ما تغطي `lastKnownSeq`.
-   - اعمل dedupe بالـ `seq`/`id`، وحدّث القائمة و`UnreadCount`.
+   - `GetMessages(conversationId)` صفحة 1، واعمل dedupe بالـ `id` لحد ما تغطي آخر رسالة كنت عارفها.
+   - لو محتاج رسائل أقدم، زوّد `pageNumber`؛ خد بالك إن الرسائل الجديدة بتحرّك الصفحات.
+   - حدّث القائمة و`UnreadCount`.
 
 ---
 
@@ -383,8 +391,9 @@ connection.on("ReadChanged", (payload) => { /* read receipt */ });
 - **لا توجد endpoints لتعديل/حذف رسالة** حاليًا.
 - `body` يُعرض كنص عادي. اعمل Escape/Text rendering في الواجهة، ما تفسّرهوش كـ HTML.
 - `isOnline` لحظي وقت الرد فقط، ومفيش event لتغير الاتصال. حدّثه عند إعادة تحميل القائمة.
-- `lastReadSeq` خاص بالمستخدم داخل المحادثة، ومش بيتشارك مع الطرف التاني إلا من خلال حدث `ReadChanged`.
-- الرسائل القديمة بتتقري بـ `beforeSeq`؛ بعد الانقطاع أعِد تحميل آخر صفحة وقلّب بـ `beforeSeq` لحد ما تغطي آخر `seq` معروف، واعمل dedupe بالـ `id`/`seq`.
+- `lastReadAt` خاص بالمستخدم داخل المحادثة، ومش بيتشارك مع الطرف التاني إلا من خلال حدث `ReadChanged`.
+- تعليم القراءة بيغطي كل الرسائل الموجودة وقت الطلب، مش رسالة محددة.
+- الرسائل القديمة بتتقري بزيادة `pageNumber`؛ بعد الانقطاع أعِد تحميل صفحة 1 واعمل dedupe بالـ `id`؛ ترتيب الصفحات بيتغيّر لما توصل رسائل جديدة.
 - المرفقات لازم تكون مرفوعة على نفس السيرفر اللي بيخدم المحادثة، ومسارها لازم يبدأ بفولدر النوع الصحيح.
 - لو المستخدم اتحظر (ban) أو اتعمله deactivate، أي توكن جديد هيترفض عند الاتصال. الاتصال القديم المفتوح قبل التغيير مش مضمون يقطع فورًا؛ فالأفضل اعمل Logout/Reconnect وإلغاء الاتصال عند تغيير حالة الحساب.
 

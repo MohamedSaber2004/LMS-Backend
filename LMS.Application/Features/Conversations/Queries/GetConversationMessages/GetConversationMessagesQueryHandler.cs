@@ -14,6 +14,7 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationMessages
     public class GetConversationMessagesQueryHandler
         : IRequestHandler<GetConversationMessagesQuery, Result<ConversationMessagePageDto>>
     {
+        private const int DefaultPageNumber = 1;
         private const int DefaultPageSize = 30;
         private const int MaxPageSize = 50;
 
@@ -41,20 +42,16 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationMessages
                 throw new UnAuthorizedException();
             }
 
+            var pageNumber = request.PageNumber < 1 ? DefaultPageNumber : request.PageNumber;
             var pageSize = request.PageSize < 1
                 ? DefaultPageSize
                 : Math.Min(request.PageSize, MaxPageSize);
 
-            var query = _context.ConversationMessages.AsNoTracking()
-                .Where(message => message.ConversationId == request.ConversationId);
-
-            if (request.BeforeSeq.HasValue)
-            {
-                query = query.Where(message => message.Seq < request.BeforeSeq.Value);
-            }
-
-            var rows = await query
-                .OrderByDescending(message => message.Seq)
+            var rows = await _context.ConversationMessages.AsNoTracking()
+                .Where(message => message.ConversationId == request.ConversationId)
+                .OrderByDescending(message => message.CreatedAt)
+                .ThenByDescending(message => message.Id)
+                .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize + 1)
                 .ToListAsync(cancellationToken);
 
@@ -62,7 +59,8 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationMessages
             var pageRows = rows.Take(pageSize).ToList();
 
             var items = pageRows
-                .OrderBy(message => message.Seq)
+                .OrderBy(message => message.CreatedAt)
+                .ThenBy(message => message.Id)
                 .Select(message => ConversationDtoBuilder.MapMessage(
                     message, RequestTimeZoneContext.Current))
                 .ToList();
@@ -70,8 +68,9 @@ namespace LMS.Application.Features.Conversations.Queries.GetConversationMessages
             var page = new ConversationMessagePageDto
             {
                 Items = items,
-                HasMore = hasMore,
-                NextBeforeSeq = hasMore && pageRows.Count > 0 ? pageRows[^1].Seq : null
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                HasMore = hasMore
             };
 
             return Result<ConversationMessagePageDto>.Success(

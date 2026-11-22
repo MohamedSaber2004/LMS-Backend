@@ -42,7 +42,8 @@ namespace LMS.Application.Features.Conversations.Queries.GetUnreadCount
                     on message.ConversationId equals participant.ConversationId
                 where participant.UserId == userId
                       && message.SenderUserId != userId
-                      && message.Seq > participant.LastReadSeq
+                      && (participant.LastReadAt == null
+                          || message.CreatedAt > participant.LastReadAt)
                 select message.Id)
                 .CountAsync(cancellationToken);
 

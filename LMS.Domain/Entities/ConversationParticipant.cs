@@ -10,7 +10,6 @@ namespace LMS.Domain.Entities
         public Guid UserId { get; private set; }
         public virtual ApplicationUser User { get; private set; } = null!;
 
-        public long LastReadSeq { get; private set; }
         public DateTime? LastReadAt { get; private set; }
 
         public static ConversationParticipant Create(Guid conversationId, Guid userId)

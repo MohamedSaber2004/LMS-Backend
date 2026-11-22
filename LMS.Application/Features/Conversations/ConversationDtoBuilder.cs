@@ -46,7 +46,11 @@ namespace LMS.Application.Features.Conversations
                     Id = conversation.Id,
                     Type = conversation.Type,
                     CreatedAt = conversation.CreatedAt,
-                    LastSeq = conversation.Messages.Max(message => (long?)message.Seq) ?? 0
+                    LastMessage = context.ConversationMessages
+                        .Where(message => message.ConversationId == conversation.Id)
+                        .OrderByDescending(message => message.CreatedAt)
+                        .ThenByDescending(message => message.Id)
+                        .FirstOrDefault()
                 })
                 .ToListAsync(cancellationToken);
 
@@ -93,22 +97,6 @@ namespace LMS.Application.Features.Conversations
                 .GroupBy(profile => profile.UserId)
                 .ToDictionary(group => group.Key, group => (Guid?)group.First().LearnerId);
 
-            var lastSeqs = summaries
-                .Where(summary => summary.LastSeq > 0)
-                .Select(summary => summary.LastSeq)
-                .Distinct()
-                .ToList();
-
-            var lastMessages = lastSeqs.Count == 0
-                ? new Dictionary<Guid, ConversationMessage>()
-                : (await context.ConversationMessages.AsNoTracking()
-                    .Where(message => lastSeqs.Contains(message.Seq))
-                    .ToListAsync(cancellationToken))
-                  .GroupBy(message => message.ConversationId)
-                  .ToDictionary(
-                      group => group.Key,
-                      group => group.OrderByDescending(message => message.Seq).First());
-
             var unreadCounts = await (
                 from message in context.ConversationMessages.AsNoTracking()
                 join participant in context.ConversationParticipants.AsNoTracking()
@@ -116,7 +104,8 @@ namespace LMS.Application.Features.Conversations
                 where ids.Contains(message.ConversationId)
                       && participant.UserId == currentUserId
                       && message.SenderUserId != currentUserId
-                      && message.Seq > participant.LastReadSeq
+                      && (participant.LastReadAt == null
+                          || message.CreatedAt > participant.LastReadAt)
                 group message by message.ConversationId
                 into grouped
                 select new { ConversationId = grouped.Key, Count = grouped.Count() })
@@ -155,7 +144,7 @@ namespace LMS.Application.Features.Conversations
                     .ThenBy(participant => participant.FullName, StringComparer.OrdinalIgnoreCase)
                     .ToList();
 
-                lastMessages.TryGetValue(summary.Id, out var lastMessage);
+                var lastMessage = summary.LastMessage;
 
                 result[summary.Id] = new ConversationDto
                 {
@@ -165,9 +154,8 @@ namespace LMS.Application.Features.Conversations
                     LastMessage = lastMessage is null ? null : MapMessage(lastMessage, zone),
                     UnreadCount = unreadCounts.TryGetValue(summary.Id, out var unread) ? unread : 0,
                     CreatedAt = DateTimeHelper.Format(summary.CreatedAt, zone),
-                    LastActivityAt = lastMessage is null
-                        ? DateTimeHelper.Format(summary.CreatedAt, zone)
-                        : DateTimeHelper.Format(lastMessage.CreatedAt, zone)
+                    LastActivityAt = DateTimeHelper.Format(
+                        lastMessage is null ? summary.CreatedAt : lastMessage.CreatedAt, zone)
                 };
             }
 
@@ -180,7 +168,6 @@ namespace LMS.Application.Features.Conversations
             {
                 Id = message.Id,
                 ConversationId = message.ConversationId,
-                Seq = message.Seq,
                 SenderUserId = message.SenderUserId,
                 Body = message.Body,
                 MediaKind = message.MediaKind,
@@ -195,7 +182,7 @@ namespace LMS.Application.Features.Conversations
             public Guid Id { get; set; }
             public ConversationType Type { get; set; }
             public DateTime CreatedAt { get; set; }
-            public long LastSeq { get; set; }
+            public ConversationMessage? LastMessage { get; set; }
         }
 
         private sealed class ParticipantSummary

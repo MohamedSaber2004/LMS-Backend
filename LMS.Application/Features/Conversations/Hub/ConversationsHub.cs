@@ -103,7 +103,7 @@ namespace LMS.Application.Features.Conversations.Hubs
 
         public Task<ApiResponse<ConversationMessagePageDto>> GetMessages(
             Guid conversationId,
-            long? beforeSeq = null,
+            int pageNumber = 1,
             int pageSize = 30)
         {
             CaptureUser();
@@ -113,7 +113,7 @@ namespace LMS.Application.Features.Conversations.Hubs
                     new GetConversationMessagesQuery
                     {
                         ConversationId = conversationId,
-                        BeforeSeq = beforeSeq,
+                        PageNumber = pageNumber,
                         PageSize = pageSize
                     },
                     Context.ConnectionAborted),
@@ -168,15 +168,14 @@ namespace LMS.Application.Features.Conversations.Hubs
                 Context.ConnectionAborted));
         }
 
-        public Task<ApiResponse<ReadChangedDto>> MarkRead(Guid conversationId, long lastReadSeq)
+        public Task<ApiResponse<ReadChangedDto>> MarkRead(Guid conversationId)
         {
             CaptureUser();
 
             return ExecuteAsync(() => _mediator.Send(
                 new MarkReadCommand
                 {
-                    ConversationId = conversationId,
-                    LastReadSeq = lastReadSeq
+                    ConversationId = conversationId
                 },
                 Context.ConnectionAborted));
         }

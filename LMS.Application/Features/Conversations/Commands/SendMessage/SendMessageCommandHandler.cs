@@ -71,15 +71,14 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
             await _context.ConversationMessages.AddAsync(message, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
-            var readAt = DateTime.UtcNow;
             await _context.ConversationParticipants
                 .Where(participant => participant.ConversationId == request.ConversationId
                                       && participant.UserId == senderUserId
-                                      && participant.LastReadSeq < message.Seq)
+                                      && (participant.LastReadAt == null
+                                          || participant.LastReadAt < message.CreatedAt))
                 .ExecuteUpdateAsync(
-                    setters => setters
-                        .SetProperty(participant => participant.LastReadSeq, message.Seq)
-                        .SetProperty(participant => participant.LastReadAt, (DateTime?)readAt),
+                    setters => setters.SetProperty(
+                        participant => participant.LastReadAt, (DateTime?)message.CreatedAt),
                     cancellationToken);
 
             var messageDto = ConversationDtoBuilder.MapMessage(message, null);

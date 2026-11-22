@@ -54,13 +54,15 @@ namespace LMS.Application.Features.Conversations.Queries.GetMyConversations
                 {
                     participant.ConversationId,
                     participant.Conversation.CreatedAt,
-                    LastSeq = participant.Conversation.Messages.Max(message => (long?)message.Seq) ?? 0
+                    LastActivityAt = participant.Conversation.Messages
+                        .Max(message => (DateTime?)message.CreatedAt)
+                        ?? participant.Conversation.CreatedAt
                 });
 
             var totalCount = await query.CountAsync(cancellationToken);
 
             var rows = await query
-                .OrderByDescending(row => row.LastSeq)
+                .OrderByDescending(row => row.LastActivityAt)
                 .ThenByDescending(row => row.CreatedAt)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)

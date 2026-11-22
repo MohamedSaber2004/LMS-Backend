@@ -691,8 +691,6 @@
     "AttachmentNameTooLong": "The attachment name cannot exceed {0} characters.",
     "AttachmentNameRequired": "A document attachment requires a file name.",
     "AttachmentInvalid": "The attachment path is invalid for the selected attachment type.",
-    "AttachmentNotFound": "The selected attachment was not found.",
-    "BeforeSeqInvalid": "The paging cursor must be greater than zero.",
-    "LastReadSeqInvalid": "The last read message must be greater than zero."
+    "AttachmentNotFound": "The selected attachment was not found."
   }
 }
