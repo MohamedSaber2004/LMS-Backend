@@ -48,6 +48,9 @@ namespace LMS.Application.Common.Interfaces
         DbSet<AiAgent> AiAgents { get; }
         DbSet<AiAgentConversation> AiAgentConversations { get; }
         DbSet<AiAgentMessage> AiAgentMessages { get; }
+        DbSet<Conversation> Conversations { get; }
+        DbSet<ConversationParticipant> ConversationParticipants { get; }
+        DbSet<ConversationMessage> ConversationMessages { get; }
         DbSet<TrialPeriod> TrialPeriods { get; }
         DbSet<SubscriptionPlan> SubscriptionPlans { get; }
         DbSet<LearnerSubscription> LearnerSubscriptions { get; }

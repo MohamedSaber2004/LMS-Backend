@@ -130,6 +130,9 @@ namespace LMS.Application
             services.Configure<UploadPathsOptions>(configuration.GetSection(UploadPathsOptions.SectionName));
             services.Configure<VideoCompressionOptions>(configuration.GetSection(VideoCompressionOptions.SectionName));
             services.Configure<SchedulingOptions>(configuration.GetSection(SchedulingOptions.SectionName));
+            services.Configure<ChatOptions>(configuration.GetSection(ChatOptions.SectionName));
+
+            services.AddScoped<LMS.Application.Common.Realtime.SignalRUserContext>();
 
             UploadPaths.Configure(configuration);
 
@@ -264,6 +267,11 @@ namespace LMS.Application
 
             services.AddTransient<IValidator<LMS.Application.Features.Home.Queries.GetLearnerHome.GetLearnerHomeQuery>, LMS.Application.Features.Home.Queries.GetLearnerHome.GetLearnerHomeQueryValidator>();
             services.AddTransient<IValidator<LMS.Application.Features.Home.Commands.UpdateLearnerBudget.UpdateLearnerBudgetCommand>, LMS.Application.Features.Home.Commands.UpdateLearnerBudget.UpdateLearnerBudgetCommandValidator>();
+
+            services.AddTransient<IValidator<LMS.Application.Features.Conversations.Commands.StartConversation.StartConversationCommand>, LMS.Application.Features.Conversations.Commands.StartConversation.StartConversationCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Conversations.Commands.SendMessage.SendMessageCommand>, LMS.Application.Features.Conversations.Commands.SendMessage.SendMessageCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Conversations.Commands.MarkRead.MarkReadCommand>, LMS.Application.Features.Conversations.Commands.MarkRead.MarkReadCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQuery>, LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQueryValidator>();
 
             services.AddScoped<IUserAccountDeletionService, UserAccountDeletionService>();
 

@@ -20,7 +20,9 @@ namespace LMS.Application.Features.Subscriptions
                         && subscription.Status == SubscriptionStatus.Active
                         && subscription.StartsAtUtc <= nowUtc
                         && subscription.EndsAtUtc > nowUtc
-                        && subscription.Plan.CategoryId == categoryId,
+                        && (subscription.CategoryId == categoryId
+                            || (subscription.CategoryId == null
+                                && subscription.Plan.CategoryId == categoryId)),
                     cancellationToken);
         }
     }

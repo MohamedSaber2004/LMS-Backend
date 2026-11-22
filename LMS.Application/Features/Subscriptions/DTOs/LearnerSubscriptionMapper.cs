@@ -15,7 +15,7 @@ namespace LMS.Application.Features.Subscriptions.DTOs
                 Id = subscription.Id,
                 PlanId = subscription.PlanId,
                 PlanName = plan.Name,
-                CategoryId = plan.CategoryId,
+                CategoryId = subscription.CategoryId ?? plan.CategoryId,
                 CategoryName = categoryName,
                 StartsAtUtc = subscription.StartsAtUtc,
                 EndsAtUtc = subscription.EndsAtUtc,

@@ -563,6 +563,7 @@ namespace LMS.Application.Localization
             public const string PlanDeviceLimitInvalid = "Subscriptions.PlanDeviceLimitInvalid";
             public const string PlanCategoryRequired = "Subscriptions.PlanCategoryRequired";
             public const string PlanCategoryNotFound = "Subscriptions.PlanCategoryNotFound";
+            public const string PlanCategoryUnavailable = "Subscriptions.PlanCategoryUnavailable";
             public const string DuplicatePlanForCategory = "Subscriptions.DuplicatePlanForCategory";
             public const string PlanInUse = "Subscriptions.PlanInUse";
             public const string PlanCreatedSuccess = "Subscriptions.PlanCreatedSuccess";
@@ -701,6 +702,37 @@ namespace LMS.Application.Localization
             public const string Retrieved = "Home.Retrieved";
             public const string BudgetUpdated = "Home.BudgetUpdated";
             public const string MaxPriceInvalid = "Home.MaxPriceInvalid";
+        }
+
+        public static class Conversations
+        {
+            public const string Retrieved = "Conversations.Retrieved";
+            public const string NotFound = "Conversations.NotFound";
+            public const string NotParticipant = "Conversations.NotParticipant";
+            public const string StartedSuccess = "Conversations.StartedSuccess";
+            public const string MessageSent = "Conversations.MessageSent";
+            public const string MessagesRetrieved = "Conversations.MessagesRetrieved";
+            public const string MarkedRead = "Conversations.MarkedRead";
+            public const string AccessGranted = "Conversations.AccessGranted";
+            public const string UnreadRetrieved = "Conversations.UnreadRetrieved";
+            public const string CounterpartRequired = "Conversations.CounterpartRequired";
+            public const string ConversationIdRequired = "Conversations.ConversationIdRequired";
+            public const string SelfConversation = "Conversations.SelfConversation";
+            public const string CounterpartNotFound = "Conversations.CounterpartNotFound";
+            public const string SenderNotEligible = "Conversations.SenderNotEligible";
+            public const string CounterpartInstructorBanned = "Conversations.CounterpartInstructorBanned";
+            public const string ChatNotAllowedBetweenRoles = "Conversations.ChatNotAllowedBetweenRoles";
+            public const string MessageContentRequired = "Conversations.MessageContentRequired";
+            public const string MessageTooLong = "Conversations.MessageTooLong";
+            public const string MediaKindRequired = "Conversations.MediaKindRequired";
+            public const string MediaKindInvalid = "Conversations.MediaKindInvalid";
+            public const string AttachmentUrlTooLong = "Conversations.AttachmentUrlTooLong";
+            public const string AttachmentNameTooLong = "Conversations.AttachmentNameTooLong";
+            public const string AttachmentNameRequired = "Conversations.AttachmentNameRequired";
+            public const string AttachmentInvalid = "Conversations.AttachmentInvalid";
+            public const string AttachmentNotFound = "Conversations.AttachmentNotFound";
+            public const string BeforeSeqInvalid = "Conversations.BeforeSeqInvalid";
+            public const string LastReadSeqInvalid = "Conversations.LastReadSeqInvalid";
         }
     }
 }

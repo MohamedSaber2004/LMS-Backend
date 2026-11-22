@@ -37,8 +37,14 @@ namespace LMS.Persistence.Configurations
                 .HasForeignKey(subscription => subscription.PlanId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(subscription => subscription.Category)
+                .WithMany()
+                .HasForeignKey(subscription => subscription.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasIndex(subscription => subscription.LearnerId);
             builder.HasIndex(subscription => subscription.PlanId);
+            builder.HasIndex(subscription => subscription.CategoryId);
             builder.HasIndex(subscription => subscription.Status);
             builder.HasIndex(subscription => new { subscription.LearnerId, subscription.Status, subscription.EndsAtUtc });
             builder.HasIndex(subscription => subscription.IsDeleted);

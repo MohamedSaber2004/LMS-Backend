@@ -1,4 +1,4 @@
-﻿using LMS.Domain.Entities;
+using LMS.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace LMS.Persistence.Seeding.Base
@@ -13,6 +13,7 @@ namespace LMS.Persistence.Seeding.Base
             await OnboardingSeeder.SeedOnboardingAsync(context);
             await HelpCenterSeeder.SeedHelpCenterAsync(context);
             await CourseCategorySeeder.SeedAsync(context, CancellationToken.None);
+            await SubscriptionPlanSeeder.SeedAsync(context, CancellationToken.None);
             await CoursesSeeder.SeedAsync(context, CancellationToken.None);
         }
     }

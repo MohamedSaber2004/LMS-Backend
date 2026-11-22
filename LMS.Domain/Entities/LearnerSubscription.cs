@@ -11,6 +11,9 @@ namespace LMS.Domain.Entities
         public Guid PlanId { get; private set; }
         public virtual SubscriptionPlan Plan { get; private set; } = null!;
 
+        public Guid? CategoryId { get; private set; }
+        public virtual CourseCategory? Category { get; private set; }
+
         public DateTime StartsAtUtc { get; private set; }
 
         public DateTime EndsAtUtc { get; private set; }
@@ -20,6 +23,7 @@ namespace LMS.Domain.Entities
         public static LearnerSubscription Create(
             Guid learnerId,
             Guid planId,
+            Guid categoryId,
             DateTime startsAtUtc,
             DateTime endsAtUtc)
         {
@@ -27,6 +31,7 @@ namespace LMS.Domain.Entities
             {
                 LearnerId = learnerId,
                 PlanId = planId,
+                CategoryId = categoryId,
                 StartsAtUtc = startsAtUtc,
                 EndsAtUtc = endsAtUtc,
                 Status = SubscriptionStatus.Active

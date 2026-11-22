@@ -56,6 +56,9 @@ namespace LMS.Persistence
         public DbSet<AiAgent> AiAgents { get; set; }
         public DbSet<AiAgentConversation> AiAgentConversations { get; set; }
         public DbSet<AiAgentMessage> AiAgentMessages { get; set; }
+        public DbSet<Conversation> Conversations { get; set; }
+        public DbSet<ConversationParticipant> ConversationParticipants { get; set; }
+        public DbSet<ConversationMessage> ConversationMessages { get; set; }
         public DbSet<TrialPeriod> TrialPeriods { get; set; }
         public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
         public DbSet<LearnerSubscription> LearnerSubscriptions { get; set; }

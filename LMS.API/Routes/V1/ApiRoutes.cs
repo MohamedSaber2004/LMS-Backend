@@ -2,6 +2,17 @@ namespace LMS.API.Routes.V1
 {
     public static class ApiRoutes
     {
+        public static class Conversations
+        {
+            public const string Base = BaseRoutes.Base + "/conversations";
+
+            public const string GetAll = "";
+            public const string GetById = "{id:guid}";
+            public const string Messages = "{id:guid}/messages";
+            public const string Read = "{id:guid}/read";
+            public const string UnreadCount = "unread-count";
+        }
+
         public static class Attachments
         {
             public const string Base = BaseRoutes.Base + "/attachments";

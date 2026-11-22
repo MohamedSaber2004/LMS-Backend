@@ -7,6 +7,7 @@ using LMS.Domain.Repositories.Interfaces.Base;
 using LMS.Infrastructure.Repositories.Implementations.Base;
 using LMS.Infrastructure.Services.Attachments;
 using LMS.Infrastructure.Services.Authentication;
+using LMS.Infrastructure.Services.Chat;
 using LMS.Infrastructure.Services.Email;
 using LMS.Infrastructure.Services.LiveKit;
 using LMS.Infrastructure.Services.Scheduling;
@@ -52,6 +53,10 @@ namespace LMS.Infrastructure
             services.AddScoped<ISessionLifecycleService, SessionLifecycleService>();
             services.AddScoped<IVacationBackgroundService, VacationBackgroundService>();
             services.AddScoped<ILiveClassTokenService, LiveKitTokenService>();
+
+            services.AddSingleton<IChatConnectionRegistry, ChatConnectionRegistry>();
+            services.AddSingleton<IChatConversationRegistry, ChatConversationRegistry>();
+            services.AddSingleton<IChatRealtimeNotifier, SignalRConversationNotifier>();
 
             var identitySettings = configuration.GetSection("IdentityOptions").Get<LMS.Application.Common.Options.IdentityOptions>()
                 ?? new LMS.Application.Common.Options.IdentityOptions();
@@ -110,6 +115,18 @@ namespace LMS.Infrastructure
                 options.TokenValidationParameters = tokenValidationParameters;
                 options.Events = new JwtBearerEvents
                 {
+                    OnMessageReceived = context =>
+                    {
+                        var accessToken = context.Request.Query["access_token"];
+
+                        if (!string.IsNullOrWhiteSpace(accessToken)
+                            && context.HttpContext.Request.Path.StartsWithSegments("/hubs/conversations", StringComparison.OrdinalIgnoreCase))
+                        {
+                            context.Token = accessToken;
+                        }
+
+                        return Task.CompletedTask;
+                    },
                     OnAuthenticationFailed = context =>
                     {
                         context.HttpContext.Items[AuthFailureReasons.ItemsKey] = context.Exception is SecurityTokenExpiredException

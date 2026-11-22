@@ -248,6 +248,30 @@ namespace LMS.Application.Common.Services
                 .Where(rr => rr.RespondedByUserId == userId)
                 .ExecuteUpdateAsync(rr => rr.SetProperty(x => x.RespondedByUserId, (Guid?)null), cancellationToken);
 
+            var conversationIds = await _context.ConversationParticipants.IgnoreQueryFilters()
+                .Where(participant => participant.UserId == userId)
+                .Select(participant => participant.ConversationId)
+                .Concat(_context.ConversationMessages.IgnoreQueryFilters()
+                    .Where(message => message.SenderUserId == userId)
+                    .Select(message => message.ConversationId))
+                .Distinct()
+                .ToListAsync(cancellationToken);
+
+            if (conversationIds.Count > 0)
+            {
+                await _context.ConversationMessages.IgnoreQueryFilters()
+                    .Where(message => conversationIds.Contains(message.ConversationId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.ConversationParticipants.IgnoreQueryFilters()
+                    .Where(participant => conversationIds.Contains(participant.ConversationId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.Conversations.IgnoreQueryFilters()
+                    .Where(conversation => conversationIds.Contains(conversation.Id))
+                    .ExecuteDeleteAsync(cancellationToken);
+            }
+
             // Delete ASP.NET Identity user mappings
             await _context.UserRoles.Where(ur => ur.UserId == userId).ExecuteDeleteAsync(cancellationToken);
             await _context.Set<IdentityUserClaim<Guid>>().Where(uc => uc.UserId == userId).ExecuteDeleteAsync(cancellationToken);

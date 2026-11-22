@@ -10,6 +10,7 @@ using LMS.Application.Common.Converters;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Common.Options;
+using LMS.Application.Features.Conversations.Hubs;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using LMS.Infrastructure;
@@ -145,6 +146,14 @@ namespace LMS.API
             builder.Services.AddApplication(builder.Configuration);
             builder.Services.AddInfrastructure(builder.Configuration);
             builder.Services.AddPersistence(builder.Configuration);
+
+            builder.Services
+                .AddSignalR()
+                .AddJsonProtocol(options =>
+                {
+                    options.PayloadSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+                    options.PayloadSerializerOptions.Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All);
+                });
 
             var netTrackerConn = builder.Configuration.GetConnectionString("LMSConnectionString");
             if (string.IsNullOrWhiteSpace(netTrackerConn))
@@ -424,6 +433,7 @@ namespace LMS.API
                 app.UseWhen(context => !context.Request.Path.StartsWithSegments("/swagger")
                                     && !context.Request.Path.StartsWithSegments("/swagger-custom")
                                     && !context.Request.Path.StartsWithSegments("/files")
+                                    && !context.Request.Path.StartsWithSegments("/hubs")
                                     && !context.Request.Path.StartsWithSegments("/net-tracker"),
                     subApp => subApp.UseNetTracker(app.Configuration));
             }
@@ -433,6 +443,7 @@ namespace LMS.API
             app.UseCustomExceptionHandler();
 
             app.UseRouting();
+            app.UseWebSockets();
 
             var corsSettings = app.Configuration.GetSection("Security:Cors").Get<CorsOptions>();
             var activePolicy = !string.IsNullOrWhiteSpace(corsSettings?.PolicyName) ? corsSettings.PolicyName : "DefaultPolicy";
@@ -461,6 +472,7 @@ namespace LMS.API
             app.UseIpRateLimiting();
 
             app.MapControllers();
+            app.MapHub<ConversationsHub>("/hubs/conversations");
 
             if (hasNetTracker)
             {
@@ -635,6 +647,7 @@ namespace LMS.API
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
                     await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
+                    await SubscriptionPlanSeeder.SeedAsync(dbContext, CancellationToken.None);
 
                     var report = await CoursesSeeder.SeedAsync(dbContext, CancellationToken.None);
 
@@ -643,6 +656,23 @@ namespace LMS.API
                 catch (Exception ex)
                 {
                     Log.Error(ex, "An error occurred while seeding courses.");
+                }
+            }
+
+            if (args.Contains("--seed-subscription-plans"))
+            {
+                using var scope = app.Services.CreateScope();
+                try
+                {
+                    var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                    await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
+                    var rows = await SubscriptionPlanSeeder.SeedAsync(dbContext, CancellationToken.None);
+
+                    Log.Information("Subscription plans seeding finished: {Rows} rows written.", rows);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "An error occurred while seeding subscription plans.");
                 }
             }
 
@@ -723,6 +753,18 @@ namespace LMS.API
             catch (Exception ex)
             {
                 Log.Warning(ex, "Could not run startup soft-deleted users purge.");
+            }
+
+            try
+            {
+                using var scope = app.Services.CreateScope();
+                var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
+                await SubscriptionPlanSeeder.SeedAsync(dbContext, CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Could not run startup course categories and subscription plans seeding.");
             }
 
             app.RegisterSchedulingRecurringJobs();

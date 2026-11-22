@@ -46,9 +46,15 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
                 .FirstOrDefaultAsync(item => item.Id == request.PlanId && item.IsActive, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Subscriptions.PlanUnavailable);
 
+            if (!plan.CategoryId.HasValue)
+            {
+                throw new BadRequestException(LocalizationKeys.Subscriptions.PlanCategoryUnavailable);
+            }
+
             var now = DateTime.UtcNow;
 
             var subscription = await _context.LearnerSubscriptions
+                .Include(item => item.Category)
                 .Where(item => item.LearnerId == learnerId
                     && item.PlanId == plan.Id
                     && item.Status == SubscriptionStatus.Active
@@ -68,6 +74,7 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
                 subscription = LearnerSubscription.Create(
                     learnerId,
                     plan.Id,
+                    plan.CategoryId.Value,
                     now,
                     now.AddDays(plan.DurationDays));
 
@@ -76,8 +83,13 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
 
             await _context.SaveChangesAsync(cancellationToken);
 
+            var categoryName =
+                subscription.CategoryId == plan.CategoryId || !subscription.CategoryId.HasValue
+                    ? plan.Category?.Name
+                    : subscription.Category?.Name;
+
             return Result<LearnerSubscriptionDto>.Success(
-                LearnerSubscriptionMapper.Map(subscription, plan, plan.Category?.Name, now),
+                LearnerSubscriptionMapper.Map(subscription, plan, categoryName, now),
                 _localizer[LocalizationKeys.Subscriptions.SubscriptionActivatedSuccess].Value,
                 statusCode);
         }

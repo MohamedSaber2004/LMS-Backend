@@ -8,12 +8,9 @@ namespace LMS.API.Middlewares
 {
     public class RequestTimeZoneMiddleware
     {
-        public const string ResponseHeaderName = "timezoneid";
-        public const string RequestHeaderName = "X-TimeZone-Id";
+        public const string ResponseHeaderName = RequestTimeZoneContext.ResponseHeaderName;
+        public const string RequestHeaderName = RequestTimeZoneContext.RequestHeaderName;
         public const string DefaultTimeZoneId = "Africa/Cairo";
-
-        private static readonly string[] RequestHeaderNames = { RequestHeaderName, ResponseHeaderName };
-        private static readonly string[] RequestQueryKeys = { "timeZoneId", "timezoneid" };
 
         private const string UserCacheKeyPrefix = "request-timezone:user:";
         private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(5);
@@ -69,7 +66,7 @@ namespace LMS.API.Middlewares
             ILmsDbContext dbContext,
             ICurrentUserService currentUserService)
         {
-            var requestedZone = ResolveRequestedZone(context.Request);
+            var requestedZone = RequestTimeZoneContext.Resolve(context.Request);
             if (requestedZone is not null)
             {
                 return requestedZone;
@@ -113,27 +110,6 @@ namespace LMS.API.Middlewares
 
             _cache.Set(cacheKey, FallbackZone.Value.Id, CacheDuration);
             return FallbackZone.Value;
-        }
-
-        private static TimeZoneInfo? ResolveRequestedZone(HttpRequest request)
-        {
-            foreach (var headerName in RequestHeaderNames)
-            {
-                if (TimezoneHelper.TryResolve(request.Headers[headerName].FirstOrDefault(), out var fromHeader) && fromHeader is not null)
-                {
-                    return fromHeader;
-                }
-            }
-
-            foreach (var queryKey in RequestQueryKeys)
-            {
-                if (TimezoneHelper.TryResolve(request.Query[queryKey].FirstOrDefault(), out var fromQuery) && fromQuery is not null)
-                {
-                    return fromQuery;
-                }
-            }
-
-            return null;
         }
 
         private static bool ShouldSkip(PathString path)

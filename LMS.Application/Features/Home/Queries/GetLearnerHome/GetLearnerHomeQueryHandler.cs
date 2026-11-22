@@ -264,6 +264,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
 
             var subscriptions = await context.LearnerSubscriptions
                 .AsNoTracking()
+                .Include(subscription => subscription.Category)
                 .Include(subscription => subscription.Plan)
                     .ThenInclude(plan => plan.Category)
                 .Where(subscription => subscription.LearnerId == learnerId)
@@ -276,7 +277,9 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                 .Select(subscription => LearnerSubscriptionMapper.Map(
                     subscription,
                     subscription.Plan!,
-                    subscription.Plan!.Category?.Name,
+                    subscription.CategoryId.HasValue
+                        ? subscription.Category?.Name
+                        : subscription.Plan!.Category?.Name,
                     now))
                 .FirstOrDefault(subscription => subscription.IsActiveNow);
 

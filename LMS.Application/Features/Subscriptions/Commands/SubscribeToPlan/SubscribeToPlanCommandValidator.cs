@@ -1,7 +1,6 @@
 using FluentValidation;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
-using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
@@ -21,15 +20,29 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
             _localizer = localizer;
 
             RuleFor(command => command.PlanId)
+                .Cascade(CascadeMode.StopOnFirstFailure)
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Subscriptions.PlanIdRequired].Value)
-                .MustAsync(async (planId, cancellationToken) =>
+                .CustomAsync(async (planId, context, cancellationToken) =>
                 {
-                    return await context.SubscriptionPlans
+                    var plan = await _context.SubscriptionPlans
                         .AsNoTracking()
-                        .AnyAsync(plan => plan.Id == planId && plan.IsActive, cancellationToken);
-                })
-                .WithMessage(localizer[LocalizationKeys.Subscriptions.PlanUnavailable].Value);
+                        .Where(item => item.Id == planId)
+                        .Select(item => new { item.IsActive, item.CategoryId })
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    if (plan is null || !plan.IsActive)
+                    {
+                        context.AddFailure(localizer[LocalizationKeys.Subscriptions.PlanUnavailable].Value);
+                        return;
+                    }
+
+                    if (!plan.CategoryId.HasValue)
+                    {
+                        context.AddFailure(
+                            localizer[LocalizationKeys.Subscriptions.PlanCategoryUnavailable].Value);
+                    }
+                });
         }
     }
 }

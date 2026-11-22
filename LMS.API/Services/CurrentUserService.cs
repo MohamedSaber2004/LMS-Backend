@@ -1,4 +1,5 @@
-﻿using LMS.Application.Common.Security;
+﻿using LMS.Application.Common.Realtime;
+using LMS.Application.Common.Security;
 using System.Net;
 using System.Security.Claims;
 
@@ -7,18 +8,27 @@ namespace LMS.API.Services
     public class CurrentUserService : ICurrentUserService
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly SignalRUserContext _signalRUserContext;
 
-        public CurrentUserService(IHttpContextAccessor httpContextAccessor)
+        public CurrentUserService(
+            IHttpContextAccessor httpContextAccessor,
+            SignalRUserContext signalRUserContext)
         {
             _httpContextAccessor = httpContextAccessor;
+            _signalRUserContext = signalRUserContext;
         }
 
-        private ClaimsPrincipal? User => _httpContextAccessor.HttpContext?.User;
+        private ClaimsPrincipal? User => _signalRUserContext.User ?? _httpContextAccessor.HttpContext?.User;
 
         public Guid UserId
         {
             get
             {
+                if (_signalRUserContext.UserId != Guid.Empty)
+                {
+                    return _signalRUserContext.UserId;
+                }
+
                 var userIdString = User?.FindFirst(ClaimTypes.NameIdentifier)?.Value
                     ?? User?.FindFirst("sub")?.Value;
 
@@ -28,7 +38,9 @@ namespace LMS.API.Services
             }
         }
 
-        public bool IsAuthenticated => User?.Identity?.IsAuthenticated ?? false;
+        public bool IsAuthenticated =>
+            _signalRUserContext.IsAuthenticated
+            || (_httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false);
 
         public string? IpAddress
         {
