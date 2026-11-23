@@ -40117,7 +40117,8 @@
           "id",
           "conversationId",
           "senderUserId",
-          "sentAt"
+          "sentAt",
+          "isRead"
         ],
         "type": "object",
         "properties": {
@@ -40150,6 +40151,9 @@
           },
           "sentAt": {
             "type": "string"
+          },
+          "isRead": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
