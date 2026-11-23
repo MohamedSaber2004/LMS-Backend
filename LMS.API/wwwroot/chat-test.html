@@ -1091,10 +1091,7 @@
           return String(b.lastActivityAt || '').localeCompare(String(a.lastActivityAt || ''));
         });
 
-        var totalUnread = 0;
-
         items.forEach(function (conv) {
-          totalUnread += conv.unreadCount || 0;
           var peer = peerOf(conv, session);
 
           var item = el('button', 'conv-item' + (conv.id === session.activeId ? ' active' : ''));
@@ -1129,9 +1126,9 @@
           list.append(el('div', 'empty-side', 'مفيش محادثات لسه. اضغط + وابدأ واحدة.'));
         }
 
-        var pill = $(side + '-total-unread');
-        pill.textContent = String(totalUnread);
-        pill.hidden = totalUnread === 0;
+        var pill = $(side + '-conv-count');
+        pill.textContent = String(items.length);
+        pill.hidden = items.length === 0;
       }
 
       function renderChatHead(side) {
@@ -1845,7 +1842,7 @@
           + '  <div class="chat-view" id="' + p + '-chat-view" hidden>'
           + '    <aside class="sidebar">'
           + '      <div class="sidebar-head">'
-          + '        <span>المحادثات <span class="pill" id="' + p + '-total-unread" hidden>0</span></span>'
+          + '        <span>المحادثات <span class="pill" id="' + p + '-conv-count" hidden>0</span></span>'
           + '        <button class="icon-btn" id="' + p + '-new-toggle" title="محادثة جديدة" type="button">+</button>'
           + '      </div>'
           + '      <div class="new-chat" id="' + p + '-new-form" hidden>'
