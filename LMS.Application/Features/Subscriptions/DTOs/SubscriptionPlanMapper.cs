@@ -18,7 +18,7 @@ namespace LMS.Application.Features.Subscriptions.DTOs
                 IncludesBooks = plan.IncludesBooks,
                 IncludesQuizzes = plan.IncludesQuizzes,
                 IncludesAiAgent = plan.IncludesAiAgent,
-                DeviceLimit = plan.DeviceLimit,
+                DeviceLimit = SubscriptionPlan.DeviceLimit,
                 IsActive = plan.IsActive,
                 CreatedAt = plan.CreatedAt
             };

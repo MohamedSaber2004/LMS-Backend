@@ -13,8 +13,7 @@ namespace LMS.Persistence.Seeding
             int DurationDays,
             bool IncludesBooks,
             bool IncludesQuizzes,
-            bool IncludesAiAgent,
-            int DeviceLimit);
+            bool IncludesAiAgent);
 
         private static readonly IReadOnlyList<PlanSeed> Seeds = new List<PlanSeed>
         {
@@ -26,8 +25,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                true,
-                2),
+                true),
             new(
                 "Spoken Dialects",
                 "Spoken Dialects Monthly Plan",
@@ -36,8 +34,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                true,
-                2),
+                true),
             new(
                 "Workplace Arabic",
                 "Workplace Arabic Monthly Plan",
@@ -46,8 +43,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                true,
-                2),
+                true),
             new(
                 "Culture & Vocabulary",
                 "Culture & Vocabulary Monthly Plan",
@@ -56,8 +52,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                false,
-                2),
+                false),
             new(
                 "Programming & Development",
                 "Programming & Development Monthly Plan",
@@ -66,8 +61,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                true,
-                3),
+                true),
             new(
                 "Exam Preparation",
                 "Exam Preparation Monthly Plan",
@@ -76,8 +70,7 @@ namespace LMS.Persistence.Seeding
                 30,
                 true,
                 true,
-                true,
-                2)
+                true)
         };
 
         public static async Task<int> SeedAsync(
@@ -111,8 +104,7 @@ namespace LMS.Persistence.Seeding
                         seed.DurationDays,
                         seed.IncludesBooks,
                         seed.IncludesQuizzes,
-                        seed.IncludesAiAgent,
-                        seed.DeviceLimit);
+                        seed.IncludesAiAgent);
 
                     await context.SubscriptionPlans.AddAsync(plan, cancellationToken);
                     rows += await context.SaveChangesAsync(cancellationToken);

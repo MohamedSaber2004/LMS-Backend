@@ -41,10 +41,6 @@ namespace LMS.Application.Features.Subscriptions.Commands.Admin.AddSubscriptionP
                 .GreaterThanOrEqualTo(1)
                 .WithMessage(localizer[LocalizationKeys.Subscriptions.PlanDurationInvalid].Value);
 
-            RuleFor(command => command.DeviceLimit)
-                .GreaterThanOrEqualTo(1)
-                .WithMessage(localizer[LocalizationKeys.Subscriptions.PlanDeviceLimitInvalid].Value);
-
             RuleFor(command => command.CategoryId)
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Subscriptions.PlanCategoryRequired].Value);

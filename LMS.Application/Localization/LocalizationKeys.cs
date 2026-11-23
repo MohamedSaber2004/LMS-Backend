@@ -77,6 +77,7 @@ namespace LMS.Application.Localization
             public const string InvalidEmailFormat = "Authentication.InvalidEmailFormat";
             public const string PasswordRequired = "Authentication.PasswordRequired";
             public const string LoginSuccess = "Authentication.LoginSuccess";
+            public const string DeviceLimitReached = "Authentication.DeviceLimitReached";
             public const string OtpSentSuccess = "Authentication.OtpSentSuccess";
             public const string OtpResentSuccess = "Authentication.OtpResentSuccess";
             public const string OtpRateLimited = "Authentication.OtpRateLimited";
@@ -569,7 +570,6 @@ namespace LMS.Application.Localization
             public const string PlanDescriptionTooLong = "Subscriptions.PlanDescriptionTooLong";
             public const string PlanPriceInvalid = "Subscriptions.PlanPriceInvalid";
             public const string PlanDurationInvalid = "Subscriptions.PlanDurationInvalid";
-            public const string PlanDeviceLimitInvalid = "Subscriptions.PlanDeviceLimitInvalid";
             public const string PlanCategoryRequired = "Subscriptions.PlanCategoryRequired";
             public const string PlanCategoryNotFound = "Subscriptions.PlanCategoryNotFound";
             public const string PlanCategoryUnavailable = "Subscriptions.PlanCategoryUnavailable";

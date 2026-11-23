@@ -26,9 +26,6 @@ namespace LMS.Persistence.Configurations
             builder.Property(plan => plan.DurationDays)
                 .IsRequired();
 
-            builder.Property(plan => plan.DeviceLimit)
-                .IsRequired();
-
             builder.Property(plan => plan.CreatedBy)
                 .IsRequired();
 

@@ -16,13 +16,13 @@ namespace LMS.Domain.Entities
 
         public int DurationDays { get; private set; } = 30;
 
+        public const int DeviceLimit = 2;
+
         public bool IncludesBooks { get; private set; }
 
         public bool IncludesQuizzes { get; private set; }
 
         public bool IncludesAiAgent { get; private set; }
-
-        public int DeviceLimit { get; private set; } = 1;
 
         public virtual ICollection<LearnerSubscription> Subscriptions { get; private set; }
             = new List<LearnerSubscription>();
@@ -35,8 +35,7 @@ namespace LMS.Domain.Entities
             int durationDays,
             bool includesBooks,
             bool includesQuizzes,
-            bool includesAiAgent,
-            int deviceLimit)
+            bool includesAiAgent)
         {
             return new SubscriptionPlan
             {
@@ -47,8 +46,7 @@ namespace LMS.Domain.Entities
                 DurationDays = durationDays,
                 IncludesBooks = includesBooks,
                 IncludesQuizzes = includesQuizzes,
-                IncludesAiAgent = includesAiAgent,
-                DeviceLimit = deviceLimit
+                IncludesAiAgent = includesAiAgent
             };
         }
 
@@ -60,8 +58,7 @@ namespace LMS.Domain.Entities
             int durationDays,
             bool includesBooks,
             bool includesQuizzes,
-            bool includesAiAgent,
-            int deviceLimit)
+            bool includesAiAgent)
         {
             Name = name;
             CategoryId = categoryId;
@@ -71,7 +68,6 @@ namespace LMS.Domain.Entities
             IncludesBooks = includesBooks;
             IncludesQuizzes = includesQuizzes;
             IncludesAiAgent = includesAiAgent;
-            DeviceLimit = deviceLimit;
         }
     }
 }

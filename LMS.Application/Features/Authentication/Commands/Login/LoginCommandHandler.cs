@@ -47,11 +47,14 @@ namespace LMS.Application.Features.Authentication.Commands.Login
             await _userManager.ResetAccessFailedCountAsync(user);
 
             var roles = await _userManager.GetRolesAsync(user);
+            var now = DateTime.UtcNow;
+            await DeviceLimitPolicy.EnsureDeviceSlotAvailableAsync(
+                _context, user.Id, now, cancellationToken);
             var accessToken = await _jwtTokenService.GenerateAccessToken(user, roles, cancellationToken);
             var refreshToken = _jwtTokenService.GenerateRefreshToken(user);
 
             var refreshDays = _jwtSettings.RefreshTokenExpiryDays > 0 ? _jwtSettings.RefreshTokenExpiryDays : 30;
-            var refreshTokenExpiry = DateTime.UtcNow.AddDays(refreshDays);
+            var refreshTokenExpiry = now.AddDays(refreshDays);
 
             var userRefreshToken = UserRefreshToken.Create(user.Id, refreshToken, refreshTokenExpiry);
             await _context.UserRefreshTokens.AddAsync(userRefreshToken, cancellationToken);

@@ -43,8 +43,7 @@ namespace LMS.Application.Features.Subscriptions.Commands.Admin.UpdateSubscripti
                 request.DurationDays,
                 request.IncludesBooks,
                 request.IncludesQuizzes,
-                request.IncludesAiAgent,
-                request.DeviceLimit);
+                request.IncludesAiAgent);
             plan.SetActiveState(request.IsActive, _currentUserService.UserId.ToString());
 
             await _context.SaveChangesAsync(cancellationToken);

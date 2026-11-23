@@ -21,7 +21,5 @@ namespace LMS.Application.Features.Subscriptions.Commands.Admin.AddSubscriptionP
         public bool IncludesQuizzes { get; set; }
 
         public bool IncludesAiAgent { get; set; }
-
-        public int DeviceLimit { get; set; } = 1;
     }
 }

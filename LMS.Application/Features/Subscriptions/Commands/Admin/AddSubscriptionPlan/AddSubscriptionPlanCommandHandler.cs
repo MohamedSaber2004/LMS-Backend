@@ -36,8 +36,7 @@ namespace LMS.Application.Features.Subscriptions.Commands.Admin.AddSubscriptionP
                 request.DurationDays,
                 request.IncludesBooks,
                 request.IncludesQuizzes,
-                request.IncludesAiAgent,
-                request.DeviceLimit);
+                request.IncludesAiAgent);
 
             await _context.SubscriptionPlans.AddAsync(plan, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);

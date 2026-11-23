@@ -24,8 +24,6 @@ namespace LMS.Application.Features.Subscriptions.Commands.Admin.UpdateSubscripti
 
         public bool IncludesAiAgent { get; set; }
 
-        public int DeviceLimit { get; set; } = 1;
-
         public bool IsActive { get; set; } = true;
     }
 }
