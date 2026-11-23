@@ -165,7 +165,7 @@ namespace LMS.Application.Features.Conversations.Hubs
                     AttachmentUrl = attachmentUrl,
                     AttachmentName = attachmentName
                 },
-                Context.ConnectionAborted),
+                CancellationToken.None),
                 ResolveTimeZone());
         }
 
@@ -178,7 +178,7 @@ namespace LMS.Application.Features.Conversations.Hubs
                 {
                     ConversationId = conversationId
                 },
-                Context.ConnectionAborted));
+                CancellationToken.None));
         }
 
         public async Task<ApiResponse> LeaveConversation(Guid conversationId)

@@ -323,7 +323,8 @@
         <li>اضغط على أي صورة → عارض كامل: عجلة الماوس أو +/− للتكبير، سحب للتحريك، دبل كليك 2.5x، 0 إعادة ضبط، Esc إغلاق. الفيديو/الصوت ليهم زرار ⤢ لفتحهم في العارض.</li>
         <li>"تحميل رسائل أقدم" من أعلى المحادثة (Pagination — صفحة 1 = الأحدث).</li>
         <li>Online: النقطة الخضراء في القائمة والهيد بتيجي من isOnline وقت آخر GetConversations/GetConversation.</li>
-        <li>Reconnect: الصفحة بتعمل Join تلقائي للمحادثة المفتوحة بعد إعادة الاتصال + تحذير في السجل (الـ groups بتضيع فعلًا).</li>
+        <li>Reconnect: بعد أي إعادة اتصال (تلقائي أو زر "اتصال") الصفحة بتعمل Join وتحميل للمحادثة المفتوحة + تنفيذ أي MarkRead كان مؤجل.</li>
+        <li>اقطع النت عند B وأنت في المحادثة، ابعت من A، ورجّع النت: أول ما الاتصال يرجع القراءة بتتسجل في الداتابيز (hub، ولو فشل REST fallback)، ومفيش قراءة بتضيع.</li>
         <li>حالات مرفوضة: رسالة فاضية، نص أطول من 2000، مستخدم غير مشارك (403/404)، learner↔learner.</li>
         <li>REST fallback من لوحة الاختبار — خد بالك: 5 طلبات/دقيقة لكل IP و login 3/دقيقة (429).</li>
       </ol>
@@ -900,13 +901,10 @@
 
         connection.onreconnected(async function () {
           setConn(side, 'ok', 'متصل');
-          addLog(side, 'warn', 'رجع الاتصال — الـ conversation groups بتضيع، بنعمل Join تلقائي للمفتوح', null);
+          addLog(side, 'warn', 'رجع الاتصال — بنعيد Join وتحميل المحادثة المفتوحة وتنفيذ القراءات المؤجلة', null);
           try {
-            if (session.activeId) {
-              await invokeHub(side, 'JoinConversation', session.activeId);
-              await loadMessages(side, session.activeId, 1, true);
-              if (session.autoRead) markRead(side, session.activeId);
-            }
+            await resyncActiveConversation(side);
+            await flushPendingReads(side);
             await refreshConversations(side);
           } finally {
             updateComposer(side);
@@ -936,6 +934,8 @@
           await connection.start();
           setConn(side, 'ok', 'متصل');
           addLog(side, 'ok', 'Hub connect ✓', { connectionId: connection.connectionId });
+          await resyncActiveConversation(side);
+          await flushPendingReads(side);
           await refreshConversations(side);
           notifyPeerPresenceChanged(side);
         } catch (error) {
@@ -1359,9 +1359,52 @@
         var session = sessions[side];
         if (session.readRequests.has(conversationId)) return;
         session.readRequests.add(conversationId);
-        invokeHub(side, 'MarkRead', conversationId).finally(function () {
+        persistRead(side, conversationId).finally(function () {
           session.readRequests.delete(conversationId);
         });
+      }
+
+      async function persistRead(side, conversationId) {
+        var session = sessions[side];
+        if (!session.token) return;
+
+        if (connectedState(session)) {
+          var response = await invokeHub(side, 'MarkRead', conversationId);
+          if (response && response.success) {
+            session.pendingReads.delete(conversationId);
+            return;
+          }
+        }
+
+        try {
+          await rest(side, '/api/v1/conversations/' + encodeURIComponent(conversationId) + '/read', { method: 'POST' });
+          session.pendingReads.delete(conversationId);
+          addLog(side, 'ok', 'MarkRead عبر REST ✓ — القراءة اتسجلت في الداتابيز', null);
+        } catch (error) {
+          session.pendingReads.add(conversationId);
+          addLog(side, 'warn', 'MarkRead مش قادر يوصل — القراءة اتأجلت لحد رجوع الاتصال',
+            String((error && error.message) || error));
+        }
+      }
+
+      async function flushPendingReads(side) {
+        var session = sessions[side];
+        if (!session.pendingReads.size) return;
+
+        var pending = Array.from(session.pendingReads);
+        session.pendingReads.clear();
+        for (var i = 0; i < pending.length; i++) {
+          await persistRead(side, pending[i]);
+        }
+      }
+
+      async function resyncActiveConversation(side) {
+        var session = sessions[side];
+        if (!session.activeId || !connectedState(session)) return;
+
+        await invokeHub(side, 'JoinConversation', session.activeId);
+        await loadMessages(side, session.activeId, 1, true);
+        if (session.autoRead) markRead(side, session.activeId);
       }
 
       function mediaKindFor(file) {
@@ -1730,6 +1773,7 @@
             hasMore: new Map(),
             readIds: new Set(),
             readRequests: new Set(),
+            pendingReads: new Set(),
             logEl: $(side + '-log')
           };
 
@@ -1738,6 +1782,13 @@
           renderChatHead(side);
           updateComposer(side);
           wire(side);
+        });
+
+        window.addEventListener('online', function () {
+          ['A', 'B'].forEach(function (side) {
+            var session = sessions[side];
+            if (session.token && !session.connection) connect(side);
+          });
         });
 
         if (location.protocol === 'file:' && !$('api-base').value.trim()) {
