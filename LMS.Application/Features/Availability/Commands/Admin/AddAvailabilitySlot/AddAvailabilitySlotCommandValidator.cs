@@ -3,8 +3,10 @@ using LMS.API.Services;
 using LMS.Application.Common.Helpers;
 using LMS.Domain.Enums;
 using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Options;
 using LMS.Application.Localization;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 
 namespace LMS.Application.Features.Availability.Commands.Admin.AddAvailabilitySlot
 {
@@ -15,9 +17,13 @@ namespace LMS.Application.Features.Availability.Commands.Admin.AddAvailabilitySl
         public AddAvailabilitySlotCommandValidator(
             ILmsDbContext context,
             ICurrentUserService currentUser,
+            IOptions<SchedulingOptions> options,
             IStringLocalizer<Messages> localizer)
         {
             _context = context;
+
+            var minimumWindowMinutes =
+                (int)AcademicSessionDuration.Session25Min + options.Value.BreakMinutes30;
 
             // Only an admin names the instructor whose slot this is. Any other caller is pinned to
             // their own instructor row by the handler, so a supplied id is not read from them.
@@ -39,6 +45,11 @@ namespace LMS.Application.Features.Availability.Commands.Admin.AddAvailabilitySl
             RuleFor(command => command.EndTime)
                 .GreaterThan(command => command.StartTime)
                 .WithMessage(localizer[LocalizationKeys.Availability.EndTimeAfterStartTime].Value);
+
+            RuleFor(command => command.EndTime - command.StartTime)
+                .GreaterThanOrEqualTo(TimeSpan.FromMinutes(minimumWindowMinutes))
+                .WithMessage(localizer[LocalizationKeys.Availability.SlotTooShort, minimumWindowMinutes].Value)
+                .When(command => command.EndTime > command.StartTime);
 
             RuleFor(command => command)
                 .MustAsync(async (command, cancellationToken) =>

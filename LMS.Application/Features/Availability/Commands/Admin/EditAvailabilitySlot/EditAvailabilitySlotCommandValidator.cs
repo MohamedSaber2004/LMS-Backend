@@ -1,8 +1,11 @@
 using FluentValidation;
 using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Options;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 
 namespace LMS.Application.Features.Availability.Commands.Admin.EditAvailabilitySlot
 {
@@ -12,9 +15,13 @@ namespace LMS.Application.Features.Availability.Commands.Admin.EditAvailabilityS
 
         public EditAvailabilitySlotCommandValidator(
             ILmsDbContext context,
+            IOptions<SchedulingOptions> options,
             IStringLocalizer<Messages> localizer)
         {
             _context = context;
+
+            var minimumWindowMinutes =
+                (int)AcademicSessionDuration.Session25Min + options.Value.BreakMinutes30;
 
             RuleFor(command => command.Id)
                 .NotEmpty()
@@ -27,6 +34,11 @@ namespace LMS.Application.Features.Availability.Commands.Admin.EditAvailabilityS
             RuleFor(command => command.EndTime)
                 .GreaterThan(command => command.StartTime)
                 .WithMessage(localizer[LocalizationKeys.Availability.EndTimeAfterStartTime].Value);
+
+            RuleFor(command => command.EndTime - command.StartTime)
+                .GreaterThanOrEqualTo(TimeSpan.FromMinutes(minimumWindowMinutes))
+                .WithMessage(localizer[LocalizationKeys.Availability.SlotTooShort, minimumWindowMinutes].Value)
+                .When(command => command.EndTime > command.StartTime);
 
             RuleFor(command => command.Id)
                 .MustAsync((slotId, cancellationToken) =>

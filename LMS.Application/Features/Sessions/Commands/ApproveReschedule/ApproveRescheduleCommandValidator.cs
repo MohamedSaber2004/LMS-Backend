@@ -100,15 +100,18 @@ namespace LMS.Application.Features.Sessions.Commands.ApproveReschedule
                 return;
             }
 
+            var durationMinutes = (int)(reschedule.ToUtc - reschedule.FromUtc).TotalMinutes;
+            var blockEndUtc = reschedule.ToUtc.AddMinutes(_scheduling.BreakMinutesFor(durationMinutes));
+
             if (!await SessionsValidation.WindowIsInsideAvailabilityAsync(
-                    _context, session.InstructorId, reschedule.FromUtc, reschedule.ToUtc, cancellationToken)
+                    _context, session.InstructorId, reschedule.FromUtc, blockEndUtc, cancellationToken)
                 || !await SessionsValidation.NewWindowIsFreeAsync(
                     _context,
                     session.Id,
                     session.InstructorId,
                     reschedule.FromUtc,
                     reschedule.ToUtc,
-                    (int)(reschedule.ToUtc - reschedule.FromUtc).TotalMinutes,
+                    durationMinutes,
                     _scheduling,
                     cancellationToken))
             {

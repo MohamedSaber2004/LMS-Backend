@@ -90,6 +90,7 @@ namespace LMS.Application.Features.Sessions
             }
 
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);
+            var sessionBlockEndUtc = endsAtUtc.AddMinutes(scheduling.BreakMinutesFor(durationMinutes));
             var dayStartsUtc = startsAtUtc.Date;
             var dayEndsUtc = dayStartsUtc.AddDays(1);
 
@@ -126,7 +127,7 @@ namespace LMS.Application.Features.Sessions
                 return bounded with { Status = BookingSlotStatus.StartTimeElapsed };
             }
 
-            if (!openWindows.Any(window => window.StartsAtUtc <= startsAtUtc && window.EndsAtUtc >= endsAtUtc))
+            if (!openWindows.Any(window => window.StartsAtUtc <= startsAtUtc && window.EndsAtUtc >= sessionBlockEndUtc))
             {
                 return bounded with { Status = BookingSlotStatus.TimeOutsideAvailability };
             }
@@ -406,7 +407,7 @@ namespace LMS.Application.Features.Sessions
             DateTime earliestStartUtc)
         {
             var firstStart = windowStartUtc > earliestStartUtc ? windowStartUtc : earliestStartUtc;
-            var lastStart = windowEndUtc.AddMinutes(-durationMinutes);
+            var lastStart = windowEndUtc.AddMinutes(-durationMinutes - scheduling.BreakMinutesFor(durationMinutes));
 
             var pieces = new List<(DateTime StartsAtUtc, DateTime EndsAtUtc)>();
 

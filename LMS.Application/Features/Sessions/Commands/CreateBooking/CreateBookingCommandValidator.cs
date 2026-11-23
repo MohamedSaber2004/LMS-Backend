@@ -154,7 +154,8 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                         date,
                         UtcTime(pick.FirstWindowStartsAtUtc),
                         UtcTime(pick.LastWindowEndsAtUtc),
-                        durationMinutes].Value,
+                        durationMinutes,
+                        _scheduling.BreakMinutesFor(durationMinutes)].Value,
 
                 _ => _localizer[
                     LocalizationKeys.Sessions.RequestedTimeBlocked,
