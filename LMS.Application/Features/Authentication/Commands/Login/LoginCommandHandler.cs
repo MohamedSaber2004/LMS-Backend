@@ -49,7 +49,7 @@ namespace LMS.Application.Features.Authentication.Commands.Login
             var roles = await _userManager.GetRolesAsync(user);
             var now = DateTime.UtcNow;
             await DeviceLimitPolicy.EnsureDeviceSlotAvailableAsync(
-                _context, user.Id, now, cancellationToken);
+                _context, user.Id, request.DeviceId, now, cancellationToken);
             var accessToken = await _jwtTokenService.GenerateAccessToken(user, roles, cancellationToken);
             var refreshToken = _jwtTokenService.GenerateRefreshToken(user);
 

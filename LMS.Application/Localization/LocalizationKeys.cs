@@ -78,6 +78,8 @@ namespace LMS.Application.Localization
             public const string PasswordRequired = "Authentication.PasswordRequired";
             public const string LoginSuccess = "Authentication.LoginSuccess";
             public const string DeviceLimitReached = "Authentication.DeviceLimitReached";
+            public const string DeviceIdRequired = "Authentication.DeviceIdRequired";
+            public const string DeviceIdInvalid = "Authentication.DeviceIdInvalid";
             public const string OtpSentSuccess = "Authentication.OtpSentSuccess";
             public const string OtpResentSuccess = "Authentication.OtpResentSuccess";
             public const string OtpRateLimited = "Authentication.OtpRateLimited";
@@ -591,6 +593,18 @@ namespace LMS.Application.Localization
             public const string Retrieved = "InstructorBanPolicy.Retrieved";
             public const string Updated = "InstructorBanPolicy.Updated";
             public const string DurationOutOfRange = "InstructorBanPolicy.DurationOutOfRange";
+        }
+
+        public static class LearnerDevices
+        {
+            public const string PolicyRetrieved = "LearnerDevices.PolicyRetrieved";
+            public const string PolicyUpdated = "LearnerDevices.PolicyUpdated";
+            public const string InactivityOutOfRange = "LearnerDevices.InactivityOutOfRange";
+            public const string DevicesRetrieved = "LearnerDevices.DevicesRetrieved";
+            public const string LearnerNotFound = "LearnerDevices.LearnerNotFound";
+            public const string DeviceNotFound = "LearnerDevices.DeviceNotFound";
+            public const string DeviceRemoved = "LearnerDevices.DeviceRemoved";
+            public const string DevicesReset = "LearnerDevices.DevicesReset";
         }
 
         public static class InstructorBan

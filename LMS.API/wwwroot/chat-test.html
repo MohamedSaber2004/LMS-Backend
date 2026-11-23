@@ -818,6 +818,23 @@
         }
       }
 
+      function deviceId(side) {
+        var key = 'lms-device-id-' + side;
+        var id = null;
+        try { id = localStorage.getItem(key); } catch (e) { }
+        if (!id) {
+          id = (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = Math.random() * 16 | 0;
+                var v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+              });
+          try { localStorage.setItem(key, id); } catch (e) { }
+        }
+        return id;
+      }
+
       async function login(side) {
         var session = sessions[side];
         var email = $(side + '-email').value.trim();
@@ -835,6 +852,7 @@
           await guarded(side, 'فشل تسجيل الدخول', async function () {
             var result = await rest(side, '/api/v1/authentication/login', {
               method: 'POST',
+              headers: { 'X-Device-Id': deviceId(side) },
               body: { email: email, password: password }
             });
 

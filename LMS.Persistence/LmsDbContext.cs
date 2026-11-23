@@ -63,6 +63,8 @@ namespace LMS.Persistence
         public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
         public DbSet<LearnerSubscription> LearnerSubscriptions { get; set; }
         public DbSet<InstructorBanPolicy> InstructorBanPolicies { get; set; }
+        public DbSet<LearnerDevice> LearnerDevices { get; set; }
+        public DbSet<LearnerDevicePolicy> LearnerDevicePolicies { get; set; }
         public DbSet<Policy> Policies { get; set; }
         public DbSet<AppVersionSetting> AppVersionSettings { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }

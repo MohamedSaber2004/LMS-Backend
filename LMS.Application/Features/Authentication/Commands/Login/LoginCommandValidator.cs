@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using FluentValidation;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using AppIdentityOptions = LMS.Application.Common.Options.IdentityOptions;
 
@@ -16,10 +18,16 @@ namespace LMS.Application.Features.Authentication.Commands.Login
 
         public LoginCommandValidator(
             UserManager<ApplicationUser> userManager,
-            IOptions<AppIdentityOptions> identityOptions)
+            IOptions<AppIdentityOptions> identityOptions,
+            IStringLocalizer<Messages> localizer)
         {
             _userManager = userManager;
             _identityOptions = identityOptions?.Value ?? new AppIdentityOptions();
+
+            RuleFor(x => x.DeviceId)
+                .Must(deviceId => Guid.TryParse(deviceId, out _))
+                .When(x => !string.IsNullOrWhiteSpace(x.DeviceId))
+                .WithMessage(localizer[LocalizationKeys.Authentication.DeviceIdInvalid].Value);
 
             RuleFor(x => x)
                 .CustomAsync(async (command, context, cancellationToken) =>

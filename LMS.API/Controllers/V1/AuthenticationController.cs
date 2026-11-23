@@ -30,9 +30,11 @@ namespace LMS.API.Controllers.V1
     public class AuthenticationController : BaseController
     {
         /// <summary>
-        /// Login a user and return an authentication token. Each login creates a session; a learner
-        /// with an active subscription cannot sign in once the fixed limit of 2 devices is reached —
-        /// a session on another device must sign out first.
+        /// Login a user and return an authentication token. A learner with an active subscription
+        /// is limited to 2 distinct devices (identified by the <c>X-Device-Id</c> header holding a
+        /// GUID stored on the device): when both slots are active, a third device is refused.
+        /// Logging out does not free a device slot; a device stops counting after the configured
+        /// inactivity window, or an administrator removes it.
         /// </summary>
         /// <param name="command"></param>
         /// <param name="cancellationToken"></param>
@@ -40,10 +42,12 @@ namespace LMS.API.Controllers.V1
         [HttpPost]
         [Route(ApiRoutes.Authentication.Login)]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> Login([FromBody] LoginCommand command, CancellationToken cancellationToken)
         {
+            command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }

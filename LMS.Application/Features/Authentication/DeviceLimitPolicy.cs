@@ -1,5 +1,6 @@
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Services;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -12,6 +13,7 @@ namespace LMS.Application.Features.Authentication
         public static async Task EnsureDeviceSlotAvailableAsync(
             ILmsDbContext context,
             Guid userId,
+            string? deviceKey,
             DateTime nowUtc,
             CancellationToken cancellationToken)
         {
@@ -39,17 +41,45 @@ namespace LMS.Application.Features.Authentication
                 return;
             }
 
-            var activeSessions = await context.UserRefreshTokens
-                .CountAsync(token => token.UserId == userId
-                    && !token.IsRevoked
-                    && token.ExpiryDate > nowUtc,
+            if (string.IsNullOrWhiteSpace(deviceKey))
+            {
+                throw new BadRequestException(LocalizationKeys.Authentication.DeviceIdRequired);
+            }
+
+            var policy = await LearnerDevicePolicyResolver.ResolveAsync(context, cancellationToken);
+            var cutoff = nowUtc.AddDays(-policy.InactivityDays);
+
+            var activeCount = await context.LearnerDevices
+                .CountAsync(device => device.LearnerId == learnerId.Value
+                    && device.LastSeenAt >= cutoff,
                     cancellationToken);
 
-            if (activeSessions >= SubscriptionPlan.DeviceLimit)
+            var registeredDevice = await context.LearnerDevices
+                .FirstOrDefaultAsync(device => device.LearnerId == learnerId.Value
+                    && device.DeviceKey == deviceKey,
+                    cancellationToken);
+
+            if (registeredDevice is not null && registeredDevice.LastSeenAt >= cutoff)
+            {
+                registeredDevice.MarkSeen(nowUtc);
+                return;
+            }
+
+            if (activeCount >= SubscriptionPlan.DeviceLimit)
             {
                 throw new ForbiddenException(
                     LocalizationKeys.Authentication.DeviceLimitReached, SubscriptionPlan.DeviceLimit);
             }
+
+            if (registeredDevice is not null)
+            {
+                registeredDevice.MarkSeen(nowUtc);
+                return;
+            }
+
+            await context.LearnerDevices.AddAsync(
+                LearnerDevice.Create(learnerId.Value, deviceKey, nowUtc),
+                cancellationToken);
         }
     }
 }

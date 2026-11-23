@@ -70,6 +70,10 @@ namespace LMS.Domain.Enums
 
         AppVersionsUpdate = 1803,
 
-        InstructorBanUpdate = 1903
+        InstructorBanUpdate = 1903,
+
+        LearnerDevicesRead = 2001,
+        LearnerDevicesUpdate = 2003,
+        LearnerDevicesDelete = 2004
     }
 }

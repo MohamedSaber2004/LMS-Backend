@@ -67,7 +67,9 @@
     "InvalidEmailFormat": "The email format is invalid.",
     "PasswordRequired": "Password is required.",
     "LoginSuccess": "Login successful.",
-    "DeviceLimitReached": "Sign-in was refused because your subscription allows up to {0} devices and all of them are currently signed in. Sign out on another device and try again.",
+    "DeviceLimitReached": "Sign-in was refused because this account is already active on the maximum of {0} devices. Use one of the registered devices, or contact support to replace a device.",
+    "DeviceIdRequired": "A device identifier is required to sign in. The app must send the 'X-Device-Id' header with the GUID stored on this device.",
+    "DeviceIdInvalid": "The 'X-Device-Id' header must contain a valid GUID.",
     "OtpSentSuccess": "Verification code has been sent to your email.",
     "OtpResentSuccess": "A new verification code has been sent to your email.",
     "OtpRateLimited": "Please wait {0} seconds before requesting another verification code.",
@@ -552,6 +554,16 @@
     "Updated": "Instructor ban policy updated successfully. New bans use the new duration immediately.",
     "DurationOutOfRange": "Ban duration must be between 1 and {0} hours."
   },
+  "LearnerDevices": {
+    "PolicyRetrieved": "Learner device policy retrieved successfully.",
+    "PolicyUpdated": "Learner device policy updated successfully. The new inactivity window applies to the next sign-ins.",
+    "InactivityOutOfRange": "Device inactivity days must be between 1 and {0}.",
+    "DevicesRetrieved": "Learner devices retrieved successfully.",
+    "LearnerNotFound": "Learner not found.",
+    "DeviceNotFound": "Device not found for this learner.",
+    "DeviceRemoved": "Device removed successfully. The slot is free for a new device at the next sign-in.",
+    "DevicesReset": "All registered devices for this learner were removed. The account can register up to 2 devices again at the next sign-ins."
+  },
   "InstructorBan": {
     "InstructorIdRequired": "Instructor identifier is required.",
     "ReasonRequired": "A ban reason is required.",
@@ -624,7 +636,8 @@
       "Subscriptions": "Subscription plans",
       "Policies": "Policies",
       "AppVersions": "App versions",
-      "InstructorBan": "Instructor bans"
+      "InstructorBan": "Instructor bans",
+      "LearnerDevices": "Learner devices"
     },
     "Actions": {
       "Read": "View",

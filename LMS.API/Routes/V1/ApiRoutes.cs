@@ -247,6 +247,15 @@ namespace LMS.API.Routes.V1
             public static class Settings
             {
                 public const string InstructorBan = Admin.Base + "/settings/instructor-ban";
+                public const string LearnerDevicePolicy = Admin.Base + "/settings/learner-device-policy";
+            }
+
+            public static class LearnerDevices
+            {
+                public const string Base = Admin.Base + "/learners/{learnerId:guid}/devices";
+                public const string GetAll = "";
+                public const string DeleteById = "{deviceId:guid}";
+                public const string ResetAll = "";
             }
         }
 
