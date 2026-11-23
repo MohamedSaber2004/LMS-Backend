@@ -2,10 +2,43 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using LMS.API.Controllers.V1;
 using LMS.API.Middlewares;
 
 namespace LMS.API.Swagger
 {
+    public class DeviceIdHeaderOperationFilter : IOperationFilter
+    {
+        public void Apply(OpenApiOperation operation, OperationFilterContext context)
+        {
+            if (context.MethodInfo.DeclaringType != typeof(AuthenticationController)
+                || !string.Equals(context.MethodInfo.Name, nameof(AuthenticationController.Login), StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            operation.Parameters ??= new List<OpenApiParameter>();
+
+            if (operation.Parameters.Any(p => string.Equals(p.Name, "X-Device-Id", StringComparison.OrdinalIgnoreCase)))
+            {
+                return;
+            }
+
+            operation.Parameters.Add(new OpenApiParameter
+            {
+                Name = "X-Device-Id",
+                In = ParameterLocation.Header,
+                Required = false,
+                Description = "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it.",
+                Schema = new OpenApiSchema
+                {
+                    Type = "string",
+                    Format = "uuid"
+                }
+            });
+        }
+    }
+
     public class AcceptLanguageHeaderOperationFilter : IOperationFilter
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)

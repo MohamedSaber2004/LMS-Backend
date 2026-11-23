@@ -20,6 +20,12 @@ namespace LMS.API.Swagger
             return options;
         }
 
+        public static SwaggerGenOptions AddDeviceIdHeader(this SwaggerGenOptions options)
+        {
+            options.OperationFilter<DeviceIdHeaderOperationFilter>();
+            return options;
+        }
+
         public static SwaggerGenOptions AddDayOfWeekQueryNames(this SwaggerGenOptions options)
         {
             options.ParameterFilter<DayOfWeekQueryParameterFilter>();

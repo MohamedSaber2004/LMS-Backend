@@ -380,7 +380,7 @@ namespace LMS.API
 
             builder.Services.AddSwaggerGen(options =>
             {
-                options.AddAcceptLanguageHeader().AddTimeZoneHeaders().AddDayOfWeekQueryNames().IncludeApiXmlComments().AddJwtBearerSecurity().AddApiResponseExamples();
+                options.AddAcceptLanguageHeader().AddTimeZoneHeaders().AddDeviceIdHeader().AddDayOfWeekQueryNames().IncludeApiXmlComments().AddJwtBearerSecurity().AddApiResponseExamples();
                 options.SupportNonNullableReferenceTypes();
                 options.SchemaFilter<RequiredFieldsSchemaFilter>();
                 options.DocumentFilter<RequiredFieldsDocumentFilter>();
