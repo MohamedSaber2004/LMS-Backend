@@ -18999,7 +18999,7 @@
           {
             "name": "X-Device-Id",
             "in": "header",
-            "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it.",
+            "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account.",
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -20166,7 +20166,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "Refresh an expired access token using a valid refresh token.",
+        "summary": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
         "parameters": [
           {
             "name": "Accept-Language",
@@ -20187,6 +20187,15 @@
             "schema": {
               "type": "string",
               "default": "Africa/Cairo"
+            }
+          },
+          {
+            "name": "X-Device-Id",
+            "in": "header",
+            "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -20282,6 +20291,25 @@
                     "summary": "Example",
                     "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
                   }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
                 }
               }
             }

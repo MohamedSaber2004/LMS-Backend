@@ -37315,7 +37315,7 @@
               {
                 "key": "X-Device-Id",
                 "value": "00000000-0000-0000-0000-000000000000",
-                "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
               },
               {
                 "key": "Content-Type",
@@ -37367,7 +37367,7 @@
                   {
                     "key": "X-Device-Id",
                     "value": "00000000-0000-0000-0000-000000000000",
-                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -37429,7 +37429,7 @@
                   {
                     "key": "X-Device-Id",
                     "value": "00000000-0000-0000-0000-000000000000",
-                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -37491,7 +37491,7 @@
                   {
                     "key": "X-Device-Id",
                     "value": "00000000-0000-0000-0000-000000000000",
-                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -37553,7 +37553,7 @@
                   {
                     "key": "X-Device-Id",
                     "value": "00000000-0000-0000-0000-000000000000",
-                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -37615,7 +37615,7 @@
                   {
                     "key": "X-Device-Id",
                     "value": "00000000-0000-0000-0000-000000000000",
-                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -39785,7 +39785,7 @@
           ]
         },
         {
-          "name": "Refresh an expired access token using a valid refresh token.",
+          "name": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
           "request": {
             "method": "POST",
             "header": [
@@ -39798,6 +39798,11 @@
                 "key": "X-TimeZone-Id",
                 "value": "Africa/Cairo",
                 "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "X-Device-Id",
+                "value": "00000000-0000-0000-0000-000000000000",
+                "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
               },
               {
                 "key": "Content-Type",
@@ -39819,7 +39824,7 @@
               "query": [],
               "variable": []
             },
-            "description": "Refresh an expired access token using a valid refresh token.",
+            "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"refreshToken\": \"string\"\n}",
@@ -39847,6 +39852,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -39866,7 +39876,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Refresh an expired access token using a valid refresh token.",
+                "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"refreshToken\": \"string\"\n}",
@@ -39904,6 +39914,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -39923,7 +39938,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Refresh an expired access token using a valid refresh token.",
+                "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"refreshToken\": \"string\"\n}",
@@ -39961,6 +39976,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -39980,7 +40000,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Refresh an expired access token using a valid refresh token.",
+                "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"refreshToken\": \"string\"\n}",
@@ -40003,7 +40023,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "name": "500 Server error - application/json",
+              "name": "403 Forbidden",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -40016,6 +40036,11 @@
                     "key": "X-TimeZone-Id",
                     "value": "Africa/Cairo",
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
                   },
                   {
                     "key": "Content-Type",
@@ -40037,7 +40062,69 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Refresh an expired access token using a valid refresh token.",
+                "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/authentication/refresh-token",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "authentication",
+                    "refresh-token"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Refresh an expired access token using a valid refresh token. A learner with an active\r\nsubscription must send the `X-Device-Id` header of a device that is still registered\r\nfor the account; a device removed by an administrator is refused and the refresh token is revoked.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"refreshToken\": \"string\"\n}",
