@@ -170,6 +170,7 @@ Content-Type: application/json
 **مفيش Body.** الـ URL لوحده كفاية.
 
 - السيرفر بيعلّم كل الرسائل الموجودة حاليًا في المحادثة كمقروءة.
+- كل رسالة مستلمة ولسه مقروءتش بيتحدث عليها عمود `ReadAt` في الداتابيز في نفس الطلب، والخادم بيرجع `isRead` لكل رسالة في كل الـ GETs والأحداث.
 - المرسل بيتعلّم له تلقائيًا كمقروء بعد الإرسال.
 - المستقبل لازم ينادي الـ endpoint ده أو `MarkRead` من الـ Hub عند فتح المحادثة/قراءتها.
 - الرد `ReadChangedDto` وفيه وقت آخر قراءة بالـ UTC.
@@ -262,6 +263,7 @@ Authorization: Bearer <token>
 | `attachmentUrl` | string? | مسار المرفق |
 | `attachmentName` | string? | اسم المرفق |
 | `sentAt` | string | وقت محلي في GET، وUTC بـ `Z` في الأحداث وردود POST |
+| `isRead` | bool | هل الطرف الآخر قرأ الرسالة (بيتحدث من `MarkRead` ويفضل ظاهر بعد أي reload) |
 
 ### `ReadChangedDto`
 

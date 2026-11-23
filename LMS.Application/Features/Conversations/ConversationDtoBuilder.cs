@@ -173,7 +173,8 @@ namespace LMS.Application.Features.Conversations
                 MediaKind = message.MediaKind,
                 AttachmentUrl = message.AttachmentUrl,
                 AttachmentName = message.AttachmentName,
-                SentAt = DateTimeHelper.Format(message.CreatedAt, zone)
+                SentAt = DateTimeHelper.Format(message.CreatedAt, zone),
+                IsRead = message.ReadAt.HasValue
             };
         }
 

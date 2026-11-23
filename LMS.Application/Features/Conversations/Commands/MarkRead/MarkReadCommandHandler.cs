@@ -61,6 +61,17 @@ namespace LMS.Application.Features.Conversations.Commands.MarkRead
                 .Where(message => message.ConversationId == request.ConversationId)
                 .MaxAsync(message => (DateTime?)message.CreatedAt, cancellationToken);
 
+            var readAt = DateTime.UtcNow;
+
+            await _context.ConversationMessages
+                .Where(message => message.ConversationId == request.ConversationId
+                                  && message.SenderUserId != readerUserId
+                                  && message.ReadAt == null)
+                .ExecuteUpdateAsync(
+                    setters => setters.SetProperty(
+                        message => message.ReadAt, (DateTime?)readAt),
+                    cancellationToken);
+
             if (!latestMessageAt.HasValue
                 || (currentLastReadAt.HasValue && latestMessageAt.Value <= currentLastReadAt.Value))
             {

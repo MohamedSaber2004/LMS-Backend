@@ -23,6 +23,7 @@ namespace LMS.Application.Features.Conversations.DTOs
         public string? AttachmentUrl { get; set; }
         public string? AttachmentName { get; set; }
         public string SentAt { get; set; } = string.Empty;
+        public bool IsRead { get; set; }
     }
 
     public class ConversationDto

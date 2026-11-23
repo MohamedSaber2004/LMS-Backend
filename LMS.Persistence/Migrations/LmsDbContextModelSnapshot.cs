@@ -580,6 +580,9 @@ namespace LMS.Persistence.Migrations
                     b.Property<int?>("MediaKind")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<Guid>("SenderUserId")
                         .HasColumnType("uniqueidentifier");
 

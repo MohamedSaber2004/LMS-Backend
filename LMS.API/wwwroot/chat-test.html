@@ -104,6 +104,7 @@
     .win-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .win-sub { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .win-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); flex: none; }
+    .win-actions { display: flex; align-items: center; gap: 8px; flex: none; }
     .win-status .dot { width: 9px; height: 9px; border-radius: 50%; background: #475569; }
     .win-status.ok .dot { background: var(--accent); box-shadow: 0 0 6px rgba(0, 168, 132, .8); }
     .win-status.warn .dot { background: #f59e0b; }
@@ -325,6 +326,8 @@
         <li>Online: النقطة الخضراء في القائمة والهيد بتيجي من isOnline وقت آخر GetConversations/GetConversation.</li>
         <li>Reconnect: بعد أي إعادة اتصال (تلقائي أو زر "اتصال") الصفحة بتعمل Join وتحميل للمحادثة المفتوحة + تنفيذ أي MarkRead كان مؤجل.</li>
         <li>اقطع النت عند B وأنت في المحادثة، ابعت من A، ورجّع النت: أول ما الاتصال يرجع القراءة بتتسجل في الداتابيز (hub، ولو فشل REST fallback)، ومفيش قراءة بتضيع.</li>
+        <li>زر "خروج" في هيدر الجلسة: بيقطع الاتصال، يلغي الجلسة من السيرفر، ويرجعك لشاشة الدخول — تقدر تعمل login تاني فورًا. وأنت مفصول: مفيش رسايل جديدة، مفيش فتح محادثات، وكل الناس بيظهروا غير متصلين.</li>
+        <li>أغلق المحادثة وافتحها تاني: علامات ✓✓ بترجع زي ما هي لأن حالة القراءة محفوظة على كل رسالة (ReadAt) وراجعة في isRead.</li>
         <li>حالات مرفوضة: رسالة فاضية، نص أطول من 2000، مستخدم غير مشارك (403/404)، learner↔learner.</li>
         <li>REST fallback من لوحة الاختبار — خد بالك: 5 طلبات/دقيقة لكل IP و login 3/دقيقة (429).</li>
       </ol>
@@ -332,7 +335,7 @@
         <li>MessageReceived + ReadChanged بيتبعتوا لمجموعة المحادثة (لازم Join لكل اتصال).</li>
         <li>ConversationStarted + UnreadChanged بيتبعتوا لمجموعة المستخدم (كل أجهزة/تابس المستخدم).</li>
         <li>ConversationUpdated بيتبعت لكل مشارك على حدة بعد كل رسالة.</li>
-        <li>علامات ✓✓ بتشتغل live فقط (ReadChanged)، مفيش بيانات قراءة تاريخية في الـ DTOs.</li>
+        <li>علامات ✓✓ بتتحدث لحظيًا من ReadChanged، وبتفضل ظاهرة بعد أي reload لأن الخادم بيرجع isRead لكل رسالة (ReadAt في الداتابيز).</li>
         <li>SignalR بيطالب بعدد arguments مطابق تمامًا لباراميترات الـ Hub — الباراميترات الاختيارية لازم تتبعت null صريحة (SendMessage = 5 args دائمًا).</li>
         <li>Presence: الباك إند مش بيبعت push لحالة isOnline (بتتحسب وقت الاستعلام). الصفحة بتعرض اتصال الطرف اللحظي محليًا، وبتعيد GetConversations عند أي تغيّر اتصال — جرّب "قطع الاتصال" وراقب النافذة التانية.</li>
         <li>سهم الرجوع في هيدر المحادثة بيرجعك للقائمة من غير Leave — لسه عضو في مجموعة المحادثة وبتستقبل MessageReceived.</li>
@@ -828,6 +831,7 @@
 
             $(side + '-auth-view').hidden = true;
             $(side + '-chat-view').hidden = false;
+            $(side + '-logout').hidden = false;
             renderMe(side);
             autoFillCounterparts();
             await connect(side);
@@ -963,6 +967,54 @@
         notifyPeerPresenceChanged(side);
       }
 
+      async function logout(side) {
+        var session = sessions[side];
+
+        if (session.token) {
+          try {
+            await rest(side, '/api/v1/authentication/logout', { method: 'POST', body: {} });
+            addLog(side, 'ok', 'Logout ✓ — الجلسة اتلغت من السيرفر', null);
+          } catch (error) {
+            addLog(side, 'warn', 'Logout REST فشل — بنكمل مسح الجلسة محليًا',
+              String((error && error.message) || error));
+          }
+        }
+
+        var connection = session.connection;
+        session.connection = null;
+        session.manualStop = true;
+        if (connection) { try { await connection.stop(); } catch (e) { /* ignore */ } }
+
+        session.token = null;
+        session.user = null;
+        session.sending = false;
+        session.activeId = null;
+        session.pendingAttachment = null;
+        session.conversations = new Map();
+        session.messages = new Map();
+        session.msgPage = new Map();
+        session.hasMore = new Map();
+        session.readIds = new Set();
+        session.readRequests = new Set();
+        session.pendingReads = new Set();
+
+        $(side + '-email').value = '';
+        $(side + '-password').value = '';
+        $(side + '-new-form').hidden = true;
+        $(side + '-drawer').hidden = true;
+        $(side + '-messages').innerHTML = '';
+        $(side + '-chat-view').hidden = true;
+        $(side + '-auth-view').hidden = false;
+        $(side + '-logout').hidden = true;
+
+        setConn(side, '', 'غير متصل');
+        renderMe(side);
+        renderConvList(side);
+        renderChatHead(side);
+        updateComposer(side);
+        notifyPeerPresenceChanged(side);
+      }
+
       function peerOf(conv, session) {
         var meId = session.user && session.user.userId;
         var participants = conv.participants || [];
@@ -980,6 +1032,7 @@
       // Server-side isOnline is only computed at query time (no presence push).
       // For the two on-page sessions we can derive presence from the live connection.
       function peerOnline(session, peer) {
+        if (!connectedState(session)) return false;
         var other = counterpartSession(session);
         if (other && other.user && peer && peer.userId === other.user.userId) {
           return connectedState(other);
@@ -1127,6 +1180,12 @@
 
       async function openConversation(side, conversationId) {
         var session = sessions[side];
+        if (!connectedState(session)) {
+          showToast(side, 'الجلسة غير متصلة — مفيش رسايل جديدة هتتحمل', true);
+          addLog(side, 'warn', 'محاولة فتح محادثة بدون اتصال — اترفضت', null);
+          return;
+        }
+
         session.activeId = conversationId;
         $(side + '-new-form').hidden = true;
 
@@ -1259,7 +1318,8 @@
         var meta = el('div', 'msg-meta');
         meta.append(el('span', 'msg-time', formatTime(message.sentAt)));
         if (mine) {
-          meta.append(el('span', 'ticks' + (session.readIds.has(message.id) ? ' read' : ''), '✓✓'));
+          var read = !!message.isRead || session.readIds.has(message.id);
+          meta.append(el('span', 'ticks' + (read ? ' read' : ''), '✓✓'));
         }
         bubble.append(meta);
 
@@ -1334,7 +1394,10 @@
             if (payload.userId !== meId) {
               var messages = session.messages.get(payload.conversationId) || [];
               messages.forEach(function (m) {
-                if (m.senderUserId === meId) session.readIds.add(m.id);
+                if (m.senderUserId === meId) {
+                  session.readIds.add(m.id);
+                  m.isRead = true;
+                }
               });
               if (session.activeId === payload.conversationId) renderMessages(side, false);
             }
@@ -1564,7 +1627,10 @@
           + '        <div class="win-sub" id="' + p + '-me-sub">' + roleHint + '</div>'
           + '      </div>'
           + '    </div>'
-          + '    <div class="win-status" id="' + p + '-conn"><span class="dot"></span><span class="win-status-text">غير متصل</span></div>'
+          + '    <div class="win-actions">'
+          + '      <div class="win-status" id="' + p + '-conn"><span class="dot"></span><span class="win-status-text">غير متصل</span></div>'
+          + '      <button class="btn btn-ghost btn-sm" id="' + p + '-logout" type="button" hidden>خروج</button>'
+          + '    </div>'
           + '  </header>'
 
           + '  <div class="auth-view" id="' + p + '-auth-view">'
@@ -1710,6 +1776,7 @@
         });
         $(side + '-connect').addEventListener('click', function () { connect(side); });
         $(side + '-disconnect').addEventListener('click', function () { disconnect(side); });
+        $(side + '-logout').addEventListener('click', function () { logout(side); });
 
         $(side + '-rest-list').addEventListener('click', function () {
           guarded(side, 'فشل جلب المحادثات', async function () {

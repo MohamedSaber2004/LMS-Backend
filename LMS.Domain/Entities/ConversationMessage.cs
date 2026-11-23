@@ -16,6 +16,8 @@ namespace LMS.Domain.Entities
         public string? AttachmentUrl { get; private set; }
         public string? AttachmentName { get; private set; }
 
+        public DateTime? ReadAt { get; private set; }
+
         public static ConversationMessage Create(
             Guid conversationId,
             Guid senderUserId,
