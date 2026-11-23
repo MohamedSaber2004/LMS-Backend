@@ -125,6 +125,7 @@ namespace LMS.API.Routes.V1
                 public const string GetById = "{id:guid}";
                 public const string Reviews = "{id:guid}/reviews";
                 public const string Schedule = "{id:guid}/schedule";
+                public const string ScheduleSegments = "{id:guid}/schedule/segments";
             }
 
             public static class Packages

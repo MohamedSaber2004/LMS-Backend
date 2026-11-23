@@ -46,6 +46,7 @@ using LMS.Application.Features.Sessions.Commands.DeclineReschedule;
 using LMS.Application.Features.Sessions.Commands.JoinGroupSession;
 using LMS.Application.Features.Sessions.Commands.RequestReschedule;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
+using LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments;
 using LMS.Application.Features.Sessions.Commands.WithdrawReschedule;
 using LMS.Application.Features.Sessions.Queries.GetGroupSessions;
 using LMS.Application.Features.Sessions.Queries.GetLearnerRescheduleRequests;
@@ -180,6 +181,7 @@ namespace LMS.Application
             services.AddTransient<IValidator<GetMyBookingsQuery>, GetMyBookingsQueryValidator>();
             services.AddTransient<IValidator<GetSessionByIdQuery>, GetSessionByIdQueryValidator>();
             services.AddTransient<IValidator<GetBookableSlotsQuery>, GetBookableSlotsQueryValidator>();
+            services.AddTransient<IValidator<GetTeacherScheduleSegmentsQuery>, GetTeacherScheduleSegmentsQueryValidator>();
             services.AddTransient<IValidator<CreateBookingCommand>, CreateBookingCommandValidator>();
             services.AddTransient<IValidator<JoinGroupSessionCommand>, JoinGroupSessionCommandValidator>();
             services.AddTransient<IValidator<GetGroupSessionsQuery>, GetGroupSessionsQueryValidator>();

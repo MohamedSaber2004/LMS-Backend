@@ -239,6 +239,7 @@
     "RequestedTimeBlocked": "{0} UTC on {1} cannot be booked: {2}.",
     "SlotNotFound": "There is no longer a bookable availability window for this instructor at the selected time.",
     "NoAvailabilityOnDate": "This instructor has no open availability window on {0} UTC, so nothing can be booked that day.",
+    "TeacherScheduleRetrieved": "Teacher schedule retrieved successfully.",
     "DateRangeRequired": "Both the start and the end date are required.",
     "DateRangeInvalid": "The date range must end on or after the date it starts.",
     "DateRangeTooLarge": "The date range cannot exceed {0} days.",

@@ -8,6 +8,7 @@ using LMS.Application.Features.Onboarding.Queries.GetInstructorReviews;
 using LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Features.Sessions.Queries.GetBookableSlots;
+using LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -90,6 +91,33 @@ namespace LMS.API.Controllers.V1
             CancellationToken cancellationToken)
         {
             var query = new GetBookableSlotsQuery
+            {
+                InstructorId = id,
+                From = from,
+                To = to
+            };
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Split the teacher's open availability windows, day by day, into booked and free segments.
+        /// A booked segment spans the confirmed session plus its break buffer. Closed windows are not
+        /// returned, every value is the plain stored instant, and the caller's time zone id is sent in
+        /// the timezoneid response header.
+        /// </summary>
+        [HttpGet(ApiRoutes.Learner.Teachers.ScheduleSegments)]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(ApiResponse<TeacherScheduleDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetScheduleSegments(
+            [FromRoute] Guid id,
+            [FromQuery] DateOnly from,
+            [FromQuery] DateOnly to,
+            CancellationToken cancellationToken)
+        {
+            var query = new GetTeacherScheduleSegmentsQuery
             {
                 InstructorId = id,
                 From = from,

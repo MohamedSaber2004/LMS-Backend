@@ -287,6 +287,7 @@ namespace LMS.Application.Localization
             public const string RescheduleRequestsRetrieved = "Sessions.RescheduleRequestsRetrieved";
             public const string ParticipantsRetrieved = "Sessions.ParticipantsRetrieved";
             public const string SlotsRetrieved = "Sessions.SlotsRetrieved";
+            public const string TeacherScheduleRetrieved = "Sessions.TeacherScheduleRetrieved";
             public const string SessionsRetrieved = "Sessions.SessionsRetrieved";
             public const string SessionRetrieved = "Sessions.SessionRetrieved";
             public const string BookingsRetrieved = "Sessions.BookingsRetrieved";
