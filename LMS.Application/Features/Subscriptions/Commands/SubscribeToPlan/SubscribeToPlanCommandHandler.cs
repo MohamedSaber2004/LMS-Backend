@@ -1,5 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Extensions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
@@ -9,6 +10,7 @@ using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
@@ -19,15 +21,18 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
     {
         private readonly ILmsDbContext _context;
         private readonly ICurrentUserService _currentUserService;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IStringLocalizer<Messages> _localizer;
 
         public SubscribeToPlanCommandHandler(
             ILmsDbContext context,
             ICurrentUserService currentUserService,
+            UserManager<ApplicationUser> userManager,
             IStringLocalizer<Messages> localizer)
         {
             _context = context;
             _currentUserService = currentUserService;
+            _userManager = userManager;
             _localizer = localizer;
         }
 
@@ -52,6 +57,14 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
             }
 
             var now = DateTime.UtcNow;
+
+            var hadActiveSubscription = await _context.LearnerSubscriptions
+                .AsNoTracking()
+                .AnyAsync(item => item.LearnerId == learnerId
+                    && item.Status == SubscriptionStatus.Active
+                    && item.StartsAtUtc <= now
+                    && item.EndsAtUtc > now,
+                    cancellationToken);
 
             var subscription = await _context.LearnerSubscriptions
                 .Include(item => item.Category)
@@ -82,6 +95,18 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
             }
 
             await _context.SaveChangesAsync(cancellationToken);
+
+            // Becoming active must start from a clean session state: sessions opened while unsubscribed bypass the device cap.
+            if (!hadActiveSubscription)
+            {
+                var user = await _userManager.FindByIdAsync(_currentUserService.UserId.ToString())
+                    ?? throw new UnAuthorizedException();
+
+                user.IncrementTokenVersion();
+                await _userManager.UpdateAsync(user);
+                await _context.RevokeAllRefreshTokensAsync(user.Id, cancellationToken);
+                await _context.SaveChangesAsync(cancellationToken);
+            }
 
             var categoryName =
                 subscription.CategoryId == plan.CategoryId || !subscription.CategoryId.HasValue

@@ -21,6 +21,11 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
                 .NotEmpty()
                 .WithMessage(localizer[LocalizationKeys.Authentication.RefreshTokenRequired].Value);
 
+            RuleFor(x => x.DeviceId)
+                .Must(deviceId => Guid.TryParse(deviceId, out _))
+                .When(x => !string.IsNullOrWhiteSpace(x.DeviceId))
+                .WithMessage(localizer[LocalizationKeys.Authentication.DeviceIdInvalid].Value);
+
             RuleFor(x => x)
                 .CustomAsync(async (command, _, cancellationToken) =>
                 {

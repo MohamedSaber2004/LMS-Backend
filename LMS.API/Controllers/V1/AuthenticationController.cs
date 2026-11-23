@@ -139,7 +139,9 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
-        /// Refresh an expired access token using a valid refresh token.
+        /// Refresh an expired access token using a valid refresh token. A learner with an active
+        /// subscription must send the <c>X-Device-Id</c> header of a device that is still registered
+        /// for the account; a device removed by an administrator is refused and the refresh token is revoked.
         /// </summary>
         /// <param name="command"></param>
         /// <param name="cancellationToken"></param>
@@ -149,8 +151,10 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<AuthResponseDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command, CancellationToken cancellationToken)
         {
+            command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }

@@ -11,8 +11,15 @@ namespace LMS.API.Swagger
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)
         {
-            if (context.MethodInfo.DeclaringType != typeof(AuthenticationController)
-                || !string.Equals(context.MethodInfo.Name, nameof(AuthenticationController.Login), StringComparison.Ordinal))
+            if (context.MethodInfo.DeclaringType != typeof(AuthenticationController))
+            {
+                return;
+            }
+
+            var isLogin = string.Equals(context.MethodInfo.Name, nameof(AuthenticationController.Login), StringComparison.Ordinal);
+            var isRefresh = string.Equals(context.MethodInfo.Name, nameof(AuthenticationController.RefreshToken), StringComparison.Ordinal);
+
+            if (!isLogin && !isRefresh)
             {
                 return;
             }
@@ -29,7 +36,7 @@ namespace LMS.API.Swagger
                 Name = "X-Device-Id",
                 In = ParameterLocation.Header,
                 Required = false,
-                Description = "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it.",
+                Description = "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it. On refresh, a subscribed learner must send the header of a device that is still registered for the account.",
                 Schema = new OpenApiSchema
                 {
                     Type = "string",

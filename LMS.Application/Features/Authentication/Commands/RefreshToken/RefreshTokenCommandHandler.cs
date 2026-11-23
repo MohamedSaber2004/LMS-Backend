@@ -45,6 +45,18 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
             var user = await _userManager.FindByIdAsync(storedToken.UserId.ToString())
                 ?? throw new UnAuthorizedException();
 
+            try
+            {
+                await DeviceLimitPolicy.EnsureRefreshDeviceAllowedAsync(
+                    _context, user.Id, request.DeviceId, DateTime.UtcNow, cancellationToken);
+            }
+            catch (ForbiddenException)
+            {
+                storedToken.Revoke();
+                await _context.SaveChangesAsync(cancellationToken);
+                throw;
+            }
+
             storedToken.Revoke();
 
             var roles = await _userManager.GetRolesAsync(user);

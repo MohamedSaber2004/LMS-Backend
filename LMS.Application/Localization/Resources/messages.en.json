@@ -70,6 +70,7 @@
     "DeviceLimitReached": "Sign-in was refused because this account is already active on the maximum of {0} devices. Use one of the registered devices, or contact support to replace a device.",
     "DeviceIdRequired": "A device identifier is required to sign in. The app must send the 'X-Device-Id' header with the GUID stored on this device.",
     "DeviceIdInvalid": "The 'X-Device-Id' header must contain a valid GUID.",
+    "DeviceNotRegistered": "This device is no longer registered for the account. Sign in again on this device.",
     "OtpSentSuccess": "Verification code has been sent to your email.",
     "OtpResentSuccess": "A new verification code has been sent to your email.",
     "OtpRateLimited": "Please wait {0} seconds before requesting another verification code.",
