@@ -18995,6 +18995,15 @@
               "type": "string",
               "default": "Africa/Cairo"
             }
+          },
+          {
+            "name": "X-Device-Id",
+            "in": "header",
+            "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
@@ -45268,10 +45277,6 @@
           },
           "password": {
             "type": "string"
-          },
-          "deviceId": {
-            "type": "string",
-            "nullable": true
           }
         },
         "additionalProperties": false

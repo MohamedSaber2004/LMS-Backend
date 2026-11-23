@@ -37313,6 +37313,11 @@
                 "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
               },
               {
+                "key": "X-Device-Id",
+                "value": "00000000-0000-0000-0000-000000000000",
+                "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json",
                 "description": ""
@@ -37335,7 +37340,7 @@
             "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+              "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -37360,6 +37365,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -37382,7 +37392,7 @@
                 "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37417,6 +37427,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -37439,7 +37454,7 @@
                 "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37474,6 +37489,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -37496,7 +37516,7 @@
                 "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37531,6 +37551,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -37553,7 +37578,7 @@
                 "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37588,6 +37613,11 @@
                     "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
                   },
                   {
+                    "key": "X-Device-Id",
+                    "value": "00000000-0000-0000-0000-000000000000",
+                    "description": "GUID generated once on the device and stored there (e.g. 11111111-2222-4333-8444-555555555555). Required when the signing-in learner has an active subscription: at most 2 registered devices. Logging out does not free a device slot; a device stops counting after the configured inactivity window or when an administrator removes it."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json",
                     "description": ""
@@ -37610,7 +37640,7 @@
                 "description": "Login a user and return an authentication token. A learner with an active subscription\r\nis limited to 2 distinct devices (identified by the `X-Device-Id` header holding a\r\nGUID stored on the device): when both slots are active, a third device is refused.\r\nLogging out does not free a device slot; a device stops counting after the configured\r\ninactivity window, or an administrator removes it.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"deviceId\": \"string\"\n}",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
