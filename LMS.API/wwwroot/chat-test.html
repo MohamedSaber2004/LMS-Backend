@@ -204,6 +204,24 @@
     }
     .attach-chip .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .attach-chip .x { cursor: pointer; color: var(--muted); background: none; border: 0; font-size: 14px; line-height: 1; padding: 0 2px; }
+    .icon-btn.rec-active { color: #ef4444; background: rgba(239, 68, 68, .12); }
+    .rec-strip {
+      display: flex; align-items: center; gap: 10px; max-width: 100%;
+      background: rgba(239, 68, 68, .08); border: 1px solid rgba(239, 68, 68, .35);
+      border-radius: 9px; padding: 8px 12px;
+    }
+    .rec-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #ef4444; flex: none;
+      animation: recPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: .35; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .rec-time { font-size: 13px; direction: ltr; color: #fecaca; font-variant-numeric: tabular-nums; }
+    .rec-strip .spacer { flex: 1; }
+    .btn-rec { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .btn-rec:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; }
 
     .drawer {
       position: absolute; inset-inline: 0; bottom: 0; height: 62%;
@@ -321,6 +339,7 @@
         <li>B من لوحة الاختبار → LeaveConversation و A يبعت → B من غير Bubble لكن ConversationUpdated + UnreadChanged بيوصلوا (فرق conversation group عن user group).</li>
         <li>B يفتح المحادثة تاني (Join تلقائي) و A يبعت صورة من زر المرفق: الرفع REST ثم الإرسال Hub — الصورة تظهر عند B.</li>
         <li>جرّب مستند (MediaKind=3) — الاسم بيتملى من الملف تلقائيًا.</li>
+        <li>سجّل صوت من زرار المايك في الـ composer: اسمح بالمايك → نقطة حمراء + عدّاد → «إيقاف وإرسال» — التسجيل بيترفع (MediaType=2) وبيتبعت تلقائي كرسالة MediaKind=2، والطرف التاني بيشغله من الـ bubble أو العارض. «إلغاء» بيرمي التسجيل من غير إرسال.</li>
         <li>اضغط على أي صورة → عارض كامل: عجلة الماوس أو +/− للتكبير، سحب للتحريك، دبل كليك 2.5x، 0 إعادة ضبط، Esc إغلاق. الفيديو/الصوت ليهم زرار ⤢ لفتحهم في العارض.</li>
         <li>"تحميل رسائل أقدم" من أعلى المحادثة (Pagination — صفحة 1 = الأحدث).</li>
         <li>Online: النقطة الخضراء في القائمة والهيد بتيجي من isOnline وقت آخر GetConversations/GetConversation.</li>
@@ -339,6 +358,8 @@
         <li>SignalR بيطالب بعدد arguments مطابق تمامًا لباراميترات الـ Hub — الباراميترات الاختيارية لازم تتبعت null صريحة (SendMessage = 5 args دائمًا).</li>
         <li>Presence: الباك إند مش بيبعت push لحالة isOnline (بتتحسب وقت الاستعلام). الصفحة بتعرض اتصال الطرف اللحظي محليًا، وبتعيد GetConversations عند أي تغيّر اتصال — جرّب "قطع الاتصال" وراقب النافذة التانية.</li>
         <li>سهم الرجوع في هيدر المحادثة بيرجعك للقائمة من غير Leave — لسه عضو في مجموعة المحادثة وبتستقبل MessageReceived.</li>
+        <li>التسجيل بيطلع webm على Chrome/Edge/Firefox وm4a على Safari — السيرفر بيقبل الاتنين (webm ضمن امتدادات الصوت المسموحة).</li>
+        <li>إذن المايك شغال على HTTPS أو localhost بس — الصفحة من القرص (file://) زرار التسجيل هيرفض عشان الـ secure context.</li>
       </ul>
     </details>
 
@@ -970,6 +991,8 @@
       async function logout(side) {
         var session = sessions[side];
 
+        if (session.recording) cancelRecording(side);
+
         if (session.token) {
           try {
             await rest(side, '/api/v1/authentication/logout', { method: 'POST', body: {} });
@@ -988,6 +1011,7 @@
         session.token = null;
         session.user = null;
         session.sending = false;
+        session.recording = null;
         session.activeId = null;
         session.pendingAttachment = null;
         session.conversations = new Map();
@@ -1143,6 +1167,7 @@
 
       function closeConversation(side) {
         var session = sessions[side];
+        if (session.recording) cancelRecording(side);
         session.activeId = null;
         $(side + '-messages').innerHTML = '';
         renderConvList(side);
@@ -1152,11 +1177,13 @@
 
       function updateComposer(side) {
         var session = sessions[side];
+        var recording = !!session.recording;
         var ready = connectedState(session) && !!session.activeId && !session.sending;
 
-        $(side + '-input').disabled = !ready;
-        $(side + '-send').disabled = !ready;
-        $(side + '-attach').disabled = !connectedState(session) || !session.activeId;
+        $(side + '-input').disabled = !ready || recording;
+        $(side + '-send').disabled = !ready || recording;
+        $(side + '-attach').disabled = !connectedState(session) || !session.activeId || recording;
+        $(side + '-mic').disabled = !connectedState(session) || !session.activeId || session.sending || recording;
         $(side + '-input').placeholder = session.activeId ? 'اكتب رسالة…' : 'اختر محادثة الأول';
       }
 
@@ -1180,6 +1207,7 @@
 
       async function openConversation(side, conversationId) {
         var session = sessions[side];
+        if (session.recording) cancelRecording(side);
         if (!connectedState(session)) {
           showToast(side, 'الجلسة غير متصلة — مفيش رسايل جديدة هتتحمل', true);
           addLog(side, 'warn', 'محاولة فتح محادثة بدون اتصال — اترفضت', null);
@@ -1506,6 +1534,175 @@
         chip.hidden = false;
       }
 
+      function pickRecorderMime() {
+        if (typeof MediaRecorder.isTypeSupported !== 'function') return '';
+        var candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+        for (var i = 0; i < candidates.length; i++) {
+          if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+        }
+        return '';
+      }
+
+      function recordingExtension(mime) {
+        var type = String(mime || '').toLowerCase();
+        if (type.indexOf('webm') !== -1) return '.webm';
+        if (type.indexOf('ogg') !== -1) return '.ogg';
+        if (type.indexOf('mp4') !== -1 || type.indexOf('m4a') !== -1 || type.indexOf('aac') !== -1) return '.m4a';
+        return '.webm';
+      }
+
+      function formatDuration(ms) {
+        var seconds = Math.max(0, Math.floor(ms / 1000));
+        var minutes = Math.floor(seconds / 60);
+        return minutes + ':' + String(seconds % 60).padStart(2, '0');
+      }
+
+      function setRecordingUi(side, active) {
+        $(side + '-rec-strip').hidden = !active;
+        $(side + '-input').hidden = active;
+        $(side + '-mic').classList.toggle('rec-active', active);
+      }
+
+      function updateRecordingTimer(side, recording) {
+        var element = $(side + '-rec-time');
+        if (element) element.textContent = formatDuration(Date.now() - recording.startedAt);
+      }
+
+      async function startRecording(side) {
+        var session = sessions[side];
+        if (session.recording || session.sending) return;
+
+        if (!connectedState(session) || !session.activeId) {
+          showToast(side, 'افتح محادثة الأول', true);
+          return;
+        }
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function'
+          || typeof MediaRecorder === 'undefined') {
+          addLog(side, 'error', 'التسجيل مش مدعوم', {
+            mediaDevices: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+            mediaRecorder: typeof MediaRecorder !== 'undefined'
+          });
+          showToast(side, 'التسجيل محتاج متصفح حديث والصفحة على HTTPS', true);
+          return;
+        }
+
+        var stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (error) {
+          addLog(side, 'error', 'المايك اترفض', String((error && error.name) || '') + ' — '
+            + String((error && error.message) || error));
+          showToast(side, 'محتاج إذن المايك عشان تسجل', true);
+          return;
+        }
+
+        var mime = pickRecorderMime();
+        var recorder;
+        try {
+          recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        } catch (error) {
+          try {
+            recorder = new MediaRecorder(stream);
+          } catch (fallbackError) {
+            stream.getTracks().forEach(function (track) { track.stop(); });
+            addLog(side, 'error', 'فشل بدء المسجل', String((fallbackError && fallbackError.message) || fallbackError));
+            showToast(side, 'فشل بدء التسجيل', true);
+            return;
+          }
+        }
+
+        var recording = {
+          recorder: recorder,
+          stream: stream,
+          chunks: [],
+          mime: recorder.mimeType || mime || '',
+          startedAt: Date.now(),
+          ticker: null,
+          cancelled: false
+        };
+        session.recording = recording;
+
+        recorder.addEventListener('dataavailable', function (event) {
+          if (event.data && event.data.size > 0) recording.chunks.push(event.data);
+        });
+        recorder.addEventListener('stop', function () { onRecordingStopped(side, recording); });
+        recorder.addEventListener('error', function (event) {
+          addLog(side, 'error', 'خطأ في المسجل', String((event && event.error && event.error.message) || 'unknown'));
+          cancelRecording(side);
+        });
+
+        setRecordingUi(side, true);
+        updateRecordingTimer(side, recording);
+        recording.ticker = setInterval(function () { updateRecordingTimer(side, recording); }, 250);
+        try {
+          recorder.start(250);
+        } catch (error) {
+          clearInterval(recording.ticker);
+          stream.getTracks().forEach(function (track) { track.stop(); });
+          session.recording = null;
+          setRecordingUi(side, false);
+          updateComposer(side);
+          addLog(side, 'error', 'فشل بدء التسجيل', String((error && error.message) || error));
+          showToast(side, 'فشل بدء التسجيل', true);
+          return;
+        }
+        addLog(side, 'info', 'بدأ التسجيل', { mimeType: recording.mime || '(default)' });
+        updateComposer(side);
+      }
+
+      function cancelRecording(side) {
+        var recording = sessions[side].recording;
+        if (!recording) return;
+        recording.cancelled = true;
+        try { recording.recorder.stop(); } catch (error) { /* already stopped */ }
+      }
+
+      function finishRecording(side) {
+        var recording = sessions[side].recording;
+        if (!recording || recording.cancelled) return;
+        try { recording.recorder.stop(); } catch (error) { /* already stopped */ }
+      }
+
+      async function onRecordingStopped(side, recording) {
+        var session = sessions[side];
+        clearInterval(recording.ticker);
+        recording.stream.getTracks().forEach(function (track) { track.stop(); });
+        if (session.recording === recording) session.recording = null;
+        setRecordingUi(side, false);
+        updateComposer(side);
+
+        if (recording.cancelled) {
+          addLog(side, 'warn', 'اتلغى التسجيل — مفيش حاجة اتبعتت', null);
+          return;
+        }
+
+        var blob = new Blob(recording.chunks, { type: recording.recorder.mimeType || recording.mime || 'audio/webm' });
+        if (!blob.size) {
+          addLog(side, 'warn', 'التسجيل فاضي — مش هيتبعت', null);
+          showToast(side, 'التسجيل فاضي — جرّب تاني', true);
+          return;
+        }
+
+        var conversationId = session.activeId;
+        var extension = recordingExtension(blob.type);
+        var file = new File([blob], 'voice-' + Date.now() + extension, { type: blob.type || 'audio/webm' });
+        addLog(side, 'info', 'التسجيل خلص — هيرفع ويتبعت تلقائي', {
+          fileName: file.name,
+          sizeBytes: blob.size,
+          durationSeconds: Math.round((Date.now() - recording.startedAt) / 1000)
+        });
+
+        var uploaded = await uploadAttachment(side, file);
+        if (!uploaded) return;
+
+        if (session.activeId === conversationId) {
+          await sendCurrent(side);
+        } else {
+          addLog(side, 'warn', 'المحادثة اتغيرت أثناء الرفع — التسجيل اتحفظ في الـ chip ولسه محتاج إرسال يدوي', null);
+          showToast(side, 'ابعت التسجيل من زرار الإرسال', false);
+        }
+      }
+
       async function uploadAttachment(side, file) {
         var session = sessions[side];
         var kind = mediaKindFor(file);
@@ -1525,6 +1722,7 @@
           };
           addLog(side, 'ok', 'رفع الملف ✓', result);
           renderAttachChip(side);
+          return true;
         } catch (error) {
           session.pendingAttachment = null;
           renderAttachChip(side);
@@ -1532,6 +1730,7 @@
             ? { error: String(error.message || error), response: error.body }
             : String((error && error.message) || error));
           showToast(side, 'فشل رفع الملف', true);
+          return false;
         } finally {
           $(side + '-file').value = '';
         }
@@ -1667,9 +1866,19 @@
           + '        <button class="icon-btn" id="' + p + '-attach" title="إرفاق ملف" type="button">'
           + '          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>'
           + '        </button>'
+          + '        <button class="icon-btn" id="' + p + '-mic" title="تسجيل صوت" type="button">'
+          + '          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>'
+          + '        </button>'
           + '        <div class="composer-main">'
           + '          <div class="attach-chip" id="' + p + '-attach-chip" hidden></div>'
           + '          <textarea id="' + p + '-input" rows="1" dir="auto" placeholder="اختر محادثة الأول"></textarea>'
+          + '          <div class="rec-strip" id="' + p + '-rec-strip" hidden>'
+          + '            <span class="rec-dot"></span>'
+          + '            <span class="rec-time" id="' + p + '-rec-time">0:00</span>'
+          + '            <span class="spacer"></span>'
+          + '            <button class="btn btn-sm btn-ghost" id="' + p + '-rec-cancel" type="button">إلغاء</button>'
+          + '            <button class="btn btn-sm btn-rec" id="' + p + '-rec-stop" type="button">إيقاف وإرسال</button>'
+          + '          </div>'
           + '        </div>'
           + '        <button class="icon-btn send" id="' + p + '-send" title="إرسال" type="button">'
           + '          <svg viewBox="0 0 24 24" width="20" height="20" class="rtl-flip"><path fill="currentColor" d="M3 20l18-8L3 4v6l13 2-13 2z"/></svg>'
@@ -1738,6 +1947,10 @@
           var file = this.files && this.files[0];
           if (file) uploadAttachment(side, file);
         });
+
+        $(side + '-mic').addEventListener('click', function () { startRecording(side); });
+        $(side + '-rec-cancel').addEventListener('click', function () { cancelRecording(side); });
+        $(side + '-rec-stop').addEventListener('click', function () { finishRecording(side); });
 
         $(side + '-send').addEventListener('click', function () { sendCurrent(side); });
         $(side + '-input').addEventListener('keydown', function (event) {
@@ -1833,6 +2046,7 @@
             connection: null,
             autoRead: true,
             sending: false,
+            recording: null,
             conversations: new Map(),
             activeId: null,
             messages: new Map(),

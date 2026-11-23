@@ -8,7 +8,7 @@ namespace LMS.Infrastructure.Services.Attachments
 {
     public class AudioValidator : IAudioValidator
     {
-        private static readonly string[] AllowedExtensions = [".mp3", ".wav", ".ogg", ".m4a", ".aac"];
+        private static readonly string[] AllowedExtensions = [".mp3", ".wav", ".ogg", ".m4a", ".aac", ".webm"];
 
         private readonly IBaseFileService _baseFileService;
         private readonly IAttachmentCompressor _attachmentCompressor;
