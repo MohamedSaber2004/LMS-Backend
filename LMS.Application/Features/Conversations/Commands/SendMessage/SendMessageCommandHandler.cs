@@ -1,5 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Conversations.DTOs;
@@ -60,6 +61,13 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
 
             var attachmentUrl = Normalize(request.AttachmentUrl);
 
+            if (attachmentUrl is not null
+                && request.MediaKind.HasValue
+                && ConversationAttachmentPath.TryNormalize(attachmentUrl, request.MediaKind.Value, out var storedAttachmentUrl))
+            {
+                attachmentUrl = storedAttachmentUrl;
+            }
+
             var message = ConversationMessage.Create(
                 request.ConversationId,
                 senderUserId,
@@ -81,7 +89,7 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
                         participant => participant.LastReadAt, (DateTime?)message.CreatedAt),
                     cancellationToken);
 
-            var messageDto = ConversationDtoBuilder.MapMessage(message, null);
+            var messageDto = ConversationDtoBuilder.MapMessage(message, RequestTimeZoneContext.Current);
             await NotifyAsync(request.ConversationId, senderUserId, messageDto, CancellationToken.None);
 
             return Result<ConversationMessageDto>.Success(
@@ -117,7 +125,7 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
                 {
                     conversationDto = await ConversationDtoBuilder.BuildSingleAsync(
                         _context, _connections, participantUserId, conversationId,
-                        null, cancellationToken);
+                        RequestTimeZoneContext.Current, cancellationToken);
                 }
                 catch (Exception exception) when (exception is not OperationCanceledException)
                 {

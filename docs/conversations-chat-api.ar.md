@@ -146,7 +146,7 @@ Content-Type: application/json
 | `attachmentName` | string? | لازم لو `mediaKind=3` | الاسم الأصلي للملف، أقصى 255 حرف |
 
 - لازم `body` أو `attachmentUrl` (واحد على الأقل).
-- `attachmentUrl` لازم يكون ملف مرفوع فعلًا على السيرفر وتحت فولدر نفس `mediaKind`.
+- `attachmentUrl` لازم يكون ملف مرفوع فعلًا على السيرفر: إما بصيغة `{place}_{fileName}` زي ما رجع من `/attachments/upload`، أو بصيغة الفولدر `Images/{fileName}` — والاتنين لازم يكونوا تحت فولدر نفس `mediaKind`.
 - `conversationId` في الـ URL هو المصدر؛ أي قيمة في الـ body بتتجاهل.
 - الرسالة بترجع كـ `ConversationMessageDto`.
 
@@ -208,15 +208,17 @@ Authorization: Bearer <token>
    - `file`
    - `mediaType`: 0..3
    - `place`: **نفس رقم `mediaType`** (`0` للصور، `1` للفيديو، `2` للصوت، `3` للمستندات)
-2. الـ response بيرجع `data` نصي هو مسار الملف، مثال: `Images/9b2c...jpg`.
+2. الـ response بيرجع `data` نصي بصيغة `{place}_{fileName}`، مثال: `0_9b2c8f...jpg`.
 3. ابعت الرسالة بـ:
    - `mediaKind` = نفس الرقم
-   - `attachmentUrl` = المسار اللي رجع
+   - `attachmentUrl` = الـ `data` اللي رجع زي ما هو
    - `attachmentName` = الاسم الأصلي (إلزامي للمستند)
-4. لعرض الملف:
-   `https://lms-api.runasp.net/files/{attachmentUrl}`
+4. السيرفر بيحوّل المسار لصيغة `Images/{fileName}` قبل الحفظ، فالرسالة الراجعة من الـ API فيها:
+   `attachmentUrl = "Images/9b2c8f...jpg"`
+5. لعرض الملف استخدم `attachmentUrl` اللي جوه الرسالة:
+   `https://lms-api.runasp.net/files/{message.attachmentUrl}`
 
-> لو استخدمت `place` مختلف عن `mediaType`، الإرسال هيرفض لأن المسار مش تحت فولدر نفس النوع.
+> لو بعت `attachmentUrl` بصيغة `{place}_{fileName}` لازم الـ prefix يطابق `mediaKind`، وغير كده هيترفض. صيغة الفولدر `Images/{fileName}` مقبولة برضه طول ما الملف موجود تحت فولدر نفس النوع.
 
 ---
 
@@ -318,16 +320,16 @@ await connection.start();
 
 ```js
 // نص فقط
-await connection.invoke("SendMessage", conversationId, "أهلاً");
+await connection.invoke("SendMessage", conversationId, "أهلاً", null, null, null);
 
-// مرفق فقط
+// مرفق فقط — attachmentUrl هو data الراجع من /attachments/upload زي ما هو
 await connection.invoke(
-  "SendMessage", conversationId, null, 0, "Images/9b2c.jpg", null
+  "SendMessage", conversationId, null, 0, "0_9b2c.jpg", "photo.jpg"
 );
 
 // مستند (الاسم إلزامي)
 await connection.invoke(
-  "SendMessage", conversationId, null, 3, "Documents/cv.pdf", "cv.pdf"
+  "SendMessage", conversationId, null, 3, "3_9b2c.pdf", "cv.pdf"
 );
 
 // فتح المحادثة

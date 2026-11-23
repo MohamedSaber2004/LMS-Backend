@@ -4,7 +4,6 @@ using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Options;
-using LMS.Application.Common.Services;
 using LMS.Application.Localization;
 using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -111,7 +110,7 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
 
             var attachmentUrl = command.AttachmentUrl!.Trim();
 
-            if (!IsValidAttachmentPath(attachmentUrl, command.MediaKind.Value))
+            if (!ConversationAttachmentPath.TryNormalize(attachmentUrl, command.MediaKind.Value, out var storedPath))
             {
                 context.AddFailure(
                     nameof(SendMessageCommand.AttachmentUrl),
@@ -127,32 +126,12 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
                     _localizer[LocalizationKeys.Conversations.AttachmentNameRequired].Value);
             }
 
-            if (!_fileService.FileExists(attachmentUrl))
+            if (!_fileService.FileExists(storedPath))
             {
                 context.AddFailure(
                     nameof(SendMessageCommand.AttachmentUrl),
                     _localizer[LocalizationKeys.Conversations.AttachmentNotFound].Value);
             }
-        }
-
-        private static bool IsValidAttachmentPath(string attachmentUrl, MediaKind mediaKind)
-        {
-            if (string.IsNullOrWhiteSpace(attachmentUrl)
-                || attachmentUrl.Contains("..", StringComparison.Ordinal)
-                || attachmentUrl.Contains('\\')
-                || attachmentUrl.Contains("://", StringComparison.Ordinal)
-                || attachmentUrl.StartsWith('/'))
-            {
-                return false;
-            }
-
-            var folder = UploadPaths.GetPath((int)mediaKind)?.Trim('/');
-            if (string.IsNullOrWhiteSpace(folder))
-            {
-                return false;
-            }
-
-            return attachmentUrl.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase);
         }
     }
 }

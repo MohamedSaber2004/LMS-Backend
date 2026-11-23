@@ -1,5 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Conversations.DTOs;
@@ -125,7 +126,8 @@ namespace LMS.Application.Features.Conversations.Commands.StartConversation
             }
 
             var conversationDto = await ConversationDtoBuilder.BuildSingleAsync(
-                    _context, _connections, senderUserId, conversation.Id, null, cancellationToken)
+                    _context, _connections, senderUserId, conversation.Id,
+                    RequestTimeZoneContext.Current, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Conversations.NotFound);
 
             if (started)
@@ -135,7 +137,8 @@ namespace LMS.Application.Features.Conversations.Commands.StartConversation
                     var participantDto = participantUserId == senderUserId
                         ? conversationDto
                         : await ConversationDtoBuilder.BuildSingleAsync(
-                            _context, _connections, participantUserId, conversation.Id, null, CancellationToken.None);
+                            _context, _connections, participantUserId, conversation.Id,
+                            RequestTimeZoneContext.Current, CancellationToken.None);
 
                     if (participantDto is null)
                     {

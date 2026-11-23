@@ -165,7 +165,8 @@ namespace LMS.Application.Features.Conversations.Hubs
                     AttachmentUrl = attachmentUrl,
                     AttachmentName = attachmentName
                 },
-                Context.ConnectionAborted));
+                Context.ConnectionAborted),
+                ResolveTimeZone());
         }
 
         public Task<ApiResponse<ReadChangedDto>> MarkRead(Guid conversationId)
