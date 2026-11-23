@@ -18017,7 +18017,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "Login a user and return an authentication token.",
+        "summary": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
         "parameters": [
           {
             "name": "Accept-Language",
@@ -18115,6 +18115,25 @@
                     "summary": "Example",
                     "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
                   }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
                 }
               }
             }
@@ -38407,8 +38426,7 @@
           "durationDays",
           "includesBooks",
           "includesQuizzes",
-          "includesAiAgent",
-          "deviceLimit"
+          "includesAiAgent"
         ],
         "type": "object",
         "properties": {
@@ -38440,10 +38458,6 @@
           },
           "includesAiAgent": {
             "type": "boolean"
-          },
-          "deviceLimit": {
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -48574,7 +48588,6 @@
           "includesBooks",
           "includesQuizzes",
           "includesAiAgent",
-          "deviceLimit",
           "isActive"
         ],
         "type": "object",
@@ -48611,10 +48624,6 @@
           },
           "includesAiAgent": {
             "type": "boolean"
-          },
-          "deviceLimit": {
-            "type": "integer",
-            "format": "int32"
           },
           "isActive": {
             "type": "boolean"

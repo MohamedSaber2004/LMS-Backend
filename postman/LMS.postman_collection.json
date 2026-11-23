@@ -25187,7 +25187,7 @@
             "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+              "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -25234,7 +25234,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25291,7 +25291,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25348,7 +25348,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25405,7 +25405,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25462,7 +25462,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25519,7 +25519,7 @@
                 "description": "Create the monthly plan for a course category. Only one plan per category is allowed.\r\n`durationDays` defaults to 30; book/quiz/AI flags and `deviceLimit` describe\r\neverything the subscription unlocks.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0\n}",
+                  "raw": "{\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25585,7 +25585,7 @@
             "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -25639,7 +25639,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25703,7 +25703,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25767,7 +25767,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25831,7 +25831,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25895,7 +25895,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -25959,7 +25959,7 @@
                 "description": "Change a plan's category, price, duration, feature flags, device limit or visibility.\r\nDeactivating a plan hides it from learners; existing subscriptions keep their dates.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"deviceLimit\": 0,\n  \"isActive\": false\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"name\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"description\": \"string\",\n  \"price\": 0,\n  \"durationDays\": 0,\n  \"includesBooks\": false,\n  \"includesQuizzes\": false,\n  \"includesAiAgent\": false,\n  \"isActive\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -35574,7 +35574,7 @@
       "description": "",
       "item": [
         {
-          "name": "Login a user and return an authentication token.",
+          "name": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
           "request": {
             "method": "POST",
             "header": [
@@ -35608,7 +35608,7 @@
               "query": [],
               "variable": []
             },
-            "description": "Login a user and return an authentication token.",
+            "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
@@ -35655,7 +35655,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Login a user and return an authentication token.",
+                "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
@@ -35712,7 +35712,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Login a user and return an authentication token.",
+                "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
@@ -35732,6 +35732,63 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/authentication/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "authentication",
+                    "login"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
               "_postman_previewlanguage": "json"
             },
             {
@@ -35769,7 +35826,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Login a user and return an authentication token.",
+                "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
@@ -35826,7 +35883,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Login a user and return an authentication token.",
+                "description": "Login a user and return an authentication token. Each login creates a session; a learner\r\nwith an active subscription cannot sign in once the fixed limit of 2 devices is reached —\r\na session on another device must sign out first.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
