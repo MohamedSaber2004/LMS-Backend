@@ -76,6 +76,7 @@ namespace LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById
                 CompletedSessionsCount = instructor.CompletedSessionsCount,
                 VacationMode = instructor.VacationMode,
                 IsActive = instructor.User.IsActive,
+                IsBanned = instructor.BannedUntil.HasValue && instructor.BannedUntil.Value > DateTime.UtcNow,
                 BannedAt = instructor.BannedAt,
                 BanReason = instructor.BanReason,
                 BannedUntil = instructor.BannedUntil,

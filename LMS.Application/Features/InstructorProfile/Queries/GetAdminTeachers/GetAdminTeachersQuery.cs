@@ -70,6 +70,8 @@ namespace LMS.Application.Features.InstructorProfile.Queries.GetAdminTeachers
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
+            var now = DateTime.UtcNow;
+
             var items = instructors.Select(i => new AdminTeacherListItemDto
             {
                 InstructorId = i.Id,
@@ -87,6 +89,7 @@ namespace LMS.Application.Features.InstructorProfile.Queries.GetAdminTeachers
                 TotalReviews = i.TotalReviews,
                 CompletedSessionsCount = i.CompletedSessionsCount,
                 IsActive = i.User.IsActive,
+                IsBanned = i.BannedUntil.HasValue && i.BannedUntil.Value > now,
                 JoinedAtUtc = i.CreatedAt
             }).ToList();
 

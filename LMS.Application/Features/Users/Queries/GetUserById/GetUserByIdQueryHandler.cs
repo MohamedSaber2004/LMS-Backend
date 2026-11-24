@@ -52,6 +52,17 @@ namespace LMS.Application.Features.Users.Queries.GetUserById
                 user.Role = parsedRole;
             }
 
+            if (user.Role == UserType.Instructor)
+            {
+                var bannedUntil = await _context.Instructors
+                    .AsNoTracking()
+                    .Where(instructor => instructor.UserId == request.Id)
+                    .Select(instructor => instructor.BannedUntil)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                user.IsBanned = bannedUntil.HasValue && bannedUntil.Value > DateTime.UtcNow;
+            }
+
             return Result<UserDto>.Success(
                 user,
                 _localizer[LocalizationKeys.Users.UserRetrieved].Value);

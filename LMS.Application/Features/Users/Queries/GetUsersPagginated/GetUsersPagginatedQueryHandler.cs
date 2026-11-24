@@ -145,20 +145,23 @@ namespace LMS.Application.Features.Users.Queries.GetUsersPagginated
             var instructorProfiles = await _context.Instructors
                 .AsNoTracking()
                 .Where(instructor => instructorUserIds.Contains(instructor.UserId))
-                .Select(instructor => new { instructor.UserId, instructor.Id })
+                .Select(instructor => new { instructor.UserId, instructor.Id, instructor.BannedUntil })
                 .ToListAsync(cancellationToken);
 
-            var instructorIdLookup = instructorProfiles
+            var instructorLookup = instructorProfiles
                 .GroupBy(instructor => instructor.UserId)
                 .ToDictionary(
                     group => group.Key,
-                    group => group.Select(instructor => instructor.Id).FirstOrDefault());
+                    group => group.First());
+
+            var now = DateTime.UtcNow;
 
             foreach (var user in users)
             {
-                if (instructorIdLookup.TryGetValue(user.Id, out var instructorId))
+                if (instructorLookup.TryGetValue(user.Id, out var instructor))
                 {
-                    user.InstructorId = instructorId;
+                    user.InstructorId = instructor.Id;
+                    user.IsBanned = instructor.BannedUntil.HasValue && instructor.BannedUntil.Value > now;
                 }
             }
         }

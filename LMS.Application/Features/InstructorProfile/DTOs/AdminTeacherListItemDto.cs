@@ -17,6 +17,7 @@ namespace LMS.Application.Features.InstructorProfile.DTOs
         public int TotalReviews { get; set; }
         public int CompletedSessionsCount { get; set; }
         public bool IsActive { get; set; }
+        public bool IsBanned { get; set; }
         public DateTime JoinedAtUtc { get; set; }
     }
 }
