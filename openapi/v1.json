@@ -47811,6 +47811,13 @@
           },
           "live": {
             "$ref": "#/components/schemas/LiveSessionInfoDto"
+          },
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionParticipantDto"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
