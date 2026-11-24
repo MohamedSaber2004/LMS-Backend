@@ -281,6 +281,7 @@
     "DurationInvalid": "Session duration must be either 25 or 50 minutes.",
     "SessionTypeInvalid": "Session type must be either one-to-one or group.",
     "InsufficientPackageHours": "Insufficient package session balance. Please subscribe to a package plan first.",
+    "PackageDoesNotCoverInstructorRate": "Your package covers an hourly rate of {0}, but this instructor's hourly rate is {1}. Please purchase a package that covers this instructor.",
     "FreeTrialLessonTitle": "Free Trial Lesson",
     "GroupSessionsRetrieved": "Open group sessions retrieved successfully.",
     "GroupSeatReservedSuccess": "Your seat in this group session is confirmed and paid from your package.",

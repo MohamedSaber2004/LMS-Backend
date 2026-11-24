@@ -115,18 +115,39 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
 
             var requiredSessions = SessionsValidation.ResolveSessionCredits(durationMinutes);
             var requiredPackageType = command.Type;
-            var hasBalance = await _context.LearnerPackages
-                .AnyAsync(lp => lp.LearnerId == learnerId
+            var package = await _context.LearnerPackages
+                .AsNoTracking()
+                .Where(lp => lp.LearnerId == learnerId
                     && lp.IsActive
                     && lp.Type == requiredPackageType
-                    && lp.RemainingSessions >= requiredSessions,
-                    cancellationToken);
+                    && lp.RemainingSessions >= requiredSessions)
+                .OrderBy(lp => lp.CreatedAt)
+                .FirstOrDefaultAsync(cancellationToken);
 
-            if (!hasBalance)
+            if (package is null)
             {
                 context.AddFailure(
                     nameof(CreateBookingCommand.DurationMinutes),
                     _localizer[LocalizationKeys.Sessions.InsufficientPackageHours].Value);
+                return;
+            }
+
+            var instructorHourlyRate = await _context.Instructors
+                .AsNoTracking()
+                .Where(instructor => instructor.Id == command.InstructorId)
+                .Select(instructor => instructor.HourlyRate)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var packageHourlyRate = Math.Round(package.TotalPrice / package.TotalHours, 2);
+
+            if (packageHourlyRate < instructorHourlyRate)
+            {
+                context.AddFailure(
+                    nameof(CreateBookingCommand.InstructorId),
+                    _localizer[
+                        LocalizationKeys.Sessions.PackageDoesNotCoverInstructorRate,
+                        packageHourlyRate,
+                        instructorHourlyRate].Value);
             }
         }
 

@@ -151,15 +151,33 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
 
             var requiredSessions = session.Credits;
 
-            if (!await _context.LearnerPackages.AnyAsync(package => package.LearnerId == learnerId
-                    && package.IsActive
-                    && package.Type == SessionType.Group
-                    && package.RemainingSessions >= requiredSessions,
-                    cancellationToken))
+            var package = await _context.LearnerPackages
+                .AsNoTracking()
+                .Where(lp => lp.LearnerId == learnerId
+                    && lp.IsActive
+                    && lp.Type == SessionType.Group
+                    && lp.RemainingSessions >= requiredSessions)
+                .OrderBy(lp => lp.CreatedAt)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (package is null)
             {
                 context.AddFailure(
                     nameof(JoinGroupSessionCommand.SessionId),
                     _localizer[LocalizationKeys.Sessions.InsufficientPackageHours].Value);
+                return;
+            }
+
+            var packageHourlyRate = Math.Round(package.TotalPrice / package.TotalHours, 2);
+
+            if (packageHourlyRate < session.HourlyRateSnapshot)
+            {
+                context.AddFailure(
+                    nameof(JoinGroupSessionCommand.SessionId),
+                    _localizer[
+                        LocalizationKeys.Sessions.PackageDoesNotCoverInstructorRate,
+                        packageHourlyRate,
+                        session.HourlyRateSnapshot].Value);
             }
         }
     }
