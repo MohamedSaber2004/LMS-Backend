@@ -82,6 +82,7 @@ namespace LMS.Application.Features.Users.Queries.GetUsersPagginated
 
             await PopulateRolesAsync(users, cancellationToken);
             await PopulateInstructorIdsAsync(users, cancellationToken);
+            await PopulateLearnerIdsAsync(users, cancellationToken);
 
             var result = PagginatedResult<UserDto>.Create(
                 users,
@@ -158,6 +159,41 @@ namespace LMS.Application.Features.Users.Queries.GetUsersPagginated
                 if (instructorIdLookup.TryGetValue(user.Id, out var instructorId))
                 {
                     user.InstructorId = instructorId;
+                }
+            }
+        }
+
+        private async Task PopulateLearnerIdsAsync(
+            IReadOnlyCollection<UserDto> users,
+            CancellationToken cancellationToken)
+        {
+            var learnerUserIds = users
+                .Where(user => user.Role == UserType.Learner)
+                .Select(user => user.Id)
+                .ToList();
+
+            if (learnerUserIds.Count == 0)
+            {
+                return;
+            }
+
+            var learnerProfiles = await _context.Learners
+                .AsNoTracking()
+                .Where(learner => learnerUserIds.Contains(learner.UserId))
+                .Select(learner => new { learner.UserId, learner.Id })
+                .ToListAsync(cancellationToken);
+
+            var learnerIdLookup = learnerProfiles
+                .GroupBy(learner => learner.UserId)
+                .ToDictionary(
+                    group => group.Key,
+                    group => group.Select(learner => learner.Id).FirstOrDefault());
+
+            foreach (var user in users)
+            {
+                if (learnerIdLookup.TryGetValue(user.Id, out var learnerId))
+                {
+                    user.LearnerId = learnerId;
                 }
             }
         }

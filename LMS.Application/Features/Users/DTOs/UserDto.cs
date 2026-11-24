@@ -13,6 +13,7 @@ namespace LMS.Application.Features.Users.DTOs
         public UserType? Role { get; set; }
 
         public Guid? InstructorId { get; set; }
+        public Guid? LearnerId { get; set; }
         public bool IsActive { get; set; }
         public string? ProfilePictureUrl { get; set; }
         public DateTime CreatedAt { get; set; }
