@@ -49922,6 +49922,11 @@
             "format": "uuid",
             "nullable": true
           },
+          "learnerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
           "isActive": {
             "type": "boolean"
           },
