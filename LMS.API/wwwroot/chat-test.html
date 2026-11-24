@@ -346,6 +346,7 @@
         <li>Reconnect: بعد أي إعادة اتصال (تلقائي أو زر "اتصال") الصفحة بتعمل Join وتحميل للمحادثة المفتوحة + تنفيذ أي MarkRead كان مؤجل.</li>
         <li>اقطع النت عند B وأنت في المحادثة، ابعت من A، ورجّع النت: أول ما الاتصال يرجع القراءة بتتسجل في الداتابيز (hub، ولو فشل REST fallback)، ومفيش قراءة بتضيع.</li>
         <li>زر "خروج" في هيدر الجلسة: بيقطع الاتصال، يلغي الجلسة من السيرفر، ويرجعك لشاشة الدخول — تقدر تعمل login تاني فورًا. وأنت مفصول: مفيش رسايل جديدة، مفيش فتح محادثات، وكل الناس بيظهروا غير متصلين.</li>
+        <li>X-Device-Id: الـ login بيتبعت الأول من غير الهيدر. لو السيرفر رد إنه مطلوب (طالب باشتراك نشط) الصفحة بتاخد نفس الـ GUID المتخزن في الكوكي <code>lms-device-id</code> (أو بتولد واحد وتخزنه) وتبعت المحاولة تاني — أي حساب تاني يدخل من نفس المتصفح بيستخدم نفس الـ GUID. اللوج بيوضح <code>storedInCookie</code> للتأكد إن الكوكي اتخزن.</li>
         <li>أغلق المحادثة وافتحها تاني: علامات ✓✓ بترجع زي ما هي لأن حالة القراءة محفوظة على كل رسالة (ReadAt) وراجعة في isRead.</li>
         <li>حالات مرفوضة: رسالة فاضية، نص أطول من 2000، مستخدم غير مشارك (403/404)، learner↔learner.</li>
         <li>REST fallback من لوحة الاختبار — خد بالك: 5 طلبات/دقيقة لكل IP و login 3/دقيقة (429).</li>
@@ -818,21 +819,52 @@
         }
       }
 
-      function deviceId(side) {
-        var key = 'lms-device-id-' + side;
-        var id = null;
-        try { id = localStorage.getItem(key); } catch (e) { }
-        if (!id) {
-          id = (typeof crypto !== 'undefined' && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-                var r = Math.random() * 16 | 0;
-                var v = c === 'x' ? r : (r & 0x3 | 0x8);
-                return v.toString(16);
-              });
-          try { localStorage.setItem(key, id); } catch (e) { }
+      function readCookie(name) {
+        var parts = String(document.cookie || '').split(';');
+        for (var i = 0; i < parts.length; i++) {
+          var part = parts[i].trim();
+          if (part.indexOf(name + '=') === 0) {
+            try { return decodeURIComponent(part.slice(name.length + 1)); } catch (e) { return part.slice(name.length + 1); }
+          }
         }
+        return '';
+      }
+
+      function writeCookie(name, value) {
+        document.cookie = name + '=' + encodeURIComponent(value)
+          + '; Max-Age=' + (365 * 24 * 60 * 60) + '; Path=/; SameSite=Lax';
+      }
+
+      function generateDeviceId() {
+        return (typeof crypto !== 'undefined' && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+              var r = Math.random() * 16 | 0;
+              var v = c === 'x' ? r : (r & 0x3 | 0x8);
+              return v.toString(16);
+            });
+      }
+
+      // Shared by every account signing in from this browser; persisted in the
+      // lms-device-id cookie (localStorage is only a fallback for file:// pages).
+      function deviceId() {
+        var existing = readCookie('lms-device-id');
+        if (existing) return existing;
+
+        var id = '';
+        try { id = localStorage.getItem('lms-device-id') || ''; } catch (e) { }
+        if (!id) id = generateDeviceId();
+
+        writeCookie('lms-device-id', id);
+        try { localStorage.setItem('lms-device-id', id); } catch (e) { }
+
         return id;
+      }
+
+      function isDeviceIdRequired(error) {
+        var text = String((error && error.message) || '') + ' '
+          + JSON.stringify((error && error.body) || '');
+        return text.indexOf('X-Device-Id') !== -1;
       }
 
       async function login(side) {
@@ -850,11 +882,26 @@
 
         try {
           await guarded(side, 'فشل تسجيل الدخول', async function () {
-            var result = await rest(side, '/api/v1/authentication/login', {
-              method: 'POST',
-              headers: { 'X-Device-Id': deviceId(side) },
-              body: { email: email, password: password }
-            });
+            var result;
+            try {
+              result = await rest(side, '/api/v1/authentication/login', {
+                method: 'POST',
+                body: { email: email, password: password }
+              });
+            } catch (error) {
+              if (!isDeviceIdRequired(error)) throw error;
+
+              var id = deviceId();
+              addLog(side, 'warn', 'السيرفر طلب X-Device-Id — إعادة المحاولة بالمعرف المتخزن', {
+                deviceId: id,
+                storedInCookie: readCookie('lms-device-id') === id
+              });
+              result = await rest(side, '/api/v1/authentication/login', {
+                method: 'POST',
+                headers: { 'X-Device-Id': id },
+                body: { email: email, password: password }
+              });
+            }
 
             session.token = result.data.accessToken;
             session.user = result.data;

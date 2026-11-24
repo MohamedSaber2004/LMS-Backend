@@ -7,6 +7,12 @@ namespace LMS.Application.Common.Interfaces
         int JoinLeadMinutes { get; }
         int TokenLifetimeMinutes { get; }
         uint GenerateParticipantUid(Guid userId);
-        string GenerateAccessToken(string roomName, uint participantUid, bool canPublish, int? expireSeconds = null);
+        string GenerateAccessToken(
+            string roomName,
+            uint participantUid,
+            bool canPublish,
+            int? expireSeconds = null,
+            string? displayName = null,
+            string? role = null);
     }
 }

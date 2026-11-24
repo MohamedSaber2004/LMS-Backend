@@ -50,6 +50,7 @@ namespace LMS.Application.Features.LiveClasses.Commands.StartLiveClass
 
             var session = await _context.Sessions
                 .Include(s => s.Instructor)
+                    .ThenInclude(i => i.User)
                 .Include(s => s.LiveRoom)
                 .Include(s => s.Bookings)
                 .FirstOrDefaultAsync(s => s.Id == request.SessionId, cancellationToken)
@@ -147,7 +148,9 @@ namespace LMS.Application.Features.LiveClasses.Commands.StartLiveClass
             string token = _liveClassTokenService.GenerateAccessToken(
                 room.ChannelName,
                 participantUid,
-                canPublish: true);
+                canPublish: true,
+                displayName: session.Instructor.User.FullName,
+                role: ParticipantRole.Host.ToString());
 
             var expiresAtUtc = now.AddMinutes(_liveClassTokenService.TokenLifetimeMinutes);
 

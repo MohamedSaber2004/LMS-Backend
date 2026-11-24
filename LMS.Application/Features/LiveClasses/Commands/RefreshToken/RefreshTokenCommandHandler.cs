@@ -50,8 +50,10 @@ namespace LMS.Application.Features.LiveClasses.Commands.RefreshToken
 
             var session = await _context.Sessions
                 .Include(s => s.Instructor)
+                    .ThenInclude(i => i.User)
                 .Include(s => s.Bookings)
                     .ThenInclude(b => b.Learner)
+                        .ThenInclude(l => l.User)
                 .Include(s => s.LiveRoom)
                 .FirstOrDefaultAsync(s => s.Id == request.SessionId, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Sessions.SessionNotFound);
@@ -84,10 +86,18 @@ namespace LMS.Application.Features.LiveClasses.Commands.RefreshToken
             }
 
             uint participantUid = _liveClassTokenService.GenerateParticipantUid(currentUserId);
+            string displayName = isHost
+                ? session.Instructor.User.FullName
+                : session.Bookings.First(b =>
+                    b.Learner.UserId == currentUserId &&
+                    b.Status == BookingStatus.Confirmed).Learner.User.FullName;
+
             string token = _liveClassTokenService.GenerateAccessToken(
                 session.LiveRoom.ChannelName,
                 participantUid,
-                canPublish: true);
+                canPublish: true,
+                displayName: displayName,
+                role: isHost ? ParticipantRole.Host.ToString() : ParticipantRole.Attendee.ToString());
 
             var expiresAtUtc = DateTime.UtcNow.AddMinutes(_liveClassTokenService.TokenLifetimeMinutes);
 

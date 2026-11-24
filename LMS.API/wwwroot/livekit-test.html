@@ -8,7 +8,7 @@
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-    .card { background: #1e293b; border-radius: 16px; padding: 24px; width: 100%; max-width: 900px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .card { background: #1e293b; border-radius: 16px; padding: 24px; width: 100%; max-width: 1100px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
     h1 { margin-top: 0; color: #38bdf8; font-size: 24px; text-align: center; }
     .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
     .full-width { grid-column: span 2; }
@@ -21,12 +21,31 @@
     .btn-join:hover { background: #059669; }
     .btn-leave { background: #ef4444; color: white; display: none; }
     .btn-leave:hover { background: #dc2626; }
+    .main-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
     .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 320px; }
     .video-box { background: #020617; border-radius: 12px; overflow: hidden; position: relative; height: 320px; border: 2px solid #334155; display: flex; align-items: center; justify-content: center; }
     .video-box video { width: 100%; height: 100%; object-fit: cover; }
     .video-label { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.7); padding: 4px 10px; border-radius: 6px; font-size: 12px; z-index: 10; }
     .status-text { text-align: center; font-size: 14px; color: #38bdf8; min-height: 20px; margin-bottom: 12px; }
+    .chat-panel { background: #0b1220; border: 1px solid #334155; border-radius: 12px; display: flex; flex-direction: column; height: 320px; }
+    .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #1e293b; font-size: 14px; font-weight: 600; color: #38bdf8; }
+    .chat-state { font-size: 11px; font-weight: 400; color: #64748b; }
+    .chat-state.online { color: #34d399; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-empty { color: #64748b; font-size: 12px; text-align: center; margin: auto; line-height: 1.8; padding: 0 12px; }
+    .chat-msg { background: #1e293b; border-radius: 10px; padding: 8px 12px; max-width: 88%; align-self: flex-start; }
+    .chat-msg.mine { align-self: flex-end; background: #0c4a6e; }
+    .chat-sender { font-size: 11px; color: #38bdf8; margin-bottom: 3px; display: flex; gap: 6px; align-items: center; }
+    .chat-badge { background: #a16207; color: #fef3c7; border-radius: 4px; padding: 0 6px; font-size: 10px; }
+    .chat-text { font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+    .chat-time { font-size: 10px; color: #64748b; margin-top: 3px; text-align: left; }
+    .chat-input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #1e293b; }
+    .chat-input-row input { flex: 1; padding: 8px 12px; font-size: 13px; }
+    .chat-input-row button { padding: 8px 18px; background: #38bdf8; color: #0f172a; }
+    .chat-input-row button:hover:not(:disabled) { background: #7dd3fc; }
+    .chat-input-row button:disabled { opacity: 0.5; cursor: not-allowed; }
     .hint { font-size: 12px; color: #64748b; text-align: center; margin-top: 16px; line-height: 1.8; }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } .chat-panel { height: 360px; } }
   </style>
 </head>
 <body>
@@ -63,20 +82,37 @@
       <button class="btn-leave" id="btnLeave" onclick="leaveRoom()">🛑 مغادرة القاعة</button>
     </div>
 
-    <div class="video-grid">
-      <div class="video-box" id="localVideoContainer">
-        <div class="video-label">كاميرتي (Local Stream)</div>
-        <span style="color:#64748b;" id="localPlaceholder">الكاميرا متوقفة</span>
+    <div class="main-grid">
+      <div class="video-grid">
+        <div class="video-box" id="localVideoContainer">
+          <div class="video-label">كاميرتي (Local Stream)</div>
+          <span style="color:#64748b;" id="localPlaceholder">الكاميرا متوقفة</span>
+        </div>
+        <div class="video-box" id="remoteVideoContainer">
+          <div class="video-label">الطرف الآخر (Remote Stream)</div>
+          <span style="color:#64748b;" id="remotePlaceholder">في انتظار انضمام المشترك الآخر...</span>
+        </div>
       </div>
-      <div class="video-box" id="remoteVideoContainer">
-        <div class="video-label">الطرف الآخر (Remote Stream)</div>
-        <span style="color:#64748b;" id="remotePlaceholder">في انتظار انضمام المشترك الآخر...</span>
-      </div>
+
+      <aside class="chat-panel">
+        <div class="chat-header">
+          <span>💬 شات القاعة</span>
+          <span class="chat-state" id="chatState">غير متصل</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-empty" id="chatEmpty">الشات يعمل أثناء الاتصال بالقاعة فقط، ويختفي مع انتهاء الجلسة.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="اكتب رسالة للقاعة..." maxlength="2000" disabled />
+          <button id="btnSend" onclick="sendChat()" disabled>إرسال</button>
+        </div>
+      </aside>
     </div>
 
     <div class="hint">
       القيم تُقرأ من الـ query string أيضاً: <code>?url=&amp;room=&amp;identity=&amp;token=</code><br />
-      التوكن هو الذي يحدد القاعة والمعرف — اسم القاعة هنا للعرض فقط.
+      التوكن هو الذي يحدد القاعة والمعرف — اسم القاعة هنا للعرض فقط.<br />
+      الشات يمر عبر LiveKit Text Streams (topic: <code>lk.chat</code>) — بدون تخزين على السيرفر، ويختفي عند انتهاء القاعة.
     </div>
   </div>
 
@@ -84,10 +120,95 @@
 
   <script>
     const { Room, RoomEvent, Track } = LivekitClient;
+    const CHAT_TOPIC = "lk.chat";
     let room = null;
 
     function setText(text) {
       document.getElementById("statusText").innerText = text;
+    }
+
+    function chatTime() {
+      return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function isHostMetadata(metadata) {
+      try {
+        return String(JSON.parse(metadata || "{}").role || "").toLowerCase() === "host";
+      } catch {
+        return false;
+      }
+    }
+
+    function appendChatMessage(senderName, text, { isMine = false, isHost = false } = {}) {
+      document.getElementById("chatEmpty")?.remove();
+
+      const list = document.getElementById("chatMessages");
+      const message = document.createElement("div");
+      message.className = "chat-msg" + (isMine ? " mine" : "");
+
+      const sender = document.createElement("div");
+      sender.className = "chat-sender";
+      const senderNameEl = document.createElement("span");
+      senderNameEl.textContent = senderName;
+      sender.appendChild(senderNameEl);
+
+      if (isHost) {
+        const badge = document.createElement("span");
+        badge.className = "chat-badge";
+        badge.textContent = "مدرّس";
+        sender.appendChild(badge);
+      }
+
+      const body = document.createElement("div");
+      body.className = "chat-text";
+      body.textContent = text;
+
+      const time = document.createElement("div");
+      time.className = "chat-time";
+      time.textContent = chatTime();
+
+      message.append(sender, body, time);
+      list.appendChild(message);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function setChatEnabled(enabled) {
+      document.getElementById("chatInput").disabled = !enabled;
+      document.getElementById("btnSend").disabled = !enabled;
+      const state = document.getElementById("chatState");
+      state.textContent = enabled ? "متصل — الشات شغال" : "غير متصل";
+      state.classList.toggle("online", enabled);
+    }
+
+    function resetChat() {
+      const list = document.getElementById("chatMessages");
+      list.innerHTML = "";
+
+      const empty = document.createElement("div");
+      empty.className = "chat-empty";
+      empty.id = "chatEmpty";
+      empty.textContent = "الشات يعمل أثناء الاتصال بالقاعة فقط، ويختفي مع انتهاء الجلسة.";
+      list.appendChild(empty);
+
+      setChatEnabled(false);
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text || !room) return;
+
+      input.value = "";
+      try {
+        await room.localParticipant.sendText(text, { topic: CHAT_TOPIC });
+        appendChatMessage(
+          room.localParticipant.name || "أنا",
+          text,
+          { isMine: true, isHost: isHostMetadata(room.localParticipant.metadata) });
+      } catch (err) {
+        console.error("chat send failed:", err);
+        setText(`فشل إرسال رسالة الشات: ${err.message || err}`);
+      }
     }
 
     function prefillFromQuery() {
@@ -120,6 +241,18 @@
 
         room = new Room({ adaptiveStream: true, dynacast: true });
 
+        room.registerTextStreamHandler(CHAT_TOPIC, async (reader, participantInfo) => {
+          try {
+            const text = await reader.readAll();
+            appendChatMessage(
+              participantInfo.name || participantInfo.identity,
+              text,
+              { isHost: isHostMetadata(participantInfo.metadata) });
+          } catch (err) {
+            console.warn("chat receive failed:", err);
+          }
+        });
+
         room.on(RoomEvent.LocalTrackPublished, (publication) => {
           attachLocal(publication);
           setText("تم نشر الكاميرا والمايكروفون بنجاح (Live) ✅");
@@ -132,7 +265,7 @@
           } else if (track.kind === Track.Kind.Audio) {
             document.getElementById("audioHolder").appendChild(track.attach());
           }
-          setText(`انضم ${participant.identity} إلى القاعة.`);
+          setText(`انضم ${participant.name || participant.identity} إلى القاعة.`);
         });
 
         room.on(RoomEvent.TrackUnsubscribed, (track) => {
@@ -143,18 +276,22 @@
           }
         });
 
-        room.on(RoomEvent.Disconnected, () => setText("انقطع الاتصال بالقاعة."));
+        room.on(RoomEvent.Disconnected, () => {
+          setText("انقطع الاتصال بالقاعة.");
+          setChatEnabled(false);
+        });
         room.on(RoomEvent.Reconnecting, () => setText("إعادة الاتصال بالقاعة..."));
         room.on(RoomEvent.Reconnected, () => setText("تمت إعادة الاتصال ✅"));
 
         await room.connect(url, token);
-        setText(`تم الانضمام بهوية ${room.localParticipant.identity ?? identity}. جاري فتح الكاميرا...`);
+        setText(`تم الانضمام باسم ${room.localParticipant.name || room.localParticipant.identity || identity}. جاري فتح الكاميرا...`);
 
         await room.localParticipant.setMicrophoneEnabled(true);
         await room.localParticipant.setCameraEnabled(true);
 
         document.getElementById("btnJoin").style.display = "none";
         document.getElementById("btnLeave").style.display = "inline-block";
+        setChatEnabled(true);
 
         const cameraPublication = room.localParticipant.getTrackPublication(Track.Source.Camera);
         if (cameraPublication && !document.getElementById("localVideoContainer").querySelector("video")) {
@@ -182,11 +319,19 @@
       document.getElementById("remotePlaceholder").style.display = "block";
       document.getElementById("btnJoin").style.display = "inline-block";
       document.getElementById("btnLeave").style.display = "none";
+      resetChat();
       setText("تمت مغادرة القاعة.");
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
       prefillFromQuery();
+
+      document.getElementById("chatInput").addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing) {
+          event.preventDefault();
+          sendChat();
+        }
+      });
 
       try {
         const res = await fetch("/api/v1/live-classes/config");

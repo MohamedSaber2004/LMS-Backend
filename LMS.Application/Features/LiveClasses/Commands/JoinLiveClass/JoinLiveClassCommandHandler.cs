@@ -51,8 +51,10 @@ namespace LMS.Application.Features.LiveClasses.Commands.JoinLiveClass
 
             var session = await _context.Sessions
                 .Include(s => s.Instructor)
+                    .ThenInclude(i => i.User)
                 .Include(s => s.Bookings)
                     .ThenInclude(b => b.Learner)
+                        .ThenInclude(l => l.User)
                 .Include(s => s.LiveRoom)
                 .FirstOrDefaultAsync(s => s.Id == request.SessionId, cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Sessions.SessionNotFound);
@@ -139,10 +141,16 @@ namespace LMS.Application.Features.LiveClasses.Commands.JoinLiveClass
             await _context.LiveRoomParticipants.AddAsync(participant, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
+            string displayName = isHost
+                ? session.Instructor.User.FullName
+                : myBooking!.Learner.User.FullName;
+
             string token = _liveClassTokenService.GenerateAccessToken(
                 room.ChannelName,
                 participantUid,
-                canPublish: true);
+                canPublish: true,
+                displayName: displayName,
+                role: role.ToString());
 
             var expiresAtUtc = now.AddMinutes(_liveClassTokenService.TokenLifetimeMinutes);
 

@@ -42,7 +42,13 @@ namespace LMS.Infrastructure.Services.LiveKit
             return raw;
         }
 
-        public string GenerateAccessToken(string roomName, uint participantUid, bool canPublish, int? expireSeconds = null)
+        public string GenerateAccessToken(
+            string roomName,
+            uint participantUid,
+            bool canPublish,
+            int? expireSeconds = null,
+            string? displayName = null,
+            string? role = null)
         {
             if (!IsConfigured)
             {
@@ -75,6 +81,16 @@ namespace LMS.Infrastructure.Services.LiveKit
                 ["jti"] = Guid.NewGuid().ToString("N"),
                 ["video"] = videoGrant
             };
+
+            if (!string.IsNullOrWhiteSpace(displayName))
+            {
+                payload["name"] = displayName.Trim();
+            }
+
+            if (!string.IsNullOrWhiteSpace(role))
+            {
+                payload["metadata"] = JsonSerializer.Serialize(new { role });
+            }
 
             var signingKey = Encoding.UTF8.GetBytes(_settings.ApiSecret);
             var unsigned = Base64UrlEncoder.Encode("{\"alg\":\"HS256\",\"typ\":\"JWT\"}")
