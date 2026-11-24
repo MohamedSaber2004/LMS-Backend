@@ -39959,6 +39959,7 @@
           "completedSessionsCount",
           "vacationMode",
           "isActive",
+          "isBanned",
           "joinedAtUtc",
           "certificatePaths"
         ],
@@ -40045,6 +40046,9 @@
             "type": "boolean"
           },
           "isActive": {
+            "type": "boolean"
+          },
+          "isBanned": {
             "type": "boolean"
           },
           "bannedAt": {
@@ -40143,6 +40147,7 @@
           "totalReviews",
           "completedSessionsCount",
           "isActive",
+          "isBanned",
           "joinedAtUtc"
         ],
         "type": "object",
@@ -40202,6 +40207,9 @@
             "format": "int32"
           },
           "isActive": {
+            "type": "boolean"
+          },
+          "isBanned": {
             "type": "boolean"
           },
           "joinedAtUtc": {
@@ -49894,6 +49902,7 @@
           "fullName",
           "email",
           "isActive",
+          "isBanned",
           "createdAt"
         ],
         "type": "object",
@@ -49935,6 +49944,9 @@
             "nullable": true
           },
           "isActive": {
+            "type": "boolean"
+          },
+          "isBanned": {
             "type": "boolean"
           },
           "profilePictureUrl": {
