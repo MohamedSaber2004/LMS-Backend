@@ -13,7 +13,8 @@ namespace LMS.Application.Features.Sessions
             SessionBooking? myBooking = null,
             int joinLeadMinutes = 15,
             bool? isRated = null,
-            string? instructorProfilePictureUrl = null) => new()
+            string? instructorProfilePictureUrl = null,
+            IReadOnlyCollection<SessionParticipantDto>? students = null) => new()
         {
             Id = session.Id,
             InstructorId = session.InstructorId,
@@ -48,8 +49,32 @@ namespace LMS.Application.Features.Sessions
                              DateTime.UtcNow <= session.EndsAtUtc,
                 StartedAtUtc = session.LiveRoom.StartedAtUtc,
                 EndedAtUtc = session.LiveRoom.EndedAtUtc
-            }
+            },
+            Students = students
         };
+
+        public static IReadOnlyCollection<SessionParticipantDto> ToParticipants(Session session) =>
+            session.Bookings
+                .Select(booking =>
+                {
+                    var attendance = session.Attendances.FirstOrDefault(a => a.LearnerId == booking.LearnerId);
+                    return new SessionParticipantDto
+                    {
+                        BookingId = booking.Id,
+                        LearnerId = booking.LearnerId,
+                        UserId = booking.Learner.UserId,
+                        FullName = booking.Learner.User.FullName,
+                        ProfilePictureUrl = booking.Learner.User.ProfilePictureUrl,
+                        BookingStatus = booking.Status,
+                        BookedAt = booking.CreatedAt,
+                        AttendanceStatus = attendance?.Status,
+                        JoinedAtUtc = attendance?.JoinedAtUtc,
+                        LeftAtUtc = attendance?.LeftAtUtc,
+                        DurationMinutes = attendance?.DurationMinutes,
+                        AttendanceNotes = attendance?.Notes
+                    };
+                })
+                .ToList();
 
         public static SessionBookingDto ToBookingDto(SessionBooking booking, string learnerFullName) => new()
         {

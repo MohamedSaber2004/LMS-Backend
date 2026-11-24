@@ -15,11 +15,11 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
                 .WithMessage(localizer[LocalizationKeys.Sessions.TabInvalid].Value);
 
             RuleFor(query => query.PageNumber)
-                .GreaterThan(0)
+                .GreaterThanOrEqualTo(0)
                 .WithMessage(localizer[LocalizationKeys.Sessions.PageNumberInvalid].Value);
 
             RuleFor(query => query.PageSize)
-                .GreaterThan(0)
+                .GreaterThanOrEqualTo(0)
                 .LessThanOrEqualTo(PagginatedResult<SessionDto>.MaxPageSize)
                 .WithMessage(localizer[LocalizationKeys.Sessions.PageSizeInvalid, PagginatedResult<SessionDto>.MaxPageSize].Value);
         }

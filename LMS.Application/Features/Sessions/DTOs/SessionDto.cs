@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using LMS.Domain.Enums;
 
 namespace LMS.Application.Features.Sessions.DTOs
@@ -49,6 +50,9 @@ namespace LMS.Application.Features.Sessions.DTOs
         public bool? IsRated { get; set; }
 
         public LiveSessionInfoDto? Live { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyCollection<SessionParticipantDto>? Students { get; set; }
     }
 
     public class LiveSessionInfoDto

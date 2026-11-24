@@ -42,6 +42,10 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
                     .Include(session => session.Instructor)
                         .ThenInclude(instructor => instructor.User)
                     .Include(session => session.LiveRoom)
+                    .Include(session => session.Bookings)
+                        .ThenInclude(booking => booking.Learner)
+                            .ThenInclude(learner => learner.User)
+                    .Include(session => session.Attendances)
                     .Where(session => session.InstructorId == instructorId),
                 request.Tab);
 
@@ -64,7 +68,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
                 .Select(session => SessionMapper.ToDto(
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
-                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl))
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl,
+                    students: SessionMapper.ToParticipants(session)))
                 .ToArray();
 
             return Result<PagginatedResult<SessionDto>>.Success(

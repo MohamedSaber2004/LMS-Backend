@@ -50,25 +50,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionParticipants
                 throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
             }
 
-            var participants = session.Bookings.Select(booking =>
-            {
-                var attendance = session.Attendances.FirstOrDefault(a => a.LearnerId == booking.LearnerId);
-                return new SessionParticipantDto
-                {
-                    BookingId = booking.Id,
-                    LearnerId = booking.LearnerId,
-                    UserId = booking.Learner.UserId,
-                    FullName = booking.Learner.User.FullName,
-                    ProfilePictureUrl = booking.Learner.User.ProfilePictureUrl,
-                    BookingStatus = booking.Status,
-                    BookedAt = booking.CreatedAt,
-                    AttendanceStatus = attendance?.Status,
-                    JoinedAtUtc = attendance?.JoinedAtUtc,
-                    LeftAtUtc = attendance?.LeftAtUtc,
-                    DurationMinutes = attendance?.DurationMinutes,
-                    AttendanceNotes = attendance?.Notes
-                };
-            }).ToList();
+            var participants = SessionMapper.ToParticipants(session);
 
             return Result<IReadOnlyCollection<SessionParticipantDto>>.Success(
                 participants,

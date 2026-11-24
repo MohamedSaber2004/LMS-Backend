@@ -14,11 +14,11 @@ namespace LMS.Application.Features.Users.Queries.GetUsersPagginated
         public GetUsersPagginatedQueryValidator(IStringLocalizer<Messages> localizer)
         {
             RuleFor(x => x.PageNumber)
-                .GreaterThan(0)
+                .GreaterThanOrEqualTo(0)
                 .WithMessage(localizer[LocalizationKeys.Users.PageNumberInvalid].Value);
 
             RuleFor(x => x.PageSize)
-                .InclusiveBetween(1, PagginatedResult<UserDto>.MaxPageSize)
+                .InclusiveBetween(0, PagginatedResult<UserDto>.MaxPageSize)
                 .WithMessage(localizer[
                     LocalizationKeys.Users.PageSizeInvalid,
                     PagginatedResult<UserDto>.MaxPageSize].Value);
