@@ -32218,8 +32218,8 @@
                   "description": ""
                 },
                 {
-                  "key": "Category",
-                  "value": "0",
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
                   "description": ""
                 },
                 {
@@ -32299,8 +32299,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -32390,8 +32390,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -32481,8 +32481,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -32567,8 +32567,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -32658,8 +32658,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63459,8 +63459,8 @@
                   "description": ""
                 },
                 {
-                  "key": "Category",
-                  "value": "0",
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
                   "description": ""
                 },
                 {
@@ -63525,8 +63525,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63601,8 +63601,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63677,8 +63677,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63748,8 +63748,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63824,8 +63824,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -63891,7 +63891,7 @@
             "description": "Create a new support ticket.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -63939,7 +63939,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -63997,7 +63997,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -64055,7 +64055,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -64113,7 +64113,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -64166,7 +64166,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -64224,7 +64224,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82430,8 +82430,8 @@
                   "description": ""
                 },
                 {
-                  "key": "Category",
-                  "value": "0",
+                  "key": "CategoryId",
+                  "value": "00000000-0000-0000-0000-000000000000",
                   "description": ""
                 },
                 {
@@ -82496,8 +82496,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -82572,8 +82572,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -82648,8 +82648,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -82719,8 +82719,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -82795,8 +82795,8 @@
                       "description": ""
                     },
                     {
-                      "key": "Category",
-                      "value": "0",
+                      "key": "CategoryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
                       "description": ""
                     },
                     {
@@ -82862,7 +82862,7 @@
             "description": "Create a new support ticket.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -82910,7 +82910,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82968,7 +82968,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -83026,7 +83026,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -83084,7 +83084,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -83137,7 +83137,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -83195,7 +83195,7 @@
                 "description": "Create a new support ticket.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"category\": 0,\n  \"supportCategoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"subject\": \"string\",\n  \"description\": \"string\",\n  \"categoryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"priority\": 0,\n  \"relatedCourseId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedLessonId\": \"00000000-0000-0000-0000-000000000000\",\n  \"relatedSessionId\": \"00000000-0000-0000-0000-000000000000\",\n  \"attachments\": [\n    {\n      \"fileName\": \"string\",\n      \"fileUrl\": \"string\",\n      \"fileSize\": 0,\n      \"fileType\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"

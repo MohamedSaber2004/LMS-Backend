@@ -16399,10 +16399,11 @@
             }
           },
           {
-            "name": "Category",
+            "name": "CategoryId",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/SupportTicketCategory"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -33097,10 +33098,11 @@
             }
           },
           {
-            "name": "Category",
+            "name": "CategoryId",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/SupportTicketCategory"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -43417,10 +43419,11 @@
             }
           },
           {
-            "name": "Category",
+            "name": "CategoryId",
             "in": "query",
             "schema": {
-              "$ref": "#/components/schemas/SupportTicketCategory"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -48331,6 +48334,7 @@
         "required": [
           "subject",
           "description",
+          "categoryId",
           "attachments"
         ],
         "type": "object",
@@ -48341,13 +48345,9 @@
           "description": {
             "type": "string"
           },
-          "category": {
-            "$ref": "#/components/schemas/SupportTicketCategory"
-          },
-          "supportCategoryId": {
+          "categoryId": {
             "type": "string",
-            "format": "uuid",
-            "nullable": true
+            "format": "uuid"
           },
           "priority": {
             "$ref": "#/components/schemas/SupportTicketPriority"
@@ -55029,18 +55029,6 @@
         },
         "additionalProperties": false
       },
-      "SupportTicketCategory": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "type": "integer",
-        "format": "int32"
-      },
       "SupportTicketDetailDto": {
         "required": [
           "id",
@@ -55072,8 +55060,10 @@
           "description": {
             "type": "string"
           },
-          "category": {
-            "$ref": "#/components/schemas/SupportTicketCategory"
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
           },
           "categoryName": {
             "type": "string"
@@ -55453,8 +55443,10 @@
           "subject": {
             "type": "string"
           },
-          "category": {
-            "$ref": "#/components/schemas/SupportTicketCategory"
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
           },
           "categoryName": {
             "type": "string"
