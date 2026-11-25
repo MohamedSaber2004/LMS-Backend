@@ -60,6 +60,18 @@ namespace LMS.Application.Features.Authentication.Commands.Login
             await _context.UserRefreshTokens.AddAsync(userRefreshToken, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
+            var isLearner = roles.Any(r => string.Equals(r, nameof(UserType.Learner), StringComparison.OrdinalIgnoreCase));
+            if (isLearner)
+            {
+                var hasLearner = await _context.Learners.IgnoreQueryFilters()
+                    .AnyAsync(l => l.UserId == user.Id, cancellationToken);
+                if (!hasLearner)
+                {
+                    await _context.Learners.AddAsync(Learner.Create(user.Id), cancellationToken);
+                    await _context.SaveChangesAsync(cancellationToken);
+                }
+            }
+
             var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
             InstructorApplicationStatus? appStatus = null;
             var isApproved = false;

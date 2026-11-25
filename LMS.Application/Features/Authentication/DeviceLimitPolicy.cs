@@ -43,7 +43,7 @@ namespace LMS.Application.Features.Authentication
 
             if (string.IsNullOrWhiteSpace(deviceKey))
             {
-                throw new BadRequestException(LocalizationKeys.Authentication.DeviceIdRequired);
+                return;
             }
 
             var policy = await LearnerDevicePolicyResolver.ResolveAsync(context, cancellationToken);
@@ -115,7 +115,7 @@ namespace LMS.Application.Features.Authentication
 
             if (string.IsNullOrWhiteSpace(deviceKey))
             {
-                throw new BadRequestException(LocalizationKeys.Authentication.DeviceIdRequired);
+                return;
             }
 
             var registeredDevice = await context.LearnerDevices
