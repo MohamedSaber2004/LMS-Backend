@@ -74,6 +74,15 @@ namespace LMS.Domain.Enums
 
         LearnerDevicesRead = 2001,
         LearnerDevicesUpdate = 2003,
-        LearnerDevicesDelete = 2004
+        LearnerDevicesDelete = 2004,
+
+        SupportTicketsRead = 2101,
+        SupportTicketsUpdate = 2103,
+        SupportTicketsAssign = 2105,
+
+        SupportCategoriesRead = 2201,
+        SupportCategoriesAdd = 2202,
+        SupportCategoriesUpdate = 2203,
+        SupportCategoriesDelete = 2204
     }
 }

@@ -68,6 +68,10 @@ namespace LMS.Persistence
         public DbSet<Policy> Policies { get; set; }
         public DbSet<AppVersionSetting> AppVersionSettings { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
+        public DbSet<SupportCategory> SupportCategories { get; set; }
+        public DbSet<SupportTicket> SupportTickets { get; set; }
+        public DbSet<SupportTicketMessage> SupportTicketMessages { get; set; }
+        public DbSet<SupportTicketAttachment> SupportTicketAttachments { get; set; }
 
         public LmsDbContext(
             ICurrentUserService currentUserService,

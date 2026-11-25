@@ -400,5 +400,35 @@ namespace LMS.API.Routes.V1
             public const string GetSession = "{sessionId:guid}";
             public const string Token = "{sessionId:guid}/token";
         }
+
+        public static class SupportTickets
+        {
+            public const string Base = BaseRoutes.Base + "/support/tickets";
+            public const string LearnerBase = BaseRoutes.Base + "/learner/support/tickets";
+            public const string TeacherBase = BaseRoutes.Base + "/teacher/support/tickets";
+            public const string AdminBase = BaseRoutes.Base + "/admin/support/tickets";
+
+            public const string Create = "";
+            public const string GetMy = "";
+            public const string GetAll = "";
+            public const string GetById = "{id:guid}";
+            public const string Messages = "{id:guid}/messages";
+            public const string Rate = "{id:guid}/rate";
+            public const string Status = "{id:guid}/status";
+            public const string Priority = "{id:guid}/priority";
+            public const string Assign = "{id:guid}/assign";
+            public const string Kpi = "kpi";
+        }
+
+        public static class SupportCategories
+        {
+            public const string Base = BaseRoutes.Base + "/support/categories";
+            public const string AdminBase = BaseRoutes.Base + "/admin/support/categories";
+
+            public const string GetAll = "";
+            public const string Create = "";
+            public const string Update = "{id:guid}";
+            public const string Delete = "{id:guid}";
+        }
     }
 }

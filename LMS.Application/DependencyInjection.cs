@@ -276,6 +276,7 @@ namespace LMS.Application
             services.AddTransient<IValidator<LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQuery>, LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQueryValidator>();
 
             services.AddScoped<IUserAccountDeletionService, UserAccountDeletionService>();
+            services.AddScoped<LMS.Application.Common.Interfaces.ISupportRealtimeNotifier, LMS.Application.Features.SupportTickets.Hub.SupportRealtimeNotifier>();
 
             return services;
         }
