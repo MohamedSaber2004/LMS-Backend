@@ -430,5 +430,18 @@ namespace LMS.API.Routes.V1
             public const string Update = "{id:guid}";
             public const string Delete = "{id:guid}";
         }
+
+        public static class Banners
+        {
+            public const string Base = BaseRoutes.Base + "/banners";
+            public const string AdminBase = BaseRoutes.Base + "/admin/banners";
+
+            public const string GetAll = "";
+            public const string GetById = "{id:guid}";
+            public const string Create = "";
+            public const string Update = "{id:guid}";
+            public const string Delete = "{id:guid}";
+            public const string ToggleStatus = "{id:guid}/toggle-status";
+        }
     }
 }

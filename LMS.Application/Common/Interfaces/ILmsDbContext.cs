@@ -64,6 +64,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<SupportCategory> SupportCategories { get; }
         DbSet<SupportTicketMessage> SupportTicketMessages { get; }
         DbSet<SupportTicketAttachment> SupportTicketAttachments { get; }
+        DbSet<Banner> Banners { get; }
         DbSet<IdentityRole<Guid>> Roles { get; }
         DbSet<IdentityUserRole<Guid>> UserRoles { get; }
 

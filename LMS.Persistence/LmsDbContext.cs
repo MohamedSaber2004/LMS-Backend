@@ -72,6 +72,7 @@ namespace LMS.Persistence
         public DbSet<SupportTicket> SupportTickets { get; set; }
         public DbSet<SupportTicketMessage> SupportTicketMessages { get; set; }
         public DbSet<SupportTicketAttachment> SupportTicketAttachments { get; set; }
+        public DbSet<Banner> Banners { get; set; }
 
         public LmsDbContext(
             ICurrentUserService currentUserService,

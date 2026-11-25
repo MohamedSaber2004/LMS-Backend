@@ -83,6 +83,11 @@ namespace LMS.Domain.Enums
         SupportCategoriesRead = 2201,
         SupportCategoriesAdd = 2202,
         SupportCategoriesUpdate = 2203,
-        SupportCategoriesDelete = 2204
+        SupportCategoriesDelete = 2204,
+
+        BannersRead = 2301,
+        BannersAdd = 2302,
+        BannersUpdate = 2303,
+        BannersDelete = 2304
     }
 }
