@@ -5,6 +5,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.LearnerDevices.Commands.DeleteLearnerDevice;
 using LMS.Application.Features.LearnerDevices.Commands.ResetLearnerDevices;
 using LMS.Application.Features.LearnerDevices.DTOs;
+using LMS.Application.Features.LearnerDevices.Queries.GetLearnerDeviceById;
 using LMS.Application.Features.LearnerDevices.Queries.GetLearnerDevices;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -38,6 +39,26 @@ namespace LMS.API.Controllers.V1
         {
             var result = await Mediator.Send(
                 new GetLearnerDevicesQuery { LearnerId = learnerId },
+                cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get a specific registered device for the learner.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.LearnerDevices.GetById)]
+        [RequirePermission(AdminPermission.LearnerDevicesRead)]
+        [ProducesResponseType(typeof(ApiResponse<LearnerDeviceDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetById(
+            [FromRoute] Guid learnerId,
+            [FromRoute] Guid deviceId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new GetLearnerDeviceByIdQuery { LearnerId = learnerId, DeviceId = deviceId },
                 cancellationToken);
             return FromResult(result);
         }

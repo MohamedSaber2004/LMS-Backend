@@ -15,7 +15,10 @@ namespace LMS.Application.Features.Authentication
             Guid userId,
             string? deviceKey,
             DateTime nowUtc,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            string? deviceName = null,
+            string? deviceType = null,
+            bool isMobile = false)
         {
             var learnerId = await context.Learners
                 .AsNoTracking()
@@ -61,7 +64,7 @@ namespace LMS.Application.Features.Authentication
 
             if (registeredDevice is not null && registeredDevice.LastSeenAt >= cutoff)
             {
-                registeredDevice.MarkSeen(nowUtc);
+                registeredDevice.MarkSeen(nowUtc, deviceName, deviceType, isMobile);
                 return;
             }
 
@@ -73,12 +76,12 @@ namespace LMS.Application.Features.Authentication
 
             if (registeredDevice is not null)
             {
-                registeredDevice.MarkSeen(nowUtc);
+                registeredDevice.MarkSeen(nowUtc, deviceName, deviceType, isMobile);
                 return;
             }
 
             await context.LearnerDevices.AddAsync(
-                LearnerDevice.Create(learnerId.Value, deviceKey, nowUtc),
+                LearnerDevice.Create(learnerId.Value, deviceKey, nowUtc, deviceName, deviceType, isMobile),
                 cancellationToken);
         }
 
@@ -87,7 +90,10 @@ namespace LMS.Application.Features.Authentication
             Guid userId,
             string? deviceKey,
             DateTime nowUtc,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            string? deviceName = null,
+            string? deviceType = null,
+            bool isMobile = false)
         {
             var learnerId = await context.Learners
                 .AsNoTracking()
@@ -145,7 +151,7 @@ namespace LMS.Application.Features.Authentication
                 }
             }
 
-            registeredDevice.MarkSeen(nowUtc);
+            registeredDevice.MarkSeen(nowUtc, deviceName, deviceType, isMobile);
         }
     }
 }

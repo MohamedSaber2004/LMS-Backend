@@ -1,5 +1,6 @@
 using Asp.Versioning;
 using LMS.API.Routes.V1;
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Authentication.Commands.ChangetPassword;
 using LMS.Application.Features.Authentication.Commands.DeleteAccount;
@@ -48,6 +49,10 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> Login([FromBody] LoginCommand command, CancellationToken cancellationToken)
         {
             command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
+            var (deviceName, deviceType, isMobile) = ResolveDeviceInfo();
+            command.DeviceName = deviceName;
+            command.DeviceType = deviceType;
+            command.IsMobile = isMobile;
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
@@ -155,6 +160,10 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command, CancellationToken cancellationToken)
         {
             command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
+            var (deviceName, deviceType, isMobile) = ResolveDeviceInfo();
+            command.DeviceName = deviceName;
+            command.DeviceType = deviceType;
+            command.IsMobile = isMobile;
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
@@ -262,6 +271,29 @@ namespace LMS.API.Controllers.V1
         {
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
+        }
+
+        private (string DeviceName, string DeviceType, bool IsMobile) ResolveDeviceInfo()
+        {
+            var userAgent = Request.Headers.UserAgent.ToString();
+            var parsed = UserAgentParser.Parse(userAgent);
+
+            var headerDeviceName = Request.Headers["X-Device-Name"].FirstOrDefault()?.Trim();
+            var headerDeviceType = Request.Headers["X-Device-Type"].FirstOrDefault()?.Trim();
+
+            var deviceName = !string.IsNullOrWhiteSpace(headerDeviceName)
+                ? headerDeviceName
+                : parsed.DeviceName;
+
+            var isMobile = !string.IsNullOrWhiteSpace(headerDeviceType)
+                ? string.Equals(headerDeviceType, "Mobile", StringComparison.OrdinalIgnoreCase)
+                : parsed.IsMobile;
+
+            var deviceType = !string.IsNullOrWhiteSpace(headerDeviceType)
+                ? (isMobile ? "Mobile" : headerDeviceType)
+                : parsed.DeviceType;
+
+            return (deviceName, deviceType, isMobile);
         }
     }
 }

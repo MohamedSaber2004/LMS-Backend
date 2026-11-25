@@ -19,6 +19,18 @@ namespace LMS.Persistence.Configurations
                 .IsRequired()
                 .HasMaxLength(64);
 
+            builder.Property(device => device.DeviceName)
+                .HasMaxLength(255)
+                .IsRequired(false);
+
+            builder.Property(device => device.DeviceType)
+                .HasMaxLength(50)
+                .IsRequired(false);
+
+            builder.Property(device => device.IsMobile)
+                .HasDefaultValue(false)
+                .IsRequired(true);
+
             builder.HasIndex(device => new { device.LearnerId, device.DeviceKey })
                 .IsUnique();
 

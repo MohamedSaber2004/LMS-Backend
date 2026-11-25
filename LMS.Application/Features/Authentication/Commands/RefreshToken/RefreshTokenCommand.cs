@@ -18,5 +18,14 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
 
         [JsonIgnore]
         public string? DeviceId { get; set; }
+
+        [JsonIgnore]
+        public string? DeviceName { get; set; }
+
+        [JsonIgnore]
+        public string? DeviceType { get; set; }
+
+        [JsonIgnore]
+        public bool IsMobile { get; set; }
     }
 }

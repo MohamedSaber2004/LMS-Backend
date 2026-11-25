@@ -28,11 +28,12 @@ namespace LMS.Application.Features.LearnerDevices.Queries.GetLearnerDevices
             GetLearnerDevicesQuery request,
             CancellationToken cancellationToken)
         {
-            var learnerExists = await _context.Learners
+            var learner = await _context.Learners
                 .AsNoTracking()
-                .AnyAsync(learner => learner.Id == request.LearnerId, cancellationToken);
+                .Include(l => l.User)
+                .FirstOrDefaultAsync(l => l.Id == request.LearnerId, cancellationToken);
 
-            if (!learnerExists)
+            if (learner is null)
             {
                 throw new NotFoundException(LocalizationKeys.LearnerDevices.LearnerNotFound);
             }
@@ -48,7 +49,13 @@ namespace LMS.Application.Features.LearnerDevices.Queries.GetLearnerDevices
                 .Select(device => new LearnerDeviceDto
                 {
                     Id = device.Id,
+                    LearnerId = device.LearnerId,
+                    LearnerEmail = device.Learner.User.Email ?? string.Empty,
+                    LearnerFullName = device.Learner.User.FullName ?? string.Empty,
                     DeviceKey = device.DeviceKey,
+                    DeviceName = device.DeviceName,
+                    DeviceType = device.DeviceType ?? (device.IsMobile ? "Mobile" : "Web"),
+                    IsMobile = device.IsMobile,
                     FirstSeenAt = device.FirstSeenAt,
                     LastSeenAt = device.LastSeenAt,
                     IsActiveNow = device.LastSeenAt >= cutoff

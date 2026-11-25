@@ -254,8 +254,16 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Admin.Base + "/learners/{learnerId:guid}/devices";
                 public const string GetAll = "";
+                public const string GetById = "{deviceId:guid}";
                 public const string DeleteById = "{deviceId:guid}";
                 public const string ResetAll = "";
+            }
+
+            public static class Devices
+            {
+                public const string Base = Admin.Base + "/devices";
+                public const string GetAll = "";
+                public const string GetById = "{id:guid}";
             }
         }
 

@@ -48,7 +48,7 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
             try
             {
                 await DeviceLimitPolicy.EnsureRefreshDeviceAllowedAsync(
-                    _context, user.Id, request.DeviceId, DateTime.UtcNow, cancellationToken);
+                    _context, user.Id, request.DeviceId, DateTime.UtcNow, cancellationToken, request.DeviceName, request.DeviceType, request.IsMobile);
             }
             catch (ForbiddenException)
             {

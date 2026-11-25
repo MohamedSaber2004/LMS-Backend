@@ -80,6 +80,8 @@ fetch('/api/v1/authentication/login', {
 |---|---|---|
 | `Content-Type` | نعم | `application/json` |
 | `X-Device-Id` | **دائمًا ابعته** | إلزامي فعليًا لما يكون للمتعلم اشتراك نشط؛ بيتجاهله السيرفر لو مفيش اشتراك. |
+| `X-Device-Name` | اختياري | اسم وصفي للجهاز (مثل: "Mohamed's iPhone 15" أو "Work Chrome") بحد أقصى 255 حرفًا. |
+| `X-Device-Type` | اختياري | نوع الجهاز (مثل: "Mobile" أو "Web") بحد أقصى 50 حرفًا. إذا لم يُرسل، يتم استنتاجه تلقائيًا من `User-Agent`. |
 
 **Body:**
 
@@ -121,7 +123,7 @@ fetch('/api/v1/authentication/login', {
 
 `POST /api/v1/authentication/refresh-token`
 
-**Headers:** نفس قاعدة الـ login — ابعت `X-Device-Id` **دائمًا** (إجباري لما يكون في اشتراك نشط).
+**Headers:** نفس قاعدة الـ login — ابعت `X-Device-Id` **دائمًا** (إجباري لما يكون في اشتراك نشط)، بالإضافة إلى إمكانية إرسال `X-Device-Name` و `X-Device-Type` لتحديث بيانات الجهاز في كل طلب refresh.
 
 **Body:**
 
@@ -241,30 +243,142 @@ fetch('/api/v1/authentication/login', {
 
 كلها تحت `/api/v1/admin` ومحتاجة صلاحيات الأدمن:
 
-| Endpoint | الصلاحية | الوظيفة |
-|---|---|---|
-| `GET /settings/learner-device-policy` | `LearnerDevicesRead` (2001) | قراءة نافذة الخمول الحالية |
-| `PUT /settings/learner-device-policy` | `LearnerDevicesUpdate` (2003) | تعديل `inactivityDays` من 1 لـ 365 |
-| `GET /learners/{learnerId}/devices` | `LearnerDevicesRead` (2001) | أجهزة المتعلم + أيها نشط دلوقتي |
-| `DELETE /learners/{learnerId}/devices/{deviceId}` | `LearnerDevicesDelete` (2004) | شيل جهاز واحد وتفريغ مكانه فورًا |
-| `DELETE /learners/{learnerId}/devices` | `LearnerDevicesDelete` (2004) | تصفير كل أجهزة المتعلم |
+### جدول الـ Endpoints
 
-**مثال رد قراءة الاشتراك/الأجهزة:**
+| Endpoint | الصلاحية المطلوبة | الوظيفة |
+|---|---|---|
+| `GET /settings/learner-device-policy` | `LearnerDevicesRead` (2001) | قراءة نافذة الخمول الحالية بالـ أيام (`inactivityDays`) |
+| `PUT /settings/learner-device-policy` | `LearnerDevicesUpdate` (2003) | تعديل `inactivityDays` من 1 إلى 365 يومًا |
+| `GET /learners/{learnerId}/devices` | `LearnerDevicesRead` (2001) | جلب قائمة أجهزة متعلم محدد مع نافذة الخمول وحالة كل جهاز |
+| `GET /learners/{learnerId}/devices/{deviceId}` | `LearnerDevicesRead` (2001) | جلب بيانات جهاز محدد لمتعلم معين |
+| `DELETE /learners/{learnerId}/devices/{deviceId}` | `LearnerDevicesDelete` (2004) | حذف جهاز محدد لمتعلم وتفريغ مكانه فورًا |
+| `DELETE /learners/{learnerId}/devices` | `LearnerDevicesDelete` (2004) | تصفير كافة الأجهزة المسجلة للمتعلم |
+| `GET /devices` | `LearnerDevicesRead` (2001) | جلب كافة أجهزة المتعلمين في النظام مع ترقيم صفحات (Pagination) ودعم البحث وفلترة المتعلم |
+| `GET /devices/{id}` | `LearnerDevicesRead` (2001) | جلب بيانات جهاز محدد بالمعرف العام `id` |
+
+### معاملات الاستعلام (Query Parameters) لـ `GET /api/v1/admin/devices`
+
+| المعامل | النوع | افتراضي | الوصف |
+|---|---|---|---|
+| `pageNumber` | int | 1 | رقم الصفحة |
+| `pageSize` | int | 10 | عدد العناصر في الصفحة (الحد الأقصى 50) |
+| `search` | string | null | بحث نصي في (اسم الجهاز `deviceName` أو مفتاحه `deviceKey` أو إيميل المتعلم `learnerEmail` أو اسمه `learnerFullName`) |
+| `learnerId` | Guid? | null | فلترة أجهزة متعلم محدد فقط |
+
+---
+
+### تفاصيل حقول الجهاز (`LearnerDeviceDto`)
+
+كل كائن جهاز يرجع بالبيانات التالية:
+
+| الحقل | النوع | الوصف |
+|---|---|---|
+| `id` | `Guid` | المعرف الفريد لسجل الجهاز في قاعدة البيانات |
+| `learnerId` | `Guid` | معرف المتعلم صاحب الجهاز |
+| `learnerEmail` | `string` | البريد الإلكتروني للمتعلم |
+| `learnerFullName` | `string` | الاسم الكامل للمتعلم |
+| `deviceKey` | `string` | معرّف الجهاز المرسل في `X-Device-Id` (GUID) |
+| `deviceName` | `string?` | اسم الجهاز (مثل: "Mohamed's iPhone 15" أو "Office Chrome") |
+| `deviceType` | `string` | نوع الجهاز: `"Mobile"` أو `"Web"` (يُستخرج من الهيدر أو يُستنتج من `User-Agent`) |
+| `isMobile` | `bool` | هل الجهاز هاتف محمول / لوحي (`true` للموبايل، `false` للويب والديسكتوب) |
+| `firstSeenAt` | `DateTime` | تاريخ أول تسجيل واستخدام لهذا الجهاز |
+| `lastSeenAt` | `DateTime` | تاريخ آخر ظهور أو نشاط (Login / Refresh) |
+| `isActiveNow` | `bool` | هل الجهاز نشط حالياً وضمن نافذة الخمول ويحتسب ضمن حد الجهازين |
+
+---
+
+### أمثلة الردود (Response Examples)
+
+#### 1) مثال `GET /api/v1/admin/learners/{learnerId}/devices`
+
+```json
+{
+  "success": true,
+  "message": "Learner devices retrieved successfully",
+  "data": {
+    "inactivityDays": 30,
+    "devices": [
+      {
+        "id": "e2a144e5-4a6c-48be-8f3b-6bcfc70f38b2",
+        "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "learnerEmail": "mariam@gmail.com",
+        "learnerFullName": "Mariam Ahmed",
+        "deviceKey": "11111111-2222-4333-8444-555555555555",
+        "deviceName": "Mariam's iPhone 15 Pro",
+        "deviceType": "Mobile",
+        "isMobile": true,
+        "firstSeenAt": "2026-11-23T10:00:00",
+        "lastSeenAt": "2026-11-25T14:30:00",
+        "isActiveNow": true
+      },
+      {
+        "id": "b3f944d1-5c8e-4a7f-9b2c-7befe81f49a1",
+        "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "learnerEmail": "mariam@gmail.com",
+        "learnerFullName": "Mariam Ahmed",
+        "deviceKey": "22222222-3333-4444-5555-666666666666",
+        "deviceName": "Chrome on Windows",
+        "deviceType": "Web",
+        "isMobile": false,
+        "firstSeenAt": "2026-10-15T08:00:00",
+        "lastSeenAt": "2026-10-20T12:00:00",
+        "isActiveNow": false
+      }
+    ]
+  },
+  "statusCode": 200
+}
+```
+
+#### 2) مثال `GET /api/v1/admin/devices/{id}` أو `GET /api/v1/admin/learners/{learnerId}/devices/{deviceId}`
 
 ```json
 {
   "success": true,
   "data": {
-    "inactivityDays": 30,
-    "devices": [
+    "id": "e2a144e5-4a6c-48be-8f3b-6bcfc70f38b2",
+    "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "learnerEmail": "mariam@gmail.com",
+    "learnerFullName": "Mariam Ahmed",
+    "deviceKey": "11111111-2222-4333-8444-555555555555",
+    "deviceName": "Mariam's iPhone 15 Pro",
+    "deviceType": "Mobile",
+    "isMobile": true,
+    "firstSeenAt": "2026-11-23T10:00:00",
+    "lastSeenAt": "2026-11-25T14:30:00",
+    "isActiveNow": true
+  },
+  "statusCode": 200
+}
+```
+
+#### 3) مثال `GET /api/v1/admin/devices?pageNumber=1&pageSize=10`
+
+```json
+{
+  "success": true,
+  "data": {
+    "items": [
       {
-        "id": "…",
+        "id": "e2a144e5-4a6c-48be-8f3b-6bcfc70f38b2",
+        "learnerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "learnerEmail": "mariam@gmail.com",
+        "learnerFullName": "Mariam Ahmed",
         "deviceKey": "11111111-2222-4333-8444-555555555555",
+        "deviceName": "Mariam's iPhone 15 Pro",
+        "deviceType": "Mobile",
+        "isMobile": true,
         "firstSeenAt": "2026-11-23T10:00:00",
-        "lastSeenAt": "2026-11-23T18:30:00",
+        "lastSeenAt": "2026-11-25T14:30:00",
         "isActiveNow": true
       }
-    ]
+    ],
+    "pageNumber": 1,
+    "pageSize": 10,
+    "totalCount": 1,
+    "totalPages": 1,
+    "hasPreviousPage": false,
+    "hasNextPage": false
   },
   "statusCode": 200
 }
