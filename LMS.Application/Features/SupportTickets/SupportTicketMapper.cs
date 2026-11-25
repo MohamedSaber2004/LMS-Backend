@@ -6,17 +6,6 @@ namespace LMS.Application.Features.SupportTickets
 {
     public static class SupportTicketMapper
     {
-        public static string GetCategoryDisplayName(SupportTicketCategory category) => category switch
-        {
-            SupportTicketCategory.CurriculumAndVideo => "Curriculum & Video",
-            SupportTicketCategory.BillingAndSubscriptions => "Billing & Subscriptions",
-            SupportTicketCategory.StudentAccounts => "Student Accounts",
-            SupportTicketCategory.ExamsAndGrading => "Exams & Grading",
-            SupportTicketCategory.TechnicalAndPlatform => "Technical & Platform",
-            SupportTicketCategory.GeneralInquiry => "General Inquiry",
-            _ => category.ToString()
-        };
-
         public static string GetPriorityDisplayName(SupportTicketPriority priority) => priority switch
         {
             SupportTicketPriority.Low => "Low",
@@ -39,14 +28,14 @@ namespace LMS.Application.Features.SupportTickets
         {
             var categoryName = ticket.SupportCategory != null && !string.IsNullOrWhiteSpace(ticket.SupportCategory.Name)
                 ? ticket.SupportCategory.Name
-                : GetCategoryDisplayName(ticket.Category);
+                : "General";
 
             return new SupportTicketSummaryDto
             {
                 Id = ticket.Id,
                 TicketNumber = ticket.TicketNumber,
                 Subject = ticket.Subject,
-                Category = ticket.Category,
+                CategoryId = ticket.SupportCategoryId,
                 CategoryName = categoryName,
                 Priority = ticket.Priority,
                 PriorityName = GetPriorityDisplayName(ticket.Priority),

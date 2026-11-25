@@ -35,6 +35,7 @@ namespace LMS.Application.Features.SupportTickets.Queries.GetSupportTicketById
                 .AsNoTracking()
                 .Include(t => t.Requester)
                 .Include(t => t.AssignedToUser)
+                .Include(t => t.SupportCategory)
                 .Include(t => t.Attachments)
                 .Include(t => t.Messages)
                     .ThenInclude(m => m.Sender)
@@ -99,8 +100,8 @@ namespace LMS.Application.Features.SupportTickets.Queries.GetSupportTicketById
                 TicketNumber = ticket.TicketNumber,
                 Subject = ticket.Subject,
                 Description = ticket.Description,
-                Category = ticket.Category,
-                CategoryName = SupportTicketMapper.GetCategoryDisplayName(ticket.Category),
+                CategoryId = ticket.SupportCategoryId,
+                CategoryName = ticket.SupportCategory != null ? ticket.SupportCategory.Name : "General",
                 Priority = ticket.Priority,
                 PriorityName = SupportTicketMapper.GetPriorityDisplayName(ticket.Priority),
                 Status = ticket.Status,

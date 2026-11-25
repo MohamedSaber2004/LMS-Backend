@@ -45,6 +45,14 @@ namespace LMS.Application.Features.SupportTickets.Commands.CreateSupportTicket
                 return Result<SupportTicketSummaryDto>.Failure("User", "User not found", StatusCodes.Status404NotFound);
             }
 
+            var category = await _context.SupportCategories
+                .FirstOrDefaultAsync(c => c.Id == request.CategoryId, cancellationToken);
+
+            if (category == null)
+            {
+                return Result<SupportTicketSummaryDto>.Failure("Category", "Selected support category not found", StatusCodes.Status404NotFound);
+            }
+
             // Generate ticket code e.g. TICK-1049
             var totalTicketsCount = await _context.SupportTickets.CountAsync(cancellationToken);
             var ticketNumber = $"TICK-{1000 + totalTicketsCount + 1}";
@@ -52,14 +60,13 @@ namespace LMS.Application.Features.SupportTickets.Commands.CreateSupportTicket
             var ticket = SupportTicket.Create(
                 ticketNumber,
                 userId,
-                request.Category,
+                request.CategoryId,
                 request.Priority,
                 request.Subject.Trim(),
                 request.Description.Trim(),
                 request.RelatedCourseId,
                 request.RelatedLessonId,
-                request.RelatedSessionId,
-                request.SupportCategoryId);
+                request.RelatedSessionId);
 
             if (request.Attachments != null && request.Attachments.Count > 0)
             {

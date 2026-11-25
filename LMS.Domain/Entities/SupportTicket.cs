@@ -10,7 +10,6 @@ namespace LMS.Domain.Entities
         public Guid RequesterId { get; private set; }
         public virtual ApplicationUser Requester { get; private set; } = null!;
 
-        public SupportTicketCategory Category { get; private set; }
         public Guid? SupportCategoryId { get; private set; }
         public virtual SupportCategory? SupportCategory { get; private set; }
 
@@ -40,20 +39,18 @@ namespace LMS.Domain.Entities
         public static SupportTicket Create(
             string ticketNumber,
             Guid requesterId,
-            SupportTicketCategory category,
+            Guid? supportCategoryId,
             SupportTicketPriority priority,
             string subject,
             string description,
             Guid? relatedCourseId = null,
             Guid? relatedLessonId = null,
-            Guid? relatedSessionId = null,
-            Guid? supportCategoryId = null)
+            Guid? relatedSessionId = null)
         {
             var ticket = new SupportTicket
             {
                 TicketNumber = ticketNumber,
                 RequesterId = requesterId,
-                Category = category,
                 SupportCategoryId = supportCategoryId,
                 Priority = priority,
                 Status = SupportTicketStatus.Open,

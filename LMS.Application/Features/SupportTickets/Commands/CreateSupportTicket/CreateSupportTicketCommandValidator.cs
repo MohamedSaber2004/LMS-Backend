@@ -16,8 +16,8 @@ namespace LMS.Application.Features.SupportTickets.Commands.CreateSupportTicket
                 .MinimumLength(10).WithMessage("Description must be at least 10 characters")
                 .MaximumLength(4000).WithMessage("Description must not exceed 4000 characters");
 
-            RuleFor(x => x.Category)
-                .IsInEnum().WithMessage("Valid ticket category is required");
+            RuleFor(x => x.CategoryId)
+                .NotEmpty().WithMessage("Category is required");
 
             RuleFor(x => x.Priority)
                 .IsInEnum().WithMessage("Valid ticket priority is required");

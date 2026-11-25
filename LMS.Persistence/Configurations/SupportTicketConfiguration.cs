@@ -20,10 +20,6 @@ namespace LMS.Persistence.Configurations
                 .IsUnique()
                 .HasFilter("[IsDeleted] = 0");
 
-            builder.Property(t => t.Category)
-                .HasConversion<int>()
-                .IsRequired();
-
             builder.Property(t => t.Priority)
                 .HasConversion<int>()
                 .IsRequired();
@@ -47,7 +43,7 @@ namespace LMS.Persistence.Configurations
             builder.HasIndex(t => t.AssignedToUserId);
             builder.HasIndex(t => t.Status);
             builder.HasIndex(t => t.Priority);
-            builder.HasIndex(t => t.Category);
+            builder.HasIndex(t => t.SupportCategoryId);
             builder.HasIndex(t => t.CreatedAt);
             builder.HasIndex(t => t.IsDeleted);
 

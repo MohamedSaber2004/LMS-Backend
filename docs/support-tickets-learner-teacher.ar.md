@@ -51,20 +51,10 @@
 | `2` | `High` | مشكلة هامة |
 | `3` | `Urgent` | مشكلة طارئة جداً |
 
-### ثالثاً: التصنيفات (`SupportTicketCategory`)
-| القيمة الرقمية | الاسم البرمجي | النص المعروض في القائمة المنسدلة |
-|---|---|---|
-| `0` | `CurriculumAndVideo` | المناهج والفيديوهات (Curriculum & Video) |
-| `1` | `BillingAndSubscriptions` | الفواتير والاشتراكات (Billing & Subscriptions) |
-| `2` | `StudentAccounts` | إدارة الحساب (Student Accounts) |
-| `3` | `ExamsAndGrading` | الامتحانات والدرجات (Exams & Grading) |
-| `4` | `TechnicalAndPlatform` | مشاكل المنصة والتقنية (Technical & Platform) |
-| `5` | `GeneralInquiry` | استفسار عام (General Inquiry) |
-
-> **💡 جلب التصنيفات ديناميكياً:**
-> بدلاً من تثبيت التصنيفات في كود الفرونت، يمكن جلب قائمة التصنيفات النشطة المحدثة من السيرفر مباشرة عبر الـ Endpoint:
-> **`GET /api/v1/support/categories`**  
-> تعيد قائمة التصنيفات المفعلة لملء القوائم المنسدلة (Dropdowns) في شاشة `+ Create Ticket` وشاشة الفلاتر.
+### ثالثاً: التصنيفات الديناميكية (Dynamic Categories)
+تم إلغاء التصنيفات الثابتة (`SupportTicketCategory`)، ويتم جلب قائمة التصنيفات المفعلة المحدثة التي يديرها الأدمن مباشرة عبر الـ Endpoint:
+**`GET /api/v1/support/categories`**  
+تعيد قائمة التصنيفات المفعلة (معرّف `id` واسم `name`) لملء القوائم المنسدلة (Dropdowns) في شاشة `+ Create Ticket` وشاشة الفلاتر، ويتم إرسال معرف التصنيف `categoryId` (Guid) عند إنشاء التذكرة.
 
 ---
 

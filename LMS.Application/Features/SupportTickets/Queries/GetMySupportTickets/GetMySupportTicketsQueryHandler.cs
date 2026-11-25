@@ -31,6 +31,7 @@ namespace LMS.Application.Features.SupportTickets.Queries.GetMySupportTickets
                 .AsNoTracking()
                 .Include(t => t.Requester)
                 .Include(t => t.AssignedToUser)
+                .Include(t => t.SupportCategory)
                 .Include(t => t.Messages)
                 .Where(t => t.RequesterId == userId)
                 .AsQueryable();
@@ -45,9 +46,9 @@ namespace LMS.Application.Features.SupportTickets.Queries.GetMySupportTickets
                 query = query.Where(t => t.Priority == request.Priority.Value);
             }
 
-            if (request.Category.HasValue)
+            if (request.CategoryId.HasValue)
             {
-                query = query.Where(t => t.Category == request.Category.Value);
+                query = query.Where(t => t.SupportCategoryId == request.CategoryId.Value);
             }
 
             if (!string.IsNullOrWhiteSpace(request.SearchTerm))

@@ -11,7 +11,7 @@ namespace LMS.Application.Features.SupportTickets.Queries.GetMySupportTickets
         public int PageSize { get; set; } = PagginatedResult<SupportTicketSummaryDto>.DefaultPageSize;
         public SupportTicketStatus? Status { get; set; }
         public SupportTicketPriority? Priority { get; set; }
-        public SupportTicketCategory? Category { get; set; }
+        public Guid? CategoryId { get; set; }
         public string? SearchTerm { get; set; }
     }
 }

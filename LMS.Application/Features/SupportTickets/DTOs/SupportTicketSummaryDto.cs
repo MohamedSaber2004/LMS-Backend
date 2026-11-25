@@ -7,7 +7,7 @@ namespace LMS.Application.Features.SupportTickets.DTOs
         public Guid Id { get; set; }
         public string TicketNumber { get; set; } = string.Empty;
         public string Subject { get; set; } = string.Empty;
-        public SupportTicketCategory Category { get; set; }
+        public Guid? CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
         public SupportTicketPriority Priority { get; set; }
         public string PriorityName { get; set; } = string.Empty;

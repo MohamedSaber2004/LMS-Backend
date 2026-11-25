@@ -45,15 +45,12 @@
 | `2` | `High` | مشكلة هامة تؤثر على الدروس | برتقالي / High |
 | `3` | `Urgent` | عطل حرج أو طارئ | أحمر / Urgent |
 
-### ثالثاً: تصنيفات الدعم (`SupportTicketCategory`)
-| الرقم | الاسم البرمجي | النص المعروض في الواجهة (Category Pill) |
-|---|---|---|
-| `0` | `CurriculumAndVideo` | Curriculum & Video |
-| `1` | `BillingAndSubscriptions` | Billing & Subscriptions |
-| `2` | `StudentAccounts` | Student Accounts |
-| `3` | `ExamsAndGrading` | Exams & Grading |
-| `4` | `TechnicalAndPlatform` | Technical & Platform |
-| `5` | `GeneralInquiry` | General Inquiry |
+### ثالثاً: تصنيفات الدعم الديناميكية (Dynamic Categories Managed by Admin)
+تم إلغاء التصنيفات الثابتة (`SupportTicketCategory enum`)، وأصبح مسؤول النظام (Admin) هو المتحكم الوحيد في إضافة، تعديل، ترتيب، وتفعيل فئات وتصنيفات الدعم الفني:
+- يستعلم الفرونت إند عن قائمة الفئات النشطة المتاحة للطلاب والمدرسين عبر مسار:
+  `GET /api/v1/support/categories`
+- عند إنشاء تذكرة يتم إرسال معرف التصنيف `categoryId` (Guid).
+- تعيد تفاصيل وخلاصة التذكرة معرف واسم الفئة: `categoryId` و `categoryName`.
 
 ---
 
@@ -69,7 +66,7 @@
   - `pageSize` (int, افتراضي 20)
   - `status` (int اختياري: 0=Open, 1=InProgress, 2=Resolved, 3=Closed)
   - `priority` (int اختياري)
-  - `category` (int اختياري)
+  - `categoryId` (Guid اختياري: فلترة بفئة تذاكر محددة)
   - `searchTerm` (string اختياري)
 - **Response `data`:**
 ```json
@@ -79,8 +76,8 @@
       "id": "e304bfa4-6c30-4ecb-8b5e-49b49fce8f73",
       "ticketNumber": "TICK-1048",
       "subject": "Video playback stalling for Term 2 Biology Lesson 4",
-      "category": 0,
-      "categoryName": "Curriculum & Video",
+      "categoryId": "4ac88c5d-eebd-41c3-ab6c-f4d3b442d7f9",
+      "categoryName": "الدعم الأكاديمي ومشاكل الفيديو",
       "priority": 2,
       "priorityName": "High",
       "status": 0,
@@ -110,7 +107,7 @@
 {
   "subject": "مشكلة في تشغيل فيديو الدرس الرابع",
   "description": "الفيديو يتوقف عند الدقيقة 04:15 ولا يكتمل التحميل رغم جودة الاتصال.",
-  "category": 0,
+  "categoryId": "4ac88c5d-eebd-41c3-ab6c-f4d3b442d7f9",
   "priority": 2,
   "relatedCourseId": "00000000-0000-0000-0000-000000000000",
   "relatedLessonId": "00000000-0000-0000-0000-000000000000",

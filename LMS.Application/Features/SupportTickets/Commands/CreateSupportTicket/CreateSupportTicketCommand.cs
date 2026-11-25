@@ -17,8 +17,7 @@ namespace LMS.Application.Features.SupportTickets.Commands.CreateSupportTicket
     {
         public string Subject { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public SupportTicketCategory Category { get; set; }
-        public Guid? SupportCategoryId { get; set; }
+        public Guid CategoryId { get; set; }
         public SupportTicketPriority Priority { get; set; } = SupportTicketPriority.Medium;
         public Guid? RelatedCourseId { get; set; }
         public Guid? RelatedLessonId { get; set; }
