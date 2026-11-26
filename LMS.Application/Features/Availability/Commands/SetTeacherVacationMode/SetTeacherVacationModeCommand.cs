@@ -6,6 +6,8 @@ namespace LMS.Application.Features.Availability.Commands.SetTeacherVacationMode
 {
     public class SetTeacherVacationModeCommand : IRequest<Result<TeacherVacationModeResultDto>>
     {
+        public Guid? InstructorId { get; set; }
+
         public bool Enabled { get; set; }
     }
 }

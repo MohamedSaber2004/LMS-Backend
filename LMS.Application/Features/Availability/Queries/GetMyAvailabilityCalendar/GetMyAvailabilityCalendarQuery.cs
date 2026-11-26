@@ -8,6 +8,8 @@ namespace LMS.Application.Features.Availability.Queries.GetMyAvailabilityCalenda
     {
         public GetMyAvailabilityCalendarQuery() { }
 
+        public Guid? InstructorId { get; set; }
+
         public DateOnly From { get; set; }
 
         public DateOnly To { get; set; }

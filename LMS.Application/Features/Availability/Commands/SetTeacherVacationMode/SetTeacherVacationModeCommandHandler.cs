@@ -36,12 +36,12 @@ namespace LMS.Application.Features.Availability.Commands.SetTeacherVacationMode
             SetTeacherVacationModeCommand request,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken)
-                ?? throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
+            var instructorId = await ActorOwnership.ResolveWriteTargetAsync(
+                _context, _currentUserService, request.InstructorId ?? Guid.Empty, AdminPermission.InstructorAvailabilityUpdate, cancellationToken);
 
             var instructor = await _context.Instructors
-                .FirstAsync(item => item.Id == instructorId, cancellationToken);
+                .FirstOrDefaultAsync(item => item.Id == instructorId, cancellationToken)
+                ?? throw new NotFoundException(LocalizationKeys.Availability.InstructorNotFound);
 
             instructor.SetVacationMode(request.Enabled);
 

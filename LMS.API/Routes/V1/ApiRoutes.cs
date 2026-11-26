@@ -82,6 +82,14 @@ namespace LMS.API.Routes.V1
             public const string GetAllPagginated = "pagginated";
             public const string Slots = "instructors/{instructorId:guid}/weekly-slots";
             public const string SlotById = "weekly-slots/{id:guid}";
+            public const string SlotByInstructorAndId = "instructors/{instructorId:guid}/weekly-slots/{id:guid}";
+
+            public const string ByInstructorId = "instructors/{instructorId:guid}";
+            public const string CalendarByInstructor = "instructors/{instructorId:guid}/calendar";
+            public const string CalendarDayByInstructor = "instructors/{instructorId:guid}/calendar/day";
+            public const string CalendarWindow = "calendar/window";
+            public const string CalendarWindowByInstructor = "instructors/{instructorId:guid}/calendar/window";
+            public const string VacationModeByInstructor = "instructors/{instructorId:guid}/vacation-mode";
 
             public const string My = "my";
             public const string MySlots = "my/weekly-slots";

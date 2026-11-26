@@ -33,9 +33,14 @@ namespace LMS.Application.Features.Availability.Queries.GetMyAvailabilityCalenda
             GetMyAvailabilityCalendarQuery request,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken)
-                ?? throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
+            var instructorId = await ActorOwnership.ResolveWriteTargetAsync(
+                _context, _currentUserService, request.InstructorId ?? Guid.Empty, AdminPermission.InstructorAvailabilityRead, cancellationToken);
+
+            var instructorExists = await _context.Instructors.AnyAsync(i => i.Id == instructorId, cancellationToken);
+            if (!instructorExists)
+            {
+                throw new NotFoundException(LocalizationKeys.Availability.InstructorNotFound);
+            }
 
             var timezoneId = await CountryTimezoneResolver.ForInstructorAsync(
                 _context, instructorId, cancellationToken);

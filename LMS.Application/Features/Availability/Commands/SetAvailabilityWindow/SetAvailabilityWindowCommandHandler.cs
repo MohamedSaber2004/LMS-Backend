@@ -4,6 +4,7 @@ using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -31,15 +32,19 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityWindow
             SetAvailabilityWindowCommand request,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken)
-                ?? throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
-
             var instance = await _context.AvailabilityInstances
                 .FirstOrDefaultAsync(
-                    item => item.Id == request.Id && item.InstructorId == instructorId,
+                    item => item.Id == request.Id,
                     cancellationToken)
                 ?? throw new NotFoundException(LocalizationKeys.Availability.SlotNotFound);
+
+            if (request.InstructorId.HasValue && request.InstructorId.Value != Guid.Empty && request.InstructorId.Value != instance.InstructorId)
+            {
+                throw new NotFoundException(LocalizationKeys.Availability.SlotNotFound);
+            }
+
+            await ActorOwnership.EnsureCanWriteForAsync(
+                _context, _currentUserService, instance.InstructorId, AdminPermission.InstructorAvailabilityUpdate, cancellationToken);
 
             if (request.Open)
             {

@@ -4,6 +4,7 @@ using LMS.API.Services;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
@@ -37,20 +38,9 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityWindow
             CustomContext context,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken);
-
-            if (instructorId is null)
-            {
-                context.AddFailure(
-                    nameof(SetAvailabilityWindowCommand.Id),
-                    _localizer[LocalizationKeys.ExceptionMessages.Forbidden].Value);
-                return;
-            }
-
             var instance = await _context.AvailabilityInstances
                 .FirstOrDefaultAsync(
-                    item => item.Id == command.Id && item.InstructorId == instructorId.Value,
+                    item => item.Id == command.Id,
                     cancellationToken);
 
             if (instance is null)
@@ -59,8 +49,27 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityWindow
                 return;
             }
 
+            if (command.InstructorId.HasValue && command.InstructorId.Value != Guid.Empty && command.InstructorId.Value != instance.InstructorId)
+            {
+                return;
+            }
+
+            if (!ActorOwnership.HasAdminBoardAccess(_currentUserService, AdminPermission.InstructorAvailabilityUpdate))
+            {
+                var ownInstructorId = await ActorOwnership.ResolveInstructorIdAsync(
+                    _context, _currentUserService.UserId, cancellationToken);
+
+                if (ownInstructorId is null || ownInstructorId.Value != instance.InstructorId)
+                {
+                    context.AddFailure(
+                        nameof(SetAvailabilityWindowCommand.Id),
+                        _localizer[LocalizationKeys.ExceptionMessages.Forbidden].Value);
+                    return;
+                }
+            }
+
             var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                _context, instructorId.Value, cancellationToken);
+                _context, instance.InstructorId, cancellationToken);
 
             if (zone is null)
             {

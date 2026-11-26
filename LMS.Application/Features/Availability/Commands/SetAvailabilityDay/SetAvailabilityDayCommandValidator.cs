@@ -1,9 +1,11 @@
 using FluentValidation;
 using FluentValidation.Validators;
 using LMS.API.Services;
+using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
@@ -33,10 +35,13 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityDay
             CustomContext context,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken);
-
-            if (instructorId is null)
+            Guid instructorId;
+            try
+            {
+                instructorId = await ActorOwnership.ResolveWriteTargetAsync(
+                    _context, _currentUserService, command.InstructorId ?? Guid.Empty, AdminPermission.InstructorAvailabilityUpdate, cancellationToken);
+            }
+            catch (ForbiddenException)
             {
                 context.AddFailure(
                     nameof(SetAvailabilityDayCommand.Date),
@@ -45,7 +50,7 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityDay
             }
 
             var zone = await AvailabilityValidation.ResolveInstructorZoneAsync(
-                _context, instructorId.Value, cancellationToken);
+                _context, instructorId, cancellationToken);
 
             if (zone is null)
             {
@@ -64,7 +69,7 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityDay
             }
 
             var hasWindows = await _context.AvailabilityInstances.AnyAsync(
-                instance => instance.InstructorId == instructorId.Value
+                instance => instance.InstructorId == instructorId
                     && instance.Date == command.Date,
                 cancellationToken);
 

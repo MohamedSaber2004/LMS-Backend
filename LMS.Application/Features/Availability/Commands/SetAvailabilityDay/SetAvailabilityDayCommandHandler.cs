@@ -4,6 +4,7 @@ using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -30,9 +31,8 @@ namespace LMS.Application.Features.Availability.Commands.SetAvailabilityDay
             SetAvailabilityDayCommand request,
             CancellationToken cancellationToken)
         {
-            var instructorId = await ActorOwnership.ResolveInstructorIdAsync(
-                _context, _currentUserService.UserId, cancellationToken)
-                ?? throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
+            var instructorId = await ActorOwnership.ResolveWriteTargetAsync(
+                _context, _currentUserService, request.InstructorId ?? Guid.Empty, AdminPermission.InstructorAvailabilityUpdate, cancellationToken);
 
             var instances = await _context.AvailabilityInstances
                 .Where(instance => instance.InstructorId == instructorId && instance.Date == request.Date)
