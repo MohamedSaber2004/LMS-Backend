@@ -88,6 +88,11 @@ namespace LMS.Domain.Enums
         BannersRead = 2301,
         BannersAdd = 2302,
         BannersUpdate = 2303,
-        BannersDelete = 2304
+        BannersDelete = 2304,
+
+        CouponsRead = 2401,
+        CouponsAdd = 2402,
+        CouponsUpdate = 2403,
+        CouponsDelete = 2404
     }
 }

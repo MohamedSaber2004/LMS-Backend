@@ -7,5 +7,6 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
     public class SubscribeToPlanCommand : IRequest<Result<LearnerSubscriptionDto>>
     {
         public Guid PlanId { get; set; }
+        public string? CouponCode { get; set; }
     }
 }

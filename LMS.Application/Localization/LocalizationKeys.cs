@@ -757,5 +757,31 @@ namespace LMS.Application.Localization
             public const string AttachmentInvalid = "Conversations.AttachmentInvalid";
             public const string AttachmentNotFound = "Conversations.AttachmentNotFound";
         }
+
+        public static class Coupons
+        {
+            public const string Retrieved = "Coupons.Retrieved";
+            public const string Created = "Coupons.Created";
+            public const string Updated = "Coupons.Updated";
+            public const string Deleted = "Coupons.Deleted";
+            public const string NotFound = "Coupons.NotFound";
+            public const string AlreadyExists = "Coupons.AlreadyExists";
+            public const string InvalidCode = "Coupons.InvalidCode";
+            public const string Expired = "Coupons.Expired";
+            public const string Inactive = "Coupons.Inactive";
+            public const string MaxUsageReached = "Coupons.MaxUsageReached";
+            public const string NotApplicableToPlan = "Coupons.NotApplicableToPlan";
+            public const string MinPriceNotMet = "Coupons.MinPriceNotMet";
+            public const string AppliedSuccess = "Coupons.AppliedSuccess";
+            public const string ValidatedSuccess = "Coupons.ValidatedSuccess";
+            public const string CodeRequired = "Coupons.CodeRequired";
+            public const string CodeTooLong = "Coupons.CodeTooLong";
+            public const string DiscountTypeInvalid = "Coupons.DiscountTypeInvalid";
+            public const string DiscountValueInvalid = "Coupons.DiscountValueInvalid";
+            public const string ExpiryDateInvalid = "Coupons.ExpiryDateInvalid";
+            public const string MaxUsageInvalid = "Coupons.MaxUsageInvalid";
+            public const string MinPlanPriceInvalid = "Coupons.MinPlanPriceInvalid";
+            public const string AlreadyUsedByLearner = "Coupons.AlreadyUsedByLearner";
+        }
     }
 }

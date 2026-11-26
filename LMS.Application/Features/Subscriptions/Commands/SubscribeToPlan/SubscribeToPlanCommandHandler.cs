@@ -58,6 +58,29 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
 
             var now = DateTime.UtcNow;
 
+            Coupon? coupon = null;
+            decimal discountApplied = 0m;
+            decimal finalPrice = plan.Price;
+
+            if (!string.IsNullOrWhiteSpace(request.CouponCode))
+            {
+                var normalizedCode = request.CouponCode.Trim().ToUpperInvariant();
+                coupon = await _context.Coupons
+                    .FirstOrDefaultAsync(c => c.Code == normalizedCode, cancellationToken)
+                    ?? throw new NotFoundException(LocalizationKeys.Coupons.NotFound);
+
+                var (isValid, errorKey) = coupon.Validate(plan.Price, plan.Id, now);
+                if (!isValid)
+                {
+                    throw new BadRequestException(errorKey ?? LocalizationKeys.Coupons.InvalidCode);
+                }
+
+                discountApplied = coupon.CalculateDiscount(plan.Price);
+                finalPrice = coupon.CalculateFinalPrice(plan.Price);
+
+                coupon.IncrementUsage();
+            }
+
             var hadActiveSubscription = await _context.LearnerSubscriptions
                 .AsNoTracking()
                 .AnyAsync(item => item.LearnerId == learnerId
@@ -92,6 +115,20 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
                     now.AddDays(plan.DurationDays));
 
                 await _context.LearnerSubscriptions.AddAsync(subscription, cancellationToken);
+            }
+
+            if (coupon != null)
+            {
+                var couponUsage = CouponUsage.Create(
+                    coupon.Id,
+                    learnerId,
+                    plan.Id,
+                    discountApplied,
+                    plan.Price,
+                    finalPrice,
+                    now);
+
+                await _context.CouponUsages.AddAsync(couponUsage, cancellationToken);
             }
 
             await _context.SaveChangesAsync(cancellationToken);

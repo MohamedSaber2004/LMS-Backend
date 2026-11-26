@@ -6,6 +6,7 @@ using LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan;
 using LMS.Application.Features.Subscriptions.DTOs;
 using LMS.Application.Features.Subscriptions.Queries.GetActiveSubscriptionPlans;
 using LMS.Application.Features.Subscriptions.Queries.GetMySubscriptions;
+using LMS.Application.Features.Subscriptions.Queries.ValidateCoupon;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -36,9 +37,46 @@ namespace LMS.API.Controllers.V1
         }
 
         /// <summary>
+        /// [Student] Validate a coupon code for a specific subscription plan.
+        /// Returns the discount amount and final calculated price.
+        /// </summary>
+        [HttpGet(ApiRoutes.Learner.Subscriptions.ValidateCoupon)]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<CouponValidationResultDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ValidateCoupon(
+            [FromQuery] ValidateCouponQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] Validate a coupon code for a specific subscription plan via request body.
+        /// Returns the discount amount and final calculated price.
+        /// </summary>
+        [HttpPost(ApiRoutes.Learner.Subscriptions.ValidateCoupon)]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<CouponValidationResultDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ValidateCouponPost(
+            [FromBody] ValidateCouponQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
         /// [Student] Activate the subscription for the plan's course category. Subscribing again
         /// while the same plan is still running extends its end date by the plan duration and
-        /// returns 200; a first subscription returns 201.
+        /// returns 200; a first subscription returns 201. Optionally accepts a coupon code to apply
+        /// a discount to the subscription price.
         /// </summary>
         [HttpPost(ApiRoutes.Learner.Subscriptions.Subscribe)]
         [Authorize]

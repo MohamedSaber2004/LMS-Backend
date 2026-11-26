@@ -639,7 +639,8 @@
       "Policies": "Policies",
       "AppVersions": "App versions",
       "InstructorBan": "Instructor bans",
-      "LearnerDevices": "Learner devices"
+      "LearnerDevices": "Learner devices",
+      "Coupons": "Coupons management"
     },
     "Actions": {
       "Read": "View",
@@ -716,5 +717,29 @@
     "AttachmentNameRequired": "A document attachment requires a file name.",
     "AttachmentInvalid": "The attachment path is invalid for the selected attachment type.",
     "AttachmentNotFound": "The selected attachment was not found."
+  },
+  "Coupons": {
+    "Retrieved": "Coupon retrieved successfully.",
+    "Created": "Coupon created successfully.",
+    "Updated": "Coupon updated successfully.",
+    "Deleted": "Coupon deleted successfully.",
+    "NotFound": "Coupon not found.",
+    "AlreadyExists": "A coupon with this code already exists.",
+    "InvalidCode": "Invalid coupon code.",
+    "Expired": "This coupon has expired.",
+    "Inactive": "This coupon is inactive.",
+    "MaxUsageReached": "This coupon has reached its maximum usage limit.",
+    "NotApplicableToPlan": "This coupon cannot be applied to this subscription plan.",
+    "MinPriceNotMet": "Subscription plan price does not meet the minimum requirement for this coupon.",
+    "AppliedSuccess": "Coupon applied successfully.",
+    "ValidatedSuccess": "Coupon validated successfully.",
+    "CodeRequired": "Coupon code is required.",
+    "CodeTooLong": "Coupon code must not exceed {0} characters.",
+    "DiscountTypeInvalid": "Invalid discount type.",
+    "DiscountValueInvalid": "Discount value must be greater than zero.",
+    "ExpiryDateInvalid": "Expiry date must be in the future.",
+    "MaxUsageInvalid": "Maximum usage count must be at least 1.",
+    "MinPlanPriceInvalid": "Minimum plan price cannot be negative.",
+    "AlreadyUsedByLearner": "You have already used this coupon."
   }
 }

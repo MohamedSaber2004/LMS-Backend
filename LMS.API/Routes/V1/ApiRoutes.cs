@@ -149,6 +149,7 @@ namespace LMS.API.Routes.V1
                 public const string Plans = "plans";
                 public const string Subscribe = "subscribe";
                 public const string My = "my";
+                public const string ValidateCoupon = "validate-coupon";
             }
 
             public static class Wishlist
@@ -239,6 +240,16 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Admin.Base + "/subscription-plans";
                 public const string GetAll = "";
+                public const string Add = "";
+                public const string UpdateById = "{id:guid}";
+                public const string DeleteById = "{id:guid}";
+            }
+
+            public static class Coupons
+            {
+                public const string Base = Admin.Base + "/coupons";
+                public const string GetAll = "";
+                public const string GetById = "{id:guid}";
                 public const string Add = "";
                 public const string UpdateById = "{id:guid}";
                 public const string DeleteById = "{id:guid}";

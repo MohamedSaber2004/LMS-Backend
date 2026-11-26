@@ -43,6 +43,13 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
                             localizer[LocalizationKeys.Subscriptions.PlanCategoryUnavailable].Value);
                     }
                 });
+
+            When(command => !string.IsNullOrWhiteSpace(command.CouponCode), () =>
+            {
+                RuleFor(command => command.CouponCode!)
+                    .MaximumLength(50)
+                    .WithMessage(localizer[LocalizationKeys.Coupons.CodeTooLong].Value);
+            });
         }
     }
 }
