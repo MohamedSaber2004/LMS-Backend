@@ -15,6 +15,8 @@ namespace LMS.Persistence.Configurations
 
             builder.Property(user => user.CreatedBy)
                 .IsRequired();
+
+            builder.HasQueryFilter(user => !user.IsDeleted);
         }
     }
 }

@@ -34,7 +34,7 @@ namespace LMS.Application.Features.Authentication.Commands.DeleteAccount
             var user = await _userManager.FindByIdAsync(_currentUserService.UserId.ToString())
                 ?? throw new UnAuthorizedException();
 
-            await _accountDeletionService.HardDeleteUserAsync(user.Id, cancellationToken);
+            await _accountDeletionService.SoftDeleteUserAsync(user.Id, cancellationToken);
 
             var message = _localizer[LocalizationKeys.Authentication.AccountDeletedSuccess].Value;
             return Result<string>.Success(message, message);

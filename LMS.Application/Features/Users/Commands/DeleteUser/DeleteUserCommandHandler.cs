@@ -27,10 +27,13 @@ namespace LMS.Application.Features.Users.Commands.DeleteUser
 
         public async Task<Result<string>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userManager.FindByIdAsync(request.Id.ToString())
-                ?? throw new NotFoundException(LocalizationKeys.Users.UserNotFound);
+            var user = await _userManager.FindByIdAsync(request.Id.ToString());
+            if (user is null || user.IsDeleted)
+            {
+                throw new NotFoundException(LocalizationKeys.Users.UserNotFound);
+            }
 
-            await _accountDeletionService.HardDeleteUserAsync(user.Id, cancellationToken);
+            await _accountDeletionService.SoftDeleteUserAsync(user.Id, cancellationToken);
 
             var message = _localizer[LocalizationKeys.Users.UserDeletedSuccess].Value;
             return Result<string>.Success(message, message);

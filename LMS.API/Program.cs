@@ -730,40 +730,6 @@ namespace LMS.API
             {
                 using var scope = app.Services.CreateScope();
                 var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
-                var deletionService = scope.ServiceProvider.GetRequiredService<IUserAccountDeletionService>();
-
-                var softDeletedUserIds = await dbContext.ApplicationUsers.IgnoreQueryFilters()
-                    .Where(u => u.IsDeleted)
-                    .Select(u => u.Id)
-                    .ToListAsync();
-
-                if (softDeletedUserIds.Count > 0)
-                {
-                    Log.Information("Purging {Count} existing soft-deleted user(s) from database...", softDeletedUserIds.Count);
-                    foreach (var userId in softDeletedUserIds)
-                    {
-                        try
-                        {
-                            await deletionService.HardDeleteUserAsync(userId);
-                            Log.Information("Purged soft-deleted user {UserId}", userId);
-                        }
-                        catch (Exception ex)
-                        {
-                            Log.Error(ex, "Failed to purge soft-deleted user {UserId}", userId);
-                        }
-                    }
-                    Log.Information("Soft-deleted users purge completed.");
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Warning(ex, "Could not run startup soft-deleted users purge.");
-            }
-
-            try
-            {
-                using var scope = app.Services.CreateScope();
-                var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
                 await CourseCategorySeeder.SeedAsync(dbContext, CancellationToken.None);
                 await SubscriptionPlanSeeder.SeedAsync(dbContext, CancellationToken.None);
             }

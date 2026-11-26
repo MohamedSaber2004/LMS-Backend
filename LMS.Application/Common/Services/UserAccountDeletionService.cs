@@ -1,3 +1,4 @@
+using LMS.API.Services;
 using LMS.Application.Common.Interfaces;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
@@ -19,6 +20,7 @@ namespace LMS.Application.Common.Services
         private readonly IImageValidator _imageValidator;
         private readonly IVideoValidator _videoValidator;
         private readonly ILogger<UserAccountDeletionService> _logger;
+        private readonly ICurrentUserService _currentUserService;
 
         public UserAccountDeletionService(
             UserManager<ApplicationUser> userManager,
@@ -26,7 +28,8 @@ namespace LMS.Application.Common.Services
             IFileValidator fileValidator,
             IImageValidator imageValidator,
             IVideoValidator videoValidator,
-            ILogger<UserAccountDeletionService> logger)
+            ILogger<UserAccountDeletionService> logger,
+            ICurrentUserService currentUserService)
         {
             _userManager = userManager;
             _context = context;
@@ -34,6 +37,47 @@ namespace LMS.Application.Common.Services
             _imageValidator = imageValidator;
             _videoValidator = videoValidator;
             _logger = logger;
+            _currentUserService = currentUserService;
+        }
+
+        public async Task SoftDeleteUserAsync(Guid userId, CancellationToken cancellationToken = default)
+        {
+            var user = await _context.ApplicationUsers.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+            if (user is null || user.IsDeleted)
+            {
+                return;
+            }
+
+            var currentUserId = _currentUserService?.UserId.ToString() ?? "System";
+
+            user.MarkAsDeleted();
+            user.DeletedBy = currentUserId;
+            user.IncrementTokenVersion();
+
+            await _context.UserRefreshTokens.IgnoreQueryFilters()
+                .Where(t => t.UserId == userId && !t.IsDeleted)
+                .ExecuteUpdateAsync(t => t
+                    .SetProperty(x => x.IsDeleted, true)
+                    .SetProperty(x => x.DeletedAt, DateTime.UtcNow)
+                    .SetProperty(x => x.DeletedBy, currentUserId),
+                    cancellationToken);
+
+            var instructor = await _context.Instructors.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(i => i.UserId == userId && !i.IsDeleted, cancellationToken);
+            if (instructor is not null)
+            {
+                instructor.MarkAsDeleted(currentUserId);
+            }
+
+            var learner = await _context.Learners.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(l => l.UserId == userId && !l.IsDeleted, cancellationToken);
+            if (learner is not null)
+            {
+                learner.MarkAsDeleted(currentUserId);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
         public async Task HardDeleteUserAsync(Guid userId, CancellationToken cancellationToken = default)
@@ -150,6 +194,10 @@ namespace LMS.Application.Common.Services
                     .Where(sb => sb.LearnerId == learnerId)
                     .ExecuteDeleteAsync(cancellationToken);
 
+                await _context.WishlistItems.IgnoreQueryFilters()
+                    .Where(w => w.LearnerId == learnerId)
+                    .ExecuteDeleteAsync(cancellationToken);
+
                 await _context.Learners.IgnoreQueryFilters()
                     .Where(l => l.Id == learnerId)
                     .ExecuteDeleteAsync(cancellationToken);
@@ -182,6 +230,18 @@ namespace LMS.Application.Common.Services
                             .ExecuteDeleteAsync(cancellationToken);
                     }
 
+                    await _context.TeacherWalletTransactions.IgnoreQueryFilters()
+                        .Where(t => t.SessionId.HasValue && sessionIds.Contains(t.SessionId.Value))
+                        .ExecuteDeleteAsync(cancellationToken);
+
+                    await _context.SessionReviews.IgnoreQueryFilters()
+                        .Where(sr => sessionIds.Contains(sr.SessionId))
+                        .ExecuteDeleteAsync(cancellationToken);
+
+                    await _context.LearnerReviews.IgnoreQueryFilters()
+                        .Where(lr => sessionIds.Contains(lr.SessionId))
+                        .ExecuteDeleteAsync(cancellationToken);
+
                     await _context.RescheduleRequests.IgnoreQueryFilters()
                         .Where(rr => sessionIds.Contains(rr.SessionId))
                         .ExecuteDeleteAsync(cancellationToken);
@@ -199,6 +259,34 @@ namespace LMS.Application.Common.Services
                         .ExecuteDeleteAsync(cancellationToken);
                 }
 
+                await _context.WishlistItems.IgnoreQueryFilters()
+                    .Where(w => w.InstructorId == instructorId)
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.SessionReviews.IgnoreQueryFilters()
+                    .Where(sr => sr.InstructorId == instructorId)
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.LearnerReviews.IgnoreQueryFilters()
+                    .Where(lr => lr.InstructorId == instructorId)
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                var walletIds = await _context.TeacherWallets.IgnoreQueryFilters()
+                    .Where(w => w.InstructorId == instructorId)
+                    .Select(w => w.Id)
+                    .ToListAsync(cancellationToken);
+
+                if (walletIds.Count > 0)
+                {
+                    await _context.TeacherWalletTransactions.IgnoreQueryFilters()
+                        .Where(t => walletIds.Contains(t.WalletId))
+                        .ExecuteDeleteAsync(cancellationToken);
+                }
+
+                await _context.TeacherWallets.IgnoreQueryFilters()
+                    .Where(w => w.InstructorId == instructorId)
+                    .ExecuteDeleteAsync(cancellationToken);
+
                 await _context.AvailabilityInstances.IgnoreQueryFilters()
                     .Where(ai => ai.InstructorId == instructorId)
                     .ExecuteDeleteAsync(cancellationToken);
@@ -213,10 +301,6 @@ namespace LMS.Application.Common.Services
 
                 await _context.LearnerPackages.IgnoreQueryFilters()
                     .Where(lp => lp.InstructorId == instructorId)
-                    .ExecuteDeleteAsync(cancellationToken);
-
-                await _context.TeacherWallets.IgnoreQueryFilters()
-                    .Where(w => w.InstructorId == instructorId)
                     .ExecuteDeleteAsync(cancellationToken);
 
                 await _context.InstructorApplications.IgnoreQueryFilters()
@@ -271,6 +355,34 @@ namespace LMS.Application.Common.Services
                     .Where(conversation => conversationIds.Contains(conversation.Id))
                     .ExecuteDeleteAsync(cancellationToken);
             }
+
+            var ticketIds = await _context.SupportTickets.IgnoreQueryFilters()
+                .Where(t => t.RequesterId == userId || t.AssignedToUserId == userId)
+                .Select(t => t.Id)
+                .ToListAsync(cancellationToken);
+
+            if (ticketIds.Count > 0)
+            {
+                await _context.SupportTicketAttachments.IgnoreQueryFilters()
+                    .Where(a => ticketIds.Contains(a.TicketId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.SupportTicketMessages.IgnoreQueryFilters()
+                    .Where(m => ticketIds.Contains(m.TicketId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await _context.SupportTickets.IgnoreQueryFilters()
+                    .Where(t => ticketIds.Contains(t.Id))
+                    .ExecuteDeleteAsync(cancellationToken);
+            }
+
+            await _context.SupportTicketMessages.IgnoreQueryFilters()
+                .Where(m => m.SenderId == userId)
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await _context.Coupons.IgnoreQueryFilters()
+                .Where(c => c.CreatedByUserId == userId)
+                .ExecuteUpdateAsync(c => c.SetProperty(x => x.CreatedByUserId, (Guid?)null), cancellationToken);
 
             // Delete ASP.NET Identity user mappings
             await _context.UserRoles.Where(ur => ur.UserId == userId).ExecuteDeleteAsync(cancellationToken);

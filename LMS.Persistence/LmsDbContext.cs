@@ -154,6 +154,11 @@ namespace LMS.Persistence
                         user.UpdatedAt = DateTime.UtcNow;
                         user.UpdatedBy = userId;
                         break;
+                    case EntityState.Deleted:
+                        entry.State = EntityState.Modified;
+                        user.MarkAsDeleted();
+                        user.DeletedBy = userId;
+                        break;
                 }
             }
 
