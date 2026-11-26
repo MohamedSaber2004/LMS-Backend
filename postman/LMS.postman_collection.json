@@ -732,6 +732,788 @@
           ]
         },
         {
+          "name": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get an instructor's weekly slots, derived time zone and vacation mode.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "calendar"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-01-01",
+                  "description": ""
+                },
+                {
+                  "key": "to",
+                  "value": "2026-01-01",
+                  "description": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-01-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-01-01",
+                      "description": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Get the dated availability calendar of an instructor for a local date range:\r\nwhich days are open, blocked or already booked, with UTC instants of every window.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
           "name": "Add a recurring weekly availability slot for an instructor.\r\nTimes are stored as the instructor's own local wall-clock values.",
           "request": {
             "method": "POST",
@@ -1953,6 +2735,2646 @@
                 },
                 "description": "Soft delete an availability slot.",
                 "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Update an availability slot for a specific instructor.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "weekly-slots",
+                "{{id}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                },
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Update an availability slot for a specific instructor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Update an availability slot for a specific instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"day\": 0,\n  \"startTime\": \"string\",\n  \"endTime\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Soft delete an availability slot for a specific instructor.",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "weekly-slots",
+                "{{id}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                },
+                {
+                  "key": "id",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Soft delete an availability slot for a specific instructor.",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/weekly-slots/{{id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "weekly-slots",
+                    "{{id}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    },
+                    {
+                      "key": "id",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Soft delete an availability slot for a specific instructor.",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Open or block one dated day of an instructor's calendar.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "calendar",
+                "day"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Open or block one dated day of an instructor's calendar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/day",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "day"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated day of an instructor's calendar.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Open or block one dated availability window of an instructor.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "calendar",
+                "window"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Open or block one dated availability window of an instructor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Open or block one dated availability window of an instructor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Open or block one dated availability window by its window ID.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "calendar",
+                "window"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Open or block one dated availability window by its window ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/calendar/window",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "calendar",
+                    "window"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Open or block one dated availability window by its window ID.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instructor-availability",
+                "instructors",
+                "{{instructorId}}",
+                "vacation-mode"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "instructorId",
+                  "value": "00000000-0000-0000-0000-000000000000",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Bad Request - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/instructor-availability/instructors/{{instructorId}}/vacation-mode",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "instructor-availability",
+                    "instructors",
+                    "{{instructorId}}",
+                    "vacation-mode"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "instructorId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Enable or disable vacation mode for an instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
               },
               "status": "Server error",
               "code": 500,
@@ -75344,7 +78766,7 @@
             "description": "Open or block one dated day of the signed-in instructor's calendar.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -75393,7 +78815,7 @@
                 "description": "Open or block one dated day of the signed-in instructor's calendar.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75452,7 +78874,7 @@
                 "description": "Open or block one dated day of the signed-in instructor's calendar.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75511,7 +78933,7 @@
                 "description": "Open or block one dated day of the signed-in instructor's calendar.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75570,7 +78992,7 @@
                 "description": "Open or block one dated day of the signed-in instructor's calendar.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75629,7 +79051,7 @@
                 "description": "Open or block one dated day of the signed-in instructor's calendar.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"date\": \"2026-01-01\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75690,7 +79112,7 @@
             "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -75739,7 +79161,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75798,7 +79220,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75857,7 +79279,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75916,7 +79338,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -75975,7 +79397,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -76034,7 +79456,7 @@
                 "description": "Open or block one dated availability window of the signed-in instructor, leaving the rest of\r\nthat day untouched.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"open\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82635,7 +86057,7 @@
             "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"enabled\": false\n}",
+              "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -82683,7 +86105,7 @@
                 "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82741,7 +86163,7 @@
                 "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82799,7 +86221,7 @@
                 "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82857,7 +86279,7 @@
                 "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -82915,7 +86337,7 @@
                 "description": "Enable or disable vacation mode for the instructor.\r\nAutomatically checks for conflicting sessions, returns a conflict flag/summary, and triggers background processing via Hangfire.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false\n}",
+                  "raw": "{\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"enabled\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
