@@ -9,6 +9,8 @@ using LMS.Application.Features.Onboarding.Commands.Admin.DeleteOnboardingQuestio
 using LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingOption;
 using LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQuestion;
 using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Application.Features.Onboarding.Queries.Admin.GetLearnerOnboardingAnswers;
+using LMS.Application.Features.Onboarding.Queries.Admin.GetLearnerOnboardingAnswersPagginated;
 using LMS.Application.Features.Onboarding.Queries.GetOnboardingQuestions;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -18,7 +20,7 @@ namespace LMS.API.Controllers.V1
 {
     /// <summary>
     /// [Allowed Roles: Admin · SubAdmin (per granted permission code)]
-    /// Manage the learner onboarding question set and its answer options.
+    /// Manage the learner onboarding question set, its answer options, and inspect student onboarding submissions.
     /// </summary>
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Onboarding.Base)]
@@ -26,6 +28,64 @@ namespace LMS.API.Controllers.V1
     [RoleAuthorize]
     public class OnboardingAdminController : BaseController
     {
+        /// <summary>
+        /// Get student onboarding answers with pagination and optional search/question filters.
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Onboarding.AdminAnswers)]
+        [RequirePermission(AdminPermission.OnboardingRead)]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<LearnerOnboardingSummaryDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetAnswers(
+            [FromQuery] GetLearnerOnboardingAnswersPagginatedQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get onboarding answers submitted by a specific learner by learner ID.
+        /// </summary>
+        /// <param name="learnerId"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Onboarding.AdminAnswersByLearnerId)]
+        [RequirePermission(AdminPermission.OnboardingRead)]
+        [ProducesResponseType(typeof(ApiResponse<LearnerOnboardingAnswersDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetAnswersByLearnerId(
+            [FromRoute] Guid learnerId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetLearnerOnboardingAnswersQuery { LearnerId = learnerId }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get onboarding answers submitted by a specific user by user ID.
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Onboarding.AdminAnswersByUserId)]
+        [RequirePermission(AdminPermission.OnboardingRead)]
+        [ProducesResponseType(typeof(ApiResponse<LearnerOnboardingAnswersDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetAnswersByUserId(
+            [FromRoute] Guid userId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetLearnerOnboardingAnswersQuery { UserId = userId }, cancellationToken);
+            return FromResult(result);
+        }
         /// <summary>
         /// Get all onboarding questions, including inactive ones.
         /// </summary>

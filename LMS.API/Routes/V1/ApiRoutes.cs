@@ -73,6 +73,10 @@ namespace LMS.API.Routes.V1
             public const string AdminQuestionById = "admin/questions/{id:guid}";
             public const string AdminQuestionOptions = "admin/questions/{id:guid}/options";
             public const string AdminOptionById = "admin/options/{id:guid}";
+
+            public const string AdminAnswers = "admin/answers";
+            public const string AdminAnswersByLearnerId = "admin/answers/learners/{learnerId:guid}";
+            public const string AdminAnswersByUserId = "admin/answers/users/{userId:guid}";
         }
 
         public static class InstructorAvailability
