@@ -17,7 +17,10 @@ namespace LMS.Application.Features.Authentication.DTOs
             bool isEmailVerified = false,
             bool isApproved = false,
             bool canAccessDashboard = false,
-            InstructorApplicationStatus? applicationStatus = null)
+            InstructorApplicationStatus? applicationStatus = null,
+            bool requiresOnboarding = false,
+            bool onboardingCompleted = true,
+            int onboardingPendingQuestions = 0)
         {
             UserId = userId;
             Email = email;
@@ -30,6 +33,9 @@ namespace LMS.Application.Features.Authentication.DTOs
             IsApproved = isApproved;
             CanAccessDashboard = canAccessDashboard;
             ApplicationStatus = applicationStatus;
+            RequiresOnboarding = requiresOnboarding;
+            OnboardingCompleted = onboardingCompleted;
+            OnboardingPendingQuestions = onboardingPendingQuestions;
         }
 
         public Guid UserId { get; set; }
@@ -44,5 +50,9 @@ namespace LMS.Application.Features.Authentication.DTOs
         public bool IsApproved { get; set; }
         public bool CanAccessDashboard { get; set; }
         public InstructorApplicationStatus? ApplicationStatus { get; set; }
+
+        public bool RequiresOnboarding { get; set; }
+        public bool OnboardingCompleted { get; set; } = true;
+        public int OnboardingPendingQuestions { get; set; }
     }
 }

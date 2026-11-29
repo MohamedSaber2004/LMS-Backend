@@ -35,7 +35,9 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetQuestions(CancellationToken cancellationToken)
         {
-            var result = await Mediator.Send(new GetActiveOnboardingQuestionsQuery(), cancellationToken);
+            var result = await Mediator.Send(
+                new GetActiveOnboardingQuestionsQuery { Audience = OnboardingAudience.Learner },
+                cancellationToken);
             return FromResult(result);
         }
 
@@ -52,6 +54,7 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> SubmitAnswers([FromBody] SubmitOnboardingAnswersCommand command, CancellationToken cancellationToken)
         {
+            command.Audience = OnboardingAudience.Learner;
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
@@ -67,7 +70,9 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetMyAnswers(CancellationToken cancellationToken)
         {
-            var result = await Mediator.Send(new GetMyOnboardingAnswersQuery(), cancellationToken);
+            var result = await Mediator.Send(
+                new GetMyOnboardingAnswersQuery { Audience = OnboardingAudience.Learner },
+                cancellationToken);
             return FromResult(result);
         }
 

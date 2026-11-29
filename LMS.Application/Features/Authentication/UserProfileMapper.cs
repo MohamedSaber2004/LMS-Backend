@@ -28,33 +28,7 @@ namespace LMS.Application.Features.Authentication
             var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
             var isLearner = !isInstructor
                 && roles.Any(r => string.Equals(r, nameof(UserType.Learner), StringComparison.OrdinalIgnoreCase));
-            Guid? instructorId = null;
             Guid? learnerId = null;
-            InstructorApplicationStatus? applicationStatus = null;
-            var isApproved = false;
-
-            if (isInstructor)
-            {
-                var instructorData = await context.Instructors
-                    .Where(instructor => instructor.UserId == user.Id)
-                    .Select(instructor => new
-                    {
-                        instructor.Id,
-                        Status = instructor.Application != null ? (InstructorApplicationStatus?)instructor.Application.Status : null
-                    })
-                    .FirstOrDefaultAsync(cancellationToken);
-
-                if (instructorData != null)
-                {
-                    instructorId = instructorData.Id;
-                    applicationStatus = instructorData.Status;
-                    isApproved = instructorData.Status == InstructorApplicationStatus.Approved;
-                }
-            }
-            else
-            {
-                isApproved = true;
-            }
 
             if (isLearner)
             {
@@ -65,7 +39,8 @@ namespace LMS.Application.Features.Authentication
             }
 
             var isEmailVerified = user.EmailConfirmed;
-            var canAccessDashboard = isEmailVerified && isApproved;
+            var access = await InstructorAccessEvaluator.EvaluateAsync(
+                context, user.Id, isInstructor, isEmailVerified, cancellationToken);
 
             return new UserProfileDto(
                 user.Id,
@@ -79,12 +54,15 @@ namespace LMS.Application.Features.Authentication
                 user.CreatedAt)
             {
                 TimezoneId = timezoneId,
-                InstructorId = instructorId,
+                InstructorId = access.InstructorId,
                 LearnerId = learnerId,
                 IsEmailVerified = isEmailVerified,
-                IsApproved = isApproved,
-                CanAccessDashboard = canAccessDashboard,
-                ApplicationStatus = applicationStatus
+                IsApproved = access.IsApproved,
+                CanAccessDashboard = access.CanAccessDashboard,
+                ApplicationStatus = access.ApplicationStatus,
+                RequiresOnboarding = access.RequiresOnboarding,
+                OnboardingCompleted = access.OnboardingCompleted,
+                OnboardingPendingQuestions = access.OnboardingPendingQuestions
             };
         }
     }

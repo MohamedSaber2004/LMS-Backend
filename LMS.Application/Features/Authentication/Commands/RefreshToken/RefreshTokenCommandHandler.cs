@@ -71,27 +71,10 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
             await _context.SaveChangesAsync(cancellationToken);
 
             var isInstructor = roles.Any(r => string.Equals(r, nameof(UserType.Instructor), StringComparison.OrdinalIgnoreCase));
-            InstructorApplicationStatus? appStatus = null;
-            var isApproved = false;
             var isEmailVerified = user.EmailConfirmed;
 
-            if (isInstructor)
-            {
-                var application = await _context.InstructorApplications
-                    .AsNoTracking()
-                    .Where(a => a.Instructor.UserId == user.Id)
-                    .Select(a => new { a.Status })
-                    .FirstOrDefaultAsync(cancellationToken);
-
-                appStatus = application?.Status;
-                isApproved = application?.Status == InstructorApplicationStatus.Approved;
-            }
-            else
-            {
-                isApproved = true;
-            }
-
-            var canAccessDashboard = isEmailVerified && isApproved;
+            var access = await InstructorAccessEvaluator.EvaluateAsync(
+                _context, user.Id, isInstructor, isEmailVerified, cancellationToken);
 
             var response = new AuthResponseDto(
                 user.Id,
@@ -102,9 +85,12 @@ namespace LMS.Application.Features.Authentication.Commands.RefreshToken
                 refreshToken,
                 refreshTokenExpiry,
                 isEmailVerified,
-                isApproved,
-                canAccessDashboard,
-                appStatus);
+                access.IsApproved,
+                access.CanAccessDashboard,
+                access.ApplicationStatus,
+                access.RequiresOnboarding,
+                access.OnboardingCompleted,
+                access.OnboardingPendingQuestions);
 
             return Result<AuthResponseDto>.Success(
                 response,

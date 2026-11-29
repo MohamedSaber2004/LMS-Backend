@@ -176,6 +176,7 @@ namespace LMS.Application.Localization
             public const string TitleRequired = "Onboarding.TitleRequired";
             public const string TitleTooLong = "Onboarding.TitleTooLong";
             public const string InvalidQuestionType = "Onboarding.InvalidQuestionType";
+            public const string InvalidAudience = "Onboarding.InvalidAudience";
             public const string SliderBoundsRequired = "Onboarding.SliderBoundsRequired";
             public const string InvalidSliderBounds = "Onboarding.InvalidSliderBounds";
             public const string OptionsRequired = "Onboarding.OptionsRequired";
@@ -204,6 +205,8 @@ namespace LMS.Application.Localization
             public const string OptionDeletedSuccess = "Onboarding.OptionDeletedSuccess";
             public const string AnswersSubmittedSuccess = "Onboarding.AnswersSubmittedSuccess";
             public const string AnswersRetrieved = "Onboarding.AnswersRetrieved";
+            public const string InstructorOnboardingStatusRetrieved = "Onboarding.InstructorOnboardingStatusRetrieved";
+            public const string InstructorAnswersRetrieved = "Onboarding.InstructorAnswersRetrieved";
             public const string InstructorsRetrieved = "Onboarding.InstructorsRetrieved";
             public const string InstructorDetailsRetrieved = "Onboarding.InstructorDetailsRetrieved";
             public const string InstructorReviewsRetrieved = "Onboarding.InstructorReviewsRetrieved";

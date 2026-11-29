@@ -1,4 +1,5 @@
 using LMS.Domain.Entities;
+using LMS.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -24,6 +25,11 @@ namespace LMS.Persistence.Configurations
                 .HasConversion<int>()
                 .IsRequired();
 
+            builder.Property(question => question.Audience)
+                .HasConversion<int>()
+                .IsRequired()
+                .HasDefaultValue(OnboardingAudience.Learner);
+
             builder.Property(question => question.MinValue).HasPrecision(10, 2);
             builder.Property(question => question.MaxValue).HasPrecision(10, 2);
             builder.Property(question => question.Step).HasPrecision(10, 2);
@@ -38,6 +44,8 @@ namespace LMS.Persistence.Configurations
                 .IsUnique();
 
             builder.HasIndex(question => question.IsDeleted);
+
+            builder.HasIndex(question => new { question.Audience, question.IsActive });
 
             builder.HasMany(question => question.Options)
                 .WithOne(option => option.OnboardingQuestion)

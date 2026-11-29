@@ -196,7 +196,10 @@
     "PageNumberInvalid": "Page number must be greater than zero.",
     "PageSizeInvalid": "Page size must be between 1 and {0}.",
     "SpecializationTooLong": "Specialization filter cannot exceed {0} characters.",
-    "SearchTooLong": "Search term cannot exceed {0} characters."
+    "SearchTooLong": "Search term cannot exceed {0} characters.",
+    "InvalidAudience": "The onboarding audience is invalid.",
+    "InstructorOnboardingStatusRetrieved": "Instructor onboarding status retrieved successfully.",
+    "InstructorAnswersRetrieved": "Instructor onboarding answers retrieved successfully."
   },
   "Availability": {
     "InstructorIdRequired": "Instructor identifier is required.",

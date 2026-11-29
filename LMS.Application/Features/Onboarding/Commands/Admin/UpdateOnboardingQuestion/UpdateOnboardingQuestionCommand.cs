@@ -1,5 +1,6 @@
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Domain.Enums;
 using MediatR;
 
 namespace LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQuestion
@@ -13,6 +14,9 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQue
         public int Order { get; set; }
 
         public bool IsActive { get; set; } = true;
+
+        /// <summary>Null keeps the existing audience (older clients omit the field).</summary>
+        public OnboardingAudience? Audience { get; set; }
 
         public decimal? MinValue { get; set; }
 

@@ -9,6 +9,7 @@ using LMS.Application.Features.Onboarding.Commands.Admin.DeleteOnboardingQuestio
 using LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingOption;
 using LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQuestion;
 using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Application.Features.Onboarding.Queries.Admin.GetInstructorOnboardingAnswersPagginated;
 using LMS.Application.Features.Onboarding.Queries.Admin.GetLearnerOnboardingAnswers;
 using LMS.Application.Features.Onboarding.Queries.Admin.GetLearnerOnboardingAnswersPagginated;
 using LMS.Application.Features.Onboarding.Queries.GetOnboardingQuestions;
@@ -20,7 +21,7 @@ namespace LMS.API.Controllers.V1
 {
     /// <summary>
     /// [Allowed Roles: Admin · SubAdmin (per granted permission code)]
-    /// Manage the learner onboarding question set, its answer options, and inspect student onboarding submissions.
+    /// Manage the learner and instructor onboarding question sets, their answer options, and inspect onboarding submissions.
     /// </summary>
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Onboarding.Base)]
@@ -41,6 +42,25 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetAnswers(
             [FromQuery] GetLearnerOnboardingAnswersPagginatedQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// List approved instructors with their onboarding completion status and answers.
+        /// </summary>
+        /// <param name="query"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Onboarding.AdminInstructorAnswers)]
+        [RequirePermission(AdminPermission.OnboardingRead)]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorOnboardingSummaryDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetInstructorAnswers(
+            [FromQuery] GetInstructorOnboardingAnswersPagginatedQuery query,
             CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);
@@ -87,8 +107,9 @@ namespace LMS.API.Controllers.V1
             return FromResult(result);
         }
         /// <summary>
-        /// Get all onboarding questions, including inactive ones.
+        /// Get all onboarding questions, including inactive ones, optionally filtered by audience (0 = Learner, 1 = Instructor).
         /// </summary>
+        /// <param name="audience"></param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         [HttpGet(ApiRoutes.Onboarding.AdminQuestions)]
@@ -96,9 +117,11 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<OnboardingQuestionDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> GetQuestions(CancellationToken cancellationToken)
+        public async Task<IActionResult> GetQuestions(
+            [FromQuery] OnboardingAudience? audience,
+            CancellationToken cancellationToken)
         {
-            var result = await Mediator.Send(new GetOnboardingQuestionsQuery(), cancellationToken);
+            var result = await Mediator.Send(new GetOnboardingQuestionsQuery { Audience = audience }, cancellationToken);
             return FromResult(result);
         }
 

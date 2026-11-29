@@ -31,6 +31,13 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQue
                 .MaximumLength(TitleMaxLength)
                 .WithMessage(localizer[LocalizationKeys.Onboarding.TitleTooLong, TitleMaxLength].Value);
 
+            When(x => x.Audience.HasValue, () =>
+            {
+                RuleFor(x => x.Audience!.Value)
+                    .IsInEnum()
+                    .WithMessage(localizer[LocalizationKeys.Onboarding.InvalidAudience].Value);
+            });
+
             RuleFor(x => x)
                 .CustomAsync(async (command, validationContext, cancellationToken) =>
                 {

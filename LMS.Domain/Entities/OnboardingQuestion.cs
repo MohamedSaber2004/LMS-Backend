@@ -8,6 +8,7 @@ namespace LMS.Domain.Entities
         public string Key { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public OnboardingQuestionType Type { get; set; } = OnboardingQuestionType.SingleSelect;
+        public OnboardingAudience Audience { get; set; } = OnboardingAudience.Learner;
         public int Order { get; set; }
 
         public decimal? MinValue { get; set; }

@@ -41,7 +41,8 @@ namespace LMS.Application.Features.Onboarding.Queries.GetMyOnboardingAnswers
                 .AsNoTracking()
                 .Include(answer => answer.OnboardingQuestion)
                 .Include(answer => answer.OnboardingOption)
-                .Where(answer => answer.UserId == userId)
+                .Where(answer => answer.UserId == userId
+                    && answer.OnboardingQuestion.Audience == request.Audience)
                 .OrderBy(answer => answer.OnboardingQuestion.Order)
                 .ThenBy(answer => answer.CreatedAt)
                 .ToListAsync(cancellationToken);

@@ -26,6 +26,7 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin
                 Key = question.Key,
                 Title = question.Title,
                 Type = question.Type,
+                Audience = question.Audience,
                 Order = question.Order,
                 MinValue = question.MinValue,
                 MaxValue = question.MaxValue,

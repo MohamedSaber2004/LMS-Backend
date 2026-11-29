@@ -77,6 +77,7 @@ namespace LMS.API.Routes.V1
             public const string AdminAnswers = "admin/answers";
             public const string AdminAnswersByLearnerId = "admin/answers/learners/{learnerId:guid}";
             public const string AdminAnswersByUserId = "admin/answers/users/{userId:guid}";
+            public const string AdminInstructorAnswers = "admin/instructor-answers";
         }
 
         public static class InstructorAvailability
@@ -341,6 +342,15 @@ namespace LMS.API.Routes.V1
             public static class Profile
             {
                 public const string Base = Teacher.Base + "/profile";
+            }
+
+            public static class Onboarding
+            {
+                public const string Base = Teacher.Base + "/onboarding";
+                public const string Questions = "";
+                public const string Answers = "answers";
+                public const string MyAnswers = "my-answers";
+                public const string Status = "status";
             }
         }
 

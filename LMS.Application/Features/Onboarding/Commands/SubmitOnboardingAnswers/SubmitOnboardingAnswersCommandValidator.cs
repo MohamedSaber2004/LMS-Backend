@@ -68,6 +68,15 @@ namespace LMS.Application.Features.Onboarding.Commands.SubmitOnboardingAnswers
                             continue;
                         }
 
+                        if (question.Audience != command.Audience)
+                        {
+                            // Do not reveal that the question exists for another audience.
+                            validationContext.AddFailure(
+                                nameof(OnboardingAnswerInput.QuestionId),
+                                _localizer[LocalizationKeys.Onboarding.QuestionNotFound].Value);
+                            continue;
+                        }
+
                         switch (question.Type)
                         {
                             case OnboardingQuestionType.Slider:

@@ -43,6 +43,10 @@ namespace LMS.Application.Features.Authentication.DTOs
 
         public bool IsEmailVerified => EmailConfirmed;
         public bool IsApproved => Status == InstructorApplicationStatus.Approved;
-        public bool CanAccessDashboard => EmailConfirmed && Status == InstructorApplicationStatus.Approved;
+        public bool CanAccessDashboard { get; set; }
+
+        public bool RequiresOnboarding { get; set; }
+        public bool OnboardingCompleted { get; set; } = true;
+        public int OnboardingPendingQuestions { get; set; }
     }
 }

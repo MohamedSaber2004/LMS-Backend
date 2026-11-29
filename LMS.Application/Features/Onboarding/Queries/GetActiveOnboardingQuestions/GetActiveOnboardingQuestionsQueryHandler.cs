@@ -30,7 +30,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetActiveOnboardingQuestio
             var questions = await _context.OnboardingQuestions
                 .AsNoTracking()
                 .Include(item => item.Options)
-                .Where(item => item.IsActive)
+                .Where(item => item.IsActive && item.Audience == request.Audience)
                 .OrderBy(item => item.Order)
                 .ToListAsync(cancellationToken);
 

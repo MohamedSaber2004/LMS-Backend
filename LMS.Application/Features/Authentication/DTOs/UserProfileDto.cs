@@ -45,5 +45,9 @@ namespace LMS.Application.Features.Authentication.DTOs
         public bool IsApproved { get; set; }
         public bool CanAccessDashboard { get; set; }
         public InstructorApplicationStatus? ApplicationStatus { get; set; }
+
+        public bool RequiresOnboarding { get; set; }
+        public bool OnboardingCompleted { get; set; } = true;
+        public int OnboardingPendingQuestions { get; set; }
     }
 }

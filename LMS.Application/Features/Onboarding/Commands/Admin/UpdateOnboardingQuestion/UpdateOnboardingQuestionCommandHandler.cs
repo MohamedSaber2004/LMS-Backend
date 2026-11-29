@@ -38,6 +38,12 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin.UpdateOnboardingQue
 
             question.Title = request.Title.Trim();
             question.Order = request.Order;
+
+            if (request.Audience.HasValue)
+            {
+                question.Audience = request.Audience.Value;
+            }
+
             question.MinValue = request.MinValue;
             question.MaxValue = request.MaxValue;
             question.Step = request.Step;

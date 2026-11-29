@@ -42,6 +42,10 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin.AddOnboardingQuesti
                 .IsInEnum()
                 .WithMessage(localizer[LocalizationKeys.Onboarding.InvalidQuestionType].Value);
 
+            RuleFor(x => x.Audience)
+                .IsInEnum()
+                .WithMessage(localizer[LocalizationKeys.Onboarding.InvalidAudience].Value);
+
             When(x => x.Type == OnboardingQuestionType.Slider, () =>
             {
                 RuleFor(x => x.MinValue)

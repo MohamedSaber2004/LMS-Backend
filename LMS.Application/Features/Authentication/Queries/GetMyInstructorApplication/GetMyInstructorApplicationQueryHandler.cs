@@ -65,6 +65,14 @@ namespace LMS.Application.Features.Authentication.Queries.GetMyInstructorApplica
                 instructor.Certificates.Count(item => item.Type != InstructorCertificateType.IntroVideo),
                 instructor.Certificates.Any(item => item.Type == InstructorCertificateType.IntroVideo));
 
+            var access = await InstructorAccessEvaluator.EvaluateAsync(
+                _context, userId, isInstructor: true, instructor.User.EmailConfirmed, cancellationToken);
+
+            response.CanAccessDashboard = access.CanAccessDashboard;
+            response.RequiresOnboarding = access.RequiresOnboarding;
+            response.OnboardingCompleted = access.OnboardingCompleted;
+            response.OnboardingPendingQuestions = access.OnboardingPendingQuestions;
+
             return Result<MyInstructorApplicationDto>.Success(
                 response,
                 _localizer[LocalizationKeys.Authentication.MyInstructorApplicationRetrieved].Value);

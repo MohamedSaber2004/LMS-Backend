@@ -39,6 +39,7 @@ namespace LMS.UnitTests
         [InlineData("GetAnswers", AdminPermission.OnboardingRead)]
         [InlineData("GetAnswersByLearnerId", AdminPermission.OnboardingRead)]
         [InlineData("GetAnswersByUserId", AdminPermission.OnboardingRead)]
+        [InlineData("GetInstructorAnswers", AdminPermission.OnboardingRead)]
         public void OnboardingAdminController_Endpoints_HaveCorrectRequirePermissionAttribute(string methodName, AdminPermission expectedPermission)
         {
             var type = typeof(OnboardingAdminController);

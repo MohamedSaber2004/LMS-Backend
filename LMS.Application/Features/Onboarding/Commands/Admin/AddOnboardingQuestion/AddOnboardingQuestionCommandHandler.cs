@@ -32,6 +32,7 @@ namespace LMS.Application.Features.Onboarding.Commands.Admin.AddOnboardingQuesti
                 Key = request.Key.Trim(),
                 Title = request.Title.Trim(),
                 Type = request.Type,
+                Audience = request.Audience,
                 Order = request.Order,
                 MinValue = request.MinValue,
                 MaxValue = request.MaxValue,

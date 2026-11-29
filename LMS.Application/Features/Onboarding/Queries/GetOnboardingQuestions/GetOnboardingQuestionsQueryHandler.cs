@@ -27,9 +27,17 @@ namespace LMS.Application.Features.Onboarding.Queries.GetOnboardingQuestions
             GetOnboardingQuestionsQuery request,
             CancellationToken cancellationToken)
         {
-            var questions = await _context.OnboardingQuestions
+            var query = _context.OnboardingQuestions
                 .AsNoTracking()
                 .Include(item => item.Options)
+                .AsQueryable();
+
+            if (request.Audience.HasValue)
+            {
+                query = query.Where(item => item.Audience == request.Audience.Value);
+            }
+
+            var questions = await query
                 .OrderBy(item => item.Order)
                 .ToListAsync(cancellationToken);
 
