@@ -189,6 +189,7 @@
     "OptionDeletedSuccess": "Onboarding option deleted successfully.",
     "AnswersSubmittedSuccess": "Your answers have been saved successfully.",
     "AnswersRetrieved": "Your onboarding answers have been retrieved successfully.",
+    "LearnerAnswersRetrievedForInstructor": "Learner onboarding answers retrieved successfully.",
     "InstructorsRetrieved": "Instructors retrieved successfully.",
     "InstructorDetailsRetrieved": "Instructor details retrieved successfully.",
     "InstructorReviewsRetrieved": "Instructor reviews retrieved successfully.",

@@ -205,6 +205,7 @@ namespace LMS.Application.Localization
             public const string OptionDeletedSuccess = "Onboarding.OptionDeletedSuccess";
             public const string AnswersSubmittedSuccess = "Onboarding.AnswersSubmittedSuccess";
             public const string AnswersRetrieved = "Onboarding.AnswersRetrieved";
+            public const string LearnerAnswersRetrievedForInstructor = "Onboarding.LearnerAnswersRetrievedForInstructor";
             public const string InstructorOnboardingStatusRetrieved = "Onboarding.InstructorOnboardingStatusRetrieved";
             public const string InstructorAnswersRetrieved = "Onboarding.InstructorAnswersRetrieved";
             public const string InstructorsRetrieved = "Onboarding.InstructorsRetrieved";
