@@ -52241,6 +52241,144 @@
               "_postman_previewlanguage": "json"
             },
             {
+              "name": "503 Service Unavailable",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/authentication/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "authentication",
+                    "register"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Register a learner or submit an instructor application for admin approval.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "FullName",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Email",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "Password",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "ConfirmPassword",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "PhoneNumber",
+                      "value": "string",
+                      "type": "text",
+                      "description": "required"
+                    },
+                    {
+                      "key": "CountryId",
+                      "value": "00000000-0000-0000-0000-000000000000",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Role",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Specialization",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Bio",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "YearsOfExperience",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "HourlyRate",
+                      "value": "0",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Education",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "LinkedInUrl",
+                      "value": "string",
+                      "type": "text",
+                      "description": "optional"
+                    },
+                    {
+                      "key": "Certificates",
+                      "type": "file",
+                      "src": [],
+                      "description": "required"
+                    },
+                    {
+                      "key": "IntroVideo",
+                      "type": "file",
+                      "src": [],
+                      "description": "optional"
+                    }
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
               "name": "200 Success - application/json",
               "originalRequest": {
                 "method": "POST",
