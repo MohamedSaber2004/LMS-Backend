@@ -141,10 +141,12 @@ namespace LMS.Application.Localization
             public const string InvalidLinkedInUrl = "Authentication.InvalidLinkedInUrl";
             public const string CertificatesRequired = "Authentication.CertificatesRequired";
             public const string InvalidCertificateFile = "Authentication.InvalidCertificateFile";
+            public const string CertificateFileNotFound = "Authentication.CertificateFileNotFound";
             public const string EducationRequired = "Authentication.EducationRequired";
             public const string EducationTooLong = "Authentication.EducationTooLong";
             public const string BioTooShort = "Authentication.BioTooShort";
             public const string InvalidIntroVideoFile = "Authentication.InvalidIntroVideoFile";
+            public const string IntroVideoFileNotFound = "Authentication.IntroVideoFileNotFound";
             public const string RegistrationCodeEmailSubject = "Authentication.RegistrationCodeEmailSubject";
             public const string RegistrationCodeEmailBody = "Authentication.RegistrationCodeEmailBody";
             public const string InstructorEmailVerifiedPending = "Authentication.InstructorEmailVerifiedPending";

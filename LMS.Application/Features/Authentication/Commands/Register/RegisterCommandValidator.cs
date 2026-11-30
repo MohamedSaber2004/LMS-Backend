@@ -231,13 +231,19 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 return;
             }
 
-            var storedName = fileName.Trim();
-            if (!IsSafeStoredName(storedName)
-                || !_videoValidator.VideoIsExisted(BuildStoredPath(UploadPaths.Videos, storedName)))
+            if (!TryResolveStoredPath(fileName, MediaKind.Video, out var storedPath))
             {
                 context.AddFailure(
                     nameof(RegisterCommand.IntroVideo),
                     _localizer[LocalizationKeys.Authentication.InvalidIntroVideoFile].Value);
+                return;
+            }
+
+            if (!_videoValidator.VideoIsExisted(storedPath))
+            {
+                context.AddFailure(
+                    nameof(RegisterCommand.IntroVideo),
+                    _localizer[LocalizationKeys.Authentication.IntroVideoFileNotFound].Value);
             }
         }
 
@@ -251,15 +257,68 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 return;
             }
 
-            if (files.Any(file =>
-                    string.IsNullOrWhiteSpace(file)
-                    || !IsSafeStoredName(file.Trim())
-                    || !_fileValidator.FileIsExisted(BuildStoredPath(UploadPaths.Documents, file.Trim()))))
+            var storedPaths = new List<string>(files.Count);
+            foreach (var file in files)
+            {
+                if (!TryResolveStoredPath(file, MediaKind.Document, out var storedPath))
+                {
+                    context.AddFailure(
+                        nameof(RegisterCommand.Certificates),
+                        _localizer[LocalizationKeys.Authentication.InvalidCertificateFile].Value);
+                    return;
+                }
+
+                storedPaths.Add(storedPath);
+            }
+
+            if (storedPaths.Any(path => !_fileValidator.FileIsExisted(path)))
             {
                 context.AddFailure(
                     nameof(RegisterCommand.Certificates),
-                    _localizer[LocalizationKeys.Authentication.InvalidCertificateFile].Value);
+                    _localizer[LocalizationKeys.Authentication.CertificateFileNotFound].Value);
             }
+        }
+
+        private static bool TryResolveStoredPath(string? token, MediaKind expectedKind, out string storedPath)
+        {
+            storedPath = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                return false;
+            }
+
+            var value = token.Trim();
+            if (!IsSafeStoredName(value))
+            {
+                return false;
+            }
+
+            var expectedPlace = (int)expectedKind;
+            var prefixIndex = value.IndexOf('_');
+
+            if (prefixIndex > 0 && int.TryParse(value.AsSpan(0, prefixIndex), out var place))
+            {
+                if (place != expectedPlace)
+                {
+                    return false;
+                }
+
+                value = value[(prefixIndex + 1)..];
+                if (!IsSafeStoredName(value))
+                {
+                    return false;
+                }
+            }
+
+            var folder = UploadPaths.GetPath(expectedPlace);
+            if (string.IsNullOrWhiteSpace(folder))
+            {
+                return false;
+            }
+
+            storedPath = BuildStoredPath(folder, value);
+            return true;
         }
 
         private static bool IsSafeStoredName(string fileName)
