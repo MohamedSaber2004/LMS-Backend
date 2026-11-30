@@ -3,6 +3,7 @@ using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.InstructorProfile.DTOs;
+using LMS.Application.Features.InstructorProfile.Queries.GetTeacherLearnerProfile;
 using LMS.Application.Features.InstructorProfile.Queries.GetTeacherLearners;
 using LMS.Application.Features.Onboarding.DTOs;
 using LMS.Application.Features.Onboarding.Queries.Teacher.GetLearnerOnboardingAnswersForTeacher;
@@ -51,6 +52,27 @@ namespace LMS.API.Controllers.V1
         {
             var result = await Mediator.Send(
                 new GetLearnerOnboardingAnswersForTeacherQuery { LearnerId = learnerId },
+                cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Get the full profile of a learner of this teacher: identity, picture, country, session/package stats and onboarding answers.
+        /// </summary>
+        /// <param name="learnerId"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        [HttpGet(ApiRoutes.Teacher.Students.Profile)]
+        [ProducesResponseType(typeof(ApiResponse<TeacherLearnerProfileDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetLearnerProfile(
+            [FromRoute] Guid learnerId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new GetTeacherLearnerProfileQuery { LearnerId = learnerId },
                 cancellationToken);
             return FromResult(result);
         }

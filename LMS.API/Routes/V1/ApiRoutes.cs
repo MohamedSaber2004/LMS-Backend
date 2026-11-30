@@ -300,6 +300,7 @@ namespace LMS.API.Routes.V1
                 public const string Base = Teacher.Base + "/students";
                 public const string GetAll = "";
                 public const string OnboardingAnswers = "{learnerId:guid}/onboarding-answers";
+                public const string Profile = "{learnerId:guid}/profile";
             }
 
             public static class Wishlist

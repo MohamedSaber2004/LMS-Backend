@@ -593,7 +593,8 @@
   },
   "TeacherManagement": {
     "LearnersRetrievedSuccess": "Teacher learners list retrieved successfully.",
-    "LearnerDetailsRetrievedSuccess": "Learner progress details retrieved successfully."
+    "LearnerDetailsRetrievedSuccess": "Learner progress details retrieved successfully.",
+    "LearnerProfileRetrievedSuccess": "Learner profile retrieved successfully."
   },
   "Reviews": {
     "SessionIdRequired": "Session identifier is required.",

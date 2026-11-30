@@ -642,6 +642,7 @@ namespace LMS.Application.Localization
         {
             public const string LearnersRetrievedSuccess = "TeacherManagement.LearnersRetrievedSuccess";
             public const string LearnerDetailsRetrievedSuccess = "TeacherManagement.LearnerDetailsRetrievedSuccess";
+            public const string LearnerProfileRetrievedSuccess = "TeacherManagement.LearnerProfileRetrievedSuccess";
         }
 
         public static class Reviews
