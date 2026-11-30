@@ -73,7 +73,7 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
             var requiredSessions = session.Credits;
             var grossAmount = session.Price > 0
                 ? session.Price
-                : Math.Round(session.HourlyRateSnapshot * SessionsValidation.ResolveSessionHours(session.DurationMinutes), 2);
+                : session.HourlyRateSnapshot * SessionsValidation.ResolveSessionHours(session.DurationMinutes);
 
             var package = await _context.LearnerPackages
                 .Where(lp => lp.LearnerId == learnerId

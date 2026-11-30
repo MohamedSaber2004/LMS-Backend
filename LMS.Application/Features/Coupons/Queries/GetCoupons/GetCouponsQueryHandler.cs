@@ -1,5 +1,6 @@
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Coupons;
 using LMS.Application.Features.Coupons.DTOs;
 using LMS.Application.Localization;
 using MediatR;
@@ -33,6 +34,8 @@ namespace LMS.Application.Features.Coupons.Queries.GetCoupons
             var pageSize = request.PageSize < 1
                 ? PagginatedResult<CouponDto>.DefaultPageSize
                 : Math.Min(request.PageSize, PagginatedResult<CouponDto>.MaxPageSize);
+
+            await CouponExpirySync.DeactivateExpiredAsync(_context, cancellationToken);
 
             var query = _context.Coupons
                 .AsNoTracking()

@@ -44,7 +44,7 @@ namespace LMS.Domain.Entities
                 TotalSessions = totalSessions,
                 RemainingSessions = totalSessions,
                 HourlyRateSnapshot = hourlyRateSnapshot,
-                TotalPrice = totalPrice ?? Math.Round(totalHours * hourlyRateSnapshot, 2)
+                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot
             };
         }
 
@@ -70,7 +70,7 @@ namespace LMS.Domain.Entities
                 TotalSessions = totalSessions,
                 RemainingSessions = totalSessions,
                 HourlyRateSnapshot = hourlyRateSnapshot,
-                TotalPrice = totalPrice ?? Math.Round(totalHours * hourlyRateSnapshot, 2)
+                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot
             };
         }
 

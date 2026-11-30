@@ -138,7 +138,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 .Select(instructor => instructor.HourlyRate)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            var packageHourlyRate = Math.Round(package.TotalPrice / package.TotalHours, 2);
+            var packageHourlyRate = package.TotalPrice / package.TotalHours;
 
             if (packageHourlyRate < instructorHourlyRate)
             {

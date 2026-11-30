@@ -1,6 +1,7 @@
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Coupons;
 using LMS.Application.Features.Coupons.DTOs;
 using LMS.Application.Localization;
 using MediatR;
@@ -27,6 +28,8 @@ namespace LMS.Application.Features.Coupons.Queries.GetCouponById
             GetCouponByIdQuery request,
             CancellationToken cancellationToken)
         {
+            await CouponExpirySync.DeactivateExpiredAsync(_context, cancellationToken);
+
             var coupon = await _context.Coupons
                 .AsNoTracking()
                 .Include(c => c.SpecificPlan)

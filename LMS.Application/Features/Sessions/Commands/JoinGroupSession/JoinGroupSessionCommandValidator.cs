@@ -168,7 +168,7 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 return;
             }
 
-            var packageHourlyRate = Math.Round(package.TotalPrice / package.TotalHours, 2);
+            var packageHourlyRate = package.TotalPrice / package.TotalHours;
 
             if (packageHourlyRate < session.HourlyRateSnapshot)
             {

@@ -87,7 +87,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                     .FirstOrDefaultAsync(cancellationToken)
                     ?? throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
 
-                sessionPrice = Math.Round(instructor.HourlyRate * requiredHours, 2);
+                sessionPrice = instructor.HourlyRate * requiredHours;
                 package.DeductSessions(requiredSessions);
             }
 

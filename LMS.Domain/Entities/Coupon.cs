@@ -104,6 +104,19 @@ namespace LMS.Domain.Entities
             SetActiveState(isActive, updatedBy ?? "System");
         }
 
+        public bool DeactivateIfExpired(DateTime? utcNow = null)
+        {
+            var now = utcNow ?? AppNow;
+
+            if (!IsActive || !ExpiryDateUtc.HasValue || now <= ExpiryDateUtc.Value)
+            {
+                return false;
+            }
+
+            SetActive(false, "System");
+            return true;
+        }
+
         public (bool IsValid, string? ErrorKey) Validate(decimal planPrice, Guid? planId = null, DateTime? utcNow = null)
         {
             var now = utcNow ?? DateTime.UtcNow;
@@ -145,7 +158,7 @@ namespace LMS.Domain.Entities
 
             decimal discount = DiscountType switch
             {
-                DiscountType.Percentage => Math.Round(planPrice * (DiscountValue / 100m), 2, MidpointRounding.AwayFromZero),
+                DiscountType.Percentage => planPrice * (DiscountValue / 100m),
                 DiscountType.FixedAmount => DiscountValue,
                 _ => 0m
             };

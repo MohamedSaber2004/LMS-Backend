@@ -33,7 +33,7 @@ namespace LMS.UnitTests
         [Theory]
         [InlineData(100, 20, 20, 80)]
         [InlineData(50, 10, 5, 45)]
-        [InlineData(33.33, 15, 5.00, 28.33)]
+        [InlineData(33.33, 15, 4.9995, 28.3305)]
         [InlineData(100, 100, 100, 0)]
         [InlineData(100, 150, 100, 0)] // capped at plan price
         public void CalculateDiscount_Percentage_CalculatesCorrectly(
@@ -97,6 +97,47 @@ namespace LMS.UnitTests
 
             Assert.False(isValid);
             Assert.Equal("Coupons.Expired", errorKey);
+        }
+
+        [Fact]
+        public void DeactivateIfExpired_ExpiredActiveCoupon_BecomesInactive()
+        {
+            var now = DateTime.UtcNow;
+            var coupon = Coupon.Create("EXPIRED", DiscountType.Percentage, 10m, expiryDateUtc: now.AddDays(-1));
+
+            var deactivated = coupon.DeactivateIfExpired(now);
+
+            Assert.True(deactivated);
+            Assert.False(coupon.IsActive);
+        }
+
+        [Fact]
+        public void DeactivateIfExpired_NonExpiredCoupon_StaysActive()
+        {
+            var now = DateTime.UtcNow;
+            var coupon = Coupon.Create("VALID", DiscountType.Percentage, 10m, expiryDateUtc: now.AddDays(1));
+
+            Assert.False(coupon.DeactivateIfExpired(now));
+            Assert.True(coupon.IsActive);
+        }
+
+        [Fact]
+        public void DeactivateIfExpired_NoExpiryDate_StaysActive()
+        {
+            var coupon = Coupon.Create("FOREVER", DiscountType.Percentage, 10m);
+
+            Assert.False(coupon.DeactivateIfExpired(DateTime.UtcNow.AddYears(10)));
+            Assert.True(coupon.IsActive);
+        }
+
+        [Fact]
+        public void DeactivateIfExpired_AlreadyInactive_ReturnsFalse()
+        {
+            var now = DateTime.UtcNow;
+            var coupon = Coupon.Create("OFF", DiscountType.Percentage, 10m, expiryDateUtc: now.AddDays(-1), isActive: false);
+
+            Assert.False(coupon.DeactivateIfExpired(now));
+            Assert.False(coupon.IsActive);
         }
 
         [Fact]

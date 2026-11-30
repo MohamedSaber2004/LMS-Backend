@@ -283,6 +283,6 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
         }
 
         private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)
-            => Math.Round(hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes), 2);
+            => hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes);
     }
 }

@@ -29,7 +29,7 @@ namespace LMS.Domain.Entities
                 Type = type,
                 Description = description,
                 PricePerHour = pricePerHour,
-                TotalPrice = totalPrice ?? Math.Round(totalHours * pricePerHour, 2)
+                TotalPrice = totalPrice ?? totalHours * pricePerHour
             };
         }
 
@@ -46,7 +46,7 @@ namespace LMS.Domain.Entities
             Type = type;
             Description = description;
             PricePerHour = pricePerHour;
-            TotalPrice = totalPrice ?? Math.Round(totalHours * pricePerHour, 2);
+            TotalPrice = totalPrice ?? totalHours * pricePerHour;
         }
     }
 }

@@ -32,7 +32,7 @@ namespace LMS.Domain.Entities
             decimal commissionRate,
             string? description = null)
         {
-            var commissionAmount = Math.Round(grossAmount * (commissionRate / 100m), 2);
+            var commissionAmount = grossAmount * (commissionRate / 100m);
             var netEarnings = grossAmount - commissionAmount;
 
             PendingBalance += netEarnings;
