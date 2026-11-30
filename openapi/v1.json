@@ -50383,7 +50383,9 @@
           "totalPackageHoursLiability",
           "totalCompletedSessions",
           "totalActiveTeachers",
-          "totalActiveLearners"
+          "totalActiveLearners",
+          "totalTeachers",
+          "totalLearners"
         ],
         "type": "object",
         "properties": {
@@ -50416,6 +50418,14 @@
             "format": "int32"
           },
           "totalActiveLearners": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalTeachers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalLearners": {
             "type": "integer",
             "format": "int32"
           }
