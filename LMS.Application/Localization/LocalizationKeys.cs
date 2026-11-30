@@ -40,6 +40,7 @@ namespace LMS.Application.Localization
             public const string FileEmpty = "Attachments.FileEmpty";
             public const string FileNotFound = "Attachments.FileNotFound";
             public const string UploadFailed = "Attachments.UploadFailed";
+            public const string StorageUnavailable = "Attachments.StorageUnavailable";
             public const string InvalidFormat = "Attachments.InvalidFormat";
             public const string InvalidImageFormat = "Attachments.InvalidImageFormat";
             public const string InvalidVideoFormat = "Attachments.InvalidVideoFormat";

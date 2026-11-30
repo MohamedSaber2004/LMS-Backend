@@ -99,7 +99,7 @@ namespace LMS.Infrastructure.Services.Attachments
             catch (Exception ex)
             {
                 TryDelete(partialFilePath);
-                _logger.LogError(ex, "Upload file failed due to exception: {Message}", ex.Message);
+                _logger.LogError(ex, "Upload file failed ({ExceptionType}): {Message}", ex.GetType().FullName, ex.Message);
                 return (false, _localizer[LocalizationKeys.Attachments.UploadFailed].Value);
             }
         }

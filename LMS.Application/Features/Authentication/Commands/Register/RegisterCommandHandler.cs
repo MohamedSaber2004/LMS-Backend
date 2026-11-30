@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
@@ -258,7 +259,7 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 if (!uploaded)
                 {
                     await CleanupFilesAsync(uploadedFiles);
-                    throw new InvalidOperationException(result);
+                    throw new ServiceUnavailableException(LocalizationKeys.Attachments.StorageUnavailable);
                 }
 
                 uploadedFiles.Add(new UploadedFile(
@@ -287,7 +288,7 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             if (!uploaded)
             {
                 await CleanupFilesAsync(uploadedFiles);
-                throw new InvalidOperationException(result);
+                throw new ServiceUnavailableException(LocalizationKeys.Attachments.StorageUnavailable);
             }
 
             uploadedFiles.Add(new UploadedFile(

@@ -72,6 +72,7 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status202Accepted)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> Register([FromForm] RegisterCommand command, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(command, cancellationToken);

@@ -34,6 +34,7 @@
     "FileEmpty": "The uploaded file is empty.",
     "FileNotFound": "The requested file was not found.",
     "UploadFailed": "Failed to upload the file.",
+    "StorageUnavailable": "File storage is temporarily unavailable. Please try again in a moment.",
     "InvalidFormat": "Invalid file format.",
     "InvalidImageFormat": "Invalid image format.",
     "InvalidVideoFormat": "Invalid video format.",
