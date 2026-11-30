@@ -596,6 +596,9 @@
     "LearnerDetailsRetrievedSuccess": "Learner progress details retrieved successfully.",
     "LearnerProfileRetrievedSuccess": "Learner profile retrieved successfully."
   },
+  "TeacherDashboard": {
+    "OverviewRetrieved": "Instructor dashboard overview retrieved successfully."
+  },
   "Reviews": {
     "SessionIdRequired": "Session identifier is required.",
     "RatingRangeInvalid": "Rating must be between 1 and 5 stars.",

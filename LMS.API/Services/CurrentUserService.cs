@@ -1,5 +1,6 @@
 ﻿using LMS.Application.Common.Realtime;
 using LMS.Application.Common.Security;
+using LMS.Domain.Enums;
 using System.Net;
 using System.Security.Claims;
 
@@ -41,6 +42,13 @@ namespace LMS.API.Services
         public bool IsAuthenticated =>
             _signalRUserContext.IsAuthenticated
             || (_httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false);
+
+        public bool IsInstructor =>
+            ((UserTypes ?? 0) & (int)UserType.Instructor) != 0
+            || (User?.IsInRole(nameof(UserType.Instructor)) ?? false);
+
+        public bool IsEmailVerified =>
+            User?.FindFirst("IsEmailVerified")?.Value == "true";
 
         public string? IpAddress
         {

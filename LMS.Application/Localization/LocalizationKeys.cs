@@ -645,6 +645,11 @@ namespace LMS.Application.Localization
             public const string LearnerProfileRetrievedSuccess = "TeacherManagement.LearnerProfileRetrievedSuccess";
         }
 
+        public static class TeacherDashboard
+        {
+            public const string OverviewRetrieved = "TeacherDashboard.OverviewRetrieved";
+        }
+
         public static class Reviews
         {
             public const string SessionIdRequired = "Reviews.SessionIdRequired";

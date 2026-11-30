@@ -4,6 +4,8 @@
     {
         Guid UserId { get; }
         bool IsAuthenticated { get; }
+        bool IsInstructor { get; }
+        bool IsEmailVerified { get; }
         string? IpAddress { get; }
         int? UserTypes { get; }
         IReadOnlyCollection<int> PermissionCodes { get; }

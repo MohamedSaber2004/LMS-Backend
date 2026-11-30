@@ -354,6 +354,12 @@ namespace LMS.API.Routes.V1
                 public const string MyAnswers = "my-answers";
                 public const string Status = "status";
             }
+
+            public static class Dashboard
+            {
+                public const string Base = Teacher.Base + "/dashboard";
+                public const string Overview = "";
+            }
         }
 
         public static class HelpCenter
