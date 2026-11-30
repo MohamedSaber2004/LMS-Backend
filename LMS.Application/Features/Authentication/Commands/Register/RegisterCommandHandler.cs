@@ -10,6 +10,7 @@ using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using JwtSettings = LMS.Application.Common.Options.JwtSettings;
@@ -52,8 +53,14 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             var isInstructor = request.Role == UserType.Instructor;
             var email = request.Email.Trim();
 
-            var existingUser = await _userManager.FindByEmailAsync(email);
-            existingUser ??= await _userManager.FindByNameAsync(email);
+            var normalizedEmail = _userManager.NormalizeEmail(email);
+            var existingUser = await _context.ApplicationUsers
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(
+                    user => user.NormalizedEmail == normalizedEmail
+                        || user.NormalizedUserName == normalizedEmail,
+                    cancellationToken);
+
             if (existingUser is not null && existingUser.IsDeleted)
             {
                 await _accountDeletionService.HardDeleteUserAsync(existingUser.Id, cancellationToken);

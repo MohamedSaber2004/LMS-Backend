@@ -114,6 +114,7 @@
     "PasswordsDoNotMatch": "The password and its confirmation do not match.",
     "PhoneNumberRequired": "Phone number is required.",
     "InvalidPhoneNumber": "The phone number format is invalid.",
+    "PhoneNumberAlreadyRegistered": "An account with this phone number already exists.",
     "CountryRequired": "Country is required.",
     "InvalidRegistrationRole": "Only learner and instructor accounts can be registered.",
     "EmailAlreadyRegistered": "An account with this email address already exists.",

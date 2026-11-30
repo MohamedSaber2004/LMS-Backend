@@ -113,6 +113,20 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                         }
                     }
 
+                    var phone = PhoneNumberValidationHelper.Normalize(command.PhoneNumber);
+                    if (!string.IsNullOrWhiteSpace(phone))
+                    {
+                        var phoneInUse = await _context.ApplicationUsers
+                            .AnyAsync(user => user.PhoneNumber == phone, cancellationToken);
+
+                        if (phoneInUse)
+                        {
+                            context.AddFailure(
+                                nameof(RegisterCommand.PhoneNumber),
+                                _localizer[LocalizationKeys.Authentication.PhoneNumberAlreadyRegistered].Value);
+                        }
+                    }
+
                     if (command.CountryId != Guid.Empty)
                     {
                         var countryExists = await _context.Countries
