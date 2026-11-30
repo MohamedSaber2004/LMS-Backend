@@ -66,14 +66,10 @@ namespace LMS.API.Controllers.V1
         [AllowAnonymous]
         [HttpPost]
         [Route(ApiRoutes.Authentication.Register)]
-        [Consumes("multipart/form-data")]
-        [DisableRequestSizeLimit]
-        [RequestFormLimits(MultipartBodyLengthLimit = 4294967295L)]
         [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiResponse<RegisterResponseDto>), StatusCodes.Status202Accepted)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status503ServiceUnavailable)]
-        public async Task<IActionResult> Register([FromForm] RegisterCommand command, CancellationToken cancellationToken)
+        public async Task<IActionResult> Register([FromBody] RegisterCommand command, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);

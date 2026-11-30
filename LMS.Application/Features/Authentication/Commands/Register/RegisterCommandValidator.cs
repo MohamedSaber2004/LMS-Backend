@@ -3,10 +3,10 @@ using FluentValidation;
 using FluentValidation.Validators;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Services;
 using LMS.Application.Localization;
 using LMS.Domain.Entities;
 using LMS.Domain.Enums;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -23,7 +23,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         private const int BioMinLength = 30;
         private const int EducationMaxLength = 500;
         private const int LinkedInUrlMaxLength = 500;
-        private const long MaxIntroVideoBytes = 100L * 1024 * 1024;
         private const int MinYearsOfExperience = 0;
         private const int MaxYearsOfExperience = 60;
         private const decimal MaxHourlyRate = 10000m;
@@ -225,14 +224,16 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             });
         }
 
-        private void ValidateIntroVideo(IFormFile? file, CustomContext context)
+        private void ValidateIntroVideo(string? fileName, CustomContext context)
         {
-            if (file is null || file.Length == 0)
+            if (string.IsNullOrWhiteSpace(fileName))
             {
                 return;
             }
 
-            if (file.Length > MaxIntroVideoBytes || !_videoValidator.IsValidVideo(file))
+            var storedName = fileName.Trim();
+            if (!IsSafeStoredName(storedName)
+                || !_videoValidator.VideoIsExisted(BuildStoredPath(UploadPaths.Videos, storedName)))
             {
                 context.AddFailure(
                     nameof(RegisterCommand.IntroVideo),
@@ -240,7 +241,7 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             }
         }
 
-        private void ValidateCertificates(List<IFormFile>? files, CustomContext context)
+        private void ValidateCertificates(List<string>? files, CustomContext context)
         {
             if (files is null || files.Count == 0)
             {
@@ -250,12 +251,30 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 return;
             }
 
-            if (files.Any(file => !_fileValidator.IsValidFile(file)))
+            if (files.Any(file =>
+                    string.IsNullOrWhiteSpace(file)
+                    || !IsSafeStoredName(file.Trim())
+                    || !_fileValidator.FileIsExisted(BuildStoredPath(UploadPaths.Documents, file.Trim()))))
             {
                 context.AddFailure(
                     nameof(RegisterCommand.Certificates),
                     _localizer[LocalizationKeys.Authentication.InvalidCertificateFile].Value);
             }
+        }
+
+        private static bool IsSafeStoredName(string fileName)
+        {
+            return fileName != "."
+                && fileName != ".."
+                && fileName == Path.GetFileName(fileName)
+                && fileName.IndexOfAny(['/', '\\']) < 0;
+        }
+
+        private static string BuildStoredPath(string folder, string fileName)
+        {
+            return string.IsNullOrWhiteSpace(folder)
+                ? fileName
+                : $"{folder.TrimEnd('/', '\\')}/{fileName}";
         }
 
         private static bool BeValidUrl(string? url)

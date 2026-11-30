@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
@@ -19,13 +18,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
 {
     public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<RegisterResponseDto>>
     {
-        private const int CertificateFilePlace = (int)MediaKind.Document;
-        private const int IntroVideoFilePlace = (int)MediaKind.Video;
-
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ILmsDbContext _context;
-        private readonly IFileValidator _fileValidator;
-        private readonly IVideoValidator _videoValidator;
         private readonly IEmailService _emailService;
         private readonly IUserAccountDeletionService _accountDeletionService;
         private readonly IJwtTokenService _jwtTokenService;
@@ -36,8 +30,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         public RegisterCommandHandler(
             UserManager<ApplicationUser> userManager,
             ILmsDbContext context,
-            IFileValidator fileValidator,
-            IVideoValidator videoValidator,
             IEmailService emailService,
             IUserAccountDeletionService accountDeletionService,
             IJwtTokenService jwtTokenService,
@@ -47,8 +39,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         {
             _userManager = userManager;
             _context = context;
-            _fileValidator = fileValidator;
-            _videoValidator = videoValidator;
             _emailService = emailService;
             _accountDeletionService = accountDeletionService;
             _jwtTokenService = jwtTokenService;
@@ -69,14 +59,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 await _accountDeletionService.HardDeleteUserAsync(existingUser.Id, cancellationToken);
             }
 
-            var uploadedFiles = new List<UploadedFile>();
-
-            if (isInstructor)
-            {
-                uploadedFiles.AddRange(await UploadCertificatesAsync(request.Certificates, cancellationToken));
-                uploadedFiles.AddRange(await UploadIntroVideoAsync(request.IntroVideo, cancellationToken));
-            }
-
             var user = new ApplicationUser
             {
                 UserName = email,
@@ -92,7 +74,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             var createResult = await _userManager.CreateAsync(user, request.Password);
             if (!createResult.Succeeded)
             {
-                await CleanupFilesAsync(uploadedFiles);
                 return BuildIdentityFailure(createResult);
             }
 
@@ -135,7 +116,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             if (!instructorRoleResult.Succeeded)
             {
                 await DeleteUserAsync(user);
-                await CleanupFilesAsync(uploadedFiles);
                 return BuildIdentityFailure(instructorRoleResult);
             }
 
@@ -151,13 +131,24 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                     NormalizeOptional(request.LinkedInUrl),
                     request.HourlyRate!.Value);
 
-                foreach (var file in uploadedFiles)
+                foreach (var certificateName in request.Certificates)
                 {
+                    var fileName = certificateName.Trim();
                     instructor.AddCertificate(InstructorCertificate.Create(
                         instructor.Id,
-                        file.Path,
-                        file.OriginalFileName,
-                        file.Type));
+                        fileName,
+                        Path.GetFileName(fileName),
+                        InstructorCertificateType.Certificate));
+                }
+
+                if (!string.IsNullOrWhiteSpace(request.IntroVideo))
+                {
+                    var videoName = request.IntroVideo.Trim();
+                    instructor.AddCertificate(InstructorCertificate.Create(
+                        instructor.Id,
+                        videoName,
+                        Path.GetFileName(videoName),
+                        InstructorCertificateType.IntroVideo));
                 }
 
                 application = InstructorApplication.Create(instructor.Id, request.HourlyRate!.Value);
@@ -169,7 +160,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             catch
             {
                 await DeleteUserAsync(user);
-                await CleanupFilesAsync(uploadedFiles);
                 throw;
             }
 
@@ -180,7 +170,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             catch
             {
                 await DeleteUserAsync(user);
-                await CleanupFilesAsync(uploadedFiles);
                 throw;
             }
 
@@ -241,80 +230,6 @@ namespace LMS.Application.Features.Authentication.Commands.Register
                 cancellationToken);
         }
 
-        private async Task<List<UploadedFile>> UploadCertificatesAsync(
-            List<IFormFile> files,
-            CancellationToken cancellationToken)
-        {
-            var uploadedFiles = new List<UploadedFile>();
-
-            if (files is null)
-            {
-                return uploadedFiles;
-            }
-
-            foreach (var file in files)
-            {
-                var (uploaded, result) = await _fileValidator.UploadFile(
-                    file, CertificateFilePlace, cancellationToken);
-                if (!uploaded)
-                {
-                    await CleanupFilesAsync(uploadedFiles);
-                    throw new ServiceUnavailableException(LocalizationKeys.Attachments.StorageUnavailable);
-                }
-
-                uploadedFiles.Add(new UploadedFile(
-                    result,
-                    Path.GetFileName(file.FileName),
-                    InstructorCertificateType.Certificate,
-                    CertificateFilePlace));
-            }
-
-            return uploadedFiles;
-        }
-
-        private async Task<List<UploadedFile>> UploadIntroVideoAsync(
-            IFormFile? introVideo,
-            CancellationToken cancellationToken)
-        {
-            var uploadedFiles = new List<UploadedFile>();
-
-            if (introVideo is null || introVideo.Length == 0)
-            {
-                return uploadedFiles;
-            }
-
-            var (uploaded, result) = await _videoValidator.UploadVideo(
-                introVideo, IntroVideoFilePlace, cancellationToken);
-            if (!uploaded)
-            {
-                await CleanupFilesAsync(uploadedFiles);
-                throw new ServiceUnavailableException(LocalizationKeys.Attachments.StorageUnavailable);
-            }
-
-            uploadedFiles.Add(new UploadedFile(
-                result,
-                Path.GetFileName(introVideo.FileName),
-                InstructorCertificateType.IntroVideo,
-                IntroVideoFilePlace));
-
-            return uploadedFiles;
-        }
-
-        private async Task CleanupFilesAsync(IEnumerable<UploadedFile> files)
-        {
-            foreach (var file in files)
-            {
-                if (file.Place == IntroVideoFilePlace)
-                {
-                    await _videoValidator.DeleteVideo(file.Path, file.Place);
-                }
-                else
-                {
-                    await _fileValidator.DeleteFile(file.Path, file.Place);
-                }
-            }
-        }
-
         private async Task DeleteUserAsync(ApplicationUser user)
         {
             try
@@ -343,7 +258,5 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         {
             return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         }
-
-        private sealed record UploadedFile(string Path, string OriginalFileName, InstructorCertificateType Type, int Place);
     }
 }

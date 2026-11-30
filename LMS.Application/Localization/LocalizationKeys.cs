@@ -60,6 +60,7 @@ namespace LMS.Application.Localization
             public const string ChunkIndexOutOfRange = "Attachments.ChunkIndexOutOfRange";
             public const string ChunkSizeMismatch = "Attachments.ChunkSizeMismatch";
             public const string ChunkedUploadIncomplete = "Attachments.ChunkedUploadIncomplete";
+            public const string AnonymousUploadRestricted = "Attachments.AnonymousUploadRestricted";
         }
 
         public static class ActionResults

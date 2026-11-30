@@ -1,4 +1,5 @@
 using FluentValidation;
+using LMS.API.Services;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Services;
 using LMS.Application.Localization;
@@ -16,6 +17,7 @@ namespace LMS.Application.Features.Attachment.Commands.InitiateChunkedUpload
         private readonly IVideoValidator _videoValidator;
         private readonly IAudioValidator _audioValidator;
         private readonly IFileValidator _fileValidator;
+        private readonly ICurrentUserService _currentUserService;
         private readonly IStringLocalizer<Messages> _localizer;
 
         public InitiateChunkedUploadCommandValidator(
@@ -23,12 +25,14 @@ namespace LMS.Application.Features.Attachment.Commands.InitiateChunkedUpload
             IVideoValidator videoValidator,
             IAudioValidator audioValidator,
             IFileValidator fileValidator,
+            ICurrentUserService currentUserService,
             IStringLocalizer<Messages> localizer)
         {
             _imageValidator = imageValidator;
             _videoValidator = videoValidator;
             _audioValidator = audioValidator;
             _fileValidator = fileValidator;
+            _currentUserService = currentUserService;
             _localizer = localizer;
 
             RuleFor(command => command.FileName)
@@ -61,6 +65,21 @@ namespace LMS.Application.Features.Attachment.Commands.InitiateChunkedUpload
                 .Must(IsValidExtension)
                 .WithMessage(command => GetInvalidFormatMessage(command))
                 .When(command => Enum.IsDefined(command.MediaType) && !string.IsNullOrWhiteSpace(command.FileName));
+
+            RuleFor(command => command)
+                .Must(BeAllowedForGuest)
+                .WithMessage(_localizer[LocalizationKeys.Attachments.AnonymousUploadRestricted].Value)
+                .When(command => !_currentUserService.IsAuthenticated);
+        }
+
+        private static bool BeAllowedForGuest(InitiateChunkedUploadCommand command)
+        {
+            return command.MediaType switch
+            {
+                MediaKind.Document => command.Place == (int)MediaKind.Document,
+                MediaKind.Video => command.Place == (int)MediaKind.Video,
+                _ => false
+            };
         }
 
         private bool IsValidExtension(InitiateChunkedUploadCommand command)

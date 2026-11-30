@@ -18,8 +18,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace LMS.API.Controllers.V1
 {
     /// <summary>
-    /// [Allowed Roles: Any authenticated user]
+    /// [Allowed Roles: Public (chunked upload for registration attachments) · Any authenticated user (everything else)]
     /// Upload, replace and download stored files (certificates, intro videos, avatars).
+    /// Guest chunked uploads accept only certificate documents and intro videos.
     /// </summary>
     [ApiVersion("1.0")]
     [Route(ApiRoutes.Attachments.Base)]
@@ -85,6 +86,7 @@ namespace LMS.API.Controllers.V1
         /// <param name="command"></param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
+        [AllowAnonymous]
         [HttpPost(ApiRoutes.Attachments.InitiateChunkedUpload)]
         [ProducesResponseType(typeof(ApiResponse<ChunkedUploadSessionDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
@@ -102,6 +104,7 @@ namespace LMS.API.Controllers.V1
         /// <param name="index"></param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
+        [AllowAnonymous]
         [HttpPut(ApiRoutes.Attachments.UploadChunk)]
         [Consumes("application/octet-stream")]
         [RequestSizeLimit(ChunkedUploadSettings.ChunkSizeBytes + 1024L)]
@@ -130,6 +133,7 @@ namespace LMS.API.Controllers.V1
         /// <param name="uploadId"></param>
         /// <param name="cancellationToken"></param>
         /// <returns>The stored file name, same format as the regular upload endpoint.</returns>
+        [AllowAnonymous]
         [HttpPost(ApiRoutes.Attachments.CompleteChunkedUpload)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
@@ -148,6 +152,7 @@ namespace LMS.API.Controllers.V1
         /// <param name="uploadId"></param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
+        [AllowAnonymous]
         [HttpDelete(ApiRoutes.Attachments.AbortChunkedUpload)]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]

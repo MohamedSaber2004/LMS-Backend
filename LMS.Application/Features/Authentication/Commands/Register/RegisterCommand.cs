@@ -2,7 +2,6 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.Authentication.DTOs;
 using LMS.Domain.Enums;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 
 namespace LMS.Application.Features.Authentication.Commands.Register
 {
@@ -37,8 +36,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
 
         public string? LinkedInUrl { get; set; }
 
-        public List<IFormFile> Certificates { get; set; } = new();
+        public List<string> Certificates { get; set; } = new();
 
-        public IFormFile? IntroVideo { get; set; }
+        public string? IntroVideo { get; set; }
     }
 }
