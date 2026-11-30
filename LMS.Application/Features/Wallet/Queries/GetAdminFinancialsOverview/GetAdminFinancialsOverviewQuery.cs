@@ -54,10 +54,16 @@ namespace LMS.Application.Features.Wallet.Queries.GetAdminFinancialsOverview
             var activeTeachers = await _context.Instructors
                 .CountAsync(i => i.User.IsActive && !i.User.IsDeleted, cancellationToken);
 
-            var activeLearners = await _context.LearnerPackages
-                .Select(lp => lp.LearnerId)
-                .Distinct()
-                .CountAsync(cancellationToken);
+            var totalTeachers = await _context.Instructors
+    .CountAsync(i => !i.User.IsDeleted, cancellationToken);
+
+var totalLearners = await _context.Learners
+    .CountAsync(l => !l.User.IsDeleted, cancellationToken);
+
+var activeLearners = await _context.LearnerPackages
+    .Select(lp => lp.LearnerId)
+    .Distinct()
+    .CountAsync(cancellationToken);
 
             var dto = new AdminFinancialOverviewDto
             {
@@ -67,8 +73,10 @@ namespace LMS.Application.Features.Wallet.Queries.GetAdminFinancialsOverview
                 TotalTeacherEarningsPaid = walletsTotalEarned,
                 TotalPackageHoursLiability = packageHoursLiability,
                 TotalCompletedSessions = completedSessions,
-                TotalActiveTeachers = activeTeachers,
-                TotalActiveLearners = activeLearners
+TotalActiveTeachers = activeTeachers,
+TotalActiveLearners = activeLearners,
+TotalTeachers = totalTeachers,
+TotalLearners = totalLearners
             };
 
             return Result<AdminFinancialOverviewDto>.Success(
