@@ -25326,9 +25326,6 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden"
-          },
           "500": {
             "description": "Server error",
             "content": {
@@ -25361,12 +25358,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/attachments/chunked/{uploadId}/{index}": {
@@ -25520,9 +25512,6 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden"
-          },
           "500": {
             "description": "Server error",
             "content": {
@@ -25555,12 +25544,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/attachments/chunked/{uploadId}/complete": {
@@ -25704,9 +25688,6 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden"
-          },
           "500": {
             "description": "Server error",
             "content": {
@@ -25739,12 +25720,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/attachments/chunked/{uploadId}": {
@@ -25831,41 +25807,6 @@
               }
             }
           },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string",
-                      "nullable": true
-                    },
-                    "data": {
-                      "nullable": true
-                    },
-                    "statusCode": {
-                      "type": "integer",
-                      "format": "int32"
-                    }
-                  }
-                },
-                "examples": {
-                  "application/json": {
-                    "summary": "Example",
-                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden"
-          },
           "400": {
             "description": "Validation failed",
             "content": {
@@ -25893,6 +25834,38 @@
                   "application/json": {
                     "summary": "Example",
                     "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
                   }
                 }
               }
@@ -25930,12 +25903,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/attachments/download": {
@@ -26376,120 +26344,21 @@
           }
         ],
         "requestBody": {
+          "description": "",
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
-                "required": [
-                  "FullName",
-                  "Email",
-                  "Password",
-                  "ConfirmPassword",
-                  "PhoneNumber",
-                  "Certificates"
-                ],
-                "type": "object",
-                "properties": {
-                  "FullName": {
-                    "type": "string"
-                  },
-                  "Email": {
-                    "type": "string"
-                  },
-                  "Password": {
-                    "type": "string"
-                  },
-                  "ConfirmPassword": {
-                    "type": "string"
-                  },
-                  "PhoneNumber": {
-                    "type": "string"
-                  },
-                  "CountryId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "Role": {
-                    "$ref": "#/components/schemas/UserType"
-                  },
-                  "Specialization": {
-                    "type": "string"
-                  },
-                  "Bio": {
-                    "type": "string"
-                  },
-                  "YearsOfExperience": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "HourlyRate": {
-                    "type": "number",
-                    "format": "double"
-                  },
-                  "Education": {
-                    "type": "string"
-                  },
-                  "LinkedInUrl": {
-                    "type": "string"
-                  },
-                  "Certificates": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "binary"
-                    }
-                  },
-                  "IntroVideo": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                }
-              },
-              "encoding": {
-                "FullName": {
-                  "style": "form"
-                },
-                "Email": {
-                  "style": "form"
-                },
-                "Password": {
-                  "style": "form"
-                },
-                "ConfirmPassword": {
-                  "style": "form"
-                },
-                "PhoneNumber": {
-                  "style": "form"
-                },
-                "CountryId": {
-                  "style": "form"
-                },
-                "Role": {
-                  "style": "form"
-                },
-                "Specialization": {
-                  "style": "form"
-                },
-                "Bio": {
-                  "style": "form"
-                },
-                "YearsOfExperience": {
-                  "style": "form"
-                },
-                "HourlyRate": {
-                  "style": "form"
-                },
-                "Education": {
-                  "style": "form"
-                },
-                "LinkedInUrl": {
-                  "style": "form"
-                },
-                "Certificates": {
-                  "style": "form"
-                },
-                "IntroVideo": {
-                  "style": "form"
-                }
+                "$ref": "#/components/schemas/RegisterCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterCommand"
               }
             }
           }
@@ -26554,25 +26423,6 @@
                     "summary": "Example",
                     "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
                   }
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
                 }
               }
             }
@@ -59882,6 +59732,79 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterCommand": {
+        "required": [
+          "fullName",
+          "email",
+          "password",
+          "confirmPassword",
+          "phoneNumber",
+          "certificates"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "confirmPassword": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          },
+          "countryId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserType"
+          },
+          "specialization": {
+            "type": "string",
+            "nullable": true
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true
+          },
+          "yearsOfExperience": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "hourlyRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "education": {
+            "type": "string",
+            "nullable": true
+          },
+          "linkedInUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "introVideo": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
