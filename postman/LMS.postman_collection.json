@@ -88247,6 +88247,268 @@
       ]
     },
     {
+      "name": "Teacher: Dashboard",
+      "description": "",
+      "item": [
+        {
+          "name": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teacher",
+                "dashboard"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "teacher",
+                    "dashboard"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "teacher",
+                    "dashboard"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "teacher",
+                    "dashboard"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "teacher",
+                    "dashboard"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/teacher/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "teacher",
+                    "dashboard"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Teacher: Onboarding",
       "description": "",
       "item": [

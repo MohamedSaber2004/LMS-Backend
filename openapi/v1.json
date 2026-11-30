@@ -46193,6 +46193,177 @@
         ]
       }
     },
+    "/api/v1/teacher/dashboard": {
+      "get": {
+        "tags": [
+          "Teacher: Dashboard"
+        ],
+        "summary": "Get instructor dashboard counts overview (revenue, wallet balances, packages, sessions, students, ratings).",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Response language En.",
+            "schema": {
+              "enum": [
+                "En"
+              ],
+              "type": "string",
+              "default": "En"
+            }
+          },
+          {
+            "name": "X-TimeZone-Id",
+            "in": "header",
+            "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls.",
+            "schema": {
+              "type": "string",
+              "default": "Africa/Cairo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstructorDashboardOverviewDtoApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "headers": {
+              "timezoneid": {
+                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
+                "schema": {
+                  "type": "string",
+                  "default": "Africa/Cairo"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringApiResponse"
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"Authentication is required.\", \"data\": null, \"statusCode\": 401 }"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"The submitted data is invalid.\", \"data\": null, \"statusCode\": 400 }"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "application/json": {
+                    "summary": "Example",
+                    "value": "{ \"success\": false, \"message\": \"An unexpected error occurred.\", \"data\": null, \"statusCode\": 500 }"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/teacher/onboarding": {
       "get": {
         "tags": [
@@ -55165,6 +55336,132 @@
         "type": "integer",
         "format": "int32"
       },
+      "InstructorDashboardOverviewDto": {
+        "required": [
+          "totalGrossRevenue",
+          "totalWalletBalance",
+          "totalPendingEarnings",
+          "totalEarnings",
+          "totalPackageHoursLiability",
+          "totalHoursPurchased",
+          "totalPackages",
+          "totalSessions",
+          "totalCompletedSessions",
+          "totalUpcomingSessions",
+          "totalStudents",
+          "totalActiveStudents",
+          "averageRating",
+          "totalReviews",
+          "thisMonthEarnings",
+          "thisMonthSessions"
+        ],
+        "type": "object",
+        "properties": {
+          "totalGrossRevenue": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalWalletBalance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalPendingEarnings": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalEarnings": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalPackageHoursLiability": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalHoursPurchased": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalPackages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalSessions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCompletedSessions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalUpcomingSessions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalActiveStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "averageRating": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalReviews": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "thisMonthEarnings": {
+            "type": "number",
+            "format": "double"
+          },
+          "thisMonthSessions": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstructorDashboardOverviewDtoApiResponse": {
+        "required": [
+          "success",
+          "errors",
+          "statusCode"
+        ],
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "isSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/InstructorDashboardOverviewDto"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "InstructorOnboardingStatusDto": {
         "required": [
           "onboardingRequired",
@@ -64089,6 +64386,10 @@
     {
       "name": "Teacher: Availability",
       "description": "Allowed Roles: [Instructor] — Weekly recurring slots, timezone configuration, vacation mode, and specific date calendars."
+    },
+    {
+      "name": "Teacher: Dashboard",
+      "description": "[Allowed Roles: Instructor (Teacher)]\r\nInstructor dashboard counts overview mirroring the admin overview: revenue, wallet, packages, sessions, students, and ratings."
     },
     {
       "name": "Teacher: Reschedule Requests",
