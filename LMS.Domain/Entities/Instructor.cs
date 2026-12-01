@@ -21,6 +21,9 @@ namespace LMS.Domain.Entities
         public int TotalReviews { get; private set; } = 0;
         public int CompletedSessionsCount { get; private set; } = 0;
 
+        public const int MaxCancellationExceptions = 3;
+        public int CancellationExceptionsCount { get; private set; } = 0;
+
         public bool VacationMode { get; private set; }
 
         public DateTime? BannedAt { get; private set; }
@@ -34,11 +37,18 @@ namespace LMS.Domain.Entities
             BannedUntil = bannedUntilUtc;
         }
 
+        public bool RecordCancellationException()
+        {
+            CancellationExceptionsCount++;
+            return CancellationExceptionsCount > MaxCancellationExceptions;
+        }
+
         public void Unban()
         {
             BannedAt = null;
             BanReason = null;
             BannedUntil = null;
+            CancellationExceptionsCount = 0;
         }
 
         public virtual InstructorApplication? Application { get; private set; }

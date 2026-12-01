@@ -22,15 +22,18 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
         private readonly ILmsDbContext _context;
         private readonly ICurrentUserService _currentUserService;
         private readonly IStringLocalizer<Messages> _localizer;
+        private readonly IInstructorBanJobScheduler _banJobScheduler;
 
         public CancelSessionCommandHandler(
             ILmsDbContext context,
             ICurrentUserService currentUserService,
-            IStringLocalizer<Messages> localizer)
+            IStringLocalizer<Messages> localizer,
+            IInstructorBanJobScheduler banJobScheduler)
         {
             _context = context;
             _currentUserService = currentUserService;
             _localizer = localizer;
+            _banJobScheduler = banJobScheduler;
         }
 
         public async Task<Result<SessionDto>> Handle(
@@ -63,12 +66,15 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
             {
                 var banPolicy = await InstructorBanPolicyResolver.ResolveAsync(_context, cancellationToken);
 
-                if (banPolicy.AutoBanEnabled)
+                if (banPolicy.AutoBanEnabled && session.Instructor.RecordCancellationException())
                 {
                     session.Instructor.Ban(
                         $"Instructor cancelled session {session.Id}",
                         DateTime.UtcNow.AddHours(banPolicy.DurationHours));
                     session.Instructor.User.IsActive = false;
+                    _banJobScheduler.ScheduleUnban(
+                        session.Instructor.Id,
+                        TimeSpan.FromHours(banPolicy.DurationHours));
                 }
 
                 foreach (var booking in HeldBookings(session))

@@ -15,6 +15,7 @@ namespace LMS.API.Hangfire
             if (!configuration.GetValue<bool>(EnabledKey))
             {
                 services.AddScoped<LMS.Application.Common.Interfaces.IVacationJobScheduler, NoOpVacationJobScheduler>();
+                services.AddScoped<LMS.Application.Common.Interfaces.IInstructorBanJobScheduler, NoOpInstructorBanJobScheduler>();
                 return services;
             }
 
@@ -30,6 +31,7 @@ namespace LMS.API.Hangfire
                     "{ConfigKey} is true but no connection string is configured; scheduling jobs are disabled.",
                     EnabledKey);
                 services.AddScoped<LMS.Application.Common.Interfaces.IVacationJobScheduler, NoOpVacationJobScheduler>();
+                services.AddScoped<LMS.Application.Common.Interfaces.IInstructorBanJobScheduler, NoOpInstructorBanJobScheduler>();
                 return services;
             }
 
@@ -52,6 +54,7 @@ namespace LMS.API.Hangfire
 
             services.AddTransient<SchedulingJobs>();
             services.AddScoped<LMS.Application.Common.Interfaces.IVacationJobScheduler, HangfireVacationJobScheduler>();
+            services.AddScoped<LMS.Application.Common.Interfaces.IInstructorBanJobScheduler, HangfireInstructorBanJobScheduler>();
 
             return services;
         }
