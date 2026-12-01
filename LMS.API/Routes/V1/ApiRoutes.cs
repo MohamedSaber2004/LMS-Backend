@@ -289,6 +289,14 @@ namespace LMS.API.Routes.V1
                 public const string GetAll = "";
                 public const string GetById = "{id:guid}";
             }
+
+            public static class Notifications
+            {
+                public const string Base = Admin.Base + "/notifications";
+                public const string GetAll = "";
+                public const string GetById = "{id:guid}";
+                public const string Send = "";
+            }
         }
 
         public static class Teacher
@@ -491,6 +499,15 @@ namespace LMS.API.Routes.V1
             public const string Update = "{id:guid}";
             public const string Delete = "{id:guid}";
             public const string ToggleStatus = "{id:guid}/toggle-status";
+        }
+
+        public static class Notifications
+        {
+            public const string Base = BaseRoutes.Base + "/notifications";
+            public const string GetMy = "";
+            public const string MarkAsRead = "{id:guid}/read";
+            public const string MarkAllAsRead = "read-all";
+            public const string DeviceToken = "device-token";
         }
     }
 }

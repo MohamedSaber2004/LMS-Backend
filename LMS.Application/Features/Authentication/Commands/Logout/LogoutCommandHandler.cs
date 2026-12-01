@@ -41,6 +41,9 @@ namespace LMS.Application.Features.Authentication.Commands.Logout
                 await _context.RevokeAllRefreshTokensAsync(userId, cancellationToken);
             }
 
+            await LMS.Application.Common.Helpers.FcmTokenHelper.DeactivateAsync(
+                _context, userId, request.FcmDeviceToken, cancellationToken);
+
             await _context.SaveChangesAsync(cancellationToken);
 
             var message = _localizer[LocalizationKeys.Authentication.LogoutSuccess].Value;

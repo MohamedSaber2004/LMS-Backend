@@ -384,6 +384,18 @@ namespace LMS.Application.Common.Services
                 .Where(c => c.CreatedByUserId == userId)
                 .ExecuteUpdateAsync(c => c.SetProperty(x => x.CreatedByUserId, (Guid?)null), cancellationToken);
 
+            await _context.NotificationRecipients.IgnoreQueryFilters()
+                .Where(r => r.UserId == userId)
+                .ExecuteDeleteAsync(cancellationToken);
+
+            await _context.Notifications.IgnoreQueryFilters()
+                .Where(n => n.SentByUserId == userId)
+                .ExecuteUpdateAsync(n => n.SetProperty(x => x.SentByUserId, (Guid?)null), cancellationToken);
+
+            await _context.UserFcmTokens.IgnoreQueryFilters()
+                .Where(t => t.UserId == userId)
+                .ExecuteDeleteAsync(cancellationToken);
+
             // Delete ASP.NET Identity user mappings
             await _context.UserRoles.Where(ur => ur.UserId == userId).ExecuteDeleteAsync(cancellationToken);
             await _context.Set<IdentityUserClaim<Guid>>().Where(uc => uc.UserId == userId).ExecuteDeleteAsync(cancellationToken);

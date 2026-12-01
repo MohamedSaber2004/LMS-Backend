@@ -58,6 +58,8 @@ namespace LMS.Application.Features.Authentication.Commands.Login
 
             var userRefreshToken = UserRefreshToken.Create(user.Id, refreshToken, refreshTokenExpiry);
             await _context.UserRefreshTokens.AddAsync(userRefreshToken, cancellationToken);
+            await LMS.Application.Common.Helpers.FcmTokenHelper.UpsertAsync(
+                _context, user.Id, request.FcmDeviceToken, request.Platform, request.DeviceId, now, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
             var isLearner = roles.Any(r => string.Equals(r, nameof(UserType.Learner), StringComparison.OrdinalIgnoreCase));

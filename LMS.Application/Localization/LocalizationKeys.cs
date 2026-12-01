@@ -798,5 +798,27 @@ namespace LMS.Application.Localization
             public const string MinPlanPriceInvalid = "Coupons.MinPlanPriceInvalid";
             public const string AlreadyUsedByLearner = "Coupons.AlreadyUsedByLearner";
         }
+
+        public static class Notifications
+        {
+            public const string SentSuccess = "Notifications.SentSuccess";
+            public const string Retrieved = "Notifications.Retrieved";
+            public const string DetailsRetrieved = "Notifications.DetailsRetrieved";
+            public const string MarkedRead = "Notifications.MarkedRead";
+            public const string MarkedAllRead = "Notifications.MarkedAllRead";
+            public const string NotFound = "Notifications.NotFound";
+            public const string TitleRequired = "Notifications.TitleRequired";
+            public const string TitleTooLong = "Notifications.TitleTooLong";
+            public const string BodyRequired = "Notifications.BodyRequired";
+            public const string BodyTooLong = "Notifications.BodyTooLong";
+            public const string AudienceInvalid = "Notifications.AudienceInvalid";
+            public const string UserIdInvalid = "Notifications.UserIdInvalid";
+            public const string UsersNotEligible = "Notifications.UsersNotEligible";
+            public const string NoRecipientsFound = "Notifications.NoRecipientsFound";
+            public const string FcmTokenRequired = "Notifications.FcmTokenRequired";
+            public const string FcmTokenTooLong = "Notifications.FcmTokenTooLong";
+            public const string FcmTokenRegistered = "Notifications.FcmTokenRegistered";
+            public const string FcmPlatformInvalid = "Notifications.FcmPlatformInvalid";
+        }
     }
 }

@@ -368,3 +368,4 @@ FodyWeavers.xsd
 /.ci-build
 /.ci-srv
 /bin-scan
+*-firebase-adminsdk-*.json

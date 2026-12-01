@@ -13,5 +13,6 @@ namespace LMS.Application.Features.Authentication.Commands.Logout
         }
 
         public string? RefreshToken { get; set; }
+        public string? FcmDeviceToken { get; set; }
     }
 }

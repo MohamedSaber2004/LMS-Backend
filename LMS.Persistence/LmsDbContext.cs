@@ -75,6 +75,9 @@ namespace LMS.Persistence
         public DbSet<Banner> Banners { get; set; }
         public DbSet<Coupon> Coupons { get; set; }
         public DbSet<CouponUsage> CouponUsages { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
+        public DbSet<NotificationRecipient> NotificationRecipients { get; set; }
+        public DbSet<UserFcmToken> UserFcmTokens { get; set; }
 
         public LmsDbContext(
             ICurrentUserService currentUserService,

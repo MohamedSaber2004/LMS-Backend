@@ -93,6 +93,9 @@ namespace LMS.Domain.Enums
         CouponsRead = 2401,
         CouponsAdd = 2402,
         CouponsUpdate = 2403,
-        CouponsDelete = 2404
+        CouponsDelete = 2404,
+
+        NotificationsRead = 2501,
+        NotificationsAdd = 2502
     }
 }

@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Authentication.DTOs;
+using LMS.Domain.Enums;
 using MediatR;
 
 namespace LMS.Application.Features.Authentication.Commands.Login
@@ -17,6 +18,8 @@ namespace LMS.Application.Features.Authentication.Commands.Login
 
         public string Email { get; set; } = string.Empty;
         public string Password { get; set; } = string.Empty;
+        public string? FcmDeviceToken { get; set; }
+        public FcmPlatform? Platform { get; set; }
 
         [JsonIgnore]
         public string? DeviceId { get; set; }

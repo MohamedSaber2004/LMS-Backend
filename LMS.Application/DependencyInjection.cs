@@ -132,6 +132,7 @@ namespace LMS.Application
             services.Configure<VideoCompressionOptions>(configuration.GetSection(VideoCompressionOptions.SectionName));
             services.Configure<SchedulingOptions>(configuration.GetSection(SchedulingOptions.SectionName));
             services.Configure<ChatOptions>(configuration.GetSection(ChatOptions.SectionName));
+            services.Configure<FirebaseSettings>(configuration.GetSection(FirebaseSettings.SectionName));
 
             services.AddScoped<LMS.Application.Common.Realtime.SignalRUserContext>();
 
@@ -275,8 +276,13 @@ namespace LMS.Application
             services.AddTransient<IValidator<LMS.Application.Features.Conversations.Commands.MarkRead.MarkReadCommand>, LMS.Application.Features.Conversations.Commands.MarkRead.MarkReadCommandValidator>();
             services.AddTransient<IValidator<LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQuery>, LMS.Application.Features.Conversations.Queries.GetConversationMessages.GetConversationMessagesQueryValidator>();
 
+            services.AddTransient<IValidator<LMS.Application.Features.Notifications.Commands.CreateNotification.CreateNotificationCommand>, LMS.Application.Features.Notifications.Commands.CreateNotification.CreateNotificationCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Notifications.Commands.MarkAsRead.MarkAsReadCommand>, LMS.Application.Features.Notifications.Commands.MarkAsRead.MarkAsReadCommandValidator>();
+            services.AddTransient<IValidator<LMS.Application.Features.Notifications.Commands.RegisterFcmToken.RegisterFcmTokenCommand>, LMS.Application.Features.Notifications.Commands.RegisterFcmToken.RegisterFcmTokenCommandValidator>();
+
             services.AddScoped<IUserAccountDeletionService, UserAccountDeletionService>();
             services.AddScoped<LMS.Application.Common.Interfaces.ISupportRealtimeNotifier, LMS.Application.Features.SupportTickets.Hub.SupportRealtimeNotifier>();
+            services.AddScoped<LMS.Application.Common.Interfaces.INotificationRealtimeNotifier, LMS.Application.Features.Notifications.Hub.NotificationsRealtimeNotifier>();
 
             return services;
         }

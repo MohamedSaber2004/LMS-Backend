@@ -70,5 +70,35 @@ namespace LMS.UnitTests
             Assert.Equal("Permissions.Actions.Update", PermissionCatalog.ActionDisplayNameKey(AdminPermission.CouponsUpdate));
             Assert.Equal("Permissions.Actions.Delete", PermissionCatalog.ActionDisplayNameKey(AdminPermission.CouponsDelete));
         }
+
+        [Fact]
+        public void AdminPermission_NotificationsEnums_HaveExpectedCodes()
+        {
+            Assert.Equal(2501, (int)AdminPermission.NotificationsRead);
+            Assert.Equal(2502, (int)AdminPermission.NotificationsAdd);
+        }
+
+        [Fact]
+        public void PermissionCatalog_IsDefined_RecognizesNotificationsPermissions()
+        {
+            Assert.True(PermissionCatalog.IsDefined(2501));
+            Assert.True(PermissionCatalog.IsDefined(2502));
+        }
+
+        [Fact]
+        public void PermissionCatalog_NotificationsFeature_MetadataMatchesExpected()
+        {
+            Assert.Equal("Notifications", PermissionCatalog.FeatureName(AdminPermission.NotificationsRead));
+            Assert.Equal("Notifications", PermissionCatalog.FeatureName(AdminPermission.NotificationsAdd));
+            Assert.Equal(PermissionCatalog.ReadAction, PermissionCatalog.ActionName(AdminPermission.NotificationsRead));
+            Assert.Equal(PermissionCatalog.AddAction, PermissionCatalog.ActionName(AdminPermission.NotificationsAdd));
+            Assert.Contains("Notifications", PermissionCatalog.Features);
+
+            var notificationPermissions = PermissionCatalog.ForFeature("Notifications").ToList();
+            Assert.Equal(2, notificationPermissions.Count);
+            Assert.Contains(AdminPermission.NotificationsRead, notificationPermissions);
+            Assert.Contains(AdminPermission.NotificationsAdd, notificationPermissions);
+            Assert.Equal("Permissions.Features.Notifications", PermissionCatalog.FeatureDisplayNameKey(AdminPermission.NotificationsRead));
+        }
     }
 }

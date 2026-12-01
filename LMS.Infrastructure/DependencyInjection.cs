@@ -10,6 +10,7 @@ using LMS.Infrastructure.Services.Authentication;
 using LMS.Infrastructure.Services.Chat;
 using LMS.Infrastructure.Services.Email;
 using LMS.Infrastructure.Services.LiveKit;
+using LMS.Infrastructure.Services.Notifications;
 using LMS.Infrastructure.Services.Scheduling;
 using LMS.Infrastructure.Services.Security;
 using LMS.Persistence;
@@ -55,6 +56,7 @@ namespace LMS.Infrastructure
             services.AddScoped<ISessionLifecycleService, SessionLifecycleService>();
             services.AddScoped<IVacationBackgroundService, VacationBackgroundService>();
             services.AddScoped<ILiveClassTokenService, LiveKitTokenService>();
+            services.AddScoped<IFcmPushService, FcmPushService>();
 
             services.AddSingleton<IChatConnectionRegistry, ChatConnectionRegistry>();
             services.AddSingleton<IChatConversationRegistry, ChatConversationRegistry>();
@@ -122,7 +124,8 @@ namespace LMS.Infrastructure
                         var accessToken = context.Request.Query["access_token"];
 
                         if (!string.IsNullOrWhiteSpace(accessToken)
-                            && context.HttpContext.Request.Path.StartsWithSegments("/hubs/conversations", StringComparison.OrdinalIgnoreCase))
+                            && (context.HttpContext.Request.Path.StartsWithSegments("/hubs/conversations", StringComparison.OrdinalIgnoreCase)
+                                || context.HttpContext.Request.Path.StartsWithSegments("/hubs/notifications", StringComparison.OrdinalIgnoreCase)))
                         {
                             context.Token = accessToken;
                         }

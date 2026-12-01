@@ -478,6 +478,7 @@ namespace LMS.API
             app.MapControllers();
             app.MapHub<ConversationsHub>("/hubs/conversations");
             app.MapHub<LMS.Application.Features.SupportTickets.Hub.SupportTicketHub>("/hubs/support-tickets");
+            app.MapHub<LMS.Application.Features.Notifications.Hub.NotificationsHub>("/hubs/notifications");
 
             if (hasNetTracker)
             {

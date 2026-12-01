@@ -29,6 +29,16 @@ namespace LMS.Application.Features.Authentication.Commands.Login
                 .When(x => !string.IsNullOrWhiteSpace(x.DeviceId))
                 .WithMessage(localizer[LocalizationKeys.Authentication.DeviceIdInvalid].Value);
 
+            RuleFor(x => x.FcmDeviceToken)
+                .MaximumLength(LMS.Application.Common.Helpers.FcmTokenHelper.MaxTokenLength)
+                .When(x => !string.IsNullOrWhiteSpace(x.FcmDeviceToken))
+                .WithMessage(localizer[LocalizationKeys.Notifications.FcmTokenTooLong, LMS.Application.Common.Helpers.FcmTokenHelper.MaxTokenLength].Value);
+
+            RuleFor(x => x.Platform)
+                .IsInEnum()
+                .When(x => x.Platform.HasValue)
+                .WithMessage(localizer[LocalizationKeys.Notifications.FcmPlatformInvalid].Value);
+
             RuleFor(x => x)
                 .CustomAsync(async (command, context, cancellationToken) =>
                 {

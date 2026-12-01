@@ -653,7 +653,8 @@
       "AppVersions": "App versions",
       "InstructorBan": "Instructor bans",
       "LearnerDevices": "Learner devices",
-      "Coupons": "Coupons management"
+      "Coupons": "Coupons management",
+      "Notifications": "Notifications"
     },
     "Actions": {
       "Read": "View",
@@ -754,5 +755,25 @@
     "MaxUsageInvalid": "Maximum usage count must be at least 1.",
     "MinPlanPriceInvalid": "Minimum plan price cannot be negative.",
     "AlreadyUsedByLearner": "You have already used this coupon."
+  },
+  "Notifications": {
+    "SentSuccess": "Notification sent successfully.",
+    "Retrieved": "Notifications retrieved successfully.",
+    "DetailsRetrieved": "Notification details retrieved successfully.",
+    "MarkedRead": "Notification marked as read.",
+    "MarkedAllRead": "All notifications marked as read.",
+    "NotFound": "Notification not found.",
+    "TitleRequired": "Notification title is required.",
+    "TitleTooLong": "Notification title cannot exceed {0} characters.",
+    "BodyRequired": "Notification body is required.",
+    "BodyTooLong": "Notification body cannot exceed {0} characters.",
+    "AudienceInvalid": "The selected notification audience is invalid.",
+    "UserIdInvalid": "Each selected user identifier must be a valid non-empty GUID.",
+    "UsersNotEligible": "One or more selected users do not exist, are inactive, or do not belong to the selected audience.",
+    "NoRecipientsFound": "No active users were found for the selected audience.",
+    "FcmTokenRequired": "FCM device token is required.",
+    "FcmTokenTooLong": "FCM device token cannot exceed {0} characters.",
+    "FcmTokenRegistered": "FCM device token registered successfully.",
+    "FcmPlatformInvalid": "The selected FCM platform is invalid."
   }
 }
