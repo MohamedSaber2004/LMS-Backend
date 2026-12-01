@@ -267,7 +267,9 @@
                     firebase.initializeApp({ apiKey, projectId, messagingSenderId, appId });
                 }
                 const messaging = firebase.messaging();
-                const token = await messaging.getToken({ vapidKey });
+                const swReg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+                await navigator.serviceWorker.ready;
+                const token = await messaging.getToken({ vapidKey, serviceWorkerRegistration: swReg });
                 if (token) {
                     document.getElementById("fcmToken").value = token;
                     appendLog("userLog", "Generated real FCM token.", { token });
