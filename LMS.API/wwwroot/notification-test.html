@@ -292,7 +292,7 @@
                         "Content-Type": "application/json",
                         ...(token ? { "Authorization": `Bearer ${token}` } : {})
                     },
-                    body: JSON.stringify({ fcmToken })
+                    body: JSON.stringify({ fcmDeviceToken: fcmToken })
                 });
                 const data = await res.json().catch(() => ({}));
                 appendLog("userLog", `POST /api/v1/notifications/device-token -> ${res.status}`, data);
