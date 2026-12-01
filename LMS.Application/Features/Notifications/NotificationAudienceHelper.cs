@@ -22,6 +22,13 @@ namespace LMS.Application.Features.Notifications
         {
             var query = users.Where(user => !user.IsDeleted && user.IsActive);
 
+            if (audience == NotificationAudience.AllUsers)
+            {
+                return query.Where(user => !context.UserRoles.Any(userRole =>
+                    userRole.UserId == user.Id
+                    && context.Roles.Any(role => role.Id == userRole.RoleId && role.Name == nameof(UserType.Admin))));
+            }
+
             var roleName = ResolveRoleName(audience);
             if (roleName is null)
             {
