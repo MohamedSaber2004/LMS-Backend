@@ -1386,6 +1386,9 @@ namespace LMS.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<int>("CancellationExceptionsCount")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("CommissionRate")
                         .ValueGeneratedOnAdd()
                         .HasPrecision(5, 2)
