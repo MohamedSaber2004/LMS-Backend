@@ -44,21 +44,29 @@ namespace LMS.Application.Features.AdminPermissions.Queries.GetUserPermissions
             var roles = await _userManager.GetRolesAsync(user);
             var isSuperAdmin = roles.Any(role => string.Equals(role, nameof(UserType.Admin), StringComparison.OrdinalIgnoreCase));
 
-            var permissions = isSuperAdmin
-                ? PermissionCatalog.All.Select(permission => (int)permission).OrderBy(code => code).ToList()
+            var permissionEnums = isSuperAdmin
+                ? PermissionCatalog.All.OrderBy(permission => (int)permission).ToList()
                 : (await _context.AdminPermissionGrants
                     .AsNoTracking()
                     .Where(grant => grant.UserId == user.Id)
-                    .Select(grant => (int)grant.Permission)
+                    .Select(grant => grant.Permission)
                     .ToListAsync(cancellationToken))
-                    .OrderBy(code => code)
+                    .OrderBy(permission => (int)permission)
                     .ToList();
 
             var response = new UserPermissionsDto
             {
                 UserId = user.Id,
                 IsSuperAdmin = isSuperAdmin,
-                Permissions = permissions
+                Permissions = permissionEnums.Select(permission => (int)permission).ToList(),
+                PermissionDetails = permissionEnums
+                    .Select(permission => new PermissionOptionDto
+                    {
+                        Code = (int)permission,
+                        Name = permission.ToString(),
+                        Action = _localizer[PermissionCatalog.ActionDisplayNameKey(permission)].Value
+                    })
+                    .ToList()
             };
 
             return Result<UserPermissionsDto>.Success(

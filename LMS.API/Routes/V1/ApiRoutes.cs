@@ -237,6 +237,7 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Admin.Base;
                 public const string Catalog = "permissions";
+                public const string MyPermissions = "permissions/me";
                 public const string ForUser = "users/{id:guid}/permissions";
             }
 

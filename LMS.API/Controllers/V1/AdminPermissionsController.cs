@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
+using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.AdminPermissions.Commands.SetUserPermissions;
 using LMS.Application.Features.AdminPermissions.DTOs;
@@ -31,6 +32,18 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetCatalog(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetPermissionCatalogQuery(), cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// List the permission codes granted to the currently authenticated Admin or SubAdmin.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.Permissions.MyPermissions)]
+        [ProducesResponseType(typeof(ApiResponse<UserPermissionsDto>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetMyPermissions(CancellationToken cancellationToken)
+        {
+            var currentUser = HttpContext.RequestServices.GetRequiredService<ICurrentUserService>();
+            var result = await Mediator.Send(new GetUserPermissionsQuery { UserId = currentUser.UserId }, cancellationToken);
             return FromResult(result);
         }
 

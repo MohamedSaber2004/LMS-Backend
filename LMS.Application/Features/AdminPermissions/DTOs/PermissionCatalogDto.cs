@@ -26,5 +26,6 @@ namespace LMS.Application.Features.AdminPermissions.DTOs
         public Guid UserId { get; set; }
         public bool IsSuperAdmin { get; set; }
         public List<int> Permissions { get; set; } = new();
+        public List<PermissionOptionDto> PermissionDetails { get; set; } = new();
     }
 }
