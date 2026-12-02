@@ -1,7 +1,7 @@
 using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
-using LMS.Application.Common.Interfaces;
+using LMS.API.Services;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.AdminPermissions.Commands.SetUserPermissions;
 using LMS.Application.Features.AdminPermissions.DTOs;
