@@ -25,7 +25,7 @@ namespace LMS.Application.Features.Conversations.Commands.SendMessage
             ICurrentUserService currentUser,
             IBaseFileService fileService,
             IOptions<ChatOptions> chatOptions,
-            IStringLocalizer<Messages> localizer)
+            IStringLocalizer<Messages> localizer) 
         {
             _context = context;
             _currentUser = currentUser;
