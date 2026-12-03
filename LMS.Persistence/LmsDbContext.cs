@@ -14,6 +14,7 @@ namespace LMS.Persistence
     {
         private readonly ICurrentUserService _currentUserService;
 
+
         public DbSet<Country> Countries { get; set; }
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public DbSet<UserRefreshToken> UserRefreshTokens { get; set; }
