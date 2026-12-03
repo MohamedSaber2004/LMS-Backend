@@ -1,6 +1,8 @@
 using FluentValidation;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
@@ -30,8 +32,14 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                 .WithMessage(localizer[LocalizationKeys.Sessions.DateRangeTooLarge, MaxRangeDays].Value);
 
             RuleFor(query => query.InstructorId)
-                .MustAsync((instructorId, cancellationToken) => SessionsValidation.InstructorIsBookableAsync(
-                    context, instructorId, cancellationToken))
+                .MustAsync((instructorId, cancellationToken) => instructorId != Guid.Empty
+                    ? context.Instructors.AnyAsync(
+                        instructor => instructor.Id == instructorId
+                            && instructor.User.IsActive
+                            && instructor.Application != null
+                            && instructor.Application.Status == InstructorApplicationStatus.Approved,
+                        cancellationToken)
+                    : Task.FromResult(false))
                 .WithMessage(localizer[LocalizationKeys.Sessions.InstructorNotBookable].Value);
         }
     }

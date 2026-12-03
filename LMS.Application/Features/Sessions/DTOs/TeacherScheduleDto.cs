@@ -8,6 +8,8 @@ namespace LMS.Application.Features.Sessions.DTOs
 
         public DateOnly To { get; set; }
 
+        public bool IsOnVacation { get; set; }
+
         public IReadOnlyCollection<TeacherScheduleDayDto> Days { get; set; } = Array.Empty<TeacherScheduleDayDto>();
     }
 }

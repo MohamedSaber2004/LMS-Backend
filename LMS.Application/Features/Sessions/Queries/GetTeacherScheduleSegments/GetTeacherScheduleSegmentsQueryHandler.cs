@@ -32,6 +32,31 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
             GetTeacherScheduleSegmentsQuery request,
             CancellationToken cancellationToken)
         {
+            var isOnVacation = await _context.Instructors
+                .AsNoTracking()
+                .Where(instructor => instructor.Id == request.InstructorId)
+                .Select(instructor => instructor.VacationMode)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (isOnVacation)
+            {
+                var emptyDays = new List<TeacherScheduleDayDto>();
+                for (var date = request.From; date <= request.To; date = date.AddDays(1))
+                {
+                    emptyDays.Add(new TeacherScheduleDayDto { Date = date });
+                }
+
+                return Result<TeacherScheduleDto>.Success(
+                    new TeacherScheduleDto
+                    {
+                        From = request.From,
+                        To = request.To,
+                        IsOnVacation = true,
+                        Days = emptyDays
+                    },
+                    _localizer[LocalizationKeys.Sessions.TeacherScheduleRetrieved].Value);
+            }
+
             var instances = await _context.AvailabilityInstances
                 .AsNoTracking()
                 .Where(instance => instance.InstructorId == request.InstructorId
@@ -104,6 +129,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
             {
                 From = request.From,
                 To = request.To,
+                IsOnVacation = false,
                 Days = days
             };
 
