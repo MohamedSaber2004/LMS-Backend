@@ -64347,6 +64347,7 @@
         "required": [
           "from",
           "to",
+          "isOnVacation",
           "days"
         ],
         "type": "object",
@@ -64358,6 +64359,9 @@
           "to": {
             "type": "string",
             "format": "date"
+          },
+          "isOnVacation": {
+            "type": "boolean"
           },
           "days": {
             "type": "array",
