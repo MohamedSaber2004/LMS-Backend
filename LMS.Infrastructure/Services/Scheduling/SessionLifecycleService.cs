@@ -15,11 +15,16 @@ namespace LMS.Infrastructure.Services.Scheduling
 
         private readonly ILmsDbContext _context;
         private readonly SchedulingOptions _options;
+        private readonly IInstructorBanJobScheduler _banJobScheduler;
 
-        public SessionLifecycleService(ILmsDbContext context, IOptions<SchedulingOptions> options)
+        public SessionLifecycleService(
+            ILmsDbContext context,
+            IOptions<SchedulingOptions> options,
+            IInstructorBanJobScheduler banJobScheduler)
         {
             _context = context;
             _options = options.Value;
+            _banJobScheduler = banJobScheduler;
         }
 
         public async Task<int> ExpireElapsedSessionsAsync(CancellationToken cancellationToken = default)
@@ -394,6 +399,9 @@ namespace LMS.Infrastructure.Services.Scheduling
                         $"No-show: did not join session {session.Id} within {_options.HostNoShowGraceMinutes} minutes of the start",
                         nowUtc.AddHours(banPolicy.DurationHours));
                     instructor.User.IsActive = false;
+                    _banJobScheduler.ScheduleUnban(
+                        instructor.Id,
+                        TimeSpan.FromHours(banPolicy.DurationHours));
                 }
 
                 var seats = paidSeats
