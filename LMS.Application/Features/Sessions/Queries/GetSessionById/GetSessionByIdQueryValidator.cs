@@ -36,7 +36,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionById
 
                     var allowed = await SessionsValidation.InstructorOwnsSessionAsync(
                             _context, query.Id, userId, cancellationToken)
-                        || await SessionsValidation.LearnerHoldsBookingOnSessionAsync(
+                        || await SessionsValidation.LearnerHasBookingOnSessionAsync(
                             _context, query.Id, userId, cancellationToken);
 
                     if (!allowed)

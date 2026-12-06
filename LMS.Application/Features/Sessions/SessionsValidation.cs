@@ -548,7 +548,7 @@ namespace LMS.Application.Features.Sessions
                 cancellationToken);
         }
 
-        public static Task<bool> LearnerHoldsBookingOnSessionAsync(
+        public static Task<bool> LearnerHasBookingOnSessionAsync(
             ILmsDbContext context,
             Guid sessionId,
             Guid userId,
@@ -557,8 +557,7 @@ namespace LMS.Application.Features.Sessions
             return context.SessionBookings.AnyAsync(
                 booking => booking.SessionId == sessionId
                     && booking.Learner != null
-                    && booking.Learner.UserId == userId
-                    && booking.Status == BookingStatus.Confirmed,
+                    && booking.Learner.UserId == userId,
                 cancellationToken);
         }
     }
