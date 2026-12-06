@@ -106,12 +106,22 @@ namespace LMS.Infrastructure
                 ValidateLifetime = true,
                 ClockSkew = TimeSpan.Zero,
             };
+            
+            var googleSettings = configuration.GetSection(nameof(GoogleAuthSettings)).Get<GoogleAuthSettings>() ?? new GoogleAuthSettings();
 
             services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddGoogle(options =>
+            {
+                options.ClientId = googleSettings.WebClientId;
+                options.ClientSecret = googleSettings.WebClientSecret;
+                options.CallbackPath = "/signin-google-callback";
+                options.SaveTokens = true;
+                options.AccessType = "offline";
             })
             .AddJwtBearer(options =>
             {

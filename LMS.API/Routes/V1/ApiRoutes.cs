@@ -33,6 +33,7 @@ namespace LMS.API.Routes.V1
             public const string Base = BaseRoutes.Base + "/authentication";
 
             public const string Login = "login";
+            public const string SignInWithGoogle = "/signin-google";
             public const string Register = "register";
             public const string ForgotPassword = "forgot-password";
             public const string ResendOtp = "resend-otp";

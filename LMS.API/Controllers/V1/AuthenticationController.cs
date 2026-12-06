@@ -11,6 +11,7 @@ using LMS.Application.Features.Authentication.Commands.RefreshToken;
 using LMS.Application.Features.Authentication.Commands.Register;
 using LMS.Application.Features.Authentication.Commands.ResendOtp;
 using LMS.Application.Features.Authentication.Commands.ResetPassword;
+using LMS.Application.Features.Authentication.Commands.SignInWithGoogle;
 using LMS.Application.Features.Authentication.Commands.UpdateUserInformation;
 using LMS.Application.Features.Authentication.Commands.UpdateUserLanguage;
 using LMS.Application.Features.Authentication.Commands.VerifyOtp;
@@ -47,6 +48,32 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> Login([FromBody] LoginCommand command, CancellationToken cancellationToken)
+        {
+            command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
+            var (deviceName, deviceType, isMobile) = ResolveDeviceInfo();
+            command.DeviceName = deviceName;
+            command.DeviceType = deviceType;
+            command.IsMobile = isMobile;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Signs in an existing user using a Google ID token, returning JWT access/refresh tokens and role-based access flags.
+        /// </summary>
+        /// <remarks>
+        /// Only existing users can sign in with Google. Evaluates email verification, instructor approval, and onboarding status identically to the standard login endpoint.
+        /// </remarks>
+        /// <param name="command">The Google sign-in request containing the ID token and optional device/FCM info.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>An <see cref="AuthResponseDto"/> containing tokens, user info, and access state flags.</returns>
+        [AllowAnonymous]
+        [HttpPost]
+        [Route(ApiRoutes.Authentication.SignInWithGoogle)]
+        [ProducesResponseType(typeof(ApiResponse<AuthResponseDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> SignInWithGoogle([FromBody] SignInWithGoogleCommand command, CancellationToken cancellationToken)
         {
             command.DeviceId = Request.Headers["X-Device-Id"].FirstOrDefault()?.Trim();
             var (deviceName, deviceType, isMobile) = ResolveDeviceInfo();
