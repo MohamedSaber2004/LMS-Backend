@@ -42,7 +42,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 .WithMessage(localizer[LocalizationKeys.Sessions.StartTimeRequired].Value);
 
             RuleFor(command => command.Type)
-                .IsInEnum()
+                .Equal(SessionType.OneToOne)
                 .WithMessage(localizer[LocalizationKeys.Sessions.SessionTypeInvalid].Value);
 
             RuleFor(command => command.DurationMinutes)

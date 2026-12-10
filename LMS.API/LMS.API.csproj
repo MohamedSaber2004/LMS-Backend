@@ -38,4 +38,8 @@
     <ProjectReference Include="..\LMS.Persistence\LMS.Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Properties\PublishProfiles\" />
+  </ItemGroup>
+
 </Project>

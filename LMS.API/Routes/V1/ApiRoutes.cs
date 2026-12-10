@@ -348,6 +348,7 @@ namespace LMS.API.Routes.V1
             public static class Sessions
             {
                 public const string Base = Teacher.Base + "/sessions";
+                public const string CreateGroup = "group";
                 public const string RateLearner = "{id:guid}/rate";
             }
 
