@@ -775,5 +775,15 @@
     "FcmTokenTooLong": "FCM device token cannot exceed {0} characters.",
     "FcmTokenRegistered": "FCM device token registered successfully.",
     "FcmPlatformInvalid": "The selected FCM platform is invalid."
+  },
+  "Articles": {
+    "RetrievedSuccess": "Articles retrieved successfully.",
+    "CreatedSuccess": "Article created successfully.",
+    "UpdatedSuccess": "Article updated successfully.",
+    "DeletedSuccess": "Article deleted successfully.",
+    "CategoriesRetrievedSuccess": "Article categories retrieved successfully.",
+    "CategoryCreatedSuccess": "Article category created successfully.",
+    "CategoryUpdatedSuccess": "Article category updated successfully.",
+    "CategoryDeletedSuccess": "Article category deleted successfully."
   }
 }

@@ -67,6 +67,9 @@ namespace LMS.Persistence
         public DbSet<LearnerDevice> LearnerDevices { get; set; }
         public DbSet<LearnerDevicePolicy> LearnerDevicePolicies { get; set; }
         public DbSet<Policy> Policies { get; set; }
+        public DbSet<AboutUs> AboutUs { get; set; }
+        public DbSet<Article> Articles { get; set; }
+        public DbSet<ArticleCategory> ArticleCategories { get; set; }
         public DbSet<AppVersionSetting> AppVersionSettings { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
         public DbSet<SupportCategory> SupportCategories { get; set; }

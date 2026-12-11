@@ -399,6 +399,28 @@ namespace LMS.API.Routes.V1
             public const string AdminRefund = "admin/refund";
         }
 
+        public static class AboutUs
+        {
+            public const string Base = BaseRoutes.Base + "/about-us";
+
+            public const string Summary = "summary";
+            public const string Details = "";
+            public const string Admin = "admin";
+        }
+
+        public static class Articles
+        {
+            public const string Base = BaseRoutes.Base + "/articles";
+
+            public const string GetAll = "";
+            public const string GetById = "{id:guid}";
+            public const string AdminBase = "admin";
+            public const string AdminGetById = "admin/{id:guid}";
+            public const string Categories = "categories";
+            public const string AdminCategories = "admin/categories";
+            public const string AdminCategoryById = "admin/categories/{id:guid}";
+        }
+
         public static class AppVersions
         {
             public const string Base = BaseRoutes.Base + "/app-versions";

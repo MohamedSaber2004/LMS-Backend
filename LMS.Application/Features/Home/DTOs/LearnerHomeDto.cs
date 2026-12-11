@@ -1,3 +1,4 @@
+using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.CourseCategories.DTOs;
 using LMS.Application.Features.Courses.DTOs;
 using LMS.Application.Features.Onboarding.DTOs;
@@ -26,6 +27,8 @@ namespace LMS.Application.Features.Home.DTOs
         public IReadOnlyCollection<SessionDto> GroupSessions { get; set; } = Array.Empty<SessionDto>();
 
         public LearnerHomeCoursesDto Courses { get; set; } = new();
+
+        public AboutUsSummaryDto? AboutUs { get; set; }
 
         public IReadOnlyDictionary<string, HomeActionDto> Actions { get; set; } =
             new Dictionary<string, HomeActionDto>();

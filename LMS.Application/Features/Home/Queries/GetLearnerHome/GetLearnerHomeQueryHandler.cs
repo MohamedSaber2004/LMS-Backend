@@ -6,6 +6,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Common.Options;
 using LMS.Application.Features.CourseCategories.DTOs;
 using LMS.Application.Features.Courses.DTOs;
+using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Home.DTOs;
 using LMS.Application.Features.Onboarding.DTOs;
 using LMS.Application.Features.Packages.DTOs;
@@ -106,6 +107,16 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                 .OrderBy(session => session.StartsAtUtc)
                 .ToArray();
 
+            var aboutUs = await _context.AboutUs
+                .AsNoTracking()
+                .Select(a => new AboutUsSummaryDto
+                {
+                    Title = a.Title,
+                    ShortDescription = a.ShortDescription,
+                    ImageUrl = a.ImageUrl
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
             var home = new LearnerHomeDto
             {
                 Header = new LearnerHomeHeaderDto
@@ -121,6 +132,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                     .ToArray(),
                 Attention = attentionTask.Result,
                 ContinueWatching = learning.ContinueWatching,
+                AboutUs = aboutUs,
                 Discover = new LearnerHomeDiscoverDto
                 {
                     MaxPrice = maxPrice,
