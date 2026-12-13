@@ -60,25 +60,6 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Validation failed",
             "content": {
@@ -228,25 +209,6 @@
                     "summary": "Example",
                     "value": "{ \"success\": true, \"message\": null, \"data\": {}, \"statusCode\": 200 }"
                   }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
                 }
               }
             }
