@@ -1,0 +1,223 @@
+using LMS.Application.Common.Interfaces;
+using LMS.Application.Common.Models;
+using LMS.Application.Features.AboutUs.DTOs;
+using LMS.Application.Features.Articles.DTOs;
+using LMS.Application.Features.LandingPage.DTOs;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+
+namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
+{
+    public class GetLandingPageQueryHandler : IRequestHandler<GetLandingPageQuery, Result<LandingPageDto>>
+    {
+        private readonly ILmsDbContext _context;
+
+        public GetLandingPageQueryHandler(ILmsDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<Result<LandingPageDto>> Handle(GetLandingPageQuery request, CancellationToken cancellationToken)
+        {
+            var hero = await _context.LandingPageHeroes
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .Select(x => new HeroDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Description = x.Description,
+                    ImageUrl = x.ImageUrl
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var aboutUs = await _context.AboutUs
+                .AsNoTracking()
+                .Select(a => new AboutUsDetailsDto
+                {
+                    Id = a.Id,
+                    Title = a.Title,
+                    ShortDescription = a.ShortDescription,
+                    Content = a.Content,
+                    Vision = a.Vision,
+                    Mission = a.Mission,
+                    ImageUrl = a.ImageUrl,
+                    MetaTitle = a.MetaTitle,
+                    MetaDescription = a.MetaDescription,
+                    MetaKeywords = a.MetaKeywords,
+                    OgImageUrl = a.OgImageUrl
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var statistics = await _context.LandingPageStatistics
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new StatisticDto
+                {
+                    Id = x.Id,
+                    Label = x.Label,
+                    Value = x.Value,
+                    Icon = x.Icon,
+                    DisplayOrder = x.DisplayOrder
+                })
+                .ToListAsync(cancellationToken);
+
+            var features = await _context.LandingPageFeatures
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new FeatureDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Description = x.Description,
+                    Icon = x.Icon,
+                    DisplayOrder = x.DisplayOrder
+                })
+                .ToListAsync(cancellationToken);
+
+            var howItWorks = await _context.LandingPageHowItWorksSteps
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new HowItWorksStepDto
+                {
+                    Id = x.Id,
+                    StepNumber = x.StepNumber,
+                    Title = x.Title,
+                    Description = x.Description,
+                    Icon = x.Icon,
+                    DisplayOrder = x.DisplayOrder
+                })
+                .ToListAsync(cancellationToken);
+
+            var testimonials = await _context.LandingPageTestimonials
+                .AsNoTracking()
+                .Where(x => x.IsActive && x.IsApproved)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new TestimonialDto
+                {
+                    Id = x.Id,
+                    AuthorName = x.AuthorName,
+                    AuthorRole = x.AuthorRole,
+                    AuthorImageUrl = x.AuthorImageUrl,
+                    Content = x.Content,
+                    Rating = x.Rating,
+                    DisplayOrder = x.DisplayOrder
+                })
+                .ToListAsync(cancellationToken);
+
+            var faqs = await _context.HelpArticles
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.Order)
+                .Take(10)
+                .Select(x => new FaqDto
+                {
+                    Id = x.Id,
+                    Question = x.Question,
+                    Answer = x.Answer,
+                    Order = x.Order
+                })
+                .ToListAsync(cancellationToken);
+
+            var featuredCourses = await _context.Courses
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.Order)
+                .Take(6)
+                .Select(x => new FeaturedCourseDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Description = x.Description,
+                    CoverUrl = x.CoverUrl,
+                    Price = x.Price,
+                    Level = x.Level.ToString()
+                })
+                .ToListAsync(cancellationToken);
+
+            var featuredInstructors = await _context.Instructors
+                .AsNoTracking()
+                .Include(x => x.User)
+                .Where(x => x.IsActive)
+                .OrderByDescending(x => x.RatingAverage)
+                .Take(6)
+                .Select(x => new FeaturedInstructorDto
+                {
+                    Id = x.Id,
+                    FullName = x.User.FullName,
+                    Specialization = x.Specialization,
+                    Bio = x.Bio,
+                    ProfileImageUrl = null,
+                    RatingAverage = x.RatingAverage,
+                    TotalReviews = x.TotalReviews
+                })
+                .ToListAsync(cancellationToken);
+
+            var articles = await _context.Articles
+                .AsNoTracking()
+                .Include(x => x.Category)
+                .Where(x => x.IsPublished && x.IsActive)
+                .OrderByDescending(x => x.PublishedAt ?? x.CreatedAt)
+                .Take(6)
+                .Select(x => new ArticleListItemDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Summary = x.Summary,
+                    CoverImageUrl = x.CoverImageUrl,
+                    CategoryId = x.CategoryId,
+                    CategoryName = x.Category != null ? x.Category.Name : string.Empty,
+                    IsPublished = x.IsPublished,
+                    PublishedAt = x.PublishedAt
+                })
+                .ToListAsync(cancellationToken);
+
+            var footer = await _context.LandingPageFooters
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .Select(x => new FooterDto
+                {
+                    Id = x.Id,
+                    TwitterUrl = x.TwitterUrl,
+                    SnapchatUrl = x.SnapchatUrl,
+                    TikTokUrl = x.TikTokUrl,
+                    YouTubeUrl = x.YouTubeUrl,
+                    InstagramUrl = x.InstagramUrl,
+                    FacebookUrl = x.FacebookUrl,
+                    CopyrightText = x.CopyrightText
+                })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var sectionOrder = await _context.LandingPageSectionOrders
+                .AsNoTracking()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .Select(x => new SectionOrderDto
+                {
+                    SectionKey = x.SectionKey,
+                    DisplayOrder = x.DisplayOrder,
+                    IsVisible = x.IsVisible
+                })
+                .ToListAsync(cancellationToken);
+
+            return Result<LandingPageDto>.Success(new LandingPageDto
+            {
+                Hero = hero,
+                AboutUs = aboutUs,
+                Statistics = statistics,
+                Features = features,
+                HowItWorks = howItWorks,
+                Testimonials = testimonials,
+                Faqs = faqs,
+                FeaturedCourses = featuredCourses,
+                FeaturedInstructors = featuredInstructors,
+                Articles = articles,
+                Footer = footer,
+                SectionOrder = sectionOrder
+            });
+        }
+    }
+}

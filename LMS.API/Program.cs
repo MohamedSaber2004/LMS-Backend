@@ -687,6 +687,7 @@ namespace LMS.API
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
                     var rows = await AboutUsSeeder.SeedAsync(dbContext, CancellationToken.None);
+                    await LandingPageSeeder.SeedAsync(dbContext, CancellationToken.None);
                     Log.Information("AboutUs seeding finished: {Rows} rows written.", rows);
                 }
                 catch (Exception ex)

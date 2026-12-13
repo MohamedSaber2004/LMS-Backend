@@ -61,6 +61,13 @@ namespace LMS.Application.Common.Interfaces
         DbSet<AboutUs> AboutUs { get; }
         DbSet<Article> Articles { get; }
         DbSet<ArticleCategory> ArticleCategories { get; }
+        DbSet<LandingPageHero> LandingPageHeroes { get; }
+        DbSet<LandingPageStatistic> LandingPageStatistics { get; }
+        DbSet<LandingPageFeature> LandingPageFeatures { get; }
+        DbSet<LandingPageHowItWorksStep> LandingPageHowItWorksSteps { get; }
+        DbSet<LandingPageTestimonial> LandingPageTestimonials { get; }
+        DbSet<LandingPageFooter> LandingPageFooters { get; }
+        DbSet<LandingPageSectionOrder> LandingPageSectionOrders { get; }
         DbSet<AppVersionSetting> AppVersionSettings { get; }
         DbSet<WishlistItem> WishlistItems { get; }
         DbSet<SupportTicket> SupportTickets { get; }

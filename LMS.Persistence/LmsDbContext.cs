@@ -70,6 +70,13 @@ namespace LMS.Persistence
         public DbSet<AboutUs> AboutUs { get; set; }
         public DbSet<Article> Articles { get; set; }
         public DbSet<ArticleCategory> ArticleCategories { get; set; }
+        public DbSet<LandingPageHero> LandingPageHeroes { get; set; }
+        public DbSet<LandingPageStatistic> LandingPageStatistics { get; set; }
+        public DbSet<LandingPageFeature> LandingPageFeatures { get; set; }
+        public DbSet<LandingPageHowItWorksStep> LandingPageHowItWorksSteps { get; set; }
+        public DbSet<LandingPageTestimonial> LandingPageTestimonials { get; set; }
+        public DbSet<LandingPageFooter> LandingPageFooters { get; set; }
+        public DbSet<LandingPageSectionOrder> LandingPageSectionOrders { get; set; }
         public DbSet<AppVersionSetting> AppVersionSettings { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
         public DbSet<SupportCategory> SupportCategories { get; set; }
