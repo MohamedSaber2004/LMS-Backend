@@ -249,7 +249,7 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                     IncludesBooks = plan.IncludesBooks,
                     IncludesQuizzes = plan.IncludesQuizzes,
                     IncludesAiAgent = plan.IncludesAiAgent,
-                    DeviceLimit = SubscriptionPlan.DeviceLimit,
+                    DeviceLimit = LMS.Domain.Entities.SubscriptionPlan.DeviceLimit,
                     IsActive = plan.IsActive,
                     CreatedAt = plan.CreatedAt
                 })
