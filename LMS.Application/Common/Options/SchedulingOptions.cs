@@ -39,7 +39,7 @@ namespace LMS.Application.Common.Options
 
         public int LearnerLockHours { get; set; } = 24;
 
-        public int GroupJoinCutoffHours { get; set; } = 24;
+        public double GroupJoinCutoffHours { get; set; } = 0.5;
 
         public int GroupSessionMinParticipants { get; set; } = 2;
 
