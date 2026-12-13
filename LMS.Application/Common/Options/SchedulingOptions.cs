@@ -41,6 +41,8 @@ namespace LMS.Application.Common.Options
 
         public double GroupJoinCutoffHours { get; set; } = 0.5;
 
+        public double GroupCreateMinLeadHours { get; set; } = 12;
+
         public int GroupSessionMinParticipants { get; set; } = 2;
 
         public int GroupSessionSeatCapacity { get; set; } = 5;
