@@ -3,6 +3,8 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Articles.DTOs;
 using LMS.Application.Features.LandingPage.DTOs;
+using LMS.Application.Features.Packages.DTOs;
+using LMS.Application.Features.Subscriptions.DTOs;
 using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -230,6 +232,47 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 })
                 .ToListAsync(cancellationToken);
 
+            var subscriptionPlans = await _context.SubscriptionPlans
+                .AsNoTracking()
+                .Include(plan => plan.Category)
+                .Where(plan => plan.IsActive)
+                .OrderBy(plan => plan.Price)
+                .Select(plan => new SubscriptionPlanDto
+                {
+                    Id = plan.Id,
+                    Name = plan.Name,
+                    CategoryId = plan.CategoryId,
+                    CategoryName = plan.Category != null ? plan.Category.Name : null,
+                    Description = plan.Description,
+                    Price = plan.Price,
+                    DurationDays = plan.DurationDays,
+                    IncludesBooks = plan.IncludesBooks,
+                    IncludesQuizzes = plan.IncludesQuizzes,
+                    IncludesAiAgent = plan.IncludesAiAgent,
+                    DeviceLimit = SubscriptionPlan.DeviceLimit,
+                    IsActive = plan.IsActive,
+                    CreatedAt = plan.CreatedAt
+                })
+                .ToListAsync(cancellationToken);
+
+            var sessionPackages = await _context.PackageTiers
+                .AsNoTracking()
+                .Where(t => t.IsActive)
+                .OrderBy(t => t.TotalHours)
+                .Select(t => new PackageCatalogItemDto
+                {
+                    Id = t.Id,
+                    Name = t.Name,
+                    Type = t.Type,
+                    TotalHours = t.TotalHours,
+                    TotalFullSessions = t.TotalFullSessions,
+                    TotalHalfSessions = t.TotalHalfSessions,
+                    PricePerHour = t.PricePerHour,
+                    TotalPrice = t.TotalPrice,
+                    Description = t.Description
+                })
+                .ToListAsync(cancellationToken);
+
             return Result<LandingPageDto>.Success(new LandingPageDto
             {
                 Hero = hero,
@@ -242,6 +285,8 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 FeaturedCourses = featuredCourses,
                 FeaturedInstructors = featuredInstructors,
                 Articles = articles,
+                SubscriptionPlans = subscriptionPlans,
+                SessionPackages = sessionPackages,
                 Footer = footer,
                 SectionOrder = sectionOrder
             });

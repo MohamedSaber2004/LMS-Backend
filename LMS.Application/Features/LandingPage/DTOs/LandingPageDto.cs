@@ -1,5 +1,7 @@
 using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Articles.DTOs;
+using LMS.Application.Features.Packages.DTOs;
+using LMS.Application.Features.Subscriptions.DTOs;
 
 namespace LMS.Application.Features.LandingPage.DTOs
 {
@@ -15,6 +17,8 @@ namespace LMS.Application.Features.LandingPage.DTOs
         public List<FeaturedCourseDto> FeaturedCourses { get; set; } = new();
         public List<FeaturedInstructorDto> FeaturedInstructors { get; set; } = new();
         public List<ArticleListItemDto> Articles { get; set; } = new();
+        public List<SubscriptionPlanDto> SubscriptionPlans { get; set; } = new();
+        public List<PackageCatalogItemDto> SessionPackages { get; set; } = new();
         public FooterDto? Footer { get; set; }
         public List<SectionOrderDto> SectionOrder { get; set; } = new();
     }
