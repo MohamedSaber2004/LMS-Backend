@@ -7,62 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LMS.Application.Features.LandingPage.Commands.ManageItems
 {
-    // Statistics
-    public class CreateStatisticCommand : IRequest<Result<StatisticDto>>
-    {
-        public string Label { get; set; } = string.Empty;
-        public string Value { get; set; } = string.Empty;
-        public string? Icon { get; set; }
-        public int DisplayOrder { get; set; }
-    }
-
-    public class CreateStatisticCommandHandler : IRequestHandler<CreateStatisticCommand, Result<StatisticDto>>
-    {
-        private readonly ILmsDbContext _context;
-        public CreateStatisticCommandHandler(ILmsDbContext context) => _context = context;
-
-        public async Task<Result<StatisticDto>> Handle(CreateStatisticCommand request, CancellationToken cancellationToken)
-        {
-            var entity = new LandingPageStatistic
-            {
-                Label = request.Label,
-                Value = request.Value,
-                Icon = request.Icon,
-                DisplayOrder = request.DisplayOrder
-            };
-            _context.LandingPageStatistics.Add(entity);
-            await _context.SaveChangesAsync(cancellationToken);
-            return Result<StatisticDto>.Success(new StatisticDto
-            {
-                Id = entity.Id,
-                Label = entity.Label,
-                Value = entity.Value,
-                Icon = entity.Icon,
-                DisplayOrder = entity.DisplayOrder
-            });
-        }
-    }
-
-    public class DeleteStatisticCommand : IRequest<Result<bool>>
-    {
-        public Guid Id { get; set; }
-    }
-
-    public class DeleteStatisticCommandHandler : IRequestHandler<DeleteStatisticCommand, Result<bool>>
-    {
-        private readonly ILmsDbContext _context;
-        public DeleteStatisticCommandHandler(ILmsDbContext context) => _context = context;
-
-        public async Task<Result<bool>> Handle(DeleteStatisticCommand request, CancellationToken cancellationToken)
-        {
-            var entity = await _context.LandingPageStatistics.FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken);
-            if (entity == null) return Result<bool>.Failure(new Dictionary<string, string[]> { { "Id", new[] { "Statistic not found." } } });
-            _context.LandingPageStatistics.Remove(entity);
-            await _context.SaveChangesAsync(cancellationToken);
-            return Result<bool>.Success(true);
-        }
-    }
-
     // Features
     public class CreateFeatureCommand : IRequest<Result<FeatureDto>>
     {

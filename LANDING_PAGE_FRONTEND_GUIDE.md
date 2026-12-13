@@ -195,22 +195,6 @@
 
 ---
 
-### 2.4 إدارة الإحصائيات (Statistics)
-- **إنشاء:** `POST /api/v1/admin/landing-page/statistics`
-  ```json
-  {
-    "label": "طالب مسجل",
-    "value": "10,000+",
-    "icon": "users",
-    "displayOrder": 1
-  }
-  ```
-  - **Response:** `ApiResponse<StatisticDto>`
-- **حذف:** `DELETE /api/v1/admin/landing-page/statistics/{id}` (`id` من نوع `Guid`)
-  - **Response:** `ApiResponse<bool>`
-
----
-
 ### 2.5 إدارة المميزات (Features)
 - **إنشاء:** `POST /api/v1/admin/landing-page/features`
   ```json
