@@ -680,6 +680,21 @@ namespace LMS.API
                 }
             }
 
+            if (args.Contains("--seed-about-us") || app.Environment.IsDevelopment())
+            {
+                using var scope = app.Services.CreateScope();
+                try
+                {
+                    var dbContext = scope.ServiceProvider.GetRequiredService<LmsDbContext>();
+                    var rows = await AboutUsSeeder.SeedAsync(dbContext, CancellationToken.None);
+                    Log.Information("AboutUs seeding finished: {Rows} rows written.", rows);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "An error occurred while seeding AboutUs.");
+                }
+            }
+
             if (args.Contains("--seed-subscription-plans"))
             {
                 using var scope = app.Services.CreateScope();
