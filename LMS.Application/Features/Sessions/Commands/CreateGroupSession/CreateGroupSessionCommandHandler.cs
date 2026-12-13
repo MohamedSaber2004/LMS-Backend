@@ -52,10 +52,10 @@ namespace LMS.Application.Features.Sessions.Commands.CreateGroupSession
             var durationMinutes = SessionsValidation.ResolveDurationMinutes(request.DurationMinutes);
             var startsAtUtc = request.StartsAtUtc!.Value;
 
-            if (startsAtUtc <= DateTime.UtcNow.AddHours(_scheduling.GroupJoinCutoffHours))
+            if (startsAtUtc < DateTime.UtcNow.AddHours(_scheduling.GroupCreateMinLeadHours))
             {
                 throw new BadRequestException(
-                    $"Group session must be scheduled at least {_scheduling.GroupJoinCutoffHours} hours in advance.");
+                    $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
             }
 
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);

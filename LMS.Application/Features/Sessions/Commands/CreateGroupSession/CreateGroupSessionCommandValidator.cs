@@ -63,11 +63,11 @@ namespace LMS.Application.Features.Sessions.Commands.CreateGroupSession
                 return;
 
             var startsAtUtc = command.StartsAtUtc.Value;
-            if (startsAtUtc - DateTime.UtcNow <= TimeSpan.FromHours(_scheduling.GroupJoinCutoffHours))
+            if (startsAtUtc - DateTime.UtcNow < TimeSpan.FromHours(_scheduling.GroupCreateMinLeadHours))
             {
                 context.AddFailure(
                     nameof(CreateGroupSessionCommand.StartsAtUtc),
-                    _localizer[LocalizationKeys.Sessions.GroupSlotCutoffPassed, _scheduling.GroupJoinCutoffHours].Value);
+                    $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
             }
         }
     }
