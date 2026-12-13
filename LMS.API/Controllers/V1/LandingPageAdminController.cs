@@ -40,22 +40,6 @@ namespace LMS.API.Controllers.V1
             return FromResult(result);
         }
 
-        [HttpPost("statistics")]
-        [ProducesResponseType(typeof(ApiResponse<StatisticDto>), StatusCodes.Status200OK)]
-        public async Task<IActionResult> CreateStatistic([FromBody] CreateStatisticCommand command, CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(command, cancellationToken);
-            return FromResult(result);
-        }
-
-        [HttpDelete("statistics/{id:guid}")]
-        [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
-        public async Task<IActionResult> DeleteStatistic(Guid id, CancellationToken cancellationToken)
-        {
-            var result = await Mediator.Send(new DeleteStatisticCommand { Id = id }, cancellationToken);
-            return FromResult(result);
-        }
-
         [HttpPost("features")]
         [ProducesResponseType(typeof(ApiResponse<FeatureDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateFeature([FromBody] CreateFeatureCommand command, CancellationToken cancellationToken)

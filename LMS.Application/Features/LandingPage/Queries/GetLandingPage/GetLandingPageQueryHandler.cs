@@ -3,6 +3,7 @@ using LMS.Application.Common.Models;
 using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Articles.DTOs;
 using LMS.Application.Features.LandingPage.DTOs;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -49,19 +50,45 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 
-            var statistics = await _context.LandingPageStatistics
-                .AsNoTracking()
-                .Where(x => x.IsActive)
-                .OrderBy(x => x.DisplayOrder)
-                .Select(x => new StatisticDto
+            var learnersCount = await _context.Learners.CountAsync(cancellationToken);
+            var instructorsCount = await _context.Instructors.CountAsync(cancellationToken);
+            var completedSessionsCount = await _context.Sessions
+                .CountAsync(s => s.Status == SessionStatus.Completed, cancellationToken);
+            var averageRating = await _context.SessionReviews.AnyAsync(cancellationToken)
+                ? await _context.SessionReviews.AverageAsync(r => (double)r.Rating, cancellationToken)
+                : 0.0;
+
+            var statistics = new List<StatisticDto>
+            {
+                new StatisticDto
                 {
-                    Id = x.Id,
-                    Label = x.Label,
-                    Value = x.Value,
-                    Icon = x.Icon,
-                    DisplayOrder = x.DisplayOrder
-                })
-                .ToListAsync(cancellationToken);
+                    Label = "Active Learners",
+                    Value = learnersCount.ToString("N0"),
+                    Icon = "users",
+                    DisplayOrder = 1
+                },
+                new StatisticDto
+                {
+                    Label = "Expert Instructors",
+                    Value = instructorsCount.ToString("N0"),
+                    Icon = "award",
+                    DisplayOrder = 2
+                },
+                new StatisticDto
+                {
+                    Label = "Completed Sessions",
+                    Value = completedSessionsCount.ToString("N0"),
+                    Icon = "video",
+                    DisplayOrder = 3
+                },
+                new StatisticDto
+                {
+                    Label = "Average Rating",
+                    Value = $"{averageRating:0.0}/5",
+                    Icon = "star",
+                    DisplayOrder = 4
+                }
+            };
 
             var features = await _context.LandingPageFeatures
                 .AsNoTracking()
