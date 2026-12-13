@@ -29,12 +29,7 @@ namespace LMS.Application.Features.AboutUs.Queries.GetAboutUsSummary
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 
-            if (summary is null)
-            {
-                return Result<AboutUsSummaryDto>.Failure("About Us content not found.", 404);
-            }
-
-            return Result<AboutUsSummaryDto>.Success(summary);
+            return Result<AboutUsSummaryDto>.Success(summary!);
         }
     }
 }

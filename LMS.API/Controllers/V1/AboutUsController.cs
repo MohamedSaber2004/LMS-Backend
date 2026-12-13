@@ -17,7 +17,6 @@ namespace LMS.API.Controllers.V1
         [HttpGet(ApiRoutes.AboutUs.Summary)]
         [AllowAnonymous]
         [ProducesResponseType(typeof(ApiResponse<AboutUsSummaryDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetSummary(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetAboutUsSummaryQuery(), cancellationToken);
@@ -27,7 +26,6 @@ namespace LMS.API.Controllers.V1
         [HttpGet(ApiRoutes.AboutUs.Details)]
         [AllowAnonymous]
         [ProducesResponseType(typeof(ApiResponse<AboutUsDetailsDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetDetails(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetAboutUsDetailsQuery(), cancellationToken);
