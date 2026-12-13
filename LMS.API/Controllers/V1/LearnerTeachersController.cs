@@ -25,15 +25,12 @@ namespace LMS.API.Controllers.V1
     public class LearnerTeachersController : BaseController
     {
         /// <summary>
-        /// [Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).
-        /// Guests cannot search the teacher catalog until they register as a student.
+        /// [Public / Student] Search and filter teachers (by name, email, or specialization, language, native speaker status, rating ranking Top 5/10, price range, etc.).
         /// When Day is sent, each card lists only that day's availability windows; otherwise the full weekly template is returned.
         /// </summary>
         [HttpGet(ApiRoutes.Learner.Teachers.GetAll)]
-        [Authorize]
-        [RoleAuthorize(UserType.Learner)]
+        [AllowAnonymous]
         [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorCardDto>>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetAll([FromQuery] GetInstructorsForLearnerQuery query, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);
