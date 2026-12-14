@@ -56880,6 +56880,26 @@
         },
         "additionalProperties": false
       },
+      "AboutUsDetailsDtoLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AboutUsDetailsDto"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "AboutUsSummaryDto": {
         "required": [
           "title",
@@ -58804,6 +58824,29 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ArticleListItemDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleListItemDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -61650,6 +61693,29 @@
         },
         "additionalProperties": false
       },
+      "FaqDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "FcmPlatform": {
         "enum": [
           0,
@@ -61727,6 +61793,29 @@
         },
         "additionalProperties": false
       },
+      "FeatureDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeatureDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "FeaturedCourseDto": {
         "required": [
           "id",
@@ -61757,6 +61846,29 @@
           },
           "level": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FeaturedCourseDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeaturedCourseDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -61796,6 +61908,29 @@
           "totalReviews": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FeaturedInstructorDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeaturedInstructorDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -61875,6 +62010,26 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FooterDtoLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/FooterDto"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -62230,6 +62385,26 @@
         },
         "additionalProperties": false
       },
+      "HeroDtoLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HeroDto"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "HomeActionDto": {
         "required": [
           "method",
@@ -62342,6 +62517,29 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HowItWorksStepDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HowItWorksStepDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -63719,95 +63917,46 @@
         "format": "int32"
       },
       "LandingPageDto": {
-        "required": [
-          "statistics",
-          "features",
-          "howItWorks",
-          "testimonials",
-          "faqs",
-          "featuredCourses",
-          "featuredInstructors",
-          "articles",
-          "subscriptionPlans",
-          "sessionPackages",
-          "sectionOrder"
-        ],
         "type": "object",
         "properties": {
           "hero": {
-            "$ref": "#/components/schemas/HeroDto"
+            "$ref": "#/components/schemas/HeroDtoLandingPageSectionDto"
           },
           "aboutUs": {
-            "$ref": "#/components/schemas/AboutUsDetailsDto"
+            "$ref": "#/components/schemas/AboutUsDetailsDtoLandingPageSectionDto"
           },
           "statistics": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StatisticDto"
-            }
+            "$ref": "#/components/schemas/StatisticDtoListLandingPageSectionDto"
           },
           "features": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FeatureDto"
-            }
+            "$ref": "#/components/schemas/FeatureDtoListLandingPageSectionDto"
           },
           "howItWorks": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HowItWorksStepDto"
-            }
+            "$ref": "#/components/schemas/HowItWorksStepDtoListLandingPageSectionDto"
           },
           "testimonials": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TestimonialDto"
-            }
+            "$ref": "#/components/schemas/TestimonialDtoListLandingPageSectionDto"
           },
           "faqs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FaqDto"
-            }
+            "$ref": "#/components/schemas/FaqDtoListLandingPageSectionDto"
           },
           "featuredCourses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FeaturedCourseDto"
-            }
+            "$ref": "#/components/schemas/FeaturedCourseDtoListLandingPageSectionDto"
           },
           "featuredInstructors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FeaturedInstructorDto"
-            }
+            "$ref": "#/components/schemas/FeaturedInstructorDtoListLandingPageSectionDto"
           },
           "articles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ArticleListItemDto"
-            }
+            "$ref": "#/components/schemas/ArticleListItemDtoListLandingPageSectionDto"
           },
           "subscriptionPlans": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SubscriptionPlanDto"
-            }
+            "$ref": "#/components/schemas/SubscriptionPlanDtoListLandingPageSectionDto"
           },
           "sessionPackages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PackageCatalogItemDto"
-            }
+            "$ref": "#/components/schemas/PackageCatalogItemDtoListLandingPageSectionDto"
           },
           "footer": {
-            "$ref": "#/components/schemas/FooterDto"
-          },
-          "sectionOrder": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SectionOrderDto"
-            }
+            "$ref": "#/components/schemas/FooterDtoLandingPageSectionDto"
           }
         },
         "additionalProperties": false
@@ -67249,6 +67398,29 @@
         },
         "additionalProperties": false
       },
+      "PackageCatalogItemDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackageCatalogItemDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "PackageTierDto": {
         "required": [
           "id",
@@ -69358,6 +69530,29 @@
         },
         "additionalProperties": false
       },
+      "StatisticDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatisticDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "StringApiResponse": {
         "required": [
           "success",
@@ -69669,6 +69864,29 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SubscriptionPlanDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionPlanDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -71292,6 +71510,29 @@
           "statusCode": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TestimonialDtoListLandingPageSectionDto": {
+        "required": [
+          "displayOrder",
+          "isVisible"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestimonialDto"
+            }
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isVisible": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
