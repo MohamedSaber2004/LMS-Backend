@@ -7,20 +7,26 @@ namespace LMS.Application.Features.LandingPage.DTOs
 {
     public class LandingPageDto
     {
-        public HeroDto? Hero { get; set; }
-        public AboutUsDetailsDto? AboutUs { get; set; }
-        public List<StatisticDto> Statistics { get; set; } = new();
-        public List<FeatureDto> Features { get; set; } = new();
-        public List<HowItWorksStepDto> HowItWorks { get; set; } = new();
-        public List<TestimonialDto> Testimonials { get; set; } = new();
-        public List<FaqDto> Faqs { get; set; } = new();
-        public List<FeaturedCourseDto> FeaturedCourses { get; set; } = new();
-        public List<FeaturedInstructorDto> FeaturedInstructors { get; set; } = new();
-        public List<ArticleListItemDto> Articles { get; set; } = new();
-        public List<SubscriptionPlanDto> SubscriptionPlans { get; set; } = new();
-        public List<PackageCatalogItemDto> SessionPackages { get; set; } = new();
-        public FooterDto? Footer { get; set; }
-        public List<SectionOrderDto> SectionOrder { get; set; } = new();
+        public LandingPageSectionDto<HeroDto?> Hero { get; set; } = new();
+        public LandingPageSectionDto<AboutUsDetailsDto?> AboutUs { get; set; } = new();
+        public LandingPageSectionDto<List<StatisticDto>> Statistics { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<FeatureDto>> Features { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<HowItWorksStepDto>> HowItWorks { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<TestimonialDto>> Testimonials { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<FaqDto>> Faqs { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<FeaturedCourseDto>> FeaturedCourses { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<FeaturedInstructorDto>> FeaturedInstructors { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<ArticleListItemDto>> Articles { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<SubscriptionPlanDto>> SubscriptionPlans { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<List<PackageCatalogItemDto>> SessionPackages { get; set; } = new() { Data = new() };
+        public LandingPageSectionDto<FooterDto?> Footer { get; set; } = new();
+    }
+
+    public class LandingPageSectionDto<T>
+    {
+        public T Data { get; set; } = default!;
+        public int DisplayOrder { get; set; }
+        public bool IsVisible { get; set; }
     }
 
     public class HeroDto

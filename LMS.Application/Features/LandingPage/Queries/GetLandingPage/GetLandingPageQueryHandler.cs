@@ -220,17 +220,21 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 
-            var sectionOrder = await _context.LandingPageSectionOrders
+            var sectionOrders = await _context.LandingPageSectionOrders
                 .AsNoTracking()
                 .Where(x => x.IsActive)
-                .OrderBy(x => x.DisplayOrder)
-                .Select(x => new SectionOrderDto
+                .ToDictionaryAsync(x => x.SectionKey, cancellationToken);
+
+            LandingPageSectionDto<T> WrapSection<T>(string key, T data)
+            {
+                sectionOrders.TryGetValue(key, out var order);
+                return new LandingPageSectionDto<T>
                 {
-                    SectionKey = x.SectionKey,
-                    DisplayOrder = x.DisplayOrder,
-                    IsVisible = x.IsVisible
-                })
-                .ToListAsync(cancellationToken);
+                    Data = data,
+                    DisplayOrder = order?.DisplayOrder ?? 0,
+                    IsVisible = order?.IsVisible ?? true
+                };
+            }
 
             var subscriptionPlans = await _context.SubscriptionPlans
                 .AsNoTracking()
@@ -275,20 +279,19 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
 
             return Result<LandingPageDto>.Success(new LandingPageDto
             {
-                Hero = hero,
-                AboutUs = aboutUs,
-                Statistics = statistics,
-                Features = features,
-                HowItWorks = howItWorks,
-                Testimonials = testimonials,
-                Faqs = faqs,
-                FeaturedCourses = featuredCourses,
-                FeaturedInstructors = featuredInstructors,
-                Articles = articles,
-                SubscriptionPlans = subscriptionPlans,
-                SessionPackages = sessionPackages,
-                Footer = footer,
-                SectionOrder = sectionOrder
+                Hero = WrapSection("hero", hero),
+                AboutUs = WrapSection("aboutUs", aboutUs),
+                Statistics = WrapSection("statistics", statistics),
+                Features = WrapSection("features", features),
+                HowItWorks = WrapSection("howItWorks", howItWorks),
+                Testimonials = WrapSection("testimonials", testimonials),
+                Faqs = WrapSection("faqs", faqs),
+                FeaturedCourses = WrapSection("featuredCourses", featuredCourses),
+                FeaturedInstructors = WrapSection("featuredInstructors", featuredInstructors),
+                Articles = WrapSection("articles", articles),
+                SubscriptionPlans = WrapSection("subscriptionPlans", subscriptionPlans),
+                SessionPackages = WrapSection("sessionPackages", sessionPackages),
+                Footer = WrapSection("footer", footer)
             });
         }
     }
