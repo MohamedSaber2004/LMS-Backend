@@ -38,6 +38,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<QuizAttemptAnswer> QuizAttemptAnswers { get; }
         DbSet<LiveRoom> LiveRooms { get; }
         DbSet<LiveRoomParticipant> LiveRoomParticipants { get; }
+        DbSet<LiveRoomChatMessage> LiveRoomChatMessages { get; }
         DbSet<LearnerPackage> LearnerPackages { get; }
         DbSet<PackageTier> PackageTiers { get; }
         DbSet<PackageHourAdjustment> PackageHourAdjustments { get; }

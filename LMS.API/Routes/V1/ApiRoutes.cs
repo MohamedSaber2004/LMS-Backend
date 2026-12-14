@@ -481,6 +481,7 @@ namespace LMS.API.Routes.V1
             public const string End = "{sessionId:guid}/end";
             public const string GetSession = "{sessionId:guid}";
             public const string Token = "{sessionId:guid}/token";
+            public const string Chat = "{sessionId:guid}/chat";
         }
 
         public static class SupportTickets

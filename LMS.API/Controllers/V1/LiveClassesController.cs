@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Asp.Versioning;
@@ -9,8 +10,10 @@ using LMS.Application.Features.LiveClasses.Commands.EndLiveClass;
 using LMS.Application.Features.LiveClasses.Commands.JoinLiveClass;
 using LMS.Application.Features.LiveClasses.Commands.LeaveLiveClass;
 using LMS.Application.Features.LiveClasses.Commands.RefreshToken;
+using LMS.Application.Features.LiveClasses.Commands.SendLiveChatMessage;
 using LMS.Application.Features.LiveClasses.Commands.StartLiveClass;
 using LMS.Application.Features.LiveClasses.DTOs;
+using LMS.Application.Features.LiveClasses.Queries.GetLiveChatMessages;
 using LMS.Application.Features.LiveClasses.Queries.GetLiveClassConfig;
 using LMS.Application.Features.LiveClasses.Queries.GetLiveClassSession;
 using LMS.Domain.Enums;
@@ -139,6 +142,44 @@ namespace LMS.API.Controllers.V1
             var result = await Mediator.Send(new RefreshTokenCommand(sessionId), cancellationToken);
             return FromResult(result);
         }
+
+        /// <summary>
+        /// Get chat history for a live class session.
+        /// </summary>
+        [HttpGet(ApiRoutes.LiveClasses.Chat)]
+        [RoleAuthorize(UserType.Instructor, UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<List<LiveChatMessageDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetChatMessages(
+            [FromRoute] Guid sessionId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetLiveChatMessagesQuery(sessionId), cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Save a live class chat message (text or media) to history.
+        /// </summary>
+        [HttpPost(ApiRoutes.LiveClasses.Chat)]
+        [RoleAuthorize(UserType.Instructor, UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<LiveChatMessageDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> SendChatMessage(
+            [FromRoute] Guid sessionId,
+            [FromBody] SendLiveChatRequest request,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new SendLiveChatMessageCommand(sessionId, request.Message, request.MediaType, request.FileName),
+                cancellationToken);
+            return FromResult(result);
+        }
     }
+
+    public record SendLiveChatRequest(string? Message, MediaKind? MediaType, string? FileName);
 }
 

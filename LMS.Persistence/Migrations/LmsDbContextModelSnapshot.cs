@@ -2955,6 +2955,74 @@ namespace LMS.Persistence.Migrations
                     b.ToTable("LiveRooms", (string)null);
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.LiveRoomChatMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("LiveRoomId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("MediaType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<Guid>("SenderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SenderName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("SentAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LiveRoomId", "SentAtUtc");
+
+                    b.ToTable("LiveRoomChatMessages", (string)null);
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.LiveRoomParticipant", b =>
                 {
                     b.Property<Guid>("Id")
@@ -5497,6 +5565,17 @@ namespace LMS.Persistence.Migrations
                     b.Navigation("HostUser");
 
                     b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.LiveRoomChatMessage", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.LiveRoom", "LiveRoom")
+                        .WithMany()
+                        .HasForeignKey("LiveRoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LiveRoom");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.LiveRoomParticipant", b =>

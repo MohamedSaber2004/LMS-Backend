@@ -69,7 +69,7 @@ namespace LMS.Infrastructure.Services.LiveKit
                 ["roomJoin"] = true,
                 ["canPublish"] = canPublish,
                 ["canSubscribe"] = true,
-                ["canPublishData"] = canPublish
+                ["canPublishData"] = true
             };
 
             var payload = new Dictionary<string, object>
