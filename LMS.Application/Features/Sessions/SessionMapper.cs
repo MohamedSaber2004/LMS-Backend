@@ -14,7 +14,8 @@ namespace LMS.Application.Features.Sessions
             int joinLeadMinutes = 15,
             bool? isRated = null,
             string? instructorProfilePictureUrl = null,
-            IReadOnlyCollection<SessionParticipantDto>? students = null) => new()
+            IReadOnlyCollection<SessionParticipantDto>? students = null,
+            decimal? priceOverride = null) => new()
         {
             Id = session.Id,
             InstructorId = session.InstructorId,
@@ -25,7 +26,7 @@ namespace LMS.Application.Features.Sessions
             StartsAtUtc = session.StartsAtUtc,
             EndsAtUtc = session.EndsAtUtc,
             Status = session.Status,
-            Price = session.Price,
+            Price = priceOverride ?? session.Price,
             DurationMinutes = session.DurationMinutes,
             IsTrial = session.IsTrial,
             IsPaid = session.IsPaid,

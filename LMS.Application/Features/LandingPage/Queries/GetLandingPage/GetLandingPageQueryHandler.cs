@@ -1,8 +1,10 @@
+using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Articles.DTOs;
 using LMS.Application.Features.LandingPage.DTOs;
+using LMS.Application.Features.Onboarding.DTOs;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Features.Subscriptions.DTOs;
 using LMS.Domain.Enums;
@@ -170,20 +172,58 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
             var featuredInstructors = await _context.Instructors
                 .AsNoTracking()
                 .Include(x => x.User)
+                    .ThenInclude(u => u.Country)
+                .Include(x => x.Certificates)
+                .Include(x => x.Application)
+                .Include(x => x.AvailabilitySlots)
                 .Where(x => x.IsActive)
                 .OrderByDescending(x => x.RatingAverage)
                 .Take(6)
+                .ToListAsync(cancellationToken);
+
+            var featuredInstructorDtos = featuredInstructors
                 .Select(x => new FeaturedInstructorDto
                 {
                     Id = x.Id,
+                    UserId = x.UserId,
                     FullName = x.User.FullName,
                     Specialization = x.Specialization,
                     Bio = x.Bio,
-                    ProfileImageUrl = null,
+                    YearsOfExperience = x.YearsOfExperience,
+                    Education = x.Education,
+                    LinkedInUrl = x.LinkedInUrl,
+                    HourlyRate = x.HourlyRate,
+                    Session25MinPrice = InstructorCardFactory.ResolveSessionPrice(x.HourlyRate, 25),
+                    Session50MinPrice = InstructorCardFactory.ResolveSessionPrice(x.HourlyRate, 50),
+                    CountryName = x.User.Country?.CountryEnName,
+                    CountryCode = x.User.Country?.Code,
+                    ProfileImageUrl = x.User.ProfilePictureUrl,
+                    IntroVideoPath = x.Certificates
+                        .Where(c => c.Type == InstructorCertificateType.IntroVideo)
+                        .OrderByDescending(c => c.CreatedAt)
+                        .Select(c => c.FilePath)
+                        .FirstOrDefault(),
+                    Certificates = x.Certificates
+                        .Where(c => c.Type != InstructorCertificateType.IntroVideo)
+                        .OrderByDescending(c => c.CreatedAt)
+                        .Select(c => new InstructorCertificateItemDto
+                        {
+                            Id = c.Id,
+                            FilePath = c.FilePath,
+                            OriginalFileName = c.OriginalFileName,
+                            Type = c.Type,
+                            UploadedAt = c.CreatedAt
+                        })
+                        .ToArray(),
+                    ApprovedAt = x.Application?.ReviewedAt ?? x.CreatedAt,
+                    IsNativeSpeaker = x.IsNativeSpeaker,
+                    Languages = x.GetLanguagesList(),
                     RatingAverage = x.RatingAverage,
-                    TotalReviews = x.TotalReviews
+                    TotalReviews = x.TotalReviews,
+                    CompletedSessionsCount = x.CompletedSessionsCount,
+                    AvailabilitySlots = InstructorCardFactory.ResolveAvailabilitySlots(x.AvailabilitySlots)
                 })
-                .ToListAsync(cancellationToken);
+                .ToList();
 
             var articles = await _context.Articles
                 .AsNoTracking()
@@ -287,7 +327,7 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 Testimonials = WrapSection("testimonials", testimonials),
                 Faqs = WrapSection("faqs", faqs),
                 FeaturedCourses = WrapSection("featuredCourses", featuredCourses),
-                FeaturedInstructors = WrapSection("featuredInstructors", featuredInstructors),
+                FeaturedInstructors = WrapSection("featuredInstructors", featuredInstructorDtos),
                 Articles = WrapSection("articles", articles),
                 SubscriptionPlans = WrapSection("subscriptionPlans", subscriptionPlans),
                 SessionPackages = WrapSection("sessionPackages", sessionPackages),

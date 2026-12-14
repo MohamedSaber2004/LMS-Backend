@@ -1,5 +1,6 @@
 using LMS.Application.Features.AboutUs.DTOs;
 using LMS.Application.Features.Articles.DTOs;
+using LMS.Application.Features.Onboarding.DTOs;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Features.Subscriptions.DTOs;
 
@@ -97,12 +98,28 @@ namespace LMS.Application.Features.LandingPage.DTOs
     public class FeaturedInstructorDto
     {
         public Guid Id { get; set; }
+        public Guid UserId { get; set; }
         public string FullName { get; set; } = string.Empty;
         public string Specialization { get; set; } = string.Empty;
         public string Bio { get; set; } = string.Empty;
+        public int YearsOfExperience { get; set; }
+        public string Education { get; set; } = string.Empty;
+        public string? LinkedInUrl { get; set; }
+        public decimal HourlyRate { get; set; }
+        public decimal Session25MinPrice { get; set; }
+        public decimal Session50MinPrice { get; set; }
+        public string? CountryName { get; set; }
+        public string? CountryCode { get; set; }
         public string? ProfileImageUrl { get; set; }
+        public string? IntroVideoPath { get; set; }
+        public IReadOnlyCollection<InstructorCertificateItemDto> Certificates { get; set; } = Array.Empty<InstructorCertificateItemDto>();
+        public DateTime ApprovedAt { get; set; }
+        public bool IsNativeSpeaker { get; set; }
+        public IReadOnlyCollection<string> Languages { get; set; } = Array.Empty<string>();
         public decimal RatingAverage { get; set; }
         public int TotalReviews { get; set; }
+        public int CompletedSessionsCount { get; set; }
+        public IReadOnlyCollection<InstructorAvailabilitySlotItemDto> AvailabilitySlots { get; set; } = Array.Empty<InstructorAvailabilitySlotItemDto>();
     }
 
     public class FooterDto

@@ -5,6 +5,7 @@ using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
+using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -69,12 +70,27 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
                     instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl,
-                    students: SessionMapper.ToParticipants(session)))
+                    students: SessionMapper.ToParticipants(session),
+                    priceOverride: ResolveInstructorSessionPrice(session)))
                 .ToArray();
 
             return Result<PagginatedResult<SessionDto>>.Success(
                 PagginatedResult<SessionDto>.Create(items, totalCount, pageNumber, pageSize),
                 _localizer[LocalizationKeys.Sessions.SessionsRetrieved].Value);
+        }
+
+        private static decimal ResolveInstructorSessionPrice(Domain.Entities.Session session)
+        {
+            if (session.Type != SessionType.Group)
+            {
+                return session.Price;
+            }
+
+            var grossTotal = session.Price * session.SeatsBooked;
+            var commissionRate = session.CommissionRateSnapshot > 0
+                ? session.CommissionRateSnapshot
+                : session.Instructor?.CommissionRate ?? 0m;
+            return Math.Round(grossTotal * (1m - (commissionRate / 100m)), 2, MidpointRounding.AwayFromZero);
         }
     }
 }

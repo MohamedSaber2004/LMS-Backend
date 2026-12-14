@@ -62,13 +62,13 @@ namespace LMS.Application.Features.Sessions.Commands.CreateGroupSession
             if (command.StartsAtUtc is null)
                 return;
 
-            var startsAtUtc = command.StartsAtUtc.Value;
-            if (startsAtUtc - DateTime.UtcNow < TimeSpan.FromHours(_scheduling.GroupCreateMinLeadHours))
-            {
-                context.AddFailure(
-                    nameof(CreateGroupSessionCommand.StartsAtUtc),
-                    $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
-            }
+            // var startsAtUtc = command.StartsAtUtc.Value;
+            // if (startsAtUtc - DateTime.UtcNow < TimeSpan.FromHours(_scheduling.GroupCreateMinLeadHours))
+            // {
+            //     context.AddFailure(
+            //         nameof(CreateGroupSessionCommand.StartsAtUtc),
+            //         $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
+            // }
         }
     }
 }
