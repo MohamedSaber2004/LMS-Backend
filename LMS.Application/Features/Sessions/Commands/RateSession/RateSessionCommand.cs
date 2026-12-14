@@ -81,7 +81,7 @@ namespace LMS.Application.Features.Sessions.Commands.RateSession
             }
 
             var existingReview = await _context.Set<SessionReview>()
-                .FirstOrDefaultAsync(r => r.SessionId == session.Id, cancellationToken);
+                .FirstOrDefaultAsync(r => r.SessionId == session.Id && r.LearnerId == learnerId, cancellationToken);
 
             if (existingReview != null)
             {

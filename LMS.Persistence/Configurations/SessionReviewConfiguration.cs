@@ -24,7 +24,7 @@ namespace LMS.Persistence.Configurations
             builder.Property(r => r.Version)
                 .IsRowVersion();
 
-            builder.HasIndex(r => r.SessionId)
+            builder.HasIndex(r => new { r.SessionId, r.LearnerId })
                 .IsUnique();
             builder.HasIndex(r => r.InstructorId);
             builder.HasIndex(r => r.LearnerId);

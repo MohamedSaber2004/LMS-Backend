@@ -4180,7 +4180,7 @@ namespace LMS.Persistence.Migrations
 
                     b.HasIndex("LearnerId");
 
-                    b.HasIndex("SessionId")
+                    b.HasIndex("SessionId", "LearnerId")
                         .IsUnique();
 
                     b.ToTable("SessionReviews", (string)null);
