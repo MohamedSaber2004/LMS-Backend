@@ -52,11 +52,11 @@ namespace LMS.Application.Features.Sessions.Commands.CreateGroupSession
             var durationMinutes = SessionsValidation.ResolveDurationMinutes(request.DurationMinutes);
             var startsAtUtc = request.StartsAtUtc!.Value;
 
-            if (startsAtUtc < DateTime.UtcNow.AddHours(_scheduling.GroupCreateMinLeadHours))
-            {
-                throw new BadRequestException(
-                    $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
-            }
+            // if (startsAtUtc < DateTime.UtcNow.AddHours(_scheduling.GroupCreateMinLeadHours))
+            // {
+            //     throw new BadRequestException(
+            //         $"Group session must be scheduled at least {_scheduling.GroupCreateMinLeadHours} hours in advance.");
+            // }
 
             var endsAtUtc = startsAtUtc.AddMinutes(durationMinutes);
             var seatCapacity = request.SeatCapacity ?? _scheduling.GroupSessionSeatCapacity;
