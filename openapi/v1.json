@@ -61876,15 +61876,31 @@
       "FeaturedInstructorDto": {
         "required": [
           "id",
+          "userId",
           "fullName",
           "specialization",
           "bio",
+          "yearsOfExperience",
+          "education",
+          "hourlyRate",
+          "session25MinPrice",
+          "session50MinPrice",
+          "certificates",
+          "approvedAt",
+          "isNativeSpeaker",
+          "languages",
           "ratingAverage",
-          "totalReviews"
+          "totalReviews",
+          "completedSessionsCount",
+          "availabilitySlots"
         ],
         "type": "object",
         "properties": {
           "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
             "type": "string",
             "format": "uuid"
           },
@@ -61897,9 +61913,63 @@
           "bio": {
             "type": "string"
           },
+          "yearsOfExperience": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "education": {
+            "type": "string"
+          },
+          "linkedInUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "hourlyRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "session25MinPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "session50MinPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "countryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "countryCode": {
+            "type": "string",
+            "nullable": true
+          },
           "profileImageUrl": {
             "type": "string",
             "nullable": true
+          },
+          "introVideoPath": {
+            "type": "string",
+            "nullable": true
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstructorCertificateItemDto"
+            }
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isNativeSpeaker": {
+            "type": "boolean"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "ratingAverage": {
             "type": "number",
@@ -61908,6 +61978,16 @@
           "totalReviews": {
             "type": "integer",
             "format": "int32"
+          },
+          "completedSessionsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "availabilitySlots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstructorAvailabilitySlotItemDto"
+            }
           }
         },
         "additionalProperties": false
