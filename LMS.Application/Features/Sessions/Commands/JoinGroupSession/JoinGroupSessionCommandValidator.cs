@@ -167,18 +167,6 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                     _localizer[LocalizationKeys.Sessions.InsufficientPackageHours].Value);
                 return;
             }
-
-            var packageHourlyRate = package.TotalPrice / package.TotalHours;
-
-            if (packageHourlyRate < session.HourlyRateSnapshot)
-            {
-                context.AddFailure(
-                    nameof(JoinGroupSessionCommand.SessionId),
-                    _localizer[
-                        LocalizationKeys.Sessions.PackageDoesNotCoverInstructorRate,
-                        packageHourlyRate,
-                        session.HourlyRateSnapshot].Value);
-            }
         }
     }
 }
