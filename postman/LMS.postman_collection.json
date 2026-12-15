@@ -57917,7 +57917,7 @@
             "description": "Register a learner or submit an instructor application for admin approval.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+              "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -57964,7 +57964,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -58021,7 +58021,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -58078,7 +58078,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -58135,7 +58135,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -58192,7 +58192,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -58249,7 +58249,7 @@
                 "description": "Register a learner or submit an instructor application for admin approval.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
+                  "raw": "{\n  \"fullName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\",\n  \"phoneNumber\": \"string\",\n  \"countryId\": \"00000000-0000-0000-0000-000000000000\",\n  \"role\": 0,\n  \"profilePictureUrl\": \"string\",\n  \"specialization\": \"string\",\n  \"bio\": \"string\",\n  \"yearsOfExperience\": 0,\n  \"hourlyRate\": 0,\n  \"education\": \"string\",\n  \"linkedInUrl\": \"string\",\n  \"certificates\": [\n    \"string\"\n  ],\n  \"introVideo\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
