@@ -198,5 +198,19 @@ namespace LMS.API.Controllers.V1
             var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
+
+        [HttpGet(ApiRoutes.Courses.LessonQuizResult)]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<MobileQuizResultDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetQuizResult(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new LMS.Application.Features.Courses.Queries.GetQuizResult.GetQuizResultQuery { LessonId = id }, cancellationToken);
+            return FromResult(result);
+        }
     }
 }

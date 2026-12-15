@@ -423,6 +423,9 @@ namespace LMS.Application.Localization
             public const string AnswerOptionInvalid = "Courses.AnswerOptionInvalid";
             public const string DuplicateAnswerNotAllowed = "Courses.DuplicateAnswerNotAllowed";
             public const string QuizSubmittedSuccess = "Courses.QuizSubmittedSuccess";
+            public const string QuizNotTakenYet = "Courses.QuizNotTakenYet";
+            public const string QuizResultRetrievedSuccess = "Courses.QuizResultRetrievedSuccess";
+            public const string PreviousLessonQuizzesRequired = "Courses.PreviousLessonQuizzesRequired";
             public const string CategoryMissing = "Courses.CategoryMissing";
             public const string CategoryInactive = "Courses.CategoryInactive";
         }

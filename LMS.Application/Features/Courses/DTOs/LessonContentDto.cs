@@ -46,6 +46,20 @@ namespace LMS.Application.Features.Courses.DTOs
         public IReadOnlyCollection<QuizAttemptAnswerDto> Answers { get; set; } = Array.Empty<QuizAttemptAnswerDto>();
     }
 
+    public class MobileQuizResultDto
+    {
+        public Guid LessonId { get; set; }
+        public int Score { get; set; }
+        public int TotalQuestions { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string Subtitle { get; set; } = string.Empty;
+        public string InfoMessage { get; set; } = string.Empty;
+        public Guid? NextLessonId { get; set; }
+        public bool CanRetake { get; set; } = true;
+        public bool IsTakenBefore { get; set; }
+        public DateTime SubmittedAtUtc { get; set; }
+    }
+
     public class LessonContentDto
     {
         public LessonContentDto() { }

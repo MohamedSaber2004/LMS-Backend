@@ -401,6 +401,9 @@
     "AnswerOptionInvalid": "One or more options do not belong to their question.",
     "DuplicateAnswerNotAllowed": "Each question can be answered only once.",
     "QuizSubmittedSuccess": "Quiz submitted successfully.",
+    "QuizNotTakenYet": "Quiz has not been taken yet.",
+    "QuizResultRetrievedSuccess": "Quiz result retrieved successfully.",
+    "PreviousLessonQuizzesRequired": "Please complete the previous lesson quizzes first.",
     "CategoryMissing": "The course category you selected does not exist.",
     "CategoryInactive": "The course category you selected is hidden. Unhide it or pick another category."
   },

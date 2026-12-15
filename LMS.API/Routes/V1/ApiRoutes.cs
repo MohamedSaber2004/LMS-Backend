@@ -440,6 +440,7 @@ namespace LMS.API.Routes.V1
             public const string LessonContent = "lessons/{id:guid}/content";
             public const string LessonProgress = "lessons/{id:guid}/progress";
             public const string LessonQuiz = "lessons/{id:guid}/quiz";
+            public const string LessonQuizResult = "lessons/{id:guid}/quiz/result";
 
             public const string AdminCourses = "admin/courses";
             public const string AdminCategories = "admin/categories";
