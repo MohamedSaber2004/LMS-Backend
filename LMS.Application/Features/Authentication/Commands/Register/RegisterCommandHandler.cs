@@ -77,6 +77,10 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             };
             user.SetFullName(request.FullName.Trim());
             user.SetLanguage(Language.En);
+            if (!string.IsNullOrWhiteSpace(request.ProfilePictureUrl))
+            {
+                user.SetProfilePictureUrl(request.ProfilePictureUrl.Trim());
+            }
 
             var createResult = await _userManager.CreateAsync(user, request.Password);
             if (!createResult.Succeeded)

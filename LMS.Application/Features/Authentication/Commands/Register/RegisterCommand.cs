@@ -24,6 +24,8 @@ namespace LMS.Application.Features.Authentication.Commands.Register
 
         public UserType Role { get; set; } = UserType.Learner;
 
+        public string? ProfilePictureUrl { get; set; }
+
         public string? Specialization { get; set; }
 
         public string? Bio { get; set; }

@@ -23,6 +23,7 @@ namespace LMS.Application.Features.Authentication.Commands.Register
         private const int BioMinLength = 30;
         private const int EducationMaxLength = 500;
         private const int LinkedInUrlMaxLength = 500;
+        private const int ProfilePictureUrlMaxLength = 500;
         private const int MinYearsOfExperience = 0;
         private const int MaxYearsOfExperience = 60;
         private const decimal MaxHourlyRate = 10000m;
@@ -93,6 +94,11 @@ namespace LMS.Application.Features.Authentication.Commands.Register
             RuleFor(x => x.Role)
                 .Must(role => role == UserType.Learner || role == UserType.Instructor)
                 .WithMessage(localizer[LocalizationKeys.Authentication.InvalidRegistrationRole].Value);
+
+            RuleFor(x => x.ProfilePictureUrl)
+                .MaximumLength(ProfilePictureUrlMaxLength)
+                .WithMessage(localizer[LocalizationKeys.Authentication.ProfilePictureUrlTooLong, ProfilePictureUrlMaxLength].Value)
+                .When(x => !string.IsNullOrWhiteSpace(x.ProfilePictureUrl));
 
             RuleFor(x => x)
                 .CustomAsync(async (command, context, cancellationToken) =>
