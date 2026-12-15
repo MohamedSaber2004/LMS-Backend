@@ -262,7 +262,7 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
                 instructor.YearsOfExperience,
                 instructor.Education,
                 instructor.LinkedInUrl,
-                instructor.HourlyRate,
+                Math.Round(instructor.HourlyRate, 2, MidpointRounding.AwayFromZero),
                 instructor.User.Country?.CountryEnName,
                 introVideo,
                 certificates,
@@ -283,6 +283,6 @@ namespace LMS.Application.Features.Onboarding.Queries.GetInstructorsForLearner
         }
 
         private static decimal ResolveSessionPrice(decimal hourlyRate, int durationMinutes)
-            => hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes);
+            => Math.Round(hourlyRate * SessionsValidation.ResolveSessionHours(durationMinutes), 2, MidpointRounding.AwayFromZero);
     }
 }
