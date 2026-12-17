@@ -96,6 +96,15 @@ namespace LMS.Domain.Enums
         CouponsDelete = 2404,
 
         NotificationsRead = 2501,
-        NotificationsAdd = 2502
+        NotificationsAdd = 2502,
+
+        TrialPeriodsRead = 2601,
+        TrialPeriodsAdd = 2602,
+        TrialPeriodsUpdate = 2603,
+        TrialPeriodsDelete = 2604,
+
+        LandingPageAdd = 2702,
+        LandingPageUpdate = 2703,
+        LandingPageDelete = 2704
     }
 }

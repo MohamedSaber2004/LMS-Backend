@@ -1,10 +1,12 @@
 using Asp.Versioning;
+using LMS.API.Filters;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.LandingPage.Commands.ManageItems;
 using LMS.Application.Features.LandingPage.Commands.UpdateSectionOrder;
 using LMS.Application.Features.LandingPage.Commands.UpsertFooter;
 using LMS.Application.Features.LandingPage.Commands.UpsertHero;
 using LMS.Application.Features.LandingPage.DTOs;
+using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,11 +14,12 @@ namespace LMS.API.Controllers.V1
 {
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/admin/landing-page")]
-    [Authorize(Roles = "Admin")]
+    [RoleAuthorize]
     [Tags("Landing Page (Admin)")]
     public class LandingPageAdminController : BaseController
     {
         [HttpPut("hero")]
+        [RequirePermission(AdminPermission.LandingPageUpdate)]
         [ProducesResponseType(typeof(ApiResponse<HeroDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> UpsertHero([FromBody] UpsertLandingPageHeroCommand command, CancellationToken cancellationToken)
         {
@@ -25,6 +28,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPut("footer")]
+        [RequirePermission(AdminPermission.LandingPageUpdate)]
         [ProducesResponseType(typeof(ApiResponse<FooterDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> UpsertFooter([FromBody] UpsertLandingPageFooterCommand command, CancellationToken cancellationToken)
         {
@@ -33,6 +37,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPut("sections/order")]
+        [RequirePermission(AdminPermission.LandingPageUpdate)]
         [ProducesResponseType(typeof(ApiResponse<List<SectionOrderDto>>), StatusCodes.Status200OK)]
         public async Task<IActionResult> UpdateSectionOrder([FromBody] UpdateLandingPageSectionOrderCommand command, CancellationToken cancellationToken)
         {
@@ -41,6 +46,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPost("features")]
+        [RequirePermission(AdminPermission.LandingPageAdd)]
         [ProducesResponseType(typeof(ApiResponse<FeatureDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateFeature([FromBody] CreateFeatureCommand command, CancellationToken cancellationToken)
         {
@@ -49,6 +55,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpDelete("features/{id:guid}")]
+        [RequirePermission(AdminPermission.LandingPageDelete)]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> DeleteFeature(Guid id, CancellationToken cancellationToken)
         {
@@ -57,6 +64,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPost("how-it-works")]
+        [RequirePermission(AdminPermission.LandingPageAdd)]
         [ProducesResponseType(typeof(ApiResponse<HowItWorksStepDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateHowItWorksStep([FromBody] CreateHowItWorksStepCommand command, CancellationToken cancellationToken)
         {
@@ -65,6 +73,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpDelete("how-it-works/{id:guid}")]
+        [RequirePermission(AdminPermission.LandingPageDelete)]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> DeleteHowItWorksStep(Guid id, CancellationToken cancellationToken)
         {
@@ -73,6 +82,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPost("testimonials")]
+        [RequirePermission(AdminPermission.LandingPageAdd)]
         [ProducesResponseType(typeof(ApiResponse<TestimonialDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateTestimonial([FromBody] CreateTestimonialCommand command, CancellationToken cancellationToken)
         {
@@ -81,6 +91,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpPut("testimonials/{id:guid}/approve")]
+        [RequirePermission(AdminPermission.LandingPageUpdate)]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> ApproveTestimonial(Guid id, CancellationToken cancellationToken)
         {
@@ -89,6 +100,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpDelete("testimonials/{id:guid}")]
+        [RequirePermission(AdminPermission.LandingPageDelete)]
         [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> DeleteTestimonial(Guid id, CancellationToken cancellationToken)
         {

@@ -28,7 +28,7 @@ namespace LMS.API.Controllers.V1
         /// to learners right now.
         /// </summary>
         [HttpGet(ApiRoutes.Admin.TrialPeriods.GetAll)]
-        [RequirePermission(AdminPermission.SessionsRead)]
+        [RequirePermission(AdminPermission.TrialPeriodsRead)]
         [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<TrialPeriodDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -44,7 +44,7 @@ namespace LMS.API.Controllers.V1
         /// Dates are UTC instants and <c>endsAtUtc</c> must be after <c>startsAtUtc</c>.
         /// </summary>
         [HttpPost(ApiRoutes.Admin.TrialPeriods.Add)]
-        [RequirePermission(AdminPermission.SessionsUpdate)]
+        [RequirePermission(AdminPermission.TrialPeriodsAdd)]
         [ProducesResponseType(typeof(ApiResponse<TrialPeriodDto>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
@@ -62,7 +62,7 @@ namespace LMS.API.Controllers.V1
         /// it applying immediately; trials already booked inside it stay as they are.
         /// </summary>
         [HttpPut(ApiRoutes.Admin.TrialPeriods.UpdateById)]
-        [RequirePermission(AdminPermission.SessionsUpdate)]
+        [RequirePermission(AdminPermission.TrialPeriodsUpdate)]
         [ProducesResponseType(typeof(ApiResponse<TrialPeriodDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
@@ -83,7 +83,7 @@ namespace LMS.API.Controllers.V1
         /// inside it keep their place; only future availability of free trials is affected.
         /// </summary>
         [HttpDelete(ApiRoutes.Admin.TrialPeriods.DeleteById)]
-        [RequirePermission(AdminPermission.SessionsUpdate)]
+        [RequirePermission(AdminPermission.TrialPeriodsDelete)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
