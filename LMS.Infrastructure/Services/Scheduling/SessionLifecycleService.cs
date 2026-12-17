@@ -372,8 +372,6 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             var absentIds = absentSessions.Select(session => session.Id).ToList();
 
-            var banPolicy = await InstructorBanPolicyResolver.ResolveAsync(_context, cancellationToken);
-
             var paidSeats = await _context.SessionBookings
                 .Where(booking => absentIds.Contains(booking.SessionId)
                     && booking.IsPaid
@@ -388,21 +386,6 @@ namespace LMS.Infrastructure.Services.Scheduling
             foreach (var session in absentSessions)
             {
                 session.MarkNoShow();
-
-                var instructor = await _context.Instructors
-                    .Include(item => item.User)
-                    .FirstOrDefaultAsync(item => item.Id == session.InstructorId, cancellationToken);
-
-                if (instructor is not null && instructor.BannedAt is null && banPolicy.AutoBanEnabled)
-                {
-                    instructor.Ban(
-                        $"No-show: did not join session {session.Id} within {_options.HostNoShowGraceMinutes} minutes of the start",
-                        nowUtc.AddHours(banPolicy.DurationHours));
-                    instructor.User.IsActive = false;
-                    _banJobScheduler.ScheduleUnban(
-                        instructor.Id,
-                        TimeSpan.FromHours(banPolicy.DurationHours));
-                }
 
                 var seats = paidSeats
                     .Where(seat => seat.SessionId == session.Id)
