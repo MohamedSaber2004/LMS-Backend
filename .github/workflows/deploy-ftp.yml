@@ -57,6 +57,9 @@ jobs:
       - name: Publish
         run: dotnet publish "$PROJECT_PATH" -c Release --no-build -o publish
 
+      - name: Remove appsettings from the artifact
+        run: find publish -type f -name 'appsettings*.json' -delete
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -170,135 +173,52 @@ jobs:
           quit
           LFTP
 
-      - name: Ensure the live config has the JWT key and email settings
+      - name: Upload appsettings from GitHub Actions secrets
         env:
           FTP_PROTOCOL: ${{ steps.ftp.outputs.protocol }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
-          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
-          EMAIL_USERNAME: ${{ secrets.EMAIL_USERNAME }}
-          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-          EMAIL_NAME: ${{ secrets.EMAIL_NAME }}
+          APPSETTINGS_BASE: ${{ secrets.APPSETTINGS_BASE }}
+          APPSETTINGS_DEVELOPMENT: ${{ secrets.APPSETTINGS_DEVELOPMENT }}
+          APPSETTINGS_PRODUCTION: ${{ secrets.APPSETTINGS_PRODUCTION }}
+          APPSETTINGS_TEST: ${{ secrets.APPSETTINGS_TEST }}
         run: |
-          # The mirror skips appsettings*.json so the host keeps its own values, which
-          # also means a key committed in the repo never reaches /wwwroot and the app
-          # dies on startup with IDX10703 (zero-length SymmetricSecurityKey), while an
-          # empty EmailSettings silently blocks instructor registration and every OTP.
-          # web.config pins ASPNETCORE_ENVIRONMENT=Test, so Test is the live file.
-          file=appsettings.Test.json
-          live_url="$FTP_PROTOCOL://$FTP_HOST/wwwroot/$file"
-          login="$FTP_USER:$FTP_PASSWORD"
-          if curl -sS --fail --user "$login" -o live.json "$live_url"; then
-            echo "Downloaded the live /wwwroot/$file."
-          else
-            # Uploading the published copy is only safe when the host really has no
-            # config file: it would otherwise drop host-only values such as the live
-            # connection string. A failed listing is treated as unknown, not absent.
-            rm -f live.json
-            listing=$(curl -sS --user "$login" --list-only "$FTP_PROTOCOL://$FTP_HOST/wwwroot/" || true)
-            if [ -z "$listing" ]; then
-              echo "::error::Could not list /wwwroot over FTP, so the state of $file is unknown; refusing to touch the live config."
+          set -euo pipefail
+          temp_dir=$(mktemp -d)
+          trap 'rm -rf "$temp_dir"' EXIT
+
+          for mapping in \
+            'appsettings.json:APPSETTINGS_BASE' \
+            'appsettings.Development.json:APPSETTINGS_DEVELOPMENT' \
+            'appsettings.Production.json:APPSETTINGS_PRODUCTION' \
+            'appsettings.Test.json:APPSETTINGS_TEST'; do
+            file=${mapping%%:*}
+            secret_name=${mapping#*:}
+            case "$secret_name" in
+              APPSETTINGS_BASE) value="${APPSETTINGS_BASE:-}" ;;
+              APPSETTINGS_DEVELOPMENT) value="${APPSETTINGS_DEVELOPMENT:-}" ;;
+              APPSETTINGS_PRODUCTION) value="${APPSETTINGS_PRODUCTION:-}" ;;
+              APPSETTINGS_TEST) value="${APPSETTINGS_TEST:-}" ;;
+              *) echo "::error::Unexpected appsettings secret name: $secret_name"; exit 1 ;;
+            esac
+            if [ -z "$value" ]; then
+              echo "::error::Required Actions secret $secret_name is not configured."
               exit 1
             fi
-            if echo "$listing" | grep -qw -- "$file"; then
-              echo "::error::/wwwroot/$file exists but could not be downloaded; refusing to overwrite the live config."
+
+            printf '%s' "$value" > "$temp_dir/$file"
+            if ! jq -e 'type == "object"' "$temp_dir/$file" >/dev/null; then
+              echo "::error::Actions secret $secret_name must contain a valid JSON object."
               exit 1
             fi
-            echo "No /wwwroot/$file on the host; the published config will be uploaded."
-          fi
 
-          cat > ensure-live-config.cjs <<'NODE'
-          const fs = require('fs');
-          const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
-
-          const published = read('publish/appsettings.Test.json') || {};
-          const repoSecret = (process.env.JWT_SECRET || '').trim() ||
-            (((published.JwtSettings || {}).Secret) || '').trim();
-
-          if (!repoSecret) {
-            console.error('::error::publish/appsettings.Test.json has no JwtSettings.Secret and JWT_SECRET is not set, so there is nothing to write to the live config.');
-            process.exit(1);
-          }
-
-          const blank = (value) => value === undefined || value === null ||
-            (typeof value === 'string' && !value.trim()) ||
-            (typeof value === 'number' && value <= 0);
-          const live = read('live.json');
-          const target = live || published;
-          const changes = [];
-
-          target.JwtSettings = target.JwtSettings || {};
-          if (blank(target.JwtSettings.Secret)) {
-            target.JwtSettings.Secret = repoSecret;
-            changes.push('JwtSettings.Secret');
-          }
-
-          const isEmailConfigured = (s) => !!s && !blank(s.Host) && Number(s.Port) > 0 &&
-            !blank(s.Username) && !blank(s.Password) && !blank(s.Email || s.Username);
-
-          if (!isEmailConfigured(target.EmailSettings)) {
-            // Keep any value the host already carries; only fill the blanks from the
-            // published config, then let secrets override both.
-            const merged = { ...(published.EmailSettings || {}) };
-            for (const [key, value] of Object.entries(target.EmailSettings || {})) {
-              if (!blank(value)) merged[key] = value;
-            }
-            const overrides = {
-              Host: process.env.EMAIL_HOST,
-              Port: process.env.EMAIL_PORT,
-              Username: process.env.EMAIL_USERNAME,
-              Password: process.env.EMAIL_PASSWORD,
-              Email: process.env.EMAIL_FROM,
-              Name: process.env.EMAIL_NAME
-            };
-            for (const [key, value] of Object.entries(overrides)) {
-              if (!blank(value)) merged[key] = key === 'Port' ? Number(String(value).trim()) : String(value).trim();
-            }
-            target.EmailSettings = merged;
-            changes.push('EmailSettings');
-
-            if (!isEmailConfigured(merged)) {
-              console.error('::warning::EmailSettings is still incomplete on /wwwroot, so instructor registration and OTP emails will fail. Publish the EMAIL_* secrets or an appsettings.Test.json with SMTP credentials.');
-            }
-          }
-
-          if (changes.length === 0 && live) {
-            console.log('skip');
-          } else {
-            fs.writeFileSync('patched.json', JSON.stringify(target, null, 2) + '\n');
-            console.log((live ? 'patched' : 'upload-published') +
-              (changes.length ? ':' + changes.join(',') : ':nothing-to-patch'));
-          }
-          NODE
-
-          action=$(node ensure-live-config.cjs)
-
-          case "$action" in
-            skip) echo "Live config already has a signing key and usable email settings; leaving /wwwroot/$file untouched." ;;
-            patched*|upload-published*)
-              curl -sS --fail --user "$login" -T patched.json "$live_url"
-              echo "/wwwroot/$file updated ($action)."
-              ;;
-            *)
-              echo "::error::Unexpected result '$action' from ensure-live-config.cjs; the live config was not touched."
-              exit 1
-              ;;
-          esac
-
-          # Also ensure base appsettings.json exists on the live host
-          if [ -f publish/appsettings.json ]; then
-            base_url="$FTP_PROTOCOL://$FTP_HOST/wwwroot/appsettings.json"
-            curl -sS --fail --user "$login" -o live_base.json "$base_url" || true
-            if [ ! -s live_base.json ]; then
-              curl -sS --fail --user "$login" -T publish/appsettings.json "$base_url" || true
-              echo "/wwwroot/appsettings.json uploaded (initial)."
-            fi
-            rm -f live_base.json
-          fi
+            curl -sS --fail \
+              --user "$FTP_USER:$FTP_PASSWORD" \
+              -T "$temp_dir/$file" \
+              "$FTP_PROTOCOL://$FTP_HOST/wwwroot/$file"
+            echo "Uploaded /wwwroot/$file from its Actions secret."
+          done
 
       - name: Verify the deployment
         env:
@@ -312,7 +232,7 @@ jobs:
             exit 1
           fi
           missing=0
-          for required in LMS.API.dll LMS.Application.dll LMS.Infrastructure.dll web.config; do
+          for required in LMS.API.dll LMS.Application.dll LMS.Infrastructure.dll web.config appsettings.json appsettings.Development.json appsettings.Production.json appsettings.Test.json; do
             if echo "$listing" | grep -qw -- "$required"; then
               echo "OK   $required"
             else
