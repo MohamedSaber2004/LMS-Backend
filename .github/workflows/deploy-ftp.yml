@@ -173,51 +173,36 @@ jobs:
           quit
           LFTP
 
-      - name: Upload appsettings from GitHub Actions secrets
+      - name: Check out private config repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.CONFIG_REPO || 'MohamedSaber2004/LMS-Backend-config' }}
+          token: ${{ secrets.CONFIG_REPO_TOKEN }}
+          path: config-repo
+
+      - name: Upload appsettings from private config repo
         env:
           FTP_PROTOCOL: ${{ steps.ftp.outputs.protocol }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          APPSETTINGS_BASE: ${{ secrets.APPSETTINGS_BASE }}
-          APPSETTINGS_DEVELOPMENT: ${{ secrets.APPSETTINGS_DEVELOPMENT }}
-          APPSETTINGS_PRODUCTION: ${{ secrets.APPSETTINGS_PRODUCTION }}
-          APPSETTINGS_TEST: ${{ secrets.APPSETTINGS_TEST }}
         run: |
           set -euo pipefail
-          temp_dir=$(mktemp -d)
-          trap 'rm -rf "$temp_dir"' EXIT
-
-          for mapping in \
-            'appsettings.json:APPSETTINGS_BASE' \
-            'appsettings.Development.json:APPSETTINGS_DEVELOPMENT' \
-            'appsettings.Production.json:APPSETTINGS_PRODUCTION' \
-            'appsettings.Test.json:APPSETTINGS_TEST'; do
-            file=${mapping%%:*}
-            secret_name=${mapping#*:}
-            case "$secret_name" in
-              APPSETTINGS_BASE) value="${APPSETTINGS_BASE:-}" ;;
-              APPSETTINGS_DEVELOPMENT) value="${APPSETTINGS_DEVELOPMENT:-}" ;;
-              APPSETTINGS_PRODUCTION) value="${APPSETTINGS_PRODUCTION:-}" ;;
-              APPSETTINGS_TEST) value="${APPSETTINGS_TEST:-}" ;;
-              *) echo "::error::Unexpected appsettings secret name: $secret_name"; exit 1 ;;
-            esac
-            if [ -z "$value" ]; then
-              echo "::error::Required Actions secret $secret_name is not configured."
+          for file in \
+            appsettings.json \
+            appsettings.Development.json \
+            appsettings.Production.json \
+            appsettings.Test.json; do
+            src="config-repo/$file"
+            if [ ! -f "$src" ]; then
+              echo "::error::Missing $file in config repo."
               exit 1
             fi
-
-            printf '%s' "$value" > "$temp_dir/$file"
-            if ! jq -e 'type == "object"' "$temp_dir/$file" >/dev/null; then
-              echo "::error::Actions secret $secret_name must contain a valid JSON object."
-              exit 1
-            fi
-
             curl -sS --fail \
               --user "$FTP_USER:$FTP_PASSWORD" \
-              -T "$temp_dir/$file" \
+              -T "$src" \
               "$FTP_PROTOCOL://$FTP_HOST/wwwroot/$file"
-            echo "Uploaded /wwwroot/$file from its Actions secret."
+            echo "Uploaded /wwwroot/$file from private config repo."
           done
 
       - name: Verify the deployment
