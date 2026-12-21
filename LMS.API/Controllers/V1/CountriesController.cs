@@ -46,7 +46,6 @@ namespace LMS.API.Controllers.V1
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         [HttpGet(ApiRoutes.Countries.GetAllPagginated)]
-        [RequirePermission(AdminPermission.CountriesRead)]
         [AllowAnonymous]
         [ProducesResponseType(typeof(ApiResponse<PagginatedResult<CountryDto>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
