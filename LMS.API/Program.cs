@@ -109,6 +109,8 @@ namespace LMS.API
                 if (appAssembly != null) builder.Configuration.AddUserSecrets(appAssembly, optional: true);
             }
 
+            
+
             var logFilePath = Path.Combine(logsPath, "log-.txt");
 
             builder.Configuration.AddEnvironmentVariables().AddCommandLine(args);
