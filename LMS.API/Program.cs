@@ -473,7 +473,8 @@ namespace LMS.API
 
             app.MapGet("/", () => Results.Redirect("/swagger/"));
 
-            app.UseIpRateLimiting();
+            app.UseWhen(context => !context.Request.Path.StartsWithSegments("/net-tracker"),
+                subApp => subApp.UseIpRateLimiting());
 
             app.MapControllers();
             app.MapHub<ConversationsHub>("/hubs/conversations");
