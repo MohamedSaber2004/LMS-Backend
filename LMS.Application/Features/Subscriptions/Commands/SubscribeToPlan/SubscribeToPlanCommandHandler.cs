@@ -131,6 +131,17 @@ namespace LMS.Application.Features.Subscriptions.Commands.SubscribeToPlan
                 await _context.CouponUsages.AddAsync(couponUsage, cancellationToken);
             }
 
+            await LMS.Application.Features.Invoices.InvoiceAutoCreator.CreateAsync(
+                _context,
+                learnerId,
+                $"Subscription: {plan.Name} ({plan.DurationDays} days)",
+                quantity: 1m,
+                unitPrice: plan.Price,
+                discountAmount: discountApplied,
+                status: LMS.Domain.Enums.InvoiceStatus.Paid,
+                notes: coupon is not null ? $"Auto-generated from subscription (Coupon: {coupon.Code})" : "Auto-generated from subscription",
+                cancellationToken: cancellationToken);
+
             await _context.SaveChangesAsync(cancellationToken);
 
             // Becoming active must start from a clean session state: sessions opened while unsubscribed bypass the device cap.

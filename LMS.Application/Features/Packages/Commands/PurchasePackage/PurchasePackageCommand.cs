@@ -134,6 +134,15 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 totalPrice: tier.TotalPrice);
 
             await _context.LearnerPackages.AddAsync(package, cancellationToken);
+            await LMS.Application.Features.Invoices.InvoiceAutoCreator.CreateAsync(
+                _context,
+                learnerId,
+                $"Package: {tier.Name} ({tier.TotalHours:0.##}h)",
+                quantity: 1m,
+                unitPrice: tier.TotalPrice,
+                status: LMS.Domain.Enums.InvoiceStatus.Paid,
+                notes: "Auto-generated from package purchase",
+                cancellationToken: cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
             var dto = new LearnerPackageDto

@@ -128,6 +128,15 @@ namespace LMS.Application.Features.Packages.Commands.AssignSessionsToLearner
                 trimmedReason);
 
             await _context.PackageHourAdjustments.AddAsync(adjustment, cancellationToken);
+            await LMS.Application.Features.Invoices.InvoiceAutoCreator.CreateAsync(
+                _context,
+                request.LearnerId,
+                $"{(isRefund ? "Refund" : "Admin Assigned")}: {request.SessionCount} × {(int)request.Duration} min sessions",
+                quantity: request.SessionCount,
+                unitPrice: 0m,
+                status: isRefund ? InvoiceStatus.Refunded : InvoiceStatus.Paid,
+                notes: trimmedReason,
+                cancellationToken: cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
             return Result<AssignSessionsResultDto>.Success(
