@@ -224,6 +224,7 @@ namespace LMS.API.Routes.V1
                 public const string Base = Admin.Base + "/packages";
                 public const string GetAll = "student-subscriptions";
                 public const string StudentSubscriptions = "student-subscriptions";
+                public const string AssignSessions = "assign-sessions";
                 public const string Tiers = "tiers";
                 public const string TierById = "tiers/{id:guid}";
             }

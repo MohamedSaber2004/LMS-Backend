@@ -2,6 +2,7 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Packages.Commands.AssignSessionsToLearner;
 using LMS.Application.Features.Packages.Commands.CreatePackageTier;
 using LMS.Application.Features.Packages.Commands.DeletePackageTier;
 using LMS.Application.Features.Packages.Commands.UpdatePackageTier;
@@ -34,6 +35,22 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetAll([FromQuery] GetAdminPackagesQuery query, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(query, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.
+        /// </summary>
+        [HttpPost(ApiRoutes.Admin.Packages.AssignSessions)]
+        [RequirePermission(AdminPermission.PackagesUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<AssignSessionsResultDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AssignSessions(
+            [FromBody] AssignSessionsToLearnerCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(command, cancellationToken);
             return FromResult(result);
         }
 

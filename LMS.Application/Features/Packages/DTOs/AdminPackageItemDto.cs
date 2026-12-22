@@ -14,6 +14,8 @@ namespace LMS.Application.Features.Packages.DTOs
         public SessionType Type { get; set; }
         public decimal TotalHours { get; set; }
         public decimal RemainingHours { get; set; }
+        public int TotalSessions { get; set; }
+        public int RemainingSessions { get; set; }
         public decimal HourlyRateSnapshot { get; set; }
         public decimal TotalPrice { get; set; }
         public bool IsActive { get; set; }

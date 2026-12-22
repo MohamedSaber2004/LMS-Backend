@@ -92,6 +92,15 @@ namespace LMS.Domain.Entities
             Active();
         }
 
+        public void AddSessions(int sessions)
+        {
+            TotalSessions += sessions;
+            RemainingSessions += sessions;
+            TotalHours = ToHours(TotalSessions);
+            RemainingHours = ToHours(RemainingSessions);
+            Active();
+        }
+
         private static decimal ToHours(int sessions) => sessions * MinutesPerSession / 60m;
     }
 }
