@@ -12,7 +12,6 @@ namespace LMS.Application.Features.Invoices.Commands.UpdateInvoice;
 public class UpdateInvoiceCommand : IRequest<Result<InvoiceDto>>
 {
     public Guid Id { get; set; }
-    public string Currency { get; set; } = "EGP";
     public decimal DiscountAmount { get; set; }
     public decimal TaxAmount { get; set; }
     public InvoiceStatus Status { get; set; }
@@ -27,10 +26,6 @@ public class UpdateInvoiceCommandValidator : AbstractValidator<UpdateInvoiceComm
     {
         RuleFor(x => x.Id)
             .NotEmpty().WithMessage("Invoice Id is required.");
-
-        RuleFor(x => x.Currency)
-            .NotEmpty().WithMessage("Currency is required.")
-            .MaximumLength(10).WithMessage("Currency must not exceed 10 characters.");
 
         RuleFor(x => x.DiscountAmount)
             .GreaterThanOrEqualTo(0).WithMessage("DiscountAmount must be zero or greater.");
@@ -90,7 +85,7 @@ public class UpdateInvoiceCommandHandler : IRequestHandler<UpdateInvoiceCommand,
 
         invoice.Update(
             learnerId: invoice.LearnerId,
-            currency: request.Currency.Trim().ToUpperInvariant(),
+            currency: "USD",
             discountAmount: request.DiscountAmount,
             taxAmount: request.TaxAmount,
             status: request.Status,

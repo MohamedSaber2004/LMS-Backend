@@ -15,7 +15,7 @@ public static class InvoiceAutoCreator
         decimal unitPrice,
         decimal discountAmount = 0m,
         InvoiceStatus status = InvoiceStatus.Paid,
-        string currency = "EGP",
+        string currency = "USD",
         string? notes = null,
         CancellationToken cancellationToken = default)
     {

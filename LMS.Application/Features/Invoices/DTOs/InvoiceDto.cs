@@ -10,7 +10,7 @@ public class InvoiceDto
     public Guid LearnerId { get; set; }
     public string LearnerFullName { get; set; } = string.Empty;
     public string LearnerEmail { get; set; } = string.Empty;
-    public string Currency { get; set; } = "EGP";
+    public string Currency { get; set; } = "USD";
     public decimal SubTotal { get; set; }
     public decimal DiscountAmount { get; set; }
     public decimal TaxAmount { get; set; }
@@ -39,7 +39,7 @@ public class InvoiceSummaryDto
     public string InvoiceNumber { get; set; } = string.Empty;
     public Guid LearnerId { get; set; }
     public string LearnerFullName { get; set; } = string.Empty;
-    public string Currency { get; set; } = "EGP";
+    public string Currency { get; set; } = "USD";
     public decimal TotalAmount { get; set; }
     public InvoiceStatus Status { get; set; }
     public DateTime IssuedAtUtc { get; set; }

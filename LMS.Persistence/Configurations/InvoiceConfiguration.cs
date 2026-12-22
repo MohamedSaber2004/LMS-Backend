@@ -19,7 +19,7 @@ namespace LMS.Persistence.Configurations
             builder.Property(i => i.Currency)
                 .HasMaxLength(10)
                 .IsRequired()
-                .HasDefaultValue("EGP");
+                .HasDefaultValue("USD");
 
             builder.Property(i => i.SubTotal)
                 .HasPrecision(18, 2)

@@ -10,7 +10,7 @@ namespace LMS.Domain.Entities
         public Guid LearnerId { get; private set; }
         public virtual Learner? Learner { get; private set; }
 
-        public string Currency { get; private set; } = "EGP";
+        public string Currency { get; private set; } = "USD";
 
         public decimal SubTotal { get; private set; }
 
@@ -39,7 +39,7 @@ namespace LMS.Domain.Entities
         public static Invoice Create(
             string invoiceNumber,
             Guid learnerId,
-            string currency = "EGP",
+            string currency = "USD",
             decimal discountAmount = 0m,
             decimal taxAmount = 0m,
             InvoiceStatus status = InvoiceStatus.Draft,
@@ -53,7 +53,7 @@ namespace LMS.Domain.Entities
             {
                 InvoiceNumber = invoiceNumber.Trim(),
                 LearnerId = learnerId,
-                Currency = string.IsNullOrWhiteSpace(currency) ? "EGP" : currency.Trim().ToUpperInvariant(),
+                Currency = string.IsNullOrWhiteSpace(currency) ? "USD" : currency.Trim().ToUpperInvariant(),
                 DiscountAmount = Math.Max(0m, discountAmount),
                 TaxAmount = Math.Max(0m, taxAmount),
                 Status = status,
@@ -92,7 +92,7 @@ namespace LMS.Domain.Entities
             string? notes)
         {
             LearnerId = learnerId;
-            Currency = string.IsNullOrWhiteSpace(currency) ? "EGP" : currency.Trim().ToUpperInvariant();
+            Currency = string.IsNullOrWhiteSpace(currency) ? "USD" : currency.Trim().ToUpperInvariant();
             DiscountAmount = Math.Max(0m, discountAmount);
             TaxAmount = Math.Max(0m, taxAmount);
             Status = status;

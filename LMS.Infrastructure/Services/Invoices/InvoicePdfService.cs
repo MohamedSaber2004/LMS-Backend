@@ -300,7 +300,7 @@ namespace LMS.Infrastructure.Services.Invoices
 
         private static string FormatMoney(decimal amount, string currency)
         {
-            var code = string.IsNullOrWhiteSpace(currency) ? "EGP" : currency.Trim().ToUpperInvariant();
+            var code = string.IsNullOrWhiteSpace(currency) ? "USD" : currency.Trim().ToUpperInvariant();
             return $"{amount:N2} {code}";
         }
 
