@@ -17,7 +17,7 @@ namespace LMS.Application.Common.Converters
 
         public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options)
         {
-            IsoDateTimeWriter.Write(writer, DateTimeHelper.FormatUtc(value));
+            IsoDateTimeWriter.Write(writer, DateTimeHelper.Format(value, RequestTimeZoneContext.Current));
         }
     }
 
@@ -44,7 +44,7 @@ namespace LMS.Application.Common.Converters
                 return;
             }
 
-            IsoDateTimeWriter.Write(writer, DateTimeHelper.FormatUtc(value.Value));
+            IsoDateTimeWriter.Write(writer, DateTimeHelper.Format(value.Value, RequestTimeZoneContext.Current));
         }
     }
 
