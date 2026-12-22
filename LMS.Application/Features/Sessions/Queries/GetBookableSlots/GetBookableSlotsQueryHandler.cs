@@ -94,8 +94,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetBookableSlots
                         {
                             AvailabilityInstanceId = instance.Id,
                             Date = instance.Date,
-                            StartsAtUtc = piece.StartsAtUtc,
-                            EndsAtUtc = piece.EndsAtUtc.AddMinutes(durationMinutes)
+                            StartsAtUtc = DateTime.SpecifyKind(piece.StartsAtUtc, DateTimeKind.Utc),
+                            EndsAtUtc = DateTime.SpecifyKind(piece.EndsAtUtc.AddMinutes(durationMinutes), DateTimeKind.Utc)
                         });
                     }
                 }

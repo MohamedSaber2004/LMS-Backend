@@ -161,8 +161,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                 {
                     segments.Add(new TeacherScheduleSegmentDto
                     {
-                        StartsAtUtc = cursor,
-                        EndsAtUtc = start,
+                        StartsAtUtc = DateTime.SpecifyKind(cursor, DateTimeKind.Utc),
+                        EndsAtUtc = DateTime.SpecifyKind(start, DateTimeKind.Utc),
                         IsBooked = false
                     });
                 }
@@ -180,8 +180,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                 {
                     segments.Add(new TeacherScheduleSegmentDto
                     {
-                        StartsAtUtc = start,
-                        EndsAtUtc = end,
+                        StartsAtUtc = DateTime.SpecifyKind(start, DateTimeKind.Utc),
+                        EndsAtUtc = DateTime.SpecifyKind(end, DateTimeKind.Utc),
                         IsBooked = true
                     });
                 }
@@ -196,8 +196,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
             {
                 segments.Add(new TeacherScheduleSegmentDto
                 {
-                    StartsAtUtc = cursor,
-                    EndsAtUtc = windowEndsAtUtc,
+                    StartsAtUtc = DateTime.SpecifyKind(cursor, DateTimeKind.Utc),
+                    EndsAtUtc = DateTime.SpecifyKind(windowEndsAtUtc, DateTimeKind.Utc),
                     IsBooked = false
                 });
             }
