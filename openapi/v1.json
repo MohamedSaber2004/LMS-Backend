@@ -59773,11 +59773,6 @@
             "type": "string",
             "format": "uuid"
           },
-          "packageId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
           "duration": {
             "$ref": "#/components/schemas/AcademicSessionDuration"
           },
@@ -59787,11 +59782,6 @@
           },
           "sessionType": {
             "$ref": "#/components/schemas/SessionType"
-          },
-          "instructorId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
           },
           "reason": {
             "type": "string"

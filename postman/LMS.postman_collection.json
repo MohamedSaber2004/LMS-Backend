@@ -36722,7 +36722,7 @@
             "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+              "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -36770,7 +36770,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -36828,7 +36828,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -36886,7 +36886,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -36944,7 +36944,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37002,7 +37002,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -37055,7 +37055,7 @@
                 "description": "[Admin] Assign a number of 25-minute or 50-minute sessions to a student's wallet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"packageId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"instructorId\": \"00000000-0000-0000-0000-000000000000\",\n  \"reason\": \"string\"\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"duration\": 25,\n  \"sessionCount\": 0,\n  \"sessionType\": 0,\n  \"reason\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
