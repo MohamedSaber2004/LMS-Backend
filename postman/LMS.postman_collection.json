@@ -28991,7 +28991,7 @@
             "description": "[Admin] Create a new invoice for a learner.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+              "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -29038,7 +29038,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29095,7 +29095,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29152,7 +29152,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29209,7 +29209,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29266,7 +29266,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29318,7 +29318,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29375,7 +29375,7 @@
                 "description": "[Admin] Create a new invoice for a learner.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"learnerId\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29785,7 +29785,7 @@
             "description": "[Admin] Update an existing invoice and recalculate its totals.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+              "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -29839,7 +29839,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29903,7 +29903,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -29967,7 +29967,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -30031,7 +30031,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -30095,7 +30095,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -30154,7 +30154,7 @@
                 "description": "[Admin] Update an existing invoice and recalculate its totals.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"currency\": \"string\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000000\",\n  \"discountAmount\": 0,\n  \"taxAmount\": 0,\n  \"status\": 0,\n  \"dueDateUtc\": \"2026-01-01T00:00:00Z\",\n  \"notes\": \"string\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 0,\n      \"unitPrice\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"

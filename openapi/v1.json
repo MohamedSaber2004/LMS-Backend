@@ -63644,7 +63644,6 @@
       "CreateInvoiceCommand": {
         "required": [
           "learnerId",
-          "currency",
           "discountAmount",
           "taxAmount",
           "items"
@@ -63654,9 +63653,6 @@
           "learnerId": {
             "type": "string",
             "format": "uuid"
-          },
-          "currency": {
-            "type": "string"
           },
           "discountAmount": {
             "type": "number",
@@ -75023,7 +75019,6 @@
       "UpdateInvoiceCommand": {
         "required": [
           "id",
-          "currency",
           "discountAmount",
           "taxAmount",
           "items"
@@ -75033,9 +75028,6 @@
           "id": {
             "type": "string",
             "format": "uuid"
-          },
-          "currency": {
-            "type": "string"
           },
           "discountAmount": {
             "type": "number",
