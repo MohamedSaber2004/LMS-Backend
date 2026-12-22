@@ -9,6 +9,7 @@ using LMS.Infrastructure.Services.Attachments;
 using LMS.Infrastructure.Services.Authentication;
 using LMS.Infrastructure.Services.Chat;
 using LMS.Infrastructure.Services.Email;
+using LMS.Infrastructure.Services.Invoices;
 using LMS.Infrastructure.Services.LiveKit;
 using LMS.Infrastructure.Services.Notifications;
 using LMS.Infrastructure.Services.Scheduling;
@@ -50,6 +51,7 @@ namespace LMS.Infrastructure
 
             services.AddScoped<IJwtTokenService, JwtTokenService>();
             services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IInvoicePdfService, InvoicePdfService>();
             services.AddSingleton<IOtpRateLimiter, OtpRateLimiter>();
 
             services.AddScoped<IAvailabilityMaterializationService, AvailabilityMaterializationService>();

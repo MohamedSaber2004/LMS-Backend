@@ -78,6 +78,8 @@ namespace LMS.Application.Common.Interfaces
         DbSet<Banner> Banners { get; }
         DbSet<Coupon> Coupons { get; }
         DbSet<CouponUsage> CouponUsages { get; }
+        DbSet<Invoice> Invoices { get; }
+        DbSet<InvoiceItem> InvoiceItems { get; }
         DbSet<Notification> Notifications { get; }
         DbSet<NotificationRecipient> NotificationRecipients { get; }
         DbSet<UserFcmToken> UserFcmTokens { get; }

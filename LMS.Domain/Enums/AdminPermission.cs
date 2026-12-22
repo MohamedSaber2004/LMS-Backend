@@ -55,6 +55,10 @@ namespace LMS.Domain.Enums
         CountriesDelete = 1304,
 
         FinancesRead = 1401,
+        InvoicesRead = 1402,
+        InvoicesAdd = 1403,
+        InvoicesUpdate = 1404,
+        InvoicesDelete = 1405,
 
         CategoriesRead = 1501,
         CategoriesAdd = 1502,
