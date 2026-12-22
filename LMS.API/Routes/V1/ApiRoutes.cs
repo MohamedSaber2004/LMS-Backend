@@ -305,6 +305,7 @@ namespace LMS.API.Routes.V1
         public static class Teacher
         {
             public const string Base = BaseRoutes.Base + "/teacher";
+            public const string BanPolicy = Teacher.Base + "/ban-policy";
 
             public static class Students
             {
