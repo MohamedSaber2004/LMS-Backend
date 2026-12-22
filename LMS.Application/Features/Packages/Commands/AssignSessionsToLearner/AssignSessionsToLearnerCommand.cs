@@ -12,11 +12,9 @@ namespace LMS.Application.Features.Packages.Commands.AssignSessionsToLearner
     public class AssignSessionsToLearnerCommand : IRequest<Result<AssignSessionsResultDto>>
     {
         public Guid LearnerId { get; set; }
-        public Guid? PackageId { get; set; }
         public AcademicSessionDuration Duration { get; set; }
         public int SessionCount { get; set; }
         public SessionType SessionType { get; set; } = SessionType.OneToOne;
-        public Guid? InstructorId { get; set; }
         public string Reason { get; set; } = string.Empty;
     }
 
@@ -84,31 +82,12 @@ namespace LMS.Application.Features.Packages.Commands.AssignSessionsToLearner
             var unitsToAdd = request.SessionCount * unitsPerSession;
             var trimmedReason = request.Reason.Trim();
 
-            LearnerPackage? package;
-            if (request.PackageId.HasValue)
-            {
-                package = await _context.LearnerPackages
-                    .IgnoreQueryFilters()
-                    .FirstOrDefaultAsync(
-                        p => p.Id == request.PackageId.Value && p.LearnerId == request.LearnerId,
-                        cancellationToken);
-
-                if (package is null)
-                {
-                    return Result<AssignSessionsResultDto>.Failure(
-                        "Package not found for this learner.",
-                        StatusCodes.Status404NotFound);
-                }
-            }
-            else
-            {
-                package = await _context.LearnerPackages
-                    .IgnoreQueryFilters()
-                    .Where(p => p.LearnerId == request.LearnerId && p.Type == request.SessionType)
-                    .OrderByDescending(p => p.IsActive)
-                    .ThenByDescending(p => p.CreatedAt)
-                    .FirstOrDefaultAsync(cancellationToken);
-            }
+            var package = await _context.LearnerPackages
+                .IgnoreQueryFilters()
+                .Where(p => p.LearnerId == request.LearnerId && p.Type == request.SessionType)
+                .OrderByDescending(p => p.IsActive)
+                .ThenByDescending(p => p.CreatedAt)
+                .FirstOrDefaultAsync(cancellationToken);
 
             decimal oldRemainingHours;
             var reactivated = false;
@@ -125,7 +104,7 @@ namespace LMS.Application.Features.Packages.Commands.AssignSessionsToLearner
                     unitsToAdd,
                     request.SessionType,
                     hourlyRateSnapshot: 0m,
-                    instructorId: request.InstructorId,
+                    instructorId: null,
                     totalPrice: 0m);
 
                 await _context.LearnerPackages.AddAsync(package, cancellationToken);
