@@ -115,8 +115,7 @@ namespace LMS.Application
     public static class DependencyInjection
     {
         public static IServiceCollection AddApplication(this IServiceCollection services,IConfiguration configuration)
-        {
-            
+        {   
             services.Configure<SecurityOptions>(configuration.GetSection(SecurityOptions.SectionName));
             services.Configure<SecurityHeadersOptions>(configuration.GetSection("Security:Headers"));
             services.Configure<CorsOptions>(configuration.GetSection("Security:Cors"));
