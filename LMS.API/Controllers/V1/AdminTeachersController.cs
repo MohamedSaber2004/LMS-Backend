@@ -9,6 +9,8 @@ using LMS.Application.Features.InstructorProfile.Commands.UnbanInstructor;
 using LMS.Application.Features.InstructorProfile.DTOs;
 using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById;
 using LMS.Application.Features.InstructorProfile.Queries.GetAdminTeachers;
+using LMS.Application.Features.Onboarding.DTOs;
+using LMS.Application.Features.Onboarding.Queries.GetInstructorReviews;
 using LMS.Application.Features.Wallet.DTOs;
 using LMS.Application.Features.Wallet.Queries.GetAdminTeacherWallet;
 using LMS.Domain.Enums;
@@ -109,6 +111,29 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetTeacherWallet([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetAdminTeacherWalletQuery { InstructorId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// List a teacher's student reviews, newest first.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.Teachers.Reviews)]
+        [RequirePermission(AdminPermission.TeachersRead)]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<InstructorReviewDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetReviews(
+            [FromRoute] Guid id,
+            [FromQuery] int pageNumber = PagginatedResult<InstructorReviewDto>.DefaultPageNumber,
+            [FromQuery] int pageSize = PagginatedResult<InstructorReviewDto>.DefaultPageSize,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new GetInstructorReviewsQuery
+            {
+                InstructorId = id,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+            var result = await Mediator.Send(query, cancellationToken);
             return FromResult(result);
         }
 

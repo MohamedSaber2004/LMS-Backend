@@ -36,5 +36,16 @@ namespace LMS.Application.Features.InstructorProfile.DTOs
         public string? ApplicationReviewNotes { get; set; }
         public string? IntroVideoPath { get; set; }
         public IReadOnlyCollection<string> CertificatePaths { get; set; } = Array.Empty<string>();
+        public IReadOnlyCollection<AdminTeacherReviewDto> Reviews { get; set; } = Array.Empty<AdminTeacherReviewDto>();
+    }
+
+    public class AdminTeacherReviewDto
+    {
+        public Guid Id { get; set; }
+        public int Rating { get; set; }
+        public string? Comment { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string LearnerFirstName { get; set; } = string.Empty;
+        public string? LearnerCountryCode { get; set; }
     }
 }

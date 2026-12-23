@@ -52,6 +52,21 @@ namespace LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById
                 .Select(certificate => certificate.FilePath)
                 .ToArray();
 
+            var reviews = await _context.SessionReviews
+                .AsNoTracking()
+                .Where(r => r.InstructorId == instructor.Id)
+                .OrderByDescending(r => r.CreatedAt)
+                .Select(r => new AdminTeacherReviewDto
+                {
+                    Id = r.Id,
+                    Rating = r.Rating,
+                    Comment = r.Comment,
+                    CreatedAt = r.CreatedAt,
+                    LearnerFirstName = r.Learner.User.FullName,
+                    LearnerCountryCode = r.Learner.User.Country != null ? r.Learner.User.Country.Code : null
+                })
+                .ToArrayAsync(cancellationToken);
+
             var dto = new AdminTeacherDetailsDto
             {
                 InstructorId = instructor.Id,
@@ -85,7 +100,8 @@ namespace LMS.Application.Features.InstructorProfile.Queries.GetAdminTeacherById
                 ApplicationReviewedAtUtc = instructor.Application?.ReviewedAt,
                 ApplicationReviewNotes = instructor.Application?.ReviewNotes,
                 IntroVideoPath = introVideo,
-                CertificatePaths = certificates
+                CertificatePaths = certificates,
+                Reviews = reviews
             };
 
             return Result<AdminTeacherDetailsDto>.Success(

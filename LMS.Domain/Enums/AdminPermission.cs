@@ -55,10 +55,6 @@ namespace LMS.Domain.Enums
         CountriesDelete = 1304,
 
         FinancesRead = 1401,
-        InvoicesRead = 1402,
-        InvoicesAdd = 1403,
-        InvoicesUpdate = 1404,
-        InvoicesDelete = 1405,
 
         CategoriesRead = 1501,
         CategoriesAdd = 1502,
@@ -109,6 +105,11 @@ namespace LMS.Domain.Enums
 
         LandingPageAdd = 2702,
         LandingPageUpdate = 2703,
-        LandingPageDelete = 2704
+        LandingPageDelete = 2704,
+
+        InvoicesRead = 2801,
+        InvoicesAdd = 2802,
+        InvoicesUpdate = 2803,
+        InvoicesDelete = 2804
     }
 }
