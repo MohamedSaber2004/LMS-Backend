@@ -5,6 +5,7 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
+using LMS.Application.Common.Options;
 using LMS.Application.Common.Services;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
@@ -13,6 +14,7 @@ using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 
 namespace LMS.Application.Features.Sessions.Commands.CancelSession
 {
@@ -23,17 +25,20 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
         private readonly ICurrentUserService _currentUserService;
         private readonly IStringLocalizer<Messages> _localizer;
         private readonly IInstructorBanJobScheduler _banJobScheduler;
+        private readonly SchedulingOptions _scheduling;
 
         public CancelSessionCommandHandler(
             ILmsDbContext context,
             ICurrentUserService currentUserService,
             IStringLocalizer<Messages> localizer,
-            IInstructorBanJobScheduler banJobScheduler)
+            IInstructorBanJobScheduler banJobScheduler,
+            IOptions<SchedulingOptions> schedulingOptions)
         {
             _context = context;
             _currentUserService = currentUserService;
             _localizer = localizer;
             _banJobScheduler = banJobScheduler;
+            _scheduling = schedulingOptions.Value;
         }
 
         public async Task<Result<SessionDto>> Handle(
@@ -102,14 +107,24 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
                     throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
                 }
 
+                var isLateCancellation = !SessionsValidation.IsOutsideLock(
+                    session.StartsAtUtc, _scheduling.LearnerLockHours);
+
                 booking.Cancel(actorUserId, request.Reason);
                 session.ReleaseSeat();
-                await RefundSeatAsync(session, booking, cancellationToken);
+
+                if (!isLateCancellation)
+                {
+                    await RefundSeatAsync(session, booking, cancellationToken);
+                }
 
                 if (!session.Bookings.Any(Held))
                 {
                     session.Cancel(actorUserId, request.Reason);
-                    await ReverseHeldEarningsAsync(session, cancellationToken);
+                    if (!isLateCancellation)
+                    {
+                        await ReverseHeldEarningsAsync(session, cancellationToken);
+                    }
                 }
             }
 
