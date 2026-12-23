@@ -64354,7 +64354,8 @@
       },
       "FooterDto": {
         "required": [
-          "id"
+          "id",
+          "hyperLinks"
         ],
         "type": "object",
         "properties": {
@@ -64389,6 +64390,12 @@
           "copyrightText": {
             "type": "string",
             "nullable": true
+          },
+          "hyperLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FooterHyperLinkDto"
+            }
           }
         },
         "additionalProperties": false
@@ -64447,6 +64454,22 @@
           },
           "isVisible": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FooterHyperLinkDto": {
+        "required": [
+          "title",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -75552,6 +75575,13 @@
           },
           "copyrightText": {
             "type": "string",
+            "nullable": true
+          },
+          "hyperLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FooterHyperLinkDto"
+            },
             "nullable": true
           }
         },

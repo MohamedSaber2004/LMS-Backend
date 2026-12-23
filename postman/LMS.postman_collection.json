@@ -73317,7 +73317,7 @@
             "description": "PUT /api/v1/admin/landing-page/footer",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+              "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -73365,7 +73365,7 @@
                 "description": "PUT /api/v1/admin/landing-page/footer",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -73423,7 +73423,7 @@
                 "description": "PUT /api/v1/admin/landing-page/footer",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -73481,7 +73481,7 @@
                 "description": "PUT /api/v1/admin/landing-page/footer",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -73534,7 +73534,7 @@
                 "description": "PUT /api/v1/admin/landing-page/footer",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -73592,7 +73592,7 @@
                 "description": "PUT /api/v1/admin/landing-page/footer",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\"\n}",
+                  "raw": "{\n  \"twitterUrl\": \"string\",\n  \"snapchatUrl\": \"string\",\n  \"tikTokUrl\": \"string\",\n  \"youTubeUrl\": \"string\",\n  \"instagramUrl\": \"string\",\n  \"facebookUrl\": \"string\",\n  \"copyrightText\": \"string\",\n  \"hyperLinks\": [\n    {\n      \"title\": \"string\",\n      \"url\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
