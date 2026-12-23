@@ -13,5 +13,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
         public DateOnly From { get; set; }
 
         public DateOnly To { get; set; }
+
+        public int? DurationMinutes { get; set; }
     }
 }
