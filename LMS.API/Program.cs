@@ -51,7 +51,6 @@ namespace LMS.API
                 TryWriteStartupError(ex);
                 
                 throw;
-
             }
             finally
             {
