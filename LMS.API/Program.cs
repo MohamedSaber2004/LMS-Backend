@@ -101,6 +101,7 @@ namespace LMS.API
             builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true, reloadOnChange: true);
 
+
             JsonLocalizationProvider.Initialize(env.ContentRootPath);
 
             if (env.IsDevelopment() || env.EnvironmentName == "Test")
