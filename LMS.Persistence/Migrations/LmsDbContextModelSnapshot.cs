@@ -1965,7 +1965,7 @@ namespace LMS.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)")
-                        .HasDefaultValue("EGP");
+                        .HasDefaultValue("USD");
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
@@ -2190,6 +2190,12 @@ namespace LMS.Persistence.Migrations
 
                     b.Property<string>("FacebookUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HyperLinks")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValueSql("'[]'");
 
                     b.Property<string>("InstagramUrl")
                         .HasColumnType("nvarchar(max)");

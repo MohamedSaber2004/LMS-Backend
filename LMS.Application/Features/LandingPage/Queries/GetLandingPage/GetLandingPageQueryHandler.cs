@@ -256,7 +256,10 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                     YouTubeUrl = x.YouTubeUrl,
                     InstagramUrl = x.InstagramUrl,
                     FacebookUrl = x.FacebookUrl,
-                    CopyrightText = x.CopyrightText
+                    CopyrightText = x.CopyrightText,
+                    HyperLinks = x.HyperLinks
+                        .Select(l => new FooterHyperLinkDto { Title = l.Title, Url = l.Url })
+                        .ToList()
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 

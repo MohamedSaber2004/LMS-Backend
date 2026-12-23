@@ -102,7 +102,13 @@ namespace LMS.Persistence.Seeding
                     YouTubeUrl = "https://www.youtube.com/@lmsplatform",
                     InstagramUrl = "https://www.instagram.com/lmsplatform",
                     FacebookUrl = "https://www.facebook.com/lmsplatform",
-                    CopyrightText = "© 2026 LMS Platform. All rights reserved."
+                    CopyrightText = "© 2026 LMS Platform. All rights reserved.",
+                    HyperLinks = new List<FooterHyperLink>
+                    {
+                        new() { Title = "About Us", Url = "/about" },
+                        new() { Title = "Privacy Policy", Url = "/privacy-policy" },
+                        new() { Title = "Terms of Service", Url = "/terms" }
+                    }
                 }, cancellationToken);
                 changes++;
             }

@@ -16,6 +16,7 @@ namespace LMS.Application.Features.LandingPage.Commands.UpsertFooter
         public string? InstagramUrl { get; set; }
         public string? FacebookUrl { get; set; }
         public string? CopyrightText { get; set; }
+        public List<FooterHyperLinkDto>? HyperLinks { get; set; }
     }
 
     public class UpsertLandingPageFooterCommandHandler : IRequestHandler<UpsertLandingPageFooterCommand, Result<FooterDto>>
@@ -29,6 +30,11 @@ namespace LMS.Application.Features.LandingPage.Commands.UpsertFooter
 
         public async Task<Result<FooterDto>> Handle(UpsertLandingPageFooterCommand request, CancellationToken cancellationToken)
         {
+            var hyperLinks = request.HyperLinks?
+                .Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title) && !string.IsNullOrWhiteSpace(x.Url))
+                .Select(x => new FooterHyperLink { Title = x.Title.Trim(), Url = x.Url.Trim() })
+                .ToList();
+
             var footer = await _context.LandingPageFooters.FirstOrDefaultAsync(x => x.IsActive, cancellationToken);
             if (footer == null)
             {
@@ -40,7 +46,8 @@ namespace LMS.Application.Features.LandingPage.Commands.UpsertFooter
                     YouTubeUrl = request.YouTubeUrl,
                     InstagramUrl = request.InstagramUrl,
                     FacebookUrl = request.FacebookUrl,
-                    CopyrightText = request.CopyrightText
+                    CopyrightText = request.CopyrightText,
+                    HyperLinks = hyperLinks ?? new List<FooterHyperLink>()
                 };
                 _context.LandingPageFooters.Add(footer);
             }
@@ -53,6 +60,10 @@ namespace LMS.Application.Features.LandingPage.Commands.UpsertFooter
                 footer.InstagramUrl = request.InstagramUrl;
                 footer.FacebookUrl = request.FacebookUrl;
                 footer.CopyrightText = request.CopyrightText;
+                if (hyperLinks != null)
+                {
+                    footer.HyperLinks = hyperLinks;
+                }
             }
 
             await _context.SaveChangesAsync(cancellationToken);
@@ -66,7 +77,10 @@ namespace LMS.Application.Features.LandingPage.Commands.UpsertFooter
                 YouTubeUrl = footer.YouTubeUrl,
                 InstagramUrl = footer.InstagramUrl,
                 FacebookUrl = footer.FacebookUrl,
-                CopyrightText = footer.CopyrightText
+                CopyrightText = footer.CopyrightText,
+                HyperLinks = footer.HyperLinks
+                    .Select(x => new FooterHyperLinkDto { Title = x.Title, Url = x.Url })
+                    .ToList()
             });
         }
     }

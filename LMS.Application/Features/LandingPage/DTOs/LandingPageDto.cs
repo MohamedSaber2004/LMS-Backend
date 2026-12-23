@@ -122,6 +122,12 @@ namespace LMS.Application.Features.LandingPage.DTOs
         public IReadOnlyCollection<InstructorAvailabilitySlotItemDto> AvailabilitySlots { get; set; } = Array.Empty<InstructorAvailabilitySlotItemDto>();
     }
 
+    public class FooterHyperLinkDto
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Url { get; set; } = string.Empty;
+    }
+
     public class FooterDto
     {
         public Guid Id { get; set; }
@@ -132,6 +138,7 @@ namespace LMS.Application.Features.LandingPage.DTOs
         public string? InstagramUrl { get; set; }
         public string? FacebookUrl { get; set; }
         public string? CopyrightText { get; set; }
+        public List<FooterHyperLinkDto> HyperLinks { get; set; } = new();
     }
 
     public class SectionOrderDto
