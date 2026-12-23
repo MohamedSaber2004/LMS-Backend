@@ -57,10 +57,13 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                     _localizer[LocalizationKeys.Sessions.TeacherScheduleRetrieved].Value);
             }
 
+            var nowUtc = DateTime.UtcNow;
+
             var instances = await _context.AvailabilityInstances
                 .AsNoTracking()
                 .Where(instance => instance.InstructorId == request.InstructorId
                     && instance.IsOpen
+                    && instance.EndsAtUtc > nowUtc
                     && instance.Date >= request.From
                     && instance.Date <= request.To)
                 .OrderBy(instance => instance.Date)
@@ -119,8 +122,11 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                             Segments = SplitIntoPieces(
                                 instance.StartsAtUtc,
                                 instance.EndsAtUtc,
-                                sessions)
+                                sessions,
+                                nowUtc,
+                                request.DurationMinutes)
                         })
+                        .Where(window => window.Segments.Count > 0)
                         .ToArray()
                 });
             }
@@ -141,7 +147,9 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
         private IReadOnlyCollection<TeacherScheduleSegmentDto> SplitIntoPieces(
             DateTime windowStartsAtUtc,
             DateTime windowEndsAtUtc,
-            IReadOnlyCollection<BusySession> sessions)
+            IReadOnlyCollection<BusySession> sessions,
+            DateTime nowUtc,
+            int? durationMinutes)
         {
             var bookedBlocks = sessions
                 .Where(session => session.StartsAtUtc < windowEndsAtUtc && session.EndsAtUtc > windowStartsAtUtc)
@@ -153,11 +161,12 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                 .ToList();
 
             var segments = new List<TeacherScheduleSegmentDto>();
-            var cursor = windowStartsAtUtc;
+            var cursor = windowStartsAtUtc > nowUtc ? windowStartsAtUtc : nowUtc;
+            var minDuration = durationMinutes is > 0 ? durationMinutes.Value : 0;
 
             foreach (var (start, end) in bookedBlocks)
             {
-                if (start > cursor)
+                if (start > cursor && (start - cursor).TotalMinutes >= minDuration)
                 {
                     segments.Add(new TeacherScheduleSegmentDto
                     {
@@ -167,32 +176,13 @@ namespace LMS.Application.Features.Sessions.Queries.GetTeacherScheduleSegments
                     });
                 }
 
-                var last = segments.Count > 0 ? segments[segments.Count - 1] : null;
-
-                if (last is not null && last.IsBooked && last.EndsAtUtc >= start)
-                {
-                    if (end > last.EndsAtUtc)
-                    {
-                        last.EndsAtUtc = end;
-                    }
-                }
-                else
-                {
-                    segments.Add(new TeacherScheduleSegmentDto
-                    {
-                        StartsAtUtc = DateTime.SpecifyKind(start, DateTimeKind.Utc),
-                        EndsAtUtc = DateTime.SpecifyKind(end, DateTimeKind.Utc),
-                        IsBooked = true
-                    });
-                }
-
                 if (end > cursor)
                 {
                     cursor = end;
                 }
             }
 
-            if (cursor < windowEndsAtUtc)
+            if (cursor < windowEndsAtUtc && (windowEndsAtUtc - cursor).TotalMinutes >= minDuration)
             {
                 segments.Add(new TeacherScheduleSegmentDto
                 {
