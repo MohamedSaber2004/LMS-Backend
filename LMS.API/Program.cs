@@ -159,6 +159,7 @@ namespace LMS.API
                     options.PayloadSerializerOptions.Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All);
                 });
 
+
             var netTrackerConn = builder.Configuration.GetConnectionString("LMSConnectionString");
             if (string.IsNullOrWhiteSpace(netTrackerConn))
             {
