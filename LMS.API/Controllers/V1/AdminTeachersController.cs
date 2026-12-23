@@ -3,6 +3,7 @@ using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.InstructorProfile.Commands.BanInstructor;
+using LMS.Application.Features.InstructorProfile.Commands.DeleteTeacherReview;
 using LMS.Application.Features.InstructorProfile.Commands.ToggleInstructorStatus;
 using LMS.Application.Features.InstructorProfile.Commands.UnbanInstructor;
 using LMS.Application.Features.InstructorProfile.DTOs;
@@ -108,6 +109,24 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetTeacherWallet([FromRoute] Guid id, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetAdminTeacherWalletQuery { InstructorId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Delete a specific review written for a teacher and recalculate the teacher's rating summary.
+        /// </summary>
+        [HttpDelete(ApiRoutes.Admin.Teachers.DeleteReview)]
+        [RequirePermission(AdminPermission.TeachersUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteReview(
+            [FromRoute] Guid id,
+            [FromRoute] Guid reviewId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new DeleteTeacherReviewCommand { InstructorId = id, ReviewId = reviewId },
+                cancellationToken);
             return FromResult(result);
         }
 

@@ -208,6 +208,7 @@ namespace LMS.API.Routes.V1
                 public const string Ban = "{id:guid}/ban";
                 public const string Unban = "{id:guid}/unban";
                 public const string Wallet = "{id:guid}/wallet";
+                public const string DeleteReview = "{id:guid}/reviews/{reviewId:guid}";
             }
 
             public static class Sessions

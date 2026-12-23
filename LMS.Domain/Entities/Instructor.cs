@@ -147,6 +147,12 @@ namespace LMS.Domain.Entities
             RatingAverage = Math.Round((currentSum + clamped) / TotalReviews, 2);
         }
 
+        public void RecalculateRating(int totalReviews, decimal ratingAverage)
+        {
+            TotalReviews = Math.Max(0, totalReviews);
+            RatingAverage = TotalReviews == 0 ? 0.00m : Math.Round(ratingAverage, 2);
+        }
+
         public void IncrementCompletedSessions()
         {
             CompletedSessionsCount++;
