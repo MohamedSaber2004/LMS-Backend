@@ -1,7 +1,6 @@
 using LMS.API.Services;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 
@@ -15,7 +14,7 @@ namespace LMS.API.Middlewares
 
         private const string UserCacheKeyPrefix = "request-timezone:user:";
         private static readonly TimeSpan CacheDuration = TimeSpan.FromMinutes(5);
-        private static readonly string[] IgnoredPathPrefixes = { "/swagger", "/net-tracker", "/files", "/health" };
+        private static readonly string[] IgnoredPathPrefixes = { "/swagger", "/net-tracker", "/files" };
 
         private static readonly Lazy<TimeZoneInfo> FallbackZone = new(() =>
             TimezoneHelper.TryResolve(DefaultTimeZoneId, out var zone) && zone is not null
@@ -41,22 +40,13 @@ namespace LMS.API.Middlewares
             ILmsDbContext dbContext,
             ICurrentUserService currentUserService)
         {
-            if (HttpMethods.IsOptions(context.Request.Method) || ShouldSkip(context.Request.Path))
+            if (ShouldSkip(context.Request.Path))
             {
                 await _next(context);
                 return;
             }
 
-            var zone = RequestTimeZoneContext.Resolve(context.Request);
-            if (zone is null)
-            {
-                context.Response.StatusCode = StatusCodes.Status400BadRequest;
-                await context.Response.WriteAsJsonAsync(new
-                {
-                    message = $"A valid IANA time zone is required in the '{RequestHeaderName}' header (or '{ResponseHeaderName}')."
-                });
-                return;
-            }
+            var zone = await ResolveZoneAsync(context, dbContext, currentUserService);
 
             RequestTimeZoneContext.Current = zone;
             context.Response.Headers[ResponseHeaderName] = zone.Id;
