@@ -244,24 +244,27 @@ namespace LMS.Application.Features.LandingPage.Queries.GetLandingPage
                 })
                 .ToListAsync(cancellationToken);
 
-            var footer = await _context.LandingPageFooters
+            var footerEntity = await _context.LandingPageFooters
                 .AsNoTracking()
                 .Where(x => x.IsActive)
-                .Select(x => new FooterDto
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var footer = footerEntity is null
+                ? null
+                : new FooterDto
                 {
-                    Id = x.Id,
-                    TwitterUrl = x.TwitterUrl,
-                    SnapchatUrl = x.SnapchatUrl,
-                    TikTokUrl = x.TikTokUrl,
-                    YouTubeUrl = x.YouTubeUrl,
-                    InstagramUrl = x.InstagramUrl,
-                    FacebookUrl = x.FacebookUrl,
-                    CopyrightText = x.CopyrightText,
-                    HyperLinks = x.HyperLinks
+                    Id = footerEntity.Id,
+                    TwitterUrl = footerEntity.TwitterUrl,
+                    SnapchatUrl = footerEntity.SnapchatUrl,
+                    TikTokUrl = footerEntity.TikTokUrl,
+                    YouTubeUrl = footerEntity.YouTubeUrl,
+                    InstagramUrl = footerEntity.InstagramUrl,
+                    FacebookUrl = footerEntity.FacebookUrl,
+                    CopyrightText = footerEntity.CopyrightText,
+                    HyperLinks = (footerEntity.HyperLinks ?? new())
                         .Select(l => new FooterHyperLinkDto { Title = l.Title, Url = l.Url })
                         .ToList()
-                })
-                .FirstOrDefaultAsync(cancellationToken);
+                };
 
             var sectionOrders = await _context.LandingPageSectionOrders
                 .AsNoTracking()
