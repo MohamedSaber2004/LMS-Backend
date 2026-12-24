@@ -173,6 +173,7 @@ namespace LMS.Infrastructure.Services.Notifications
 
             if (jsonPath is not null)
             {
+                _logger.LogInformation("Firebase credential loaded from: {JsonPath}", jsonPath);
                 return CredentialFactory.FromFile<ServiceAccountCredential>(jsonPath)
                     .ToGoogleCredential();
             }
