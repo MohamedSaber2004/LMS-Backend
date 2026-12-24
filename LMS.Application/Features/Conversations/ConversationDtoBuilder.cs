@@ -55,6 +55,7 @@ namespace LMS.Application.Features.Conversations
                 .ToListAsync(cancellationToken);
 
             var participants = await context.ConversationParticipants.AsNoTracking()
+                .IgnoreQueryFilters()
                 .Where(participant => ids.Contains(participant.ConversationId))
                 .Select(participant => new ParticipantSummary
                 {
