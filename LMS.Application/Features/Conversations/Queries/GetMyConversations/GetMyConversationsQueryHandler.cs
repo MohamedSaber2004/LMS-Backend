@@ -49,7 +49,8 @@ namespace LMS.Application.Features.Conversations.Queries.GetMyConversations
                 : Math.Min(request.PageSize, PagginatedResult<ConversationDto>.MaxPageSize);
 
             var query = _context.ConversationParticipants.AsNoTracking()
-                .Where(participant => participant.UserId == userId)
+                .Where(participant => participant.UserId == userId
+                    && participant.Conversation.Participants.Any(other => other.UserId != userId))
                 .Select(participant => new
                 {
                     participant.ConversationId,
