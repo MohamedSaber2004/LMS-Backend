@@ -258,7 +258,10 @@ namespace LMS.Infrastructure.Services.Notifications
                 {
                     ChannelId = string.IsNullOrWhiteSpace(android.ChannelId) ? null : android.ChannelId,
                     Icon = string.IsNullOrWhiteSpace(android.Icon) ? null : android.Icon,
-                    Sound = string.IsNullOrWhiteSpace(android.Sound) ? null : android.Sound
+                    Sound = string.IsNullOrWhiteSpace(android.Sound) ? null : android.Sound,
+                    Priority = NotificationPriority.HIGH,
+                    DefaultSound = true,
+                    DefaultVibrateTimings = true
                 }
             };
         }
@@ -268,11 +271,15 @@ namespace LMS.Infrastructure.Services.Notifications
             var ios = _settings.Ios;
             return new ApnsConfig
             {
+                Headers = new Dictionary<string, string>
+                {
+                    ["apns-priority"] = "10",
+                    ["apns-push-type"] = "alert"
+                },
                 Aps = new Aps
                 {
                     Sound = string.IsNullOrWhiteSpace(ios.Sound) ? null : ios.Sound,
                     Badge = ios.Badge,
-                    ContentAvailable = ios.ContentAvailable,
                     MutableContent = ios.MutableContent
                 }
             };
