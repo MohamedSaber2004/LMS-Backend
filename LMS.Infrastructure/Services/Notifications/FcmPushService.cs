@@ -41,6 +41,10 @@ namespace LMS.Infrastructure.Services.Notifications
         {
             if (!_settings.Enabled || userIds.Count == 0)
             {
+                _logger.LogInformation(
+                    "FCM send skipped (Enabled={Enabled}, UserCount={UserCount})",
+                    _settings.Enabled,
+                    userIds.Count);
                 return;
             }
 
@@ -59,6 +63,9 @@ namespace LMS.Infrastructure.Services.Notifications
 
             if (tokens.Count == 0)
             {
+                _logger.LogWarning(
+                    "FCM send skipped: no active tokens found for {UserCount} user(s)",
+                    userIds.Count);
                 return;
             }
 
@@ -81,6 +88,11 @@ namespace LMS.Infrastructure.Services.Notifications
                 };
 
                 var response = await messaging.SendEachForMulticastAsync(message, cancellationToken);
+                _logger.LogInformation(
+                    "FCM batch sent: Success={SuccessCount}, Failure={FailureCount}, BatchSize={BatchSize}",
+                    response.SuccessCount,
+                    response.FailureCount,
+                    batch.Length);
 
                 if (response.FailureCount <= 0)
                 {
