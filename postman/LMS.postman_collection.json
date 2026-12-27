@@ -22931,6 +22931,346 @@
       ]
     },
     {
+      "name": "Admin: General Policies",
+      "description": "",
+      "item": [
+        {
+          "name": "PUT /api/v1/admin/general-policies",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "general-policies"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "PUT /api/v1/admin/general-policies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "PUT /api/v1/admin/general-policies",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "PUT /api/v1/admin/general-policies",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "PUT /api/v1/admin/general-policies",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "PUT /api/v1/admin/general-policies",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/admin/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "PUT /api/v1/admin/general-policies",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Admin: Help Center",
       "description": "",
       "item": [
@@ -43857,7 +44197,7 @@
             "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -43905,7 +44245,7 @@
                 "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -43963,7 +44303,7 @@
                 "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44021,7 +44361,7 @@
                 "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44079,7 +44419,7 @@
                 "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44137,7 +44477,7 @@
                 "description": "Replace the whole terms and conditions document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44197,7 +44537,7 @@
             "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -44245,7 +44585,7 @@
                 "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44303,7 +44643,7 @@
                 "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44361,7 +44701,7 @@
                 "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44419,7 +44759,7 @@
                 "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44477,7 +44817,7 @@
                 "description": "Replace the whole privacy policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44537,7 +44877,7 @@
             "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -44585,7 +44925,7 @@
                 "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44643,7 +44983,7 @@
                 "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44701,7 +45041,7 @@
                 "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44759,7 +45099,7 @@
                 "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -44817,7 +45157,7 @@
                 "description": "Replace the whole refund policy document: the title and the ordered sections.\r\nSections are returned in the order sent, and the update timestamp feeds the app's\r\n\"last updated\" label. Creates the document if none has been saved yet.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"type\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"type\": 1,\n  \"audience\": 1,\n  \"title\": \"string\",\n  \"sections\": [\n    {\n      \"title\": \"string\",\n      \"body\": \"string\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -74584,6 +74924,262 @@
       ]
     },
     {
+      "name": "General Policies (Public)",
+      "description": "",
+      "item": [
+        {
+          "name": "GET /api/v1/general-policies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/general-policies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "general-policies"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "GET /api/v1/general-policies",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/general-policies",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/general-policies",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/general-policies",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/general-policies",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/general-policies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "general-policies"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/general-policies",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Help Center (Public)",
       "description": "",
       "item": [
@@ -98121,11 +98717,11 @@
       ]
     },
     {
-      "name": "Policies (Public)",
+      "name": "Policies (Dashboard)",
       "description": "",
       "item": [
         {
-          "name": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+          "name": "GET /api/v1/policies/terms",
           "request": {
             "method": "GET",
             "header": [
@@ -98154,7 +98750,7 @@
               "query": [],
               "variable": []
             },
-            "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+            "description": "GET /api/v1/policies/terms",
             "body": null
           },
           "response": [
@@ -98188,7 +98784,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/terms",
                 "body": null
               },
               "status": "OK",
@@ -98200,6 +98796,94 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/terms",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/terms",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98232,7 +98916,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/terms",
                 "body": null
               },
               "status": "Not Found",
@@ -98276,7 +98960,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/terms",
                 "body": null
               },
               "status": "Validation failed",
@@ -98288,50 +98972,6 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "401 Unauthorized - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/terms",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "terms"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
-                "body": null
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98364,7 +99004,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published terms and conditions with every section in the order the admin wrote\r\nthem. No sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/terms",
                 "body": null
               },
               "status": "Server error",
@@ -98381,7 +99021,7 @@
           ]
         },
         {
-          "name": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+          "name": "GET /api/v1/policies/privacy",
           "request": {
             "method": "GET",
             "header": [
@@ -98410,7 +99050,7 @@
               "query": [],
               "variable": []
             },
-            "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+            "description": "GET /api/v1/policies/privacy",
             "body": null
           },
           "response": [
@@ -98444,7 +99084,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/privacy",
                 "body": null
               },
               "status": "OK",
@@ -98456,6 +99096,94 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/privacy",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/privacy",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98488,7 +99216,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/privacy",
                 "body": null
               },
               "status": "Not Found",
@@ -98532,7 +99260,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/privacy",
                 "body": null
               },
               "status": "Validation failed",
@@ -98544,50 +99272,6 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "401 Unauthorized - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "privacy"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
-                "body": null
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98620,7 +99304,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published privacy policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/privacy",
                 "body": null
               },
               "status": "Server error",
@@ -98637,7 +99321,7 @@
           ]
         },
         {
-          "name": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+          "name": "GET /api/v1/policies/refund",
           "request": {
             "method": "GET",
             "header": [
@@ -98666,7 +99350,7 @@
               "query": [],
               "variable": []
             },
-            "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+            "description": "GET /api/v1/policies/refund",
             "body": null
           },
           "response": [
@@ -98700,7 +99384,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/refund",
                 "body": null
               },
               "status": "OK",
@@ -98712,6 +99396,94 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/refund",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/refund",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98744,7 +99516,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/refund",
                 "body": null
               },
               "status": "Not Found",
@@ -98788,7 +99560,7 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/refund",
                 "body": null
               },
               "status": "Validation failed",
@@ -98800,50 +99572,6 @@
                 }
               ],
               "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "401 Unauthorized - application/json",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/refund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "refund"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
-                "body": null
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
               "_postman_previewlanguage": "json"
             },
             {
@@ -98876,7 +99604,928 @@
                   "query": [],
                   "variable": []
                 },
-                "description": "Get the published refund policy with every section in the order the admin wrote them.\r\nNo sign-in is required. Answers 404 while no content has been saved yet.",
+                "description": "GET /api/v1/policies/refund",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/policies/instructor/terms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "instructor",
+                "terms"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "GET /api/v1/policies/instructor/terms",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "terms"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/terms",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/policies/instructor/privacy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "instructor",
+                "privacy"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "GET /api/v1/policies/instructor/privacy",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "privacy"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/privacy",
+                "body": null
+              },
+              "status": "Server error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"An unexpected error occurred.\\\", \\\"data\\\": null, \\\"statusCode\\\": 500 }\"",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/policies/instructor/refund",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "En",
+                "description": "Response language En."
+              },
+              {
+                "key": "X-TimeZone-Id",
+                "value": "Africa/Cairo",
+                "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                "instructor",
+                "refund"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "GET /api/v1/policies/instructor/refund",
+            "body": null
+          },
+          "response": [
+            {
+              "name": "200 OK - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
+                "body": null
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": true, \\\"message\\\": null, \\\"data\\\": {}, \\\"statusCode\\\": 200 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "401 Unauthorized - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
+                "body": null
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"Authentication is required.\\\", \\\"data\\\": null, \\\"statusCode\\\": 401 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
+                "body": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
+                "body": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "400 Validation failed - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
+                "body": null
+              },
+              "status": "Validation failed",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"{ \\\"success\\\": false, \\\"message\\\": \\\"The submitted data is invalid.\\\", \\\"data\\\": null, \\\"statusCode\\\": 400 }\"",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "500 Server error - application/json",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "En",
+                    "description": "Response language En."
+                  },
+                  {
+                    "key": "X-TimeZone-Id",
+                    "value": "Africa/Cairo",
+                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "policies",
+                    "instructor",
+                    "refund"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "description": "GET /api/v1/policies/instructor/refund",
                 "body": null
               },
               "status": "Server error",
