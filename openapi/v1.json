@@ -72509,6 +72509,15 @@
             "type": "integer",
             "format": "int32"
           },
+          "remainingSeats": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "isSoldOut": {
+            "type": "boolean",
+            "readOnly": true
+          },
           "cancelledAt": {
             "type": "string",
             "format": "date-time",
