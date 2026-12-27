@@ -62423,6 +62423,34 @@
         "type": "integer",
         "format": "int32"
       },
+      "AttendanceSummaryDto": {
+        "required": [
+          "totalBooked",
+          "attendedCount",
+          "lateCount",
+          "absentCount"
+        ],
+        "type": "object",
+        "properties": {
+          "totalBooked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attendedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lateCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "absentCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "AuthResponseDto": {
         "required": [
           "userId",
@@ -73490,6 +73518,9 @@
           },
           "live": {
             "$ref": "#/components/schemas/LiveSessionInfoDto"
+          },
+          "attendanceSummary": {
+            "$ref": "#/components/schemas/AttendanceSummaryDto"
           },
           "students": {
             "type": "array",
