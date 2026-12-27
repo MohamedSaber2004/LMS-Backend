@@ -72560,6 +72560,27 @@
         "type": "integer",
         "format": "int32"
       },
+      "PackageCatalogInstructorDto": {
+        "required": [
+          "instructorId",
+          "fullName"
+        ],
+        "type": "object",
+        "properties": {
+          "instructorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "profileImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PackageCatalogItemDto": {
         "required": [
           "id",
@@ -72570,7 +72591,8 @@
           "pricePerHour",
           "totalPrice",
           "description",
-          "assignedInstructorsCount"
+          "assignedInstructorsCount",
+          "instructors"
         ],
         "type": "object",
         "properties": {
@@ -72610,6 +72632,12 @@
           "assignedInstructorsCount": {
             "type": "integer",
             "format": "int32"
+          },
+          "instructors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackageCatalogInstructorDto"
+            }
           }
         },
         "additionalProperties": false
