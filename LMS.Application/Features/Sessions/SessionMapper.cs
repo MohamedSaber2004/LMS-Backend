@@ -51,6 +51,15 @@ namespace LMS.Application.Features.Sessions
                 StartedAtUtc = session.LiveRoom.StartedAtUtc,
                 EndedAtUtc = session.LiveRoom.EndedAtUtc
             },
+            AttendanceSummary = session.Attendances != null && session.Attendances.Count > 0
+                ? new AttendanceSummaryDto
+                {
+                    TotalBooked = session.Bookings.Count(b => b.Status == BookingStatus.Confirmed),
+                    AttendedCount = session.Attendances.Count(a => a.Status == AttendanceStatus.Present),
+                    LateCount = session.Attendances.Count(a => a.Status == AttendanceStatus.Late),
+                    AbsentCount = session.Attendances.Count(a => a.Status == AttendanceStatus.Absent)
+                }
+                : null,
             Students = students
         };
 

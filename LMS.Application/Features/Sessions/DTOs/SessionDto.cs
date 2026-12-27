@@ -56,7 +56,18 @@ namespace LMS.Application.Features.Sessions.DTOs
         public LiveSessionInfoDto? Live { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public AttendanceSummaryDto? AttendanceSummary { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public IReadOnlyCollection<SessionParticipantDto>? Students { get; set; }
+    }
+
+    public class AttendanceSummaryDto
+    {
+        public int TotalBooked { get; set; }
+        public int AttendedCount { get; set; }
+        public int LateCount { get; set; }
+        public int AbsentCount { get; set; }
     }
 
     public class LiveSessionInfoDto
