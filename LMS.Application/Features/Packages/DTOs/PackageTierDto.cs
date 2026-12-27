@@ -14,5 +14,15 @@ namespace LMS.Application.Features.Packages.DTOs
         public decimal TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
         public int AssignedInstructorsCount { get; set; }
+        public List<Guid> InstructorIds { get; set; } = new();
+        public List<PackageTierInstructorDto> Instructors { get; set; } = new();
+    }
+
+    public class PackageTierInstructorDto
+    {
+        public Guid InstructorId { get; set; }
+        public string FullName { get; set; } = string.Empty;
+        public string? Email { get; set; }
+        public string? ProfileImageUrl { get; set; }
     }
 }

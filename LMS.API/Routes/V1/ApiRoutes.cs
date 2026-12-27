@@ -229,6 +229,8 @@ namespace LMS.API.Routes.V1
                 public const string AssignSessions = "assign-sessions";
                 public const string Tiers = "tiers";
                 public const string TierById = "tiers/{id:guid}";
+                public const string TierInstructors = "tiers/{id:guid}/instructors";
+                public const string TierInstructorById = "tiers/{id:guid}/instructors/{instructorId:guid}";
             }
 
             public static class Finances

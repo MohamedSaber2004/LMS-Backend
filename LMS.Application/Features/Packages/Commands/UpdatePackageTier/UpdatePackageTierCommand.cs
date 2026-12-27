@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
+using LMS.API.Services;
 using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
@@ -23,6 +24,7 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
         public decimal PricePerHour { get; set; }
         public decimal? TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
+        public List<Guid>? InstructorIds { get; set; }
     }
 
     public class UpdatePackageTierCommandValidator : AbstractValidator<UpdatePackageTierCommand>
@@ -96,13 +98,16 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
     public class UpdatePackageTierCommandHandler : IRequestHandler<UpdatePackageTierCommand, Result<PackageTierDto>>
     {
         private readonly ILmsDbContext _context;
+        private readonly ICurrentUserService _currentUserService;
         private readonly IStringLocalizer<Messages> _localizer;
 
         public UpdatePackageTierCommandHandler(
             ILmsDbContext context,
+            ICurrentUserService currentUserService,
             IStringLocalizer<Messages> localizer)
         {
             _context = context;
+            _currentUserService = currentUserService;
             _localizer = localizer;
         }
 
@@ -122,9 +127,67 @@ namespace LMS.Application.Features.Packages.Commands.UpdatePackageTier
                 request.PricePerHour,
                 request.TotalPrice);
 
+            if (request.InstructorIds is not null)
+            {
+                var requestedIds = request.InstructorIds
+                    .Where(id => id != Guid.Empty)
+                    .Distinct()
+                    .ToList();
+
+                if (requestedIds.Count > 0)
+                {
+                    var existingInstructorIds = await _context.Instructors
+                        .AsNoTracking()
+                        .Where(i => requestedIds.Contains(i.Id))
+                        .Select(i => i.Id)
+                        .ToListAsync(cancellationToken);
+
+                    var missingIds = requestedIds.Except(existingInstructorIds).ToList();
+                    if (missingIds.Count > 0)
+                    {
+                        throw new NotFoundException(nameof(Instructor), missingIds[0]);
+                    }
+                }
+
+                var currentAssignments = await _context.PackageTierInstructors
+                    .Where(pti => pti.PackageTierId == tier.Id)
+                    .ToListAsync(cancellationToken);
+
+                var userId = _currentUserService.UserId.ToString();
+                var requestedSet = requestedIds.ToHashSet();
+                var currentSet = currentAssignments.Select(pti => pti.InstructorId).ToHashSet();
+
+                foreach (var assignment in currentAssignments.Where(a => !requestedSet.Contains(a.InstructorId)))
+                {
+                    assignment.MarkAsDeleted(userId);
+                }
+
+                foreach (var instructorId in requestedIds.Where(id => !currentSet.Contains(id)))
+                {
+                    await _context.PackageTierInstructors.AddAsync(
+                        PackageTierInstructor.Create(tier.Id, instructorId),
+                        cancellationToken);
+                }
+            }
+
             await _context.SaveChangesAsync(cancellationToken);
 
+            var instructors = await _context.PackageTierInstructors
+                .AsNoTracking()
+                .Where(pti => pti.PackageTierId == tier.Id)
+                .Select(pti => new PackageTierInstructorDto
+                {
+                    InstructorId = pti.InstructorId,
+                    FullName = pti.Instructor.User != null ? pti.Instructor.User.FullName : string.Empty,
+                    Email = pti.Instructor.User != null ? pti.Instructor.User.Email : null,
+                    ProfileImageUrl = pti.Instructor.User != null ? pti.Instructor.User.ProfilePictureUrl : null
+                })
+                .ToListAsync(cancellationToken);
+
             var dto = PackageTierMapper.ToDto(tier);
+            dto.Instructors = instructors;
+            dto.InstructorIds = instructors.Select(i => i.InstructorId).ToList();
+            dto.AssignedInstructorsCount = instructors.Count;
 
             return Result<PackageTierDto>.Success(
                 dto,

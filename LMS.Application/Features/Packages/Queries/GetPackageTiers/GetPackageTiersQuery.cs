@@ -35,17 +35,35 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageTiers
                 .ToListAsync(cancellationToken);
 
             var tierIds = tiers.Select(t => t.Id).ToList();
-            var instructorCounts = await _context.PackageTierInstructors
+            var assignedInstructors = await _context.PackageTierInstructors
                 .AsNoTracking()
                 .Where(pti => tierIds.Contains(pti.PackageTierId))
-                .GroupBy(pti => pti.PackageTierId)
-                .Select(g => new { TierId = g.Key, Count = g.Count() })
-                .ToDictionaryAsync(x => x.TierId, x => x.Count, cancellationToken);
+                .Select(pti => new
+                {
+                    pti.PackageTierId,
+                    Instructor = new PackageTierInstructorDto
+                    {
+                        InstructorId = pti.InstructorId,
+                        FullName = pti.Instructor.User != null ? pti.Instructor.User.FullName : string.Empty,
+                        Email = pti.Instructor.User != null ? pti.Instructor.User.Email : null,
+                        ProfileImageUrl = pti.Instructor.User != null ? pti.Instructor.User.ProfilePictureUrl : null
+                    }
+                })
+                .ToListAsync(cancellationToken);
+
+            var instructorsByTier = assignedInstructors
+                .GroupBy(x => x.PackageTierId)
+                .ToDictionary(g => g.Key, g => g.Select(x => x.Instructor).ToList());
 
             var items = tiers.Select(t =>
             {
                 var dto = PackageTierMapper.ToDto(t);
-                dto.AssignedInstructorsCount = instructorCounts.TryGetValue(t.Id, out var count) ? count : 0;
+                if (instructorsByTier.TryGetValue(t.Id, out var list))
+                {
+                    dto.Instructors = list;
+                    dto.InstructorIds = list.Select(i => i.InstructorId).ToList();
+                    dto.AssignedInstructorsCount = list.Count;
+                }
                 return dto;
             }).ToList();
 

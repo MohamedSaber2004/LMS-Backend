@@ -2,12 +2,16 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Packages.Commands.AddPackageTierInstructor;
+using LMS.Application.Features.Packages.Commands.AssignPackageTierInstructors;
 using LMS.Application.Features.Packages.Commands.AssignSessionsToLearner;
 using LMS.Application.Features.Packages.Commands.CreatePackageTier;
 using LMS.Application.Features.Packages.Commands.DeletePackageTier;
+using LMS.Application.Features.Packages.Commands.RemovePackageTierInstructor;
 using LMS.Application.Features.Packages.Commands.UpdatePackageTier;
 using LMS.Application.Features.Packages.DTOs;
 using LMS.Application.Features.Packages.Queries.GetAdminPackages;
+using LMS.Application.Features.Packages.Queries.GetPackageTierInstructors;
 using LMS.Application.Features.Packages.Queries.GetPackageTiers;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -111,6 +115,75 @@ namespace LMS.API.Controllers.V1
             CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new DeletePackageTierCommand { TierId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Admin] List instructors assigned to a subscription plan tier.
+        /// </summary>
+        [HttpGet(ApiRoutes.Admin.Packages.TierInstructors)]
+        [RequirePermission(AdminPermission.PackageTiersRead)]
+        [ProducesResponseType(typeof(ApiResponse<IReadOnlyCollection<PackageTierInstructorDto>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetTierInstructors(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new GetPackageTierInstructorsQuery { TierId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Admin] Replace the list of instructors assigned to a subscription plan tier.
+        /// </summary>
+        [HttpPut(ApiRoutes.Admin.Packages.TierInstructors)]
+        [RequirePermission(AdminPermission.PackageTiersUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<PackageTierDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AssignTierInstructors(
+            [FromRoute] Guid id,
+            [FromBody] AssignPackageTierInstructorsCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.TierId = id;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Admin] Assign a single instructor to a subscription plan tier.
+        /// </summary>
+        [HttpPost(ApiRoutes.Admin.Packages.TierInstructors)]
+        [RequirePermission(AdminPermission.PackageTiersUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<PackageTierInstructorDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AddTierInstructor(
+            [FromRoute] Guid id,
+            [FromBody] AddPackageTierInstructorCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.TierId = id;
+            var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Admin] Unassign a single instructor from a subscription plan tier.
+        /// </summary>
+        [HttpDelete(ApiRoutes.Admin.Packages.TierInstructorById)]
+        [RequirePermission(AdminPermission.PackageTiersUpdate)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> RemoveTierInstructor(
+            [FromRoute] Guid id,
+            [FromRoute] Guid instructorId,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(
+                new RemovePackageTierInstructorCommand { TierId = id, InstructorId = instructorId },
+                cancellationToken);
             return FromResult(result);
         }
     }
