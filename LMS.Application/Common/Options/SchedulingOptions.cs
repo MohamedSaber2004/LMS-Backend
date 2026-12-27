@@ -43,8 +43,8 @@ namespace LMS.Application.Common.Options
 
         public double GroupCreateMinLeadHours { get; set; } = 12;
 
-        public int GroupSessionMinParticipants { get; set; } = 2;
+        public int GroupSessionMinParticipants { get; set; } = 3;
 
-        public int GroupSessionSeatCapacity { get; set; } = 5;
+        public int GroupSessionSeatCapacity { get; set; } = 4;
     }
 }
