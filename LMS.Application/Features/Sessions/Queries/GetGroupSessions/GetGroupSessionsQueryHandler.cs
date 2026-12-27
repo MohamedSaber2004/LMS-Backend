@@ -53,8 +53,7 @@ namespace LMS.Application.Features.Sessions.Queries.GetGroupSessions
                 .Include(session => session.Bookings)
                 .Where(session => session.Type == SessionType.Group
                     && session.Status == SessionStatus.Confirmed
-                    && session.StartsAtUtc > joinClosesAt
-                    && session.SeatsBooked < session.SeatCapacity);
+                    && session.StartsAtUtc > joinClosesAt);
 
             if (request.InstructorId.HasValue)
             {

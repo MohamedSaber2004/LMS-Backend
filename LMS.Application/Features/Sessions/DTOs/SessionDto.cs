@@ -37,6 +37,10 @@ namespace LMS.Application.Features.Sessions.DTOs
 
         public int SeatsBooked { get; set; }
 
+        public int RemainingSeats => Math.Max(0, SeatCapacity - SeatsBooked);
+
+        public bool IsSoldOut => Type == SessionType.Group && SeatsBooked >= SeatCapacity;
+
         public DateTime? CancelledAt { get; set; }
 
         public string? CancelReason { get; set; }
