@@ -16,6 +16,10 @@ namespace LMS.Persistence.Configurations
                 .HasConversion<int>()
                 .IsRequired();
 
+            builder.Property(policy => policy.Audience)
+                .HasConversion<int>()
+                .IsRequired();
+
             builder.Property(policy => policy.Title)
                 .HasMaxLength(200)
                 .IsRequired();
@@ -38,7 +42,7 @@ namespace LMS.Persistence.Configurations
             builder.Property(policy => policy.Version)
                 .IsRowVersion();
 
-            builder.HasIndex(policy => policy.Type)
+            builder.HasIndex(policy => new { policy.Type, policy.Audience })
                 .IsUnique()
                 .HasFilter("[IsDeleted] = 0");
 

@@ -1449,6 +1449,52 @@ namespace LMS.Persistence.Migrations
                     b.ToTable("CourseExpertCertificates", (string)null);
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.GeneralPolicy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GeneralPolicies", (string)null);
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.HelpArticle", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3785,6 +3831,9 @@ namespace LMS.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Audience")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -3825,7 +3874,7 @@ namespace LMS.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Type")
+                    b.HasIndex("Type", "Audience")
                         .IsUnique()
                         .HasFilter("[IsDeleted] = 0");
 
@@ -5598,6 +5647,39 @@ namespace LMS.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Expert");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.GeneralPolicy", b =>
+                {
+                    b.OwnsMany("LMS.Domain.Entities.PolicySection", "Sections", b1 =>
+                        {
+                            b1.Property<Guid>("GeneralPolicyId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Body")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Title")
+                                .IsRequired()
+                                .HasMaxLength(200)
+                                .HasColumnType("nvarchar(200)");
+
+                            b1.HasKey("GeneralPolicyId", "Id");
+
+                            b1.ToTable("GeneralPolicies");
+
+                            b1.ToJson("Sections");
+
+                            b1.WithOwner()
+                                .HasForeignKey("GeneralPolicyId");
+                        });
+
+                    b.Navigation("Sections");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.HelpArticle", b =>

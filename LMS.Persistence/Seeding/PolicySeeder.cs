@@ -24,7 +24,7 @@ namespace LMS.Persistence.Seeding
                     continue;
                 }
 
-                var policy = Policy.Create(seed.Type, seed.Title, seed.Sections.Select(section =>
+                var policy = Policy.Create(seed.Type, PolicyAudience.Learner, seed.Title, seed.Sections.Select(section =>
                     new PolicySection(section.Title, section.Body)));
 
                 await context.Policies.AddAsync(policy, cancellationToken);

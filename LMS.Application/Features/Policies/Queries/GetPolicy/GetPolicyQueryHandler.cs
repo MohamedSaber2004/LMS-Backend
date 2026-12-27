@@ -29,7 +29,7 @@ namespace LMS.Application.Features.Policies.Queries.GetPolicy
         {
             var policy = await _context.Policies
                 .AsNoTracking()
-                .FirstOrDefaultAsync(item => item.Type == request.Type, cancellationToken)
+                .FirstOrDefaultAsync(item => item.Type == request.Type && item.Audience == request.Audience, cancellationToken)
                 ?? throw new NotFoundException(
                     LocalizationKeys.Policies.NotFound,
                     _localizer[PoliciesValidation.DisplayNameKey(request.Type)].Value);

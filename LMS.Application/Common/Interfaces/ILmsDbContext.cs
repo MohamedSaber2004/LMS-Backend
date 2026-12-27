@@ -60,6 +60,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<LearnerDevice> LearnerDevices { get; }
         DbSet<LearnerDevicePolicy> LearnerDevicePolicies { get; }
         DbSet<Policy> Policies { get; }
+        DbSet<GeneralPolicy> GeneralPolicies { get; }
         DbSet<AboutUs> AboutUs { get; }
         DbSet<Article> Articles { get; }
         DbSet<ArticleCategory> ArticleCategories { get; }

@@ -8,5 +8,6 @@ namespace LMS.Application.Features.Policies.Queries.GetPolicy
     public class GetPolicyQuery : IRequest<Result<PolicyDto>>
     {
         public PolicyType Type { get; set; }
+        public PolicyAudience Audience { get; set; } = PolicyAudience.Learner;
     }
 }

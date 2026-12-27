@@ -16,6 +16,8 @@ namespace LMS.Application.Features.Policies.Commands.Admin.UpdatePolicy
     {
         public PolicyType Type { get; set; }
 
+        public PolicyAudience Audience { get; set; } = PolicyAudience.Learner;
+
         public string Title { get; set; } = string.Empty;
 
         public IReadOnlyList<PolicySectionInput> Sections { get; set; } = Array.Empty<PolicySectionInput>();

@@ -28,7 +28,7 @@ namespace LMS.Application.Features.Policies.Commands.Admin.UpdatePolicy
             CancellationToken cancellationToken)
         {
             var policy = await _context.Policies
-                .FirstOrDefaultAsync(item => item.Type == request.Type, cancellationToken);
+                .FirstOrDefaultAsync(item => item.Type == request.Type && item.Audience == request.Audience, cancellationToken);
 
             var sections = request.Sections
                 .Select(section => new PolicySection(section.Title.Trim(), section.Body.Trim()))
@@ -36,7 +36,7 @@ namespace LMS.Application.Features.Policies.Commands.Admin.UpdatePolicy
 
             if (policy is null)
             {
-                policy = Policy.Create(request.Type, request.Title.Trim(), sections);
+                policy = Policy.Create(request.Type, request.Audience, request.Title.Trim(), sections);
                 await _context.Policies.AddAsync(policy, cancellationToken);
             }
             else
