@@ -41,12 +41,21 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
             }
 
             var tierIds = tiers.Select(t => t.Id).ToList();
-            var instructorCounts = await _context.PackageTierInstructors
+            var instructorsByTier = await _context.PackageTierInstructors
                 .AsNoTracking()
                 .Where(pti => tierIds.Contains(pti.PackageTierId))
+                .Select(pti => new
+                {
+                    pti.PackageTierId,
+                    Instructor = new PackageCatalogInstructorDto
+                    {
+                        InstructorId = pti.InstructorId,
+                        FullName = pti.Instructor.User != null ? pti.Instructor.User.FullName : string.Empty,
+                        ProfileImageUrl = pti.Instructor.User != null ? pti.Instructor.User.ProfilePictureUrl : null
+                    }
+                })
                 .GroupBy(pti => pti.PackageTierId)
-                .Select(g => new { TierId = g.Key, Count = g.Count() })
-                .ToDictionaryAsync(x => x.TierId, x => x.Count, cancellationToken);
+                .ToDictionaryAsync(g => g.Key, g => g.Select(x => x.Instructor).ToList(), cancellationToken);
 
             var packages = tiers
                 .Select(t => new PackageCatalogItemDto
@@ -60,7 +69,8 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
                     PricePerHour = t.PricePerHour,
                     TotalPrice = t.TotalPrice,
                     Description = t.Description,
-                    AssignedInstructorsCount = instructorCounts.TryGetValue(t.Id, out var count) ? count : 0
+                    AssignedInstructorsCount = instructorsByTier.TryGetValue(t.Id, out var list) ? list.Count : 0,
+                    Instructors = instructorsByTier.TryGetValue(t.Id, out var instructors) ? instructors : new List<PackageCatalogInstructorDto>()
                 })
                 .ToList();
 
