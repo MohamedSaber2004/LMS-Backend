@@ -70739,7 +70739,8 @@
           "totalHalfSessions",
           "pricePerHour",
           "totalPrice",
-          "description"
+          "description",
+          "assignedInstructorsCount"
         ],
         "type": "object",
         "properties": {
@@ -70775,6 +70776,10 @@
           },
           "description": {
             "type": "string"
+          },
+          "assignedInstructorsCount": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -70853,7 +70858,8 @@
           "totalHalfSessions",
           "pricePerHour",
           "totalPrice",
-          "description"
+          "description",
+          "assignedInstructorsCount"
         ],
         "type": "object",
         "properties": {
@@ -70889,6 +70895,10 @@
           },
           "description": {
             "type": "string"
+          },
+          "assignedInstructorsCount": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
