@@ -34,7 +34,20 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageTiers
                 .OrderBy(t => t.TotalHours)
                 .ToListAsync(cancellationToken);
 
-            var items = tiers.Select(PackageTierMapper.ToDto).ToList();
+            var tierIds = tiers.Select(t => t.Id).ToList();
+            var instructorCounts = await _context.PackageTierInstructors
+                .AsNoTracking()
+                .Where(pti => tierIds.Contains(pti.PackageTierId))
+                .GroupBy(pti => pti.PackageTierId)
+                .Select(g => new { TierId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.TierId, x => x.Count, cancellationToken);
+
+            var items = tiers.Select(t =>
+            {
+                var dto = PackageTierMapper.ToDto(t);
+                dto.AssignedInstructorsCount = instructorCounts.TryGetValue(t.Id, out var count) ? count : 0;
+                return dto;
+            }).ToList();
 
             return Result<IReadOnlyCollection<PackageTierDto>>.Success(
                 items,

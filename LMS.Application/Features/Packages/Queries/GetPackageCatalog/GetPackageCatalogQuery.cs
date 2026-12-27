@@ -40,6 +40,14 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
                 throw new NotFoundException(LocalizationKeys.Packages.TiersUnavailable);
             }
 
+            var tierIds = tiers.Select(t => t.Id).ToList();
+            var instructorCounts = await _context.PackageTierInstructors
+                .AsNoTracking()
+                .Where(pti => tierIds.Contains(pti.PackageTierId))
+                .GroupBy(pti => pti.PackageTierId)
+                .Select(g => new { TierId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.TierId, x => x.Count, cancellationToken);
+
             var packages = tiers
                 .Select(t => new PackageCatalogItemDto
                 {
@@ -51,7 +59,8 @@ namespace LMS.Application.Features.Packages.Queries.GetPackageCatalog
                     TotalHalfSessions = t.TotalHalfSessions,
                     PricePerHour = t.PricePerHour,
                     TotalPrice = t.TotalPrice,
-                    Description = t.Description
+                    Description = t.Description,
+                    AssignedInstructorsCount = instructorCounts.TryGetValue(t.Id, out var count) ? count : 0
                 })
                 .ToList();
 

@@ -40,6 +40,9 @@ namespace LMS.Persistence.Configurations
             builder.Property(lp => lp.InstructorId)
                 .IsRequired(false);
 
+            builder.Property(lp => lp.PackageTierId)
+                .IsRequired(false);
+
             builder.Property(lp => lp.IsActive)
                 .IsRequired()
                 .HasDefaultValue(true);
@@ -52,6 +55,7 @@ namespace LMS.Persistence.Configurations
 
             builder.HasIndex(lp => lp.LearnerId);
             builder.HasIndex(lp => lp.InstructorId);
+            builder.HasIndex(lp => lp.PackageTierId);
             builder.HasIndex(lp => new { lp.LearnerId, lp.IsActive });
             builder.HasIndex(lp => lp.IsDeleted);
 
@@ -64,6 +68,12 @@ namespace LMS.Persistence.Configurations
                 .WithMany(i => i.LearnerPackages)
                 .HasForeignKey(lp => lp.InstructorId)
                 .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false);
+
+            builder.HasOne(lp => lp.PackageTier)
+                .WithMany()
+                .HasForeignKey(lp => lp.PackageTierId)
+                .OnDelete(DeleteBehavior.SetNull)
                 .IsRequired(false);
 
             builder.HasQueryFilter(lp => !lp.IsDeleted);

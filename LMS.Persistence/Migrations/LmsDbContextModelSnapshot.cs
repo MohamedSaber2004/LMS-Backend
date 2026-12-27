@@ -2739,6 +2739,9 @@ namespace LMS.Persistence.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<Guid?>("PackageTierId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal>("RemainingHours")
                         .HasPrecision(6, 2)
                         .HasColumnType("decimal(6,2)");
@@ -2780,6 +2783,8 @@ namespace LMS.Persistence.Migrations
                     b.HasIndex("IsDeleted");
 
                     b.HasIndex("LearnerId");
+
+                    b.HasIndex("PackageTierId");
 
                     b.HasIndex("LearnerId", "IsActive");
 
@@ -3717,6 +3722,61 @@ namespace LMS.Persistence.Migrations
                     b.HasIndex("Type", "TotalHours");
 
                     b.ToTable("PackageTiers", (string)null);
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.PackageTierInstructor", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("InstructorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("PackageTierId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstructorId");
+
+                    b.HasIndex("IsDeleted");
+
+                    b.HasIndex("PackageTierId", "InstructorId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("PackageTierInstructors", (string)null);
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.Policy", b =>
@@ -5652,9 +5712,16 @@ namespace LMS.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("LMS.Domain.Entities.PackageTier", "PackageTier")
+                        .WithMany()
+                        .HasForeignKey("PackageTierId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Instructor");
 
                     b.Navigation("Learner");
+
+                    b.Navigation("PackageTier");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.LearnerReview", b =>
@@ -5864,6 +5931,25 @@ namespace LMS.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Package");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.PackageTierInstructor", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.Instructor", "Instructor")
+                        .WithMany("PackageTierInstructors")
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LMS.Domain.Entities.PackageTier", "PackageTier")
+                        .WithMany("TierInstructors")
+                        .HasForeignKey("PackageTierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Instructor");
+
+                    b.Navigation("PackageTier");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.Policy", b =>
@@ -6322,6 +6408,8 @@ namespace LMS.Persistence.Migrations
 
                     b.Navigation("LearnerPackages");
 
+                    b.Navigation("PackageTierInstructors");
+
                     b.Navigation("Reviews");
 
                     b.Navigation("Sessions");
@@ -6359,6 +6447,11 @@ namespace LMS.Persistence.Migrations
             modelBuilder.Entity("LMS.Domain.Entities.OnboardingQuestion", b =>
                 {
                     b.Navigation("Options");
+                });
+
+            modelBuilder.Entity("LMS.Domain.Entities.PackageTier", b =>
+                {
+                    b.Navigation("TierInstructors");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.QuizAttempt", b =>

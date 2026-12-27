@@ -55,6 +55,7 @@ namespace LMS.Domain.Entities
         public virtual TeacherWallet? Wallet { get; private set; }
 
         public virtual ICollection<LearnerPackage> LearnerPackages { get; private set; } = new List<LearnerPackage>();
+        public virtual ICollection<PackageTierInstructor> PackageTierInstructors { get; private set; } = new List<PackageTierInstructor>();
         public virtual ICollection<SessionReview> Reviews { get; private set; } = new List<SessionReview>();
 
         public virtual ICollection<InstructorCertificate> Certificates { get; private set; } = new List<InstructorCertificate>();

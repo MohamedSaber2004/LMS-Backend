@@ -71,6 +71,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
             var isTrial = request.Type == SessionType.OneToOne
                 && await SessionsValidation.HasFreeTrialAsync(_context, learnerId, cancellationToken);
             decimal sessionPrice = 0m;
+            decimal effectiveHourlyRate = instructor.HourlyRate;
             LearnerPackage? package = null;
 
             if (!isTrial)
@@ -87,7 +88,22 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                     .FirstOrDefaultAsync(cancellationToken)
                     ?? throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
 
-                sessionPrice = instructor.HourlyRate * requiredHours;
+                if (package.PackageTierId.HasValue)
+                {
+                    var isAssignedToTier = await _context.PackageTierInstructors
+                        .AsNoTracking()
+                        .AnyAsync(pti => pti.PackageTierId == package.PackageTierId.Value
+                            && pti.InstructorId == request.InstructorId, cancellationToken);
+
+                    if (!isAssignedToTier)
+                    {
+                        throw new BadRequestException("The selected instructor is not assigned to your active package.");
+                    }
+
+                    effectiveHourlyRate = package.HourlyRateSnapshot;
+                }
+
+                sessionPrice = effectiveHourlyRate * requiredHours;
                 package.DeductSessions(requiredSessions);
             }
 
@@ -105,7 +121,7 @@ namespace LMS.Application.Features.Sessions.Commands.CreateBooking
                 seatCapacity: seatCapacity,
                 durationMinutes: durationMinutes,
                 isTrial: isTrial,
-                hourlyRateSnapshot: instructor.HourlyRate,
+                hourlyRateSnapshot: effectiveHourlyRate,
                 commissionRateSnapshot: instructor.CommissionRate);
 
             var booking = SessionBooking.Create(session.Id, learnerId);

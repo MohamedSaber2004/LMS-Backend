@@ -11,6 +11,9 @@ namespace LMS.Domain.Entities
         public Guid? InstructorId { get; private set; }
         public virtual Instructor? Instructor { get; private set; }
 
+        public Guid? PackageTierId { get; private set; }
+        public virtual PackageTier? PackageTier { get; private set; }
+
         public string PackageName { get; private set; } = null!;
         public SessionType Type { get; private set; }
         public decimal TotalHours { get; private set; }
@@ -29,7 +32,8 @@ namespace LMS.Domain.Entities
             SessionType type,
             decimal hourlyRateSnapshot = 0m,
             Guid? instructorId = null,
-            decimal? totalPrice = null)
+            decimal? totalPrice = null,
+            Guid? packageTierId = null)
         {
             var totalSessions = (int)Math.Round(totalHours * 60m / MinutesPerSession);
 
@@ -37,6 +41,7 @@ namespace LMS.Domain.Entities
             {
                 LearnerId = learnerId,
                 InstructorId = instructorId,
+                PackageTierId = packageTierId,
                 PackageName = packageName,
                 Type = type,
                 TotalHours = totalHours,
@@ -55,7 +60,8 @@ namespace LMS.Domain.Entities
             SessionType type,
             decimal hourlyRateSnapshot = 0m,
             Guid? instructorId = null,
-            decimal? totalPrice = null)
+            decimal? totalPrice = null,
+            Guid? packageTierId = null)
         {
             var totalHours = ToHours(totalSessions);
 
@@ -63,6 +69,7 @@ namespace LMS.Domain.Entities
             {
                 LearnerId = learnerId,
                 InstructorId = instructorId,
+                PackageTierId = packageTierId,
                 PackageName = packageName,
                 Type = type,
                 TotalHours = totalHours,

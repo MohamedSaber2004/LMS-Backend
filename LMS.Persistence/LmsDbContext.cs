@@ -50,6 +50,7 @@ namespace LMS.Persistence
         public DbSet<LiveRoomChatMessage> LiveRoomChatMessages { get; set; }
         public DbSet<LearnerPackage> LearnerPackages { get; set; }
         public DbSet<PackageTier> PackageTiers { get; set; }
+        public DbSet<PackageTierInstructor> PackageTierInstructors { get; set; }
         public DbSet<PackageHourAdjustment> PackageHourAdjustments { get; set; }
         public DbSet<TeacherWallet> TeacherWallets { get; set; }
         public DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; set; }

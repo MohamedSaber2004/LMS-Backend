@@ -71,10 +71,6 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
             }
 
             var requiredSessions = session.Credits;
-            var grossAmount = session.Price > 0
-                ? session.Price
-                : session.HourlyRateSnapshot * SessionsValidation.ResolveSessionHours(session.DurationMinutes);
-
             var package = await _context.LearnerPackages
                 .Where(lp => lp.LearnerId == learnerId
                     && lp.IsActive
@@ -83,6 +79,26 @@ namespace LMS.Application.Features.Sessions.Commands.JoinGroupSession
                 .OrderBy(lp => lp.CreatedAt)
                 .FirstOrDefaultAsync(cancellationToken)
                 ?? throw new BadRequestException(LocalizationKeys.Sessions.InsufficientPackageHours);
+
+            var requiredHours = SessionsValidation.ResolveSessionHours(session.DurationMinutes);
+            var grossAmount = session.Price > 0
+                ? session.Price
+                : session.HourlyRateSnapshot * requiredHours;
+
+            if (package.PackageTierId.HasValue)
+            {
+                var isAssignedToTier = await _context.PackageTierInstructors
+                    .AsNoTracking()
+                    .AnyAsync(pti => pti.PackageTierId == package.PackageTierId.Value
+                        && pti.InstructorId == session.InstructorId, cancellationToken);
+
+                if (!isAssignedToTier)
+                {
+                    throw new BadRequestException("The selected instructor is not assigned to your active group package.");
+                }
+
+                grossAmount = package.HourlyRateSnapshot * requiredHours;
+            }
 
             package.DeductSessions(requiredSessions);
 

@@ -13,6 +13,7 @@ namespace LMS.Application.Features.Packages.DTOs
         public decimal PricePerHour { get; set; }
         public decimal TotalPrice { get; set; }
         public string Description { get; set; } = string.Empty;
+        public int AssignedInstructorsCount { get; set; }
     }
 }
 

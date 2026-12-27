@@ -14,6 +14,8 @@ namespace LMS.Domain.Entities
         public decimal TotalPrice { get; private set; }
         public string Description { get; private set; } = null!;
 
+        public virtual ICollection<PackageTierInstructor> TierInstructors { get; private set; } = new List<PackageTierInstructor>();
+
         public static PackageTier Create(
             string name,
             decimal totalHours,

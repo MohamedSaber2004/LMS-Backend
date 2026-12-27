@@ -131,7 +131,8 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 tier.Type,
                 tier.PricePerHour,
                 instructorId: null,
-                totalPrice: tier.TotalPrice);
+                totalPrice: tier.TotalPrice,
+                packageTierId: tier.Id);
 
             await _context.LearnerPackages.AddAsync(package, cancellationToken);
             await LMS.Application.Features.Invoices.InvoiceAutoCreator.CreateAsync(

@@ -41,6 +41,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<LiveRoomChatMessage> LiveRoomChatMessages { get; }
         DbSet<LearnerPackage> LearnerPackages { get; }
         DbSet<PackageTier> PackageTiers { get; }
+        DbSet<PackageTierInstructor> PackageTierInstructors { get; }
         DbSet<PackageHourAdjustment> PackageHourAdjustments { get; }
         DbSet<TeacherWallet> TeacherWallets { get; }
         DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; }

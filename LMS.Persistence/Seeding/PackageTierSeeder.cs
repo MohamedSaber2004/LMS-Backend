@@ -23,6 +23,54 @@ namespace LMS.Persistence.Seeding
             }
 
             await context.SaveChangesAsync();
+            await SeedPackageTierInstructorsAsync(context);
+        }
+
+        private static async Task SeedPackageTierInstructorsAsync(LmsDbContext context)
+        {
+            var tiers = await context.PackageTiers
+                .AsNoTracking()
+                .Select(t => t.Id)
+                .ToListAsync();
+
+            var instructors = await context.Instructors
+                .AsNoTracking()
+                .Select(i => i.Id)
+                .ToListAsync();
+
+            if (tiers.Count == 0 || instructors.Count == 0)
+            {
+                return;
+            }
+
+            var existingPairs = await context.PackageTierInstructors
+                .IgnoreQueryFilters()
+                .Select(pti => new { pti.PackageTierId, pti.InstructorId })
+                .ToListAsync();
+
+            var existingSet = existingPairs
+                .Select(p => (p.PackageTierId, p.InstructorId))
+                .ToHashSet();
+
+            var newLinks = new List<PackageTierInstructor>();
+            foreach (var tierId in tiers)
+            {
+                foreach (var instructorId in instructors)
+                {
+                    if (existingSet.Contains((tierId, instructorId)))
+                    {
+                        continue;
+                    }
+
+                    newLinks.Add(PackageTierInstructor.Create(tierId, instructorId));
+                }
+            }
+
+            if (newLinks.Count > 0)
+            {
+                await context.PackageTierInstructors.AddRangeAsync(newLinks);
+                await context.SaveChangesAsync();
+            }
         }
 
         private static IReadOnlyList<PackageTier> GetTiers() => new List<PackageTier>
