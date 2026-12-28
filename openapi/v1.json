@@ -52406,25 +52406,6 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Validation failed",
             "content": {
@@ -52578,25 +52559,6 @@
           },
           "403": {
             "description": "Forbidden",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
             "headers": {
               "timezoneid": {
                 "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
@@ -52784,25 +52746,6 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Validation failed",
             "content": {
@@ -52956,25 +52899,6 @@
           },
           "403": {
             "description": "Forbidden",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
             "headers": {
               "timezoneid": {
                 "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
@@ -53162,25 +53086,6 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Validation failed",
             "content": {
@@ -53334,25 +53239,6 @@
           },
           "403": {
             "description": "Forbidden",
-            "headers": {
-              "timezoneid": {
-                "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",
-                "schema": {
-                  "type": "string",
-                  "default": "Africa/Cairo"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StringApiResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
             "headers": {
               "timezoneid": {
                 "description": "IANA time zone id used to render every DateTime in this response body as local time without an offset.",

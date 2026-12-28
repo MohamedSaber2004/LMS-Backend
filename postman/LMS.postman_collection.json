@@ -98887,50 +98887,6 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/terms",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "terms"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/terms",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
               "name": "400 Validation failed - application/json",
               "originalRequest": {
                 "method": "GET",
@@ -99177,50 +99133,6 @@
               },
               "status": "Forbidden",
               "code": 403,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/privacy",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "privacy"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/privacy",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
               "header": [
                 {
                   "key": "Content-Type",
@@ -99487,50 +99399,6 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/refund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "refund"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/refund",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
               "name": "400 Validation failed - application/json",
               "originalRequest": {
                 "method": "GET",
@@ -99781,51 +99649,6 @@
               },
               "status": "Forbidden",
               "code": 403,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/instructor/terms",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "instructor",
-                    "terms"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/instructor/terms",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
               "header": [
                 {
                   "key": "Content-Type",
@@ -100098,51 +99921,6 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/instructor/privacy",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "instructor",
-                    "privacy"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/instructor/privacy",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
               "name": "400 Validation failed - application/json",
               "originalRequest": {
                 "method": "GET",
@@ -100395,51 +100173,6 @@
               },
               "status": "Forbidden",
               "code": 403,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "",
-              "_postman_previewlanguage": "json"
-            },
-            {
-              "name": "404 Not Found",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept-Language",
-                    "value": "En",
-                    "description": "Response language En."
-                  },
-                  {
-                    "key": "X-TimeZone-Id",
-                    "value": "Africa/Cairo",
-                    "description": "Optional IANA time zone id for the datetimes in the response and for zone-less datetimes in the request body. Can also be sent as the timezoneid header or the timeZoneId query string. Defaults to the authenticated user's country time zone, or Africa/Cairo for anonymous calls."
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/policies/instructor/refund",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "policies",
-                    "instructor",
-                    "refund"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "description": "GET /api/v1/policies/instructor/refund",
-                "body": null
-              },
-              "status": "Not Found",
-              "code": 404,
               "header": [
                 {
                   "key": "Content-Type",
