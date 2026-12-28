@@ -2,8 +2,11 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Packages.Commands.DisableAutoRenew;
+using LMS.Application.Features.Packages.Commands.EnableAutoRenew;
 using LMS.Application.Features.Packages.Commands.PurchasePackage;
 using LMS.Application.Features.Packages.DTOs;
+using LMS.Application.Features.Packages.Queries.GetCreditTransactions;
 using LMS.Application.Features.Packages.Queries.GetMyPackages;
 using LMS.Application.Features.Packages.Queries.GetPackageCatalog;
 using LMS.Application.Features.Packages.Queries.GetLearnerWallet;
@@ -74,6 +77,59 @@ namespace LMS.API.Controllers.V1
         public async Task<IActionResult> GetMyBalances([FromQuery] Guid? instructorId, CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(new GetMyPackagesQuery { InstructorId = instructorId }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] Enable auto-renew for one of the student's non-expired packages.
+        /// </summary>
+        [HttpPost(ApiRoutes.Learner.Packages.EnableAutoRenew)]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<PackageAutoRenewStatusDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> EnableAutoRenew([FromRoute] Guid packageId, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new EnableAutoRenewCommand { PackageId = packageId }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] Disable auto-renew for one of the student's packages.
+        /// </summary>
+        [HttpPost(ApiRoutes.Learner.Packages.DisableAutoRenew)]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<PackageAutoRenewStatusDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DisableAutoRenew([FromRoute] Guid packageId, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new DisableAutoRenewCommand { PackageId = packageId }, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// [Student] View paginated package credit transaction history for the current student.
+        /// </summary>
+        [HttpGet(ApiRoutes.Learner.Packages.Transactions)]
+        [Authorize]
+        [RoleAuthorize(UserType.Learner)]
+        [ProducesResponseType(typeof(ApiResponse<PagginatedResult<PackageCreditTransactionDto>>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCreditTransactions(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 20,
+            [FromQuery] Guid? packageId = null,
+            [FromQuery] CreditTransactionType? type = null,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await Mediator.Send(new GetCreditTransactionsQuery
+            {
+                Page = page,
+                PageSize = pageSize,
+                PackageId = packageId,
+                Type = type
+            }, cancellationToken);
             return FromResult(result);
         }
     }

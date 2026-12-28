@@ -3,6 +3,7 @@ using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.Commands.RateSession;
+using LMS.Application.Features.Sessions.Queries.GetBookingQuote;
 using LMS.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -34,6 +35,21 @@ namespace LMS.API.Controllers.V1
         {
             command.SessionId = id;
             var result = await Mediator.Send(command, cancellationToken);
+            return FromResult(result);
+        }
+
+        /// <summary>
+        /// Preview the cost, credit usage, selected package, and bookability for a proposed session booking.
+        /// </summary>
+        [HttpPost("booking-quote")]
+        [ProducesResponseType(typeof(ApiResponse<BookingQuoteDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetBookingQuote(
+            [FromBody] GetBookingQuoteQuery query,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(query, cancellationToken);
             return FromResult(result);
         }
     }

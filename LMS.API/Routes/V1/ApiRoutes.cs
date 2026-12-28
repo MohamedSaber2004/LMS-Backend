@@ -149,12 +149,16 @@ namespace LMS.API.Routes.V1
                 public const string Subscribe = "subscribe";
                 public const string MyBalances = "my-balances";
                 public const string Wallet = "wallet";
+                public const string EnableAutoRenew = "{packageId:guid}/auto-renew/enable";
+                public const string DisableAutoRenew = "{packageId:guid}/auto-renew/disable";
+                public const string Transactions = "transactions";
             }
 
             public static class Sessions
             {
                 public const string Base = Learner.Base + "/sessions";
                 public const string Rate = "{id:guid}/rate";
+                public const string BookingQuote = "booking-quote";
             }
 
             public static class Subscriptions
