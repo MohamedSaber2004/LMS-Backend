@@ -19,7 +19,7 @@ namespace LMS.API.Controllers.V1
     public class PoliciesController : BaseController
     {
         [HttpGet(ApiRoutes.Policies.Terms)]
-        [RoleAuthorize(UserType.Learner)]
+        [RoleAuthorize(UserType.Learner, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -33,7 +33,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpGet(ApiRoutes.Policies.Privacy)]
-        [RoleAuthorize(UserType.Learner)]
+        [RoleAuthorize(UserType.Learner, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -47,7 +47,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpGet(ApiRoutes.Policies.Refund)]
-        [RoleAuthorize(UserType.Learner)]
+        [RoleAuthorize(UserType.Learner, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -61,7 +61,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpGet("instructor/" + ApiRoutes.Policies.Terms)]
-        [RoleAuthorize(UserType.Instructor)]
+        [RoleAuthorize(UserType.Instructor, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -75,7 +75,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpGet("instructor/" + ApiRoutes.Policies.Privacy)]
-        [RoleAuthorize(UserType.Instructor)]
+        [RoleAuthorize(UserType.Instructor, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
@@ -89,7 +89,7 @@ namespace LMS.API.Controllers.V1
         }
 
         [HttpGet("instructor/" + ApiRoutes.Policies.Refund)]
-        [RoleAuthorize(UserType.Instructor)]
+        [RoleAuthorize(UserType.Instructor, UserType.Admin, UserType.SubAdmin)]
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
