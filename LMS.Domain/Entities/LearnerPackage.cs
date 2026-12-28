@@ -22,8 +22,16 @@ namespace LMS.Domain.Entities
         public int RemainingSessions { get; private set; }
         public decimal HourlyRateSnapshot { get; private set; }
         public decimal TotalPrice { get; private set; }
+        public DateTime ExpiresAtUtc { get; private set; }
+        public bool IsExpired { get; private set; }
+
+        public bool AutoRenewEnabled { get; private set; }
+        public DateTime? NextRenewalAtUtc { get; private set; }
+        public decimal? NextRenewalAmountSnapshot { get; private set; }
+        public DateTime? AutoRenewCancelledAtUtc { get; private set; }
 
         private const int MinutesPerSession = 30;
+        public const int DefaultValidityDays = 30;
 
         public static LearnerPackage Create(
             Guid learnerId,
@@ -49,7 +57,10 @@ namespace LMS.Domain.Entities
                 TotalSessions = totalSessions,
                 RemainingSessions = totalSessions,
                 HourlyRateSnapshot = hourlyRateSnapshot,
-                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot
+                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot,
+                ExpiresAtUtc = DateTime.UtcNow.AddDays(DefaultValidityDays),
+                IsExpired = false,
+                AutoRenewEnabled = false
             };
         }
 
@@ -77,7 +88,10 @@ namespace LMS.Domain.Entities
                 TotalSessions = totalSessions,
                 RemainingSessions = totalSessions,
                 HourlyRateSnapshot = hourlyRateSnapshot,
-                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot
+                TotalPrice = totalPrice ?? totalHours * hourlyRateSnapshot,
+                ExpiresAtUtc = DateTime.UtcNow.AddDays(DefaultValidityDays),
+                IsExpired = false,
+                AutoRenewEnabled = false
             };
         }
 
@@ -106,6 +120,32 @@ namespace LMS.Domain.Entities
             TotalHours = ToHours(TotalSessions);
             RemainingHours = ToHours(RemainingSessions);
             Active();
+        }
+
+        public bool IsUsableAt(DateTime nowUtc)
+            => IsActive && !IsExpired && ExpiresAtUtc > nowUtc && RemainingSessions > 0;
+
+        public void EnableAutoRenew(decimal renewalAmount)
+        {
+            AutoRenewEnabled = true;
+            NextRenewalAtUtc = ExpiresAtUtc;
+            NextRenewalAmountSnapshot = renewalAmount;
+            AutoRenewCancelledAtUtc = null;
+        }
+
+        public void DisableAutoRenew()
+        {
+            AutoRenewEnabled = false;
+            NextRenewalAtUtc = null;
+            AutoRenewCancelledAtUtc = DateTime.UtcNow;
+        }
+
+        public void MarkExpired()
+        {
+            IsExpired = true;
+            RemainingSessions = 0;
+            RemainingHours = 0m;
+            Deactive();
         }
 
         private static decimal ToHours(int sessions) => sessions * MinutesPerSession / 60m;

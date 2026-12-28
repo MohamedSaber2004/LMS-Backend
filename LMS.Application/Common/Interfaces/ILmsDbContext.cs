@@ -43,6 +43,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<PackageTier> PackageTiers { get; }
         DbSet<PackageTierInstructor> PackageTierInstructors { get; }
         DbSet<PackageHourAdjustment> PackageHourAdjustments { get; }
+        DbSet<PackageCreditTransaction> PackageCreditTransactions { get; }
         DbSet<TeacherWallet> TeacherWallets { get; }
         DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; }
         DbSet<SessionReview> SessionReviews { get; }

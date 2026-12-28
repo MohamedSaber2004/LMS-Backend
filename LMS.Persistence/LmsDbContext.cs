@@ -52,6 +52,7 @@ namespace LMS.Persistence
         public DbSet<PackageTier> PackageTiers { get; set; }
         public DbSet<PackageTierInstructor> PackageTierInstructors { get; set; }
         public DbSet<PackageHourAdjustment> PackageHourAdjustments { get; set; }
+        public DbSet<PackageCreditTransaction> PackageCreditTransactions { get; set; }
         public DbSet<TeacherWallet> TeacherWallets { get; set; }
         public DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; set; }
         public DbSet<SessionReview> SessionReviews { get; set; }

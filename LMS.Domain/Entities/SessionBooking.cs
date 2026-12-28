@@ -17,6 +17,10 @@ namespace LMS.Domain.Entities
 
         public DateTime? PaidAtUtc { get; private set; }
 
+        public Guid? LearnerPackageId { get; private set; }
+        public virtual LearnerPackage? LearnerPackage { get; private set; }
+        public int CreditsDeducted { get; private set; }
+
         public Guid? CancelledByUserId { get; private set; }
         public string? CancelReason { get; private set; }
         public DateTime? CancelledAt { get; private set; }
@@ -41,10 +45,12 @@ namespace LMS.Domain.Entities
             PaidAtUtc = null;
         }
 
-        public void MarkPaid(DateTime paidAtUtc)
+        public void MarkPaid(DateTime paidAtUtc, Guid? learnerPackageId = null, int creditsDeducted = 0)
         {
             IsPaid = true;
             PaidAtUtc = paidAtUtc;
+            LearnerPackageId = learnerPackageId;
+            CreditsDeducted = creditsDeducted;
         }
 
         public void Cancel(Guid? actorUserId, string? reason)

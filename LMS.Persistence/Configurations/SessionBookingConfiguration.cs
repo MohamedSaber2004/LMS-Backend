@@ -22,6 +22,13 @@ namespace LMS.Persistence.Configurations
 
             builder.Property(booking => booking.PaidAtUtc);
 
+            builder.Property(booking => booking.LearnerPackageId)
+                .IsRequired(false);
+
+            builder.Property(booking => booking.CreditsDeducted)
+                .IsRequired()
+                .HasDefaultValue(0);
+
             builder.Property(booking => booking.CancelReason)
                 .HasMaxLength(1000);
 
@@ -46,6 +53,12 @@ namespace LMS.Persistence.Configurations
                 .WithMany()
                 .HasForeignKey(booking => booking.LearnerId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(booking => booking.LearnerPackage)
+                .WithMany()
+                .HasForeignKey(booking => booking.LearnerPackageId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .IsRequired(false);
 
             builder.HasQueryFilter(booking => !booking.IsDeleted);
         }

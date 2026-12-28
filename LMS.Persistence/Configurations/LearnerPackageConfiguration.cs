@@ -37,6 +37,27 @@ namespace LMS.Persistence.Configurations
                 .HasPrecision(10, 2)
                 .IsRequired();
 
+            builder.Property(lp => lp.ExpiresAtUtc)
+                .IsRequired();
+
+            builder.Property(lp => lp.IsExpired)
+                .IsRequired()
+                .HasDefaultValue(false);
+
+            builder.Property(lp => lp.AutoRenewEnabled)
+                .IsRequired()
+                .HasDefaultValue(false);
+
+            builder.Property(lp => lp.NextRenewalAtUtc)
+                .IsRequired(false);
+
+            builder.Property(lp => lp.NextRenewalAmountSnapshot)
+                .HasPrecision(10, 2)
+                .IsRequired(false);
+
+            builder.Property(lp => lp.AutoRenewCancelledAtUtc)
+                .IsRequired(false);
+
             builder.Property(lp => lp.InstructorId)
                 .IsRequired(false);
 
@@ -57,6 +78,7 @@ namespace LMS.Persistence.Configurations
             builder.HasIndex(lp => lp.InstructorId);
             builder.HasIndex(lp => lp.PackageTierId);
             builder.HasIndex(lp => new { lp.LearnerId, lp.IsActive });
+            builder.HasIndex(lp => new { lp.LearnerId, lp.IsActive, lp.ExpiresAtUtc });
             builder.HasIndex(lp => lp.IsDeleted);
 
             builder.HasOne(lp => lp.Learner)

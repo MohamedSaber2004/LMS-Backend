@@ -2749,6 +2749,14 @@ namespace LMS.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime?>("AutoRenewCancelledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("AutoRenewEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -2761,6 +2769,9 @@ namespace LMS.Persistence.Migrations
 
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("HourlyRateSnapshot")
                         .HasPrecision(10, 2)
@@ -2777,8 +2788,20 @@ namespace LMS.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsExpired")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<Guid>("LearnerId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("NextRenewalAmountSnapshot")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime?>("NextRenewalAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("PackageName")
                         .IsRequired()
@@ -2833,6 +2856,8 @@ namespace LMS.Persistence.Migrations
                     b.HasIndex("PackageTierId");
 
                     b.HasIndex("LearnerId", "IsActive");
+
+                    b.HasIndex("LearnerId", "IsActive", "ExpiresAtUtc");
 
                     b.ToTable("LearnerPackages", (string)null);
                 });
@@ -3631,6 +3656,92 @@ namespace LMS.Persistence.Migrations
                     b.ToTable("OnboardingQuestions", (string)null);
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.PackageCreditTransaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("BalanceAfterSessions")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal>("HoursDelta")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("decimal(6,2)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("LearnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LearnerPackageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("MonetaryAmountSnapshot")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("SessionBookingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("SessionsDelta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IsDeleted");
+
+                    b.HasIndex("LearnerPackageId");
+
+                    b.HasIndex("SessionId");
+
+                    b.HasIndex("LearnerId", "OccurredAtUtc");
+
+                    b.ToTable("PackageCreditTransactions", (string)null);
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.PackageHourAdjustment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4413,6 +4524,11 @@ namespace LMS.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("CreditsDeducted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
 
@@ -4431,6 +4547,9 @@ namespace LMS.Persistence.Migrations
                         .HasDefaultValue(false);
 
                     b.Property<Guid>("LearnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LearnerPackageId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("PaidAtUtc")
@@ -4458,6 +4577,8 @@ namespace LMS.Persistence.Migrations
                     b.HasIndex("IsDeleted");
 
                     b.HasIndex("LearnerId");
+
+                    b.HasIndex("LearnerPackageId");
 
                     b.HasIndex("Status");
 
@@ -6004,6 +6125,25 @@ namespace LMS.Persistence.Migrations
                     b.Navigation("OnboardingQuestion");
                 });
 
+            modelBuilder.Entity("LMS.Domain.Entities.PackageCreditTransaction", b =>
+                {
+                    b.HasOne("LMS.Domain.Entities.Learner", "Learner")
+                        .WithMany()
+                        .HasForeignKey("LearnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LMS.Domain.Entities.LearnerPackage", "LearnerPackage")
+                        .WithMany()
+                        .HasForeignKey("LearnerPackageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Learner");
+
+                    b.Navigation("LearnerPackage");
+                });
+
             modelBuilder.Entity("LMS.Domain.Entities.PackageHourAdjustment", b =>
                 {
                     b.HasOne("LMS.Domain.Entities.LearnerPackage", "Package")
@@ -6180,6 +6320,11 @@ namespace LMS.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("LMS.Domain.Entities.LearnerPackage", "LearnerPackage")
+                        .WithMany()
+                        .HasForeignKey("LearnerPackageId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("LMS.Domain.Entities.Session", "Session")
                         .WithMany("Bookings")
                         .HasForeignKey("SessionId")
@@ -6187,6 +6332,8 @@ namespace LMS.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Learner");
+
+                    b.Navigation("LearnerPackage");
 
                     b.Navigation("Session");
                 });
