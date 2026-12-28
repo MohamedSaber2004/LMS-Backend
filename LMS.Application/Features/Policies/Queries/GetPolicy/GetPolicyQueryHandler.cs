@@ -1,4 +1,3 @@
-using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Policies.DTOs;
@@ -10,7 +9,7 @@ using Microsoft.Extensions.Localization;
 namespace LMS.Application.Features.Policies.Queries.GetPolicy
 {
     public class GetPolicyQueryHandler
-        : IRequestHandler<GetPolicyQuery, Result<PolicyDto>>
+        : IRequestHandler<GetPolicyQuery, Result<PolicyDto?>>
     {
         private readonly ILmsDbContext _context;
         private readonly IStringLocalizer<Messages> _localizer;
@@ -23,19 +22,16 @@ namespace LMS.Application.Features.Policies.Queries.GetPolicy
             _localizer = localizer;
         }
 
-        public async Task<Result<PolicyDto>> Handle(
+        public async Task<Result<PolicyDto?>> Handle(
             GetPolicyQuery request,
             CancellationToken cancellationToken)
         {
             var policy = await _context.Policies
                 .AsNoTracking()
-                .FirstOrDefaultAsync(item => item.Type == request.Type && item.Audience == request.Audience, cancellationToken)
-                ?? throw new NotFoundException(
-                    LocalizationKeys.Policies.NotFound,
-                    _localizer[PoliciesValidation.DisplayNameKey(request.Type)].Value);
+                .FirstOrDefaultAsync(item => item.Type == request.Type && item.Audience == request.Audience, cancellationToken);
 
-            return Result<PolicyDto>.Success(
-                PoliciesMapper.ToDto(policy),
+            return Result<PolicyDto?>.Success(
+                policy is null ? null : PoliciesMapper.ToDto(policy),
                 _localizer[LocalizationKeys.Policies.Retrieved].Value);
         }
     }

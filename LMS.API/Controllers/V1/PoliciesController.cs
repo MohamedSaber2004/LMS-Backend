@@ -23,7 +23,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetTerms(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
@@ -38,7 +37,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetPrivacy(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
@@ -53,7 +51,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetRefund(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
@@ -68,7 +65,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetInstructorTerms(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
@@ -83,7 +79,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetInstructorPrivacy(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
@@ -98,7 +93,6 @@ namespace LMS.API.Controllers.V1
         [ProducesResponseType(typeof(ApiResponse<PolicyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetInstructorRefund(CancellationToken cancellationToken)
         {
             var result = await Mediator.Send(
