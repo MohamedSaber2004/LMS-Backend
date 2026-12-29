@@ -77885,7 +77885,8 @@
           "learnerId",
           "userId",
           "fullName",
-          "bookedAt"
+          "bookedAt",
+          "isRated"
         ],
         "type": "object",
         "properties": {
@@ -77936,6 +77937,9 @@
           "attendanceNotes": {
             "type": "string",
             "nullable": true
+          },
+          "isRated": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
