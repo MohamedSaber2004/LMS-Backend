@@ -28,6 +28,7 @@ namespace LMS.Application.Features.Refunds.Queries.GetAdminRefundRequestById
         {
             var dto = await _context.RefundRequests
                 .AsNoTracking()
+                .IgnoreQueryFilters()
                 .Where(r => r.Id == request.Id)
                 .Select(r => new RefundRequestDto
                 {

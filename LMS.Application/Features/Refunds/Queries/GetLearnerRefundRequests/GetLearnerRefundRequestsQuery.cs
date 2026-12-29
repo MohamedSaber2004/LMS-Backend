@@ -44,6 +44,7 @@ namespace LMS.Application.Features.Refunds.Queries.GetLearnerRefundRequests
 
             var query = _context.RefundRequests
                 .AsNoTracking()
+                .IgnoreQueryFilters()
                 .Where(r => r.LearnerId == learnerId)
                 .OrderByDescending(r => r.CreatedAt);
 

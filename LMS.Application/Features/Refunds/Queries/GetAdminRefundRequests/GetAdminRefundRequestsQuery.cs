@@ -35,6 +35,7 @@ namespace LMS.Application.Features.Refunds.Queries.GetAdminRefundRequests
 
             var query = _context.RefundRequests
                 .AsNoTracking()
+                .IgnoreQueryFilters()
                 .AsQueryable();
 
             if (request.Status.HasValue)
