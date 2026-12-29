@@ -72767,6 +72767,8 @@
           "hourlyRateSnapshot",
           "totalPrice",
           "isActive",
+          "expiresAtUtc",
+          "isExpired",
           "createdAt"
         ],
         "type": "object",
@@ -72817,6 +72819,13 @@
             "format": "double"
           },
           "isActive": {
+            "type": "boolean"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isExpired": {
             "type": "boolean"
           },
           "createdAt": {
