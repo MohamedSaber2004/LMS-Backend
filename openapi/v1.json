@@ -72769,6 +72769,7 @@
           "isActive",
           "expiresAtUtc",
           "isExpired",
+          "autoRenewEnabled",
           "createdAt"
         ],
         "type": "object",
@@ -72826,6 +72827,9 @@
             "format": "date-time"
           },
           "isExpired": {
+            "type": "boolean"
+          },
+          "autoRenewEnabled": {
             "type": "boolean"
           },
           "createdAt": {
