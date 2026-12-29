@@ -5,6 +5,7 @@ using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
+using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -65,12 +66,25 @@ namespace LMS.Application.Features.Sessions.Queries.GetMySessions
                 .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
+            var sessionIds = sessions.Select(s => s.Id).ToList();
+            var ratedBySession = sessionIds.Count == 0
+                ? new Dictionary<Guid, HashSet<Guid>>()
+                : (await _context.Set<LearnerReview>()
+                    .AsNoTracking()
+                    .Where(r => sessionIds.Contains(r.SessionId))
+                    .Select(r => new { r.SessionId, r.LearnerId })
+                    .ToListAsync(cancellationToken))
+                    .GroupBy(r => r.SessionId)
+                    .ToDictionary(g => g.Key, g => g.Select(x => x.LearnerId).ToHashSet());
+
             var items = sessions
                 .Select(session => SessionMapper.ToDto(
                     session,
                     session.Instructor?.User?.FullName ?? string.Empty,
                     instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl,
-                    students: SessionMapper.ToParticipants(session),
+                    students: SessionMapper.ToParticipants(
+                        session,
+                        ratedBySession.GetValueOrDefault(session.Id)),
                     priceOverride: ResolveInstructorSessionPrice(session)))
                 .ToArray();
 

@@ -63,7 +63,9 @@ namespace LMS.Application.Features.Sessions
             Students = students
         };
 
-        public static IReadOnlyCollection<SessionParticipantDto> ToParticipants(Session session) =>
+        public static IReadOnlyCollection<SessionParticipantDto> ToParticipants(
+            Session session,
+            IReadOnlySet<Guid>? ratedLearnerIds = null) =>
             session.Bookings
                 .Select(booking =>
                 {
@@ -81,7 +83,8 @@ namespace LMS.Application.Features.Sessions
                         JoinedAtUtc = attendance?.JoinedAtUtc,
                         LeftAtUtc = attendance?.LeftAtUtc,
                         DurationMinutes = attendance?.DurationMinutes,
-                        AttendanceNotes = attendance?.Notes
+                        AttendanceNotes = attendance?.Notes,
+                        IsRated = ratedLearnerIds != null && ratedLearnerIds.Contains(booking.LearnerId)
                     };
                 })
                 .ToList();

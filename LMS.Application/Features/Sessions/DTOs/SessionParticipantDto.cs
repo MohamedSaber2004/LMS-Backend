@@ -16,6 +16,7 @@ namespace LMS.Application.Features.Sessions.DTOs
         public DateTime? LeftAtUtc { get; set; }
         public int? DurationMinutes { get; set; }
         public string? AttendanceNotes { get; set; }
+        public bool IsRated { get; set; }
     }
 }
 

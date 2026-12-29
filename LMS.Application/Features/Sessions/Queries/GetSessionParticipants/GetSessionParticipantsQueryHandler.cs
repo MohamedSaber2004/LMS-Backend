@@ -3,6 +3,7 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Helpers;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
+using LMS.Domain.Entities;
 using LMS.Application.Features.Sessions.DTOs;
 using LMS.Application.Localization;
 using MediatR;
@@ -50,7 +51,14 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionParticipants
                 throw new ForbiddenException(LocalizationKeys.ExceptionMessages.Forbidden);
             }
 
-            var participants = SessionMapper.ToParticipants(session);
+            var ratedLearnerIds = (await _context.Set<LearnerReview>()
+                .AsNoTracking()
+                .Where(r => r.SessionId == session.Id)
+                .Select(r => r.LearnerId)
+                .ToListAsync(cancellationToken))
+                .ToHashSet();
+
+            var participants = SessionMapper.ToParticipants(session, ratedLearnerIds);
 
             return Result<IReadOnlyCollection<SessionParticipantDto>>.Success(
                 participants,

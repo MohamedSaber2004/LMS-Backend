@@ -78,6 +78,19 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionById
                         cancellationToken);
             }
 
+            IReadOnlyCollection<SessionParticipantDto>? students = null;
+            if (seesAllBookings)
+            {
+                var ratedLearnerIds = (await _context.Set<LearnerReview>()
+                    .AsNoTracking()
+                    .Where(r => r.SessionId == session.Id)
+                    .Select(r => r.LearnerId)
+                    .ToListAsync(cancellationToken))
+                    .ToHashSet();
+
+                students = SessionMapper.ToParticipants(session, ratedLearnerIds);
+            }
+
             var response = new SessionDetailDto
             {
                 Session = SessionMapper.ToDto(
@@ -85,7 +98,8 @@ namespace LMS.Application.Features.Sessions.Queries.GetSessionById
                     session.Instructor?.User?.FullName ?? string.Empty,
                     myBooking,
                     isRated: isRated,
-                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl),
+                    instructorProfilePictureUrl: session.Instructor?.User?.ProfilePictureUrl,
+                    students: students),
                 Bookings = seesAllBookings
                     ? session.Bookings
                         .OrderBy(booking => booking.CreatedAt)
