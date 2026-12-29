@@ -216,6 +216,7 @@ namespace LMS.Infrastructure.Services.Scheduling
                 if (!hostOnTime && settleable.Contains(session.Id))
                 {
                     session.MarkNoShow();
+                    await RecordNoShowIncidentAsync(session, cancellationToken);
 
                     if (sessionSeats.Any(seat => seat.IsPaid))
                     {
@@ -386,6 +387,7 @@ namespace LMS.Infrastructure.Services.Scheduling
             foreach (var session in absentSessions)
             {
                 session.MarkNoShow();
+                await RecordNoShowIncidentAsync(session, cancellationToken);
 
                 var seats = paidSeats
                     .Where(seat => seat.SessionId == session.Id)
@@ -537,6 +539,35 @@ namespace LMS.Infrastructure.Services.Scheduling
 
             await _context.SaveChangesAsync(cancellationToken);
             return expired.Count;
+        }
+
+        private async Task RecordNoShowIncidentAsync(
+            Domain.Entities.Session session,
+            CancellationToken cancellationToken)
+        {
+            var alreadyRecorded = await _context.Set<InstructorIncident>()
+                .AnyAsync(i => i.SessionId == session.Id && i.Type == InstructorIncidentType.NoShow, cancellationToken);
+
+            if (alreadyRecorded)
+            {
+                return;
+            }
+
+            var hasPriorUnexcused = await _context.Set<InstructorIncident>()
+                .AnyAsync(i => i.InstructorId == session.InstructorId && !i.IsExcused, cancellationToken);
+
+            var incidentAction = hasPriorUnexcused
+                ? InstructorIncidentAction.Escalated
+                : InstructorIncidentAction.Warning;
+
+            await _context.Set<InstructorIncident>().AddAsync(
+                InstructorIncident.Create(
+                    session.InstructorId,
+                    session.Id,
+                    InstructorIncidentType.NoShow,
+                    incidentAction,
+                    $"Instructor did not join session {session.Id} within the grace period."),
+                cancellationToken);
         }
 
         private sealed record Seat(

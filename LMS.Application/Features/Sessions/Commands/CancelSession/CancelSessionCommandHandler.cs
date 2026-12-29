@@ -69,6 +69,28 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
 
             if (actor == SessionActor.Teacher)
             {
+                var isLateCancellation = !SessionsValidation.IsOutsideLock(
+                    session.StartsAtUtc, _scheduling.InstructorLockHours);
+
+                if (isLateCancellation)
+                {
+                    var hasPriorUnexcused = await _context.Set<InstructorIncident>()
+                        .AnyAsync(i => i.InstructorId == session.InstructorId && !i.IsExcused, cancellationToken);
+
+                    var incidentAction = hasPriorUnexcused
+                        ? InstructorIncidentAction.Escalated
+                        : InstructorIncidentAction.Warning;
+
+                    await _context.Set<InstructorIncident>().AddAsync(
+                        InstructorIncident.Create(
+                            session.InstructorId,
+                            session.Id,
+                            InstructorIncidentType.LateCancellation,
+                            incidentAction,
+                            request.Reason),
+                        cancellationToken);
+                }
+
                 var banPolicy = await InstructorBanPolicyResolver.ResolveAsync(_context, cancellationToken);
 
                 if (banPolicy.AutoBanEnabled && session.Instructor.RecordCancellationException())
@@ -165,7 +187,38 @@ namespace LMS.Application.Features.Sessions.Commands.CancelSession
                 .OrderByDescending(lp => lp.CreatedAt)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            package?.RefundSessions(sessionsToRefund);
+            if (package is not null)
+            {
+                var nowUtc = DateTime.UtcNow;
+                var wasExpired = package.IsExpired || package.ExpiresAtUtc <= nowUtc;
+
+                if (wasExpired)
+                {
+                    package.RefundSessionsAfterExpiry(sessionsToRefund, nowUtc);
+                }
+                else
+                {
+                    package.RefundSessions(sessionsToRefund);
+                }
+
+                var description = wasExpired
+                    ? $"Refunded {sessionsToRefund} session(s) for cancelled session {session.Id} with {LearnerPackage.ExpiredPackageRefundGraceDays}-day rebooking grace period."
+                    : $"Refunded {sessionsToRefund} session(s) for cancelled session {session.Id}.";
+
+                await _context.PackageCreditTransactions.AddAsync(
+                    PackageCreditTransaction.Create(
+                        package.Id,
+                        booking.LearnerId,
+                        CreditTransactionType.CancellationRefund,
+                        sessionsToRefund,
+                        package.RemainingSessions,
+                        sessionsToRefund * 0.5m * package.HourlyRateSnapshot,
+                        description,
+                        sessionId: session.Id,
+                        sessionBookingId: booking.Id,
+                        occurredAtUtc: nowUtc),
+                    cancellationToken);
+            }
 
             var wallet = await HeldEarningsWalletAsync(session, cancellationToken);
             wallet?.ReverseSeatEarnings(booking.Id);

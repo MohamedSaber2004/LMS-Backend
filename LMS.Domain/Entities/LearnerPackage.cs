@@ -32,6 +32,7 @@ namespace LMS.Domain.Entities
 
         private const int MinutesPerSession = 30;
         public const int DefaultValidityDays = 30;
+        public const int ExpiredPackageRefundGraceDays = 7;
 
         public static LearnerPackage Create(
             Guid learnerId,
@@ -110,6 +111,15 @@ namespace LMS.Domain.Entities
         {
             RemainingSessions += sessions;
             RemainingHours = ToHours(RemainingSessions);
+            Active();
+        }
+
+        public void RefundSessionsAfterExpiry(int sessions, DateTime nowUtc, int graceDays = ExpiredPackageRefundGraceDays)
+        {
+            RemainingSessions += sessions;
+            RemainingHours = ToHours(RemainingSessions);
+            IsExpired = false;
+            ExpiresAtUtc = nowUtc.AddDays(graceDays);
             Active();
         }
 

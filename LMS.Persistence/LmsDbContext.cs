@@ -53,6 +53,7 @@ namespace LMS.Persistence
         public DbSet<PackageTierInstructor> PackageTierInstructors { get; set; }
         public DbSet<PackageHourAdjustment> PackageHourAdjustments { get; set; }
         public DbSet<PackageCreditTransaction> PackageCreditTransactions { get; set; }
+        public DbSet<RefundRequest> RefundRequests { get; set; }
         public DbSet<TeacherWallet> TeacherWallets { get; set; }
         public DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; set; }
         public DbSet<SessionReview> SessionReviews { get; set; }
@@ -67,6 +68,7 @@ namespace LMS.Persistence
         public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
         public DbSet<LearnerSubscription> LearnerSubscriptions { get; set; }
         public DbSet<InstructorBanPolicy> InstructorBanPolicies { get; set; }
+        public DbSet<InstructorIncident> InstructorIncidents { get; set; }
         public DbSet<LearnerDevice> LearnerDevices { get; set; }
         public DbSet<LearnerDevicePolicy> LearnerDevicePolicies { get; set; }
         public DbSet<Policy> Policies { get; set; }

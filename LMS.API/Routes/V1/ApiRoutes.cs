@@ -154,6 +154,13 @@ namespace LMS.API.Routes.V1
                 public const string Transactions = "transactions";
             }
 
+            public static class RefundRequests
+            {
+                public const string Base = Learner.Base + "/refund-requests";
+                public const string Create = "";
+                public const string GetMy = "";
+            }
+
             public static class Sessions
             {
                 public const string Base = Learner.Base + "/sessions";
@@ -241,6 +248,15 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Admin.Base + "/finances";
                 public const string Overview = "overview";
+            }
+
+            public static class RefundRequests
+            {
+                public const string Base = Admin.Base + "/refund-requests";
+                public const string GetAll = "";
+                public const string GetById = "{id:guid}";
+                public const string Approve = "{id:guid}/approve";
+                public const string Reject = "{id:guid}/reject";
             }
 
             public static class Invoices

@@ -2,6 +2,7 @@ using LMS.Application.Common.Exceptions;
 using LMS.Application.Common.Interfaces;
 using LMS.Application.Common.Models;
 using LMS.Application.Localization;
+using LMS.Domain.Entities;
 using LMS.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -56,7 +57,38 @@ namespace LMS.Application.Features.Sessions.Commands.AdminCancelSession
                     .OrderByDescending(lp => lp.CreatedAt)
                     .FirstOrDefaultAsync(cancellationToken);
 
-                package?.RefundSessions(sessionsToRefund);
+                if (package is not null)
+                {
+                    var nowUtc = DateTime.UtcNow;
+                    var wasExpired = package.IsExpired || package.ExpiresAtUtc <= nowUtc;
+
+                    if (wasExpired)
+                    {
+                        package.RefundSessionsAfterExpiry(sessionsToRefund, nowUtc);
+                    }
+                    else
+                    {
+                        package.RefundSessions(sessionsToRefund);
+                    }
+
+                    var description = wasExpired
+                        ? $"Refunded {sessionsToRefund} session(s) for admin-cancelled session {session.Id} with {LearnerPackage.ExpiredPackageRefundGraceDays}-day rebooking grace period."
+                        : $"Refunded {sessionsToRefund} session(s) for admin-cancelled session {session.Id}.";
+
+                    await _context.PackageCreditTransactions.AddAsync(
+                        PackageCreditTransaction.Create(
+                            package.Id,
+                            booking.LearnerId,
+                            CreditTransactionType.CancellationRefund,
+                            sessionsToRefund,
+                            package.RemainingSessions,
+                            sessionsToRefund * 0.5m * package.HourlyRateSnapshot,
+                            description,
+                            sessionId: session.Id,
+                            sessionBookingId: booking.Id,
+                            occurredAtUtc: nowUtc),
+                        cancellationToken);
+                }
             }
 
             if (paidBookings.Count > 0)

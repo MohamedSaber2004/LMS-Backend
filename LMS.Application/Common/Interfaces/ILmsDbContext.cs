@@ -44,6 +44,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<PackageTierInstructor> PackageTierInstructors { get; }
         DbSet<PackageHourAdjustment> PackageHourAdjustments { get; }
         DbSet<PackageCreditTransaction> PackageCreditTransactions { get; }
+        DbSet<RefundRequest> RefundRequests { get; }
         DbSet<TeacherWallet> TeacherWallets { get; }
         DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; }
         DbSet<SessionReview> SessionReviews { get; }
@@ -58,6 +59,7 @@ namespace LMS.Application.Common.Interfaces
         DbSet<SubscriptionPlan> SubscriptionPlans { get; }
         DbSet<LearnerSubscription> LearnerSubscriptions { get; }
         DbSet<InstructorBanPolicy> InstructorBanPolicies { get; }
+        DbSet<InstructorIncident> InstructorIncidents { get; }
         DbSet<LearnerDevice> LearnerDevices { get; }
         DbSet<LearnerDevicePolicy> LearnerDevicePolicies { get; }
         DbSet<Policy> Policies { get; }
