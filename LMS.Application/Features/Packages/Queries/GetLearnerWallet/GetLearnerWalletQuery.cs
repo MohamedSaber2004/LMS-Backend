@@ -63,6 +63,7 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                     IsActive = lp.IsActive && !lp.IsExpired && lp.ExpiresAtUtc > nowUtc,
                     ExpiresAtUtc = lp.ExpiresAtUtc,
                     IsExpired = lp.IsExpired || lp.ExpiresAtUtc <= nowUtc,
+                    AutoRenewEnabled = lp.AutoRenewEnabled,
                     CreatedAt = lp.CreatedAt
                 })
                 .ToListAsync(cancellationToken);

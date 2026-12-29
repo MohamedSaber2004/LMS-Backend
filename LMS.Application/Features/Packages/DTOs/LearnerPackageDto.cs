@@ -18,6 +18,7 @@ namespace LMS.Application.Features.Packages.DTOs
         public bool IsActive { get; set; }
         public DateTime ExpiresAtUtc { get; set; }
         public bool IsExpired { get; set; }
+        public bool AutoRenewEnabled { get; set; }
         public DateTime CreatedAt { get; set; }
     }
 }

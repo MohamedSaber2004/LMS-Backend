@@ -160,6 +160,7 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 IsActive = package.IsActive,
                 ExpiresAtUtc = package.ExpiresAtUtc,
                 IsExpired = package.IsExpired,
+                AutoRenewEnabled = package.AutoRenewEnabled,
                 CreatedAt = package.CreatedAt
             };
 

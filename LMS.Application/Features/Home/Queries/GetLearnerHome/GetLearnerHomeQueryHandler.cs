@@ -252,6 +252,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                     IsActive = package.IsActive && !package.IsExpired && package.ExpiresAtUtc > nowUtc,
                     ExpiresAtUtc = package.ExpiresAtUtc,
                     IsExpired = package.IsExpired || package.ExpiresAtUtc <= nowUtc,
+                    AutoRenewEnabled = package.AutoRenewEnabled,
                     CreatedAt = package.CreatedAt
                 })
                 .ToListAsync(cancellationToken);
