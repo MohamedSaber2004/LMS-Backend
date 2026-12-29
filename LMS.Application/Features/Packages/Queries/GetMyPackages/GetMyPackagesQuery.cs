@@ -53,6 +53,7 @@ namespace LMS.Application.Features.Packages.Queries.GetMyPackages
             }
 
             var defaultInstructorName = _localizer[LocalizationKeys.Packages.AllInstructors].Value;
+            var nowUtc = DateTime.UtcNow;
 
             var packages = await query
                 .OrderByDescending(lp => lp.CreatedAt)
@@ -67,7 +68,9 @@ namespace LMS.Application.Features.Packages.Queries.GetMyPackages
                     RemainingHours = lp.RemainingHours,
                     HourlyRateSnapshot = lp.HourlyRateSnapshot,
                     TotalPrice = lp.TotalPrice,
-                    IsActive = lp.IsActive,
+                    IsActive = lp.IsActive && !lp.IsExpired && lp.ExpiresAtUtc > nowUtc,
+                    ExpiresAtUtc = lp.ExpiresAtUtc,
+                    IsExpired = lp.IsExpired || lp.ExpiresAtUtc <= nowUtc,
                     CreatedAt = lp.CreatedAt
                 })
                 .ToListAsync(cancellationToken);

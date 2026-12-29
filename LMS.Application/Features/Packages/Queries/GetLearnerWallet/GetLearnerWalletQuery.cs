@@ -42,6 +42,7 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                     LocalizationKeys.ExceptionMessages.LearnerProfileMissing, _currentUserService.UserId);
 
             var defaultInstructorName = _localizer[LocalizationKeys.Packages.AllInstructors].Value;
+            var nowUtc = DateTime.UtcNow;
 
             var packages = await _context.LearnerPackages
                 .AsNoTracking()
@@ -59,7 +60,9 @@ namespace LMS.Application.Features.Packages.Queries.GetLearnerWallet
                     RemainingHours = lp.RemainingHours,
                     HourlyRateSnapshot = lp.HourlyRateSnapshot,
                     TotalPrice = lp.TotalPrice,
-                    IsActive = lp.IsActive,
+                    IsActive = lp.IsActive && !lp.IsExpired && lp.ExpiresAtUtc > nowUtc,
+                    ExpiresAtUtc = lp.ExpiresAtUtc,
+                    IsExpired = lp.IsExpired || lp.ExpiresAtUtc <= nowUtc,
                     CreatedAt = lp.CreatedAt
                 })
                 .ToListAsync(cancellationToken);

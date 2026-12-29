@@ -231,6 +231,7 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
             CancellationToken cancellationToken)
         {
             var defaultInstructorName = _localizer[LocalizationKeys.Packages.AllInstructors].Value;
+            var nowUtc = DateTime.UtcNow;
 
             var packages = await context.LearnerPackages
                 .AsNoTracking()
@@ -248,7 +249,9 @@ namespace LMS.Application.Features.Home.Queries.GetLearnerHome
                     RemainingHours = package.RemainingHours,
                     HourlyRateSnapshot = package.HourlyRateSnapshot,
                     TotalPrice = package.TotalPrice,
-                    IsActive = package.IsActive,
+                    IsActive = package.IsActive && !package.IsExpired && package.ExpiresAtUtc > nowUtc,
+                    ExpiresAtUtc = package.ExpiresAtUtc,
+                    IsExpired = package.IsExpired || package.ExpiresAtUtc <= nowUtc,
                     CreatedAt = package.CreatedAt
                 })
                 .ToListAsync(cancellationToken);

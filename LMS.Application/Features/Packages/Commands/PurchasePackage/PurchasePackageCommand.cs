@@ -158,6 +158,8 @@ namespace LMS.Application.Features.Packages.Commands.PurchasePackage
                 HourlyRateSnapshot = package.HourlyRateSnapshot,
                 TotalPrice = package.TotalPrice,
                 IsActive = package.IsActive,
+                ExpiresAtUtc = package.ExpiresAtUtc,
+                IsExpired = package.IsExpired,
                 CreatedAt = package.CreatedAt
             };
 
