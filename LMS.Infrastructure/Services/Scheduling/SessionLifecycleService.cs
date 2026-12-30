@@ -86,11 +86,6 @@ namespace LMS.Infrastructure.Services.Scheduling
                 endedAtUtc,
                 cancellationToken);
 
-            if (session.Status == SessionStatus.Completed)
-            {
-                await ReleaseSessionEarningsAsync(session.Id, cancellationToken);
-            }
-
             await _context.SaveChangesAsync(cancellationToken);
         }
 
@@ -402,21 +397,39 @@ namespace LMS.Infrastructure.Services.Scheduling
             await _context.SaveChangesAsync(cancellationToken);
         }
 
-        private async Task ReleaseSettledEarningsAsync(DateTime cutoffUtc, CancellationToken cancellationToken)        {
+        private async Task ReleaseSettledEarningsAsync(DateTime cutoffUtc, CancellationToken cancellationToken)
+        {
+            var autoConfirmCutoff = cutoffUtc.AddHours(-72);
+            var lateCancelWindow = TimeSpan.FromHours(12);
+
             var heldEarnings = await _context.TeacherWalletTransactions
                 .Include(t => t.Wallet)
                     .ThenInclude(w => w.Transactions)
+                .Include(t => t.Session)
                 .Where(t => t.Type == WalletTransactionType.SessionEarning
                          && t.Status == WalletTransactionStatus.Held
                          && t.SessionId != null
-                         && t.Session!.Status != SessionStatus.Cancelled
-                         && t.Session.Status != SessionStatus.NoShow
-                         && t.Session.EndsAtUtc <= cutoffUtc)
+                         && t.Session!.Status != SessionStatus.NoShow
+                         && (
+                             (t.Session.Status == SessionStatus.Completed
+                              && t.Session.ConfirmationStatus == SessionConfirmationStatus.Pending
+                              && t.Session.EndsAtUtc <= autoConfirmCutoff)
+                             || (t.Session.Status == SessionStatus.Cancelled
+                                 && t.Session.CancelledAt != null
+                                 && t.Session.StartsAtUtc - t.Session.CancelledAt.Value < lateCancelWindow)
+                         ))
                 .Take(BatchSize)
                 .ToListAsync(cancellationToken);
 
             foreach (var earning in heldEarnings)
             {
+                if (earning.Session != null
+                    && earning.Session.Status == SessionStatus.Completed
+                    && earning.Session.ConfirmationStatus == SessionConfirmationStatus.Pending)
+                {
+                    earning.Session.AutoConfirm();
+                }
+
                 earning.Wallet.ReleaseSessionEarnings(earning.SessionId!.Value);
             }
         }

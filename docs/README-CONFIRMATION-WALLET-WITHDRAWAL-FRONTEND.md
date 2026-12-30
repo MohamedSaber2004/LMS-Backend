@@ -77,7 +77,28 @@
 
 ---
 
-## 5. حالة التنفيذ الحالية في الباك إند
+## 5. حالة التنفيذ الحالية في الباك إند والـ Endpoints المتاحة
 
 * ✅ **مكتمل (Phase 1):** الـ Domain Entities والـ Enums والـ EF Core Configurations والـ Migration (`AddConfirmationPayoutMethodsAndWithdrawals`).
-* ⏳ **المراحل التالية (قيد التجهيز):** Endpoints و Handlers الخاصة بتأكيد الطالب، وAuto-confirm بعد 72 ساعة، ومعاينة وإنشاء طلبات السحب، ومراجعة Finance.
+* ✅ **مكتمل (Phase 2 — Endpoints):**
+  * **Learner:**
+    * `POST /api/v1/learner/sessions/{id}/confirm`
+  * **Teacher:**
+    * `GET /api/v1/teacher/wallet/summary` (يتضمن `ReservedBalance`)
+    * `GET /api/v1/teacher/wallet/payout-methods`
+    * `GET /api/v1/teacher/wallet/withdrawals/preview?payoutMethodId=&amount=`
+    * `POST /api/v1/teacher/wallet/withdrawals`
+    * `GET /api/v1/teacher/wallet/withdrawals`
+  * **Admin / Finance:**
+    * `GET /api/v1/admin/finances/payout-methods`
+    * `POST /api/v1/admin/finances/payout-methods`
+    * `PATCH /api/v1/admin/finances/payout-methods/{id}/toggle`
+    * `GET /api/v1/admin/finances/withdrawals` (يدعم فلترة اختيارية بـ `status`)
+    * `POST /api/v1/admin/finances/withdrawals/{id}/under-review`
+    * `POST /api/v1/admin/finances/withdrawals/{id}/complete`
+    * `POST /api/v1/admin/finances/withdrawals/{id}/reject`
+    * `POST /api/v1/admin/finances/withdrawals/{id}/fail`
+* ✅ **مكتمل (Phase 3 — Lifecycle):**
+  * تأكيد تلقائي بعد **72 ساعة** من انتهاء الحصة إذا كانت بحالة `Pending`.
+  * تحرير أجر المدرس تلقائيًا في حالة الإلغاء المتأخر (< 12 ساعة من بداية الحصة).
+  * إيقاف التحرير الفوري عند `FinalizeSessionAsync` لانتظار تأكيد الطالب أو مرور 72 ساعة.
