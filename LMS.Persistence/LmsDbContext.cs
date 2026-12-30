@@ -56,6 +56,8 @@ namespace LMS.Persistence
         public DbSet<RefundRequest> RefundRequests { get; set; }
         public DbSet<TeacherWallet> TeacherWallets { get; set; }
         public DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; set; }
+        public DbSet<PayoutMethod> PayoutMethods { get; set; }
+        public DbSet<WithdrawalRequest> WithdrawalRequests { get; set; }
         public DbSet<SessionReview> SessionReviews { get; set; }
         public DbSet<LearnerReview> LearnerReviews { get; set; }
         public DbSet<AiAgent> AiAgents { get; set; }

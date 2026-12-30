@@ -47,6 +47,8 @@ namespace LMS.Application.Common.Interfaces
         DbSet<RefundRequest> RefundRequests { get; }
         DbSet<TeacherWallet> TeacherWallets { get; }
         DbSet<TeacherWalletTransaction> TeacherWalletTransactions { get; }
+        DbSet<PayoutMethod> PayoutMethods { get; }
+        DbSet<WithdrawalRequest> WithdrawalRequests { get; }
         DbSet<SessionReview> SessionReviews { get; }
         DbSet<LearnerReview> LearnerReviews { get; }
         DbSet<AiAgent> AiAgents { get; }

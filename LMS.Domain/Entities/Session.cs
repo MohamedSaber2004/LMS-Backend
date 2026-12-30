@@ -34,6 +34,9 @@ namespace LMS.Domain.Entities
         public Guid? CancelledByUserId { get; private set; }
         public string? CancelReason { get; private set; }
         public DateTime? CancelledAt { get; private set; }
+        public SessionConfirmationStatus ConfirmationStatus { get; private set; } = SessionConfirmationStatus.Pending;
+        public DateTime? ConfirmedAtUtc { get; private set; }
+        public Guid? ConfirmedByUserId { get; private set; }
 
         public virtual ICollection<SessionBooking> Bookings { get; private set; } = new List<SessionBooking>();
         public virtual ICollection<SessionAttendance> Attendances { get; private set; } = new List<SessionAttendance>();
@@ -96,6 +99,24 @@ namespace LMS.Domain.Entities
             CancelledByUserId = cancelledByUserId;
             CancelReason = reason;
             CancelledAt = AppNow;
+        }
+
+        public void ConfirmByLearner(Guid learnerUserId)
+        {
+            ConfirmationStatus = SessionConfirmationStatus.ConfirmedByLearner;
+            ConfirmedByUserId = learnerUserId;
+            ConfirmedAtUtc = AppNow;
+        }
+
+        public void AutoConfirm()
+        {
+            ConfirmationStatus = SessionConfirmationStatus.AutoConfirmed;
+            ConfirmedAtUtc = AppNow;
+        }
+
+        public void MarkUnderReview()
+        {
+            ConfirmationStatus = SessionConfirmationStatus.UnderReview;
         }
 
         public void MoveTo(DateTime startsAtUtc, DateTime endsAtUtc)

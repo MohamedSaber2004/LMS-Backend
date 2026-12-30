@@ -9,6 +9,7 @@ namespace LMS.Domain.Entities
         public virtual Instructor Instructor { get; private set; } = null!;
 
         public decimal AvailableBalance { get; private set; }
+        public decimal ReservedBalance { get; private set; }
         public decimal PendingBalance { get; private set; }
         public decimal TotalEarned { get; private set; }
 
@@ -20,6 +21,7 @@ namespace LMS.Domain.Entities
             {
                 InstructorId = instructorId,
                 AvailableBalance = 0m,
+                ReservedBalance = 0m,
                 PendingBalance = 0m,
                 TotalEarned = 0m
             };
@@ -80,6 +82,39 @@ namespace LMS.Domain.Entities
                 held.MarkReversed();
                 PendingBalance = Math.Max(0m, PendingBalance - held.Amount);
             }
+        }
+
+        public TeacherWalletTransaction ReserveForWithdrawal(decimal amount, string? note = null)
+        {
+            if (amount <= 0)
+                throw new InvalidOperationException("Withdrawal amount must be greater than zero.");
+            if (amount > AvailableBalance)
+                throw new InvalidOperationException("Withdrawal amount exceeds available balance.");
+
+            AvailableBalance -= amount;
+            ReservedBalance += amount;
+
+            var transaction = TeacherWalletTransaction.Create(
+                Id, null, null, -amount, amount, 0, 0,
+                WalletTransactionType.PayoutWithdrawal,
+                WalletTransactionStatus.Held,
+                note ?? $"Reserved withdrawal request of {amount:N2}");
+
+            Transactions.Add(transaction);
+            return transaction;
+        }
+
+        public void ReleaseReservedWithdrawal(decimal amount, TeacherWalletTransaction transaction)
+        {
+            ReservedBalance = Math.Max(0m, ReservedBalance - amount);
+            transaction.MarkReleased();
+        }
+
+        public void RefundReservedWithdrawal(decimal amount, TeacherWalletTransaction transaction)
+        {
+            ReservedBalance = Math.Max(0m, ReservedBalance - amount);
+            AvailableBalance += amount;
+            transaction.MarkReversed();
         }
 
         public TeacherWalletTransaction WithdrawEarnings(decimal amount, string? note = null)

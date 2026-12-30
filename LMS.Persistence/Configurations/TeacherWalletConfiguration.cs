@@ -16,6 +16,10 @@ namespace LMS.Persistence.Configurations
                 .HasPrecision(12, 2)
                 .HasDefaultValue(0m);
 
+            builder.Property(w => w.ReservedBalance)
+                .HasPrecision(12, 2)
+                .HasDefaultValue(0m);
+
             builder.Property(w => w.PendingBalance)
                 .HasPrecision(12, 2)
                 .HasDefaultValue(0m);
