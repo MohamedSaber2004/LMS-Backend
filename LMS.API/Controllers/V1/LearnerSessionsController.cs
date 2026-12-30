@@ -2,6 +2,7 @@ using Asp.Versioning;
 using LMS.API.Filters;
 using LMS.API.Routes.V1;
 using LMS.Application.Common.Models;
+using LMS.Application.Features.Sessions.Commands.ConfirmSession;
 using LMS.Application.Features.Sessions.Commands.RateSession;
 using LMS.Application.Features.Sessions.Queries.GetBookingQuote;
 using LMS.Domain.Enums;
@@ -22,6 +23,22 @@ namespace LMS.API.Controllers.V1
     [RoleAuthorize(UserType.Learner)]
     public class LearnerSessionsController : BaseController
     {
+        /// <summary>
+        /// Confirm a completed session so held instructor earnings are released.
+        /// </summary>
+        [HttpPost("{id:guid}/confirm")]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResponse<string>), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Confirm(
+            [FromRoute] Guid id,
+            CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new ConfirmSessionCommand { SessionId = id }, cancellationToken);
+            return FromResult(result);
+        }
+
         /// <summary>
         /// Submit a 1-5 star rating and feedback review for a completed session.
         /// </summary>

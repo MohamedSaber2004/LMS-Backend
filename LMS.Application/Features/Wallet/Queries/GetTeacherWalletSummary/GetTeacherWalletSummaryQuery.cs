@@ -54,6 +54,7 @@ namespace LMS.Application.Features.Wallet.Queries.GetTeacherWalletSummary
                 WalletId = wallet.Id,
                 InstructorId = instructor.Id,
                 AvailableBalance = wallet.AvailableBalance,
+                ReservedBalance = wallet.ReservedBalance,
                 PendingBalance = wallet.PendingBalance,
                 TotalEarned = wallet.TotalEarned,
                 CommissionRate = instructor.CommissionRate

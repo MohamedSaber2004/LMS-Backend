@@ -248,6 +248,13 @@ namespace LMS.API.Routes.V1
             {
                 public const string Base = Admin.Base + "/finances";
                 public const string Overview = "overview";
+                public const string PayoutMethods = "payout-methods";
+                public const string TogglePayoutMethod = "payout-methods/{id:guid}/toggle";
+                public const string Withdrawals = "withdrawals";
+                public const string WithdrawalUnderReview = "withdrawals/{id:guid}/under-review";
+                public const string WithdrawalComplete = "withdrawals/{id:guid}/complete";
+                public const string WithdrawalReject = "withdrawals/{id:guid}/reject";
+                public const string WithdrawalFail = "withdrawals/{id:guid}/fail";
             }
 
             public static class RefundRequests
@@ -380,6 +387,9 @@ namespace LMS.API.Routes.V1
                 public const string Summary = "";
                 public const string Transactions = "transactions";
                 public const string Withdraw = "withdraw";
+                public const string PayoutMethods = "payout-methods";
+                public const string WithdrawalPreview = "withdrawals/preview";
+                public const string Withdrawals = "withdrawals";
             }
 
             public static class Sessions
